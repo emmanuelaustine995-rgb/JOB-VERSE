@@ -8,7 +8,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test",
-    "migrate:directory": "node scripts/migrate-directory-to-d1.js"
+    "migrate:directory": "node scripts/migrate-directory-to-d1.js",
+    "refresh:employer-vacancies": "node scripts/refresh-employer-vacancies.js"
   },
   "engines": {
     "node": ">=20"
