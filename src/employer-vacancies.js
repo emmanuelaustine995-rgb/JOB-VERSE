@@ -13,6 +13,16 @@ const FEEDS = [
  {employerId:'educate',employer:'Educate!',provider:'greenhouse',board:'educate',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/educate'},
  {employerId:'mkopa',employer:'M-KOPA',provider:'ashby',board:'M-KOPA',scope:'Africa',careerUrl:'https://jobs.ashbyhq.com/M-KOPA'},
  {employerId:'tala',employer:'Tala',provider:'lever',board:'tala',scope:'Africa & Global',careerUrl:'https://jobs.lever.co/tala'},
+ {employerId:'human-rights-watch',employer:'Human Rights Watch',provider:'greenhouse',board:'humanrightswatch',scope:'Global',careerUrl:'https://job-boards.greenhouse.io/humanrightswatch'},
+ {employerId:'americares',employer:'Americares',provider:'greenhouse',board:'americaresfoundationinc',scope:'Global',careerUrl:'https://job-boards.greenhouse.io/americaresfoundationinc'},
+ {employerId:'enveritas',employer:'Enveritas',provider:'greenhouse',board:'enveritas',scope:'Global & Africa',careerUrl:'https://job-boards.greenhouse.io/enveritas'},
+ {employerId:'proton',employer:'Proton',provider:'greenhouse',board:'proton',scope:'Europe & Global',careerUrl:'https://job-boards.greenhouse.io/proton'},
+ {employerId:'monzo',employer:'Monzo',provider:'greenhouse',board:'monzo',scope:'United Kingdom & Europe',careerUrl:'https://job-boards.greenhouse.io/monzo'},
+ {employerId:'moniepoint',employer:'Moniepoint',provider:'greenhouse',board:'moniepoint',scope:'Africa & Europe',careerUrl:'https://job-boards.greenhouse.io/moniepoint'},
+ {employerId:'moneyhero',employer:'MoneyHero Group',provider:'greenhouse',board:'moneyherogroup',scope:'Asia & Global',careerUrl:'https://job-boards.greenhouse.io/moneyherogroup'},
+ {employerId:'xapo-bank',employer:'Xapo Bank',provider:'greenhouse',board:'xapo61',scope:'Global & Remote',careerUrl:'https://job-boards.greenhouse.io/xapo61'},
+ {employerId:'piermont-bank',employer:'Piermont Bank',provider:'greenhouse',board:'piermontbank',scope:'United States',careerUrl:'https://job-boards.greenhouse.io/piermontbank'},
+ {employerId:'ifrs-foundation',employer:'IFRS Foundation',provider:'greenhouse',board:'ifrsfoundation',scope:'Global & Europe',careerUrl:'https://job-boards.greenhouse.io/ifrsfoundation'},
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
