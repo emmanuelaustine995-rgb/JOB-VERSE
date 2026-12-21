@@ -11,9 +11,9 @@ function draw(){
   h('div',{class:'op-card-top'},h('span',{class:'op-tag'},type==='course'?'LEARNING':'SCHOLARSHIP'),h('span',{class:'op-provider'},x.provider)),
   h('h2',{},x.title),h('p',{class:'op-desc'},x.description),
   h('div',{class:'op-facts'},h('span',{},x.sector),h('span',{},x.level),h('span',{},x.region),h('span',{class:'op-funding'},x.funding)),
-  h('button',{class:'btn op-open','data-external':x.url,'data-title':x.title},'Explore inside JobVerse ↗')
+  h('a',{class:'btn op-open',href:x.url,target:'_blank',rel:'noopener noreferrer'},'Open original course website ↗')
   )));
  if(!found.length)grid.replaceChildren(h('div',{class:'empty'},h('h3',{},'No matching results'),h('p',{},'Try a broader search or remove the filter.')));
 }
 query.addEventListener('input',draw);region.addEventListener('change',draw);draw();
-grid.addEventListener('click',e=>{const b=e.target.closest('[data-external]');if(b)window.JobVerseViewer?.open(b.dataset.external,b.dataset.title)});
+
