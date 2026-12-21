@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "Curated employer directory with official career destinations and selected public ATS feeds. It is not a guarantee of current vacancies or universal eligibility; employers control hiring and application availability.",
+  "notice": "Curated employer directory with official career destinations and selected public ATS feeds. A listed employer is not a guarantee of a current vacancy or universal eligibility; employers control hiring and application availability.",
   "sectors": [
     [
       "agri",
@@ -851,6 +851,123 @@
       "description": "Recruitment technology company hiring across software, product, customer success, sales, marketing and operations.",
       "careerUrl": "https://career.teamtailor.com/jobs",
       "sourceType": "Official Teamtailor public RSS careers feed"
+    },
+    {
+      "id": "personio",
+      "name": "Personio",
+      "sector": "tech",
+      "scope": "Germany & Europe",
+      "description": "HR software and people technology careers across product, engineering, sales, customer success, finance and operations.",
+      "careerUrl": "https://personio.jobs.personio.de/",
+      "sourceType": "Official Personio public XML careers feed"
+    },
+    {
+      "id": "amina-bank",
+      "name": "AMINA Bank",
+      "sector": "finance",
+      "scope": "Switzerland & Europe & Global",
+      "description": "Regulated digital asset and traditional banking opportunities across payments, client services, technology, risk and operations.",
+      "careerUrl": "https://amina.jobs.personio.com/",
+      "sourceType": "Official Personio public XML careers feed"
+    },
+    {
+      "id": "ottonova",
+      "name": "ottonova",
+      "sector": "health",
+      "scope": "Germany",
+      "description": "Digital health insurance careers across technology, insurance operations, customer support, actuarial and product.",
+      "careerUrl": "https://ottonova.jobs.personio.de/",
+      "sourceType": "Official Personio public XML careers feed"
+    },
+    {
+      "id": "1komma5grad",
+      "name": "1KOMMA5°",
+      "sector": "energy",
+      "scope": "Germany & Europe",
+      "description": "Clean-energy and climate technology careers across solar, heat pumps, energy systems, engineering, operations and commercial teams.",
+      "careerUrl": "https://1komma5grad.jobs.personio.com/",
+      "sourceType": "Official Personio public XML careers feed"
+    },
+    {
+      "id": "uba",
+      "name": "United Bank for Africa (UBA)",
+      "sector": "finance",
+      "scope": "Africa & Global",
+      "description": "Pan-African banking careers in retail and corporate banking, operations, risk, technology, sales and graduate recruitment.",
+      "careerUrl": "https://www.ubagroup.com/about-us/careers/",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "im-bank",
+      "name": "I&M Bank Group",
+      "sector": "finance",
+      "scope": "East Africa",
+      "description": "Banking and financial services opportunities across Kenya, Rwanda, Tanzania and regional operations.",
+      "careerUrl": "https://www.imbankgroup.com/rw/about-us/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "crdb",
+      "name": "CRDB Bank",
+      "sector": "finance",
+      "scope": "Tanzania & East Africa",
+      "description": "Banking, digital finance, risk, operations, technology, relationship management and early-career opportunities.",
+      "careerUrl": "https://crdbbank.co.tz/en/about-us/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "nmb-tanzania",
+      "name": "NMB Bank Tanzania",
+      "sector": "finance",
+      "scope": "Tanzania",
+      "description": "Banking careers across branches, corporate and retail banking, digital products, operations, risk and technology.",
+      "careerUrl": "https://careers.nmbbank.co.tz/",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "bank-of-kigali",
+      "name": "Bank of Kigali",
+      "sector": "finance",
+      "scope": "Rwanda",
+      "description": "Commercial banking, digital transformation, credit, operations, risk, customer experience and technology careers.",
+      "careerUrl": "https://www.bk.rw/support-and-updates/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "world-vision",
+      "name": "World Vision International",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "International development and humanitarian careers in child wellbeing, education, health, livelihoods, grants and country programmes.",
+      "careerUrl": "https://www.wvi.org/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "oxfam",
+      "name": "Oxfam International",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "Humanitarian response, inequality, climate justice, campaigns, programme delivery, research and advocacy opportunities.",
+      "careerUrl": "https://www.oxfam.org/en/take-action/jobs",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "norwegian-refugee-council",
+      "name": "Norwegian Refugee Council (NRC)",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "Humanitarian and displacement-response roles in protection, education, shelter, WASH, logistics, finance and programme support.",
+      "careerUrl": "https://ekum.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2019/jobs",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "danish-refugee-council",
+      "name": "Danish Refugee Council (DRC)",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "Protection, displacement response, livelihoods, mine action, humanitarian coordination, grants and country programme careers.",
+      "careerUrl": "https://drc.ngo/jobs/",
+      "sourceType": "Official employer careers portal"
     }
   ]
 }
