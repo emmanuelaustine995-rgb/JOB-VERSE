@@ -107,10 +107,18 @@ export function parsePersonio(xml) {
 }
 function normalise(feed,x) {
  let title='',location='',department='',description='',posted=null,url='',remote=false,employmentType='';
- if(feed.provider==='oracle-hcm'){
-  return fetchOracleHcmBoard(feed,{token:process.env.ORACLE_HCM_PARTNER_TOKEN});
- } else if(feed.provider==='breezy'){
-  return fetchBreezyBoard(feed);
+ if(feed.provider==='breezy'){
+  title=x.name||x.title;location=[x.location?.city,x.location?.state,x.location?.country?.name||x.location?.country].filter(Boolean).join(', ')||feed.scope;
+  department=x.department?.name||x.department||'';description=x.description||'';posted=toIso(x.published_date||x.publishedAt);
+  url=x.url||x.apply_url;remote=Boolean(x.location?.is_remote||x.is_remote);
+  employmentType=x.type?.name||x.type||'';
+ } else if(feed.provider==='oracle-hcm'){
+  title=x.Title||x.RequisitionTitle||x.JobTitle||'';location=x.PrimaryWorkLocationName||x.Location||feed.scope;
+  department=x.JobFunction||x.DepartmentName||'';description=x.ExternalDescription||x.JobDescription||'';
+  posted=toIso(x.PublishedJobLastUpdateDate||x.ExternalPublishedJobStartDate);
+  url=x.ExternalPostedJobUrl||x.ExternalJobUrl||x.JobURL||feed.careerUrl;
+  employmentType=x.FullTimeOrPartTime||x.WorkerType||x.JobType||'';
+  remote=/remote/i.test(x.WorkplaceTypeCode||'');
  } else if(feed.provider==='personio'){
   title=x.title;location=x.location||feed.scope;department=x.department||'';description=x.description||'';
   posted=toIso(x.publishedAt);url=x.jobUrl||feed.careerUrl;employmentType=x.employmentType||'';
@@ -171,7 +179,11 @@ export async function fetchRecruiteeBoard(feed) {
 }
 async function fetchFeed(feed) {
  let raw=[];
- if(feed.provider==='personio'){
+ if(feed.provider==='oracle-hcm'){
+  raw=await fetchOracleHcmBoard(feed,{token:process.env.ORACLE_HCM_PARTNER_TOKEN});
+ } else if(feed.provider==='breezy'){
+  raw=await fetchBreezyBoard(feed);
+ } else if(feed.provider==='personio'){
   const response=await fetch('https://'+encodeURIComponent(feed.board)+'.jobs.personio.'+(feed.domain||'de')+'/xml?language=en',{headers:{accept:'application/xml'},signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw new Error('Personio feed HTTP '+response.status);
   raw=parsePersonio(await response.text());
