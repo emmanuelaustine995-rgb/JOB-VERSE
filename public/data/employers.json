@@ -1022,6 +1022,105 @@
       "description": "Sports technology, payments, operations, customer success, marketing, finance, data and software roles across African and global teams.",
       "careerUrl": "https://job-boards.greenhouse.io/sportygroup",
       "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "airtel-africa",
+      "name": "Airtel Africa",
+      "sector": "tech",
+      "scope": "Africa",
+      "description": "Telecommunications, mobile money, network engineering, sales, customer operations and enterprise roles across Airtel Africa markets.",
+      "careerUrl": "https://www.airtel.africa/opportunities",
+      "sourceType": "Official Oracle Cloud candidate experience careers portal"
+    },
+    {
+      "id": "mtn-group",
+      "name": "MTN Group",
+      "sector": "tech",
+      "scope": "Africa",
+      "description": "Telecommunications, digital services, mobile money, network engineering, enterprise sales and corporate roles across MTN markets.",
+      "careerUrl": "https://ehle.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "sourceType": "Official Oracle Cloud candidate experience careers portal"
+    },
+    {
+      "id": "burn-manufacturing",
+      "name": "BURN Manufacturing",
+      "sector": "engineering",
+      "scope": "Africa",
+      "description": "Clean cooking manufacturing, industrial engineering, quality, carbon projects, field operations and commercial roles across African markets.",
+      "careerUrl": "https://careers.smartrecruiters.com/BURNManufacturing",
+      "sourceType": "Official SmartRecruiters public job board"
+    },
+    {
+      "id": "vivo-energy",
+      "name": "Vivo Energy",
+      "sector": "energy",
+      "scope": "Africa",
+      "description": "Energy distribution, retail operations, engineering, supply chain, finance and commercial roles across African markets.",
+      "careerUrl": "https://apply.workable.com/vivo-energy/",
+      "sourceType": "Official Workable public job board"
+    },
+    {
+      "id": "fairmoney",
+      "name": "FairMoney",
+      "sector": "finance",
+      "scope": "Nigeria & Global",
+      "description": "Digital banking, lending, financial services, risk, operations, product and technology roles.",
+      "careerUrl": "https://apply.workable.com/fairmoney/",
+      "sourceType": "Official Workable public job board"
+    },
+    {
+      "id": "gotyme",
+      "name": "GoTyme Bank",
+      "sector": "finance",
+      "scope": "South Africa",
+      "description": "Digital banking, financial services, data science, partnerships, customer experience and technology roles.",
+      "careerUrl": "https://apply.workable.com/gotyme-za-south-africa/",
+      "sourceType": "Official Workable public job board"
+    },
+    {
+      "id": "deloitte-east-africa",
+      "name": "Deloitte East Africa",
+      "sector": "business",
+      "scope": "East Africa",
+      "description": "Audit, tax, consulting, governance, regulatory compliance, technology and financial advisory roles.",
+      "careerUrl": "https://apply.workable.com/deloitte-eastafrica/",
+      "sourceType": "Official Workable public job board"
+    },
+    {
+      "id": "parallel-wireless",
+      "name": "Parallel Wireless",
+      "sector": "tech",
+      "scope": "Africa & Global",
+      "description": "Open RAN telecommunications, mobile network infrastructure, engineering, technical sales and regional account management.",
+      "careerUrl": "https://jobs.lever.co/parallelwireless",
+      "sourceType": "Official Lever public job board"
+    },
+    {
+      "id": "astral-aviation",
+      "name": "Astral Aviation",
+      "sector": "logistics",
+      "scope": "Africa & Global",
+      "description": "African cargo aviation, flight operations, aircraft maintenance, cargo operations, safety, commercial and engineering roles.",
+      "careerUrl": "https://astral-aviation.com/careers",
+      "sourceType": "Official employer careers and recruitment portal"
+    },
+    {
+      "id": "airkenya",
+      "name": "AirKenya",
+      "sector": "hospitality",
+      "scope": "East Africa",
+      "description": "Regional aviation, flight operations, pilots, engineering, customer service, reservations and internships.",
+      "careerUrl": "https://airkenya.com/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "rewardsco",
+      "name": "Rewardsco",
+      "sector": "sales",
+      "scope": "South Africa",
+      "description": "Business process outsourcing, financial services sales, insurance products, telecommunications sales and customer operations.",
+      "careerUrl": "https://apply.workable.com/rewardsco-3/",
+      "sourceType": "Official Workable public job board"
     }
   ]
 }
