@@ -9,7 +9,6 @@ const FEEDS = [
  {employerId:'one-acre',employer:'One Acre Fund',provider:'greenhouse',board:'oneacrefundence',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/oneacrefundence'},
  {employerId:'givedirectly',employer:'GiveDirectly',provider:'greenhouse',board:'givedirectly',scope:'Africa & Global',careerUrl:'https://job-boards.greenhouse.io/givedirectly'},
  {employerId:'alx',employer:'ALX Africa',provider:'greenhouse',board:'alxafrica',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/alxafrica'},
- {employerId:'girl-effect',employer:'Girl Effect',provider:'greenhouse',board:'girleffect',scope:'Africa & Global',careerUrl:'https://job-boards.greenhouse.io/girleffect'},
  {employerId:'educate',employer:'Educate!',provider:'greenhouse',board:'educate',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/educate'},
  {employerId:'mkopa',employer:'M-KOPA',provider:'ashby',board:'M-KOPA',scope:'Africa',careerUrl:'https://jobs.ashbyhq.com/M-KOPA'},
  {employerId:'tala',employer:'Tala',provider:'lever',board:'tala',scope:'Africa & Global',careerUrl:'https://jobs.lever.co/tala'},
@@ -45,7 +44,6 @@ const FEEDS = [
  {employerId:'afreximbank',employer:'African Export-Import Bank (Afreximbank)',provider:'workable',board:'afreximbank',scope:'Africa & Caribbean',careerUrl:'https://apply.workable.com/afreximbank/'},
  {employerId:'teamtailor',employer:'Teamtailor',provider:'teamtailor',board:'https://career.teamtailor.com/jobs.rss',scope:'Europe & Global',careerUrl:'https://career.teamtailor.com/jobs'},
  {employerId:'personio',employer:'Personio',provider:'personio',board:'personio',domain:'de',scope:'Germany & Europe',careerUrl:'https://personio.jobs.personio.de/'},
- {employerId:'amina-bank',employer:'AMINA Bank',provider:'personio',board:'amina',domain:'com',scope:'Switzerland & Europe & Global',careerUrl:'https://amina.jobs.personio.com/'},
  {employerId:'ottonova',employer:'ottonova',provider:'personio',board:'ottonova',domain:'de',scope:'Germany',careerUrl:'https://ottonova.jobs.personio.de/'},
  {employerId:'1komma5grad',employer:'1KOMMA5°',provider:'personio',board:'1komma5grad',domain:'com',scope:'Germany & Europe',careerUrl:'https://1komma5grad.jobs.personio.com/'}
 ];
