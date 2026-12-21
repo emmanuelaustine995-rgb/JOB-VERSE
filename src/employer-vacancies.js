@@ -82,6 +82,11 @@ function normalise(feed,x) {
   location,department,employmentType,remote,posted,closingDate:extractDeadline(clean),summary:snippet(clean,360),url,
   careerUrl:feed.careerUrl,feedBoard:feed.board,source:'Official '+feed.provider[0].toUpperCase()+feed.provider.slice(1)+' job board',feedType:feed.provider,verifiedAt:new Date().toISOString()};
 }
+export async function fetchRecruiteeBoard(feed) {
+ const j=await getJson('https://'+encodeURIComponent(feed.board)+'.recruitee.com/api/offers/',{timeout:12000});
+ const raw=Array.isArray(j)?j:(j.offers||[]);
+ return raw.map(x=>normalise(feed,x)).filter(Boolean);
+}
 async function fetchFeed(feed) {
  let raw=[];
  if(feed.provider==='smartrecruiters'){
@@ -94,8 +99,7 @@ async function fetchFeed(feed) {
   }
   raw=all;
  } else if(feed.provider==='recruitee'){
-  const j=await getJson('https://'+encodeURIComponent(feed.board)+'.recruitee.com/api/offers/',{timeout:12000});
-  raw=Array.isArray(j)?j:(j.offers||[]);
+  return fetchRecruiteeBoard(feed);
  } else if(feed.provider==='greenhouse'){
   const j=await getJson('https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(feed.board)+'/jobs?content=true',{timeout:12000});raw=j.jobs||[];
  } else if(feed.provider==='lever'){
