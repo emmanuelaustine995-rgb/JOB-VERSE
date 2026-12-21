@@ -61,23 +61,52 @@ const videos=[
  {id:'v1T6HzGrREk',title:'9 common scholarship application mistakes',channel:'Mastercard Foundation',type:'Scholarships'}
 ];
 $('#videoGrid').replaceChildren(...videos.map(v=>h('article',{class:'nh-video-card nh-video-embed'},h('div',{class:'nh-video-frame'},h('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0',title:v.title+' — '+v.channel,loading:'lazy',allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',referrerpolicy:'strict-origin-when-cross-origin',allowfullscreen:true})),h('div',{class:'nh-video-meta'},h('b',{},v.title),h('small',{},v.channel+' · '+v.type),h('a',{href:'https://www.youtube.com/watch?v='+v.id},'Watch on YouTube ↗')))));
+const OFFICIAL_COUNTRY_PORTALS={
+ KE:[['Public Service Commission — advertised jobs','https://www.psckjobs.go.ke/','Government recruitment'],['National Employment Authority','https://nea.go.ke/','Public employment services']],
+ ZA:[['South African Government — government jobs','https://www.gov.za/about-government/government-jobs','Government vacancies'],['Department of Employment and Labour','https://www.labour.gov.za/','Employment services']],
+ NG:[['Federal Civil Service Commission','https://federalcivilservice.gov.ng/','Federal public service']],
+ GH:[['Public Services Commission','https://psc.gov.gh/','Public service recruitment']],
+ UG:[['Public Service Commission','https://psc.go.ug/','Public service recruitment']],
+ TZ:[['Public Service Recruitment Secretariat — Ajira Portal','https://portal.ajira.go.tz/','Government recruitment']],
+ RW:[['Rwanda Ministry of Public Service and Labour','https://www.mifotra.gov.rw/','Public service and labour']],
+ MU:[['Public Service Commission Mauritius','https://psc.govmu.org/psc/','Government vacancies']],
+ EG:[['Egyptian Government Services Portal','https://digital.gov.eg/','Government services']],
+ MA:[['ANAPEC — National Agency for Employment and Skills Promotion','https://www.anapec.org/','Public employment services']],
+ US:[['USAJOBS — official US federal jobs','https://www.usajobs.gov/','Federal government vacancies']],
+ CA:[['Government of Canada Job Bank','https://www.jobbank.gc.ca/','National public employment service'],['Government of Canada jobs','https://www.canada.ca/en/services/jobs/opportunities/government.html','Federal government vacancies']],
+ GB:[['Civil Service Jobs','https://www.civilservicejobs.service.gov.uk/','UK Civil Service vacancies'],['Find a job — GOV.UK','https://www.gov.uk/find-a-job','National job service']],
+ DE:[['Federal Employment Agency — job search','https://www.arbeitsagentur.de/jobsuche/','Public employment service'],['Make it in Germany','https://www.make-it-in-germany.com/en/working-in-germany/job-listings','Official skilled-worker portal']],
+ FR:[['France Travail — job search','https://www.francetravail.fr/','Public employment service']],
+ DK:[['Jobnet — Danish public employment service','https://job.jobnet.dk/','Public employment service'],['Work in Denmark','https://www.workindenmark.dk/','Official international recruitment information']],
+ FI:[['Job Market Finland','https://tyomarkkinatori.fi/en','Public employment service'],['Work in Finland','https://www.workinfinland.com/en/','Official international recruitment information']],
+ EE:[['Estonian Unemployment Insurance Fund — job mediation','https://www.tootukassa.ee/en','Public employment service'],['Work in Estonia','https://workinestonia.com/','Official international recruitment information']],
+ NL:[['Werk.nl — public employment services','https://www.werk.nl/','Public employment service']],
+ IE:[['JobsIreland','https://jobsireland.ie/','Public employment service']],
+ AU:[['Workforce Australia','https://www.workforceaustralia.gov.au/','National employment service'],['APS Jobs','https://www.apsjobs.gov.au/','Australian Public Service vacancies']],
+ NZ:[['Jobs.govt.nz','https://jobs.govt.nz/','New Zealand public-sector vacancies']],
+ JP:[['Hello Work Internet Service','https://www.hellowork.mhlw.go.jp/','Public employment service'],['Japan Open for Professionals — JETRO','https://www.jetro.go.jp/en/hrportal/','Official talent and career information']],
+ IN:[['National Career Service — Ministry of Labour and Employment','https://www.ncs.gov.in/','National employment service']],
+ MX:[['Servicio Nacional de Empleo','https://www.empleo.gob.mx/','National employment service'],['México Te Emplea','https://mexicoteemplea.gob.mx/','Official labour migration and employment portal']]
+};
 function showCountry(code){
- if(!code){$('#countryTitle').textContent='Choose a country to begin';$('#countryLinks').replaceChildren(h('div',{class:'nh-info-card'},'Select a country to open targeted searches for government, private-sector, casual, overseas, scholarship and course opportunities.'));return}
+ if(!code){$('#countryTitle').textContent='Choose a country to begin';$('#countryLinks').replaceChildren(h('div',{class:'nh-info-card'},'Select a country to view verified official portals where available, plus clearly labelled discovery searches.'));return}
  const country=names.of(code), q=queryInput.value.trim();
- $('#countryTitle').textContent=flag(code)+' '+country+' — opportunity discovery';
- const links=[
- ['Government & public service jobs',google('official government vacancies public service commission '+country)],
+ $('#countryTitle').textContent=flag(code)+' '+country+' — official portals & discovery';
+ const official=OFFICIAL_COUNTRY_PORTALS[code]||[];
+ const officialCards=official.map(([label,url,kind])=>linkCard([label,url],'✓ Official public-sector or government-backed source · '+kind,country));
+ const discovery=[
  ['Private-sector & general jobs',google('jobs vacancies private sector '+country)],
  ['Casual, daily & seasonal labour',google('casual daily wage seasonal farm hospitality labour jobs '+country)],
  ['Remote & international work',google('remote jobs international employers '+country)],
- ['Licensed overseas recruitment — verify carefully',google('licensed overseas recruitment agencies '+country)],
- ['Official work permits & immigration',google('official immigration work permit foreign workers '+country)],
+ ['Licensed overseas recruitment — verify carefully',google('government licensed overseas recruitment agencies '+country)],
+ ['Official work permits & immigration',google('official government immigration work permit foreign workers '+country)],
  ['Scholarships and study funding',google('official scholarships grants universities '+country)],
- ['Free courses and skills training',google('free online courses skills training '+country)],
+ ['Free courses and skills training',google('government free online courses skills training '+country)],
  ['YouTube: job opportunities',yt((q?q+' ':'')+'jobs vacancies recruitment '+country)],
  ['YouTube: scholarships and study',yt('scholarships study abroad '+country)]
- ];
- $('#countryLinks').replaceChildren(...links.map(x=>linkCard(x,'Web discovery search — check the original official source',country)));
+ ].map(x=>linkCard(x,'Discovery search — verify the destination before applying',country));
+ const intro=h('div',{class:'nh-info-card'},official.length?'Official sources are listed first. These are government agencies or government-backed public employment and recruitment services.':'No country-specific official employment portal has been confirmed in this directory yet. The links below are discovery searches, not verified government portals.');
+ $('#countryLinks').replaceChildren(intro,...officialCards,...discovery);
 }
 select.addEventListener('change',()=>{showCountry(select.value);renderDirectory()});
 queryInput.addEventListener('input',()=>{renderDirectory();if(select.value)showCountry(select.value)});
