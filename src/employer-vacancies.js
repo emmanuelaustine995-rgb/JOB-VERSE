@@ -66,7 +66,7 @@ function parseRss(xml) {
   location:xmlTag(item,'location')||xmlTag(item,'category')
  }));
 }
-function parsePersonio(xml) {
+export function parsePersonio(xml) {
  return [...String(xml).matchAll(/<position\b[^>]*>([\s\S]*?)<\/position>/gi)].map(([,item])=>({
   id:xmlTag(item,'id'),title:xmlTag(item,'name'),location:[xmlTag(item,'office'),xmlTag(item,'subcompany')].filter(Boolean).join(', '),
   department:xmlTag(item,'department'),description:[...item.matchAll(/<jobDescription\b[^>]*>([\s\S]*?)<\/jobDescription>/gi)].map(([,v])=>xmlText(v)).join(' '),
