@@ -5,6 +5,14 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  const originalFetch=globalThis.fetch;
  globalThis.fetch=async input=>{
   const url=new URL(String(input));
+  if(url.hostname==='api.smartrecruiters.com'){
+   const company=url.pathname.split('/')[3];
+   const rows=[{id:'sr-1',name:'Finance Analyst',jobAdUrl:'https://careers.smartrecruiters.com/'+company+'/sr-1',releasedDate:'2026-12-20T10:00:00Z',location:{city:'Nairobi',country:'Kenya'},department:{label:'Finance'},jobAd:{jobDescription:'Support finance operations.'},typeOfEmployment:{label:'Full-time'}}];
+   return new Response(JSON.stringify({content:rows,totalFound:rows.length}),{status:200,headers:{'content-type':'application/json'}});
+  }
+  if(url.hostname.endsWith('.recruitee.com')){
+   return new Response(JSON.stringify({offers:[{id:'rec-1',title:'People Operations Specialist',careers_url:'https://'+url.hostname+'/o/rec-1',created_at:'2026-12-20T10:00:00Z',city:'Amsterdam',country:'Netherlands',department:'People',description:'Support our team.'}]}),{status:200,headers:{'content-type':'application/json'}});
+  }
   if(url.hostname==='boards-api.greenhouse.io'){
    const board=url.pathname.split('/')[3];
    if(board==='oafkenya')return new Response('temporarily unavailable',{status:503});
@@ -29,15 +37,17 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  try{
   const {listEmployerVacancies}=await import('../src/employer-vacancies.js?feed-test='+Date.now());
   const result=await listEmployerVacancies();
-  assert.equal(result.feeds.length,30);
-  assert.equal(result.feeds.filter(feed=>feed.ok).length,29);
+  assert.equal(result.feeds.length,37);
+  assert.equal(result.feeds.filter(feed=>feed.ok).length,36);
   assert.equal(result.feeds.filter(feed=>!feed.ok).length,1);
-  assert.equal(result.jobs.length,29);
+  assert.equal(result.jobs.length,36);
   assert.ok(result.jobs.some(job=>job.employerId==='tala'&&job.remote));
   assert.ok(result.jobs.some(job=>job.employerId==='mkopa'&&job.title==='Software Engineer'));
-  for(const id of ['human-rights-watch','americares','enveritas','proton','monzo','moniepoint','moneyhero','xapo-bank','piermont-bank','ifrs-foundation','wave','pawapay','binance','jumia','imagine-worldwide','solaris','surepay','scalapay','finom','modulr','tide']){
+  for(const id of ['human-rights-watch','americares','enveritas','proton','monzo','moniepoint','moneyhero','xapo-bank','piermont-bank','ifrs-foundation','wave','pawapay','binance','jumia','imagine-worldwide','solaris','surepay','scalapay','finom','modulr','tide','standard-bank','crown-agents-bank','ukaea','international-sos','visa','informa','hitachi-solutions']){
    assert.ok(result.jobs.some(job=>job.employerId===id), 'expected public-board listing for '+id);
   }
   assert.ok(result.jobs.every(job=>job.url.startsWith('https://')&&job.feedBoard));
+  assert.ok(result.jobs.some(job=>job.feedType==='smartrecruiters'&&job.title==='Finance Analyst'));
+  assert.ok(result.jobs.some(job=>job.feedType==='recruitee'&&job.title==='People Operations Specialist'));
  }finally{globalThis.fetch=originalFetch;}
 });
