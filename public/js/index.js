@@ -7,40 +7,62 @@ const TILES = [
   ['online', 't-online', 'Online & remote', 'Work from anywhere: support, writing, design, software.'],
   ['internship', 't-intern', 'Internships & attachments', 'A first step for students and recent graduates.'],
 ];
-
+const INDUSTRIES = [
+ ['agri','🌱','Agriculture & agribusiness','Farming, agronomy, livestock, food systems and agricultural finance.'],
+ ['finance','💳','Banking, microfinance & fintech','Banking, credit, microfinance, insurance, accounting and financial inclusion.'],
+ ['business','📊','Business & management','Administration, consulting, operations, entrepreneurship and strategy.'],
+ ['creative','🎨','Arts, culture & media','Design, film, photography, writing, music, communications and publishing.'],
+ ['health','🩺','Healthcare & life sciences','Clinical care, nursing, pharmacy, public health, laboratories and research.'],
+ ['education','📚','Education & training','Teaching, academic roles, tutoring, instructional design and training.'],
+ ['tech','💻','Technology, AI & data','Software, cybersecurity, IT support, AI, analytics and product roles.'],
+ ['engineering','🏗️','Engineering & construction','Civil, electrical, mechanical, architecture, building and skilled trades.'],
+ ['ngo','🤝','NGOs, humanitarian & development','Programme delivery, community work, M&E, policy and relief operations.'],
+ ['sales','🛍️','Sales, marketing & retail','Business development, customer growth, brand, merchandising and retail.'],
+ ['logistics','🚚','Transport & supply chain','Driving, aviation, shipping, procurement, warehousing and logistics.'],
+ ['hospitality','🏨','Hospitality, tourism & events','Hotels, restaurants, travel, catering and event management.'],
+ ['legal','⚖️','Law, governance & compliance','Legal practice, paralegal work, regulation, risk and compliance.'],
+ ['energy','⚡','Energy, environment & climate','Renewables, utilities, conservation, climate and sustainability.'],
+ ['science','🔬','Science & research','Laboratory science, research assistance, statistics and field studies.'],
+ ['public','🏛️','Government & public service','Civil service, county and municipal roles, public agencies and policy.'],
+ ['manufacturing','🏭','Manufacturing & quality','Production, factory operations, quality assurance and maintenance.'],
+ ['security','🛡️','Security & protection','Safety, security operations, risk and emergency response.'],
+];
 function drawTiles(counts = {}) {
-  const box = $('#tiles');
-  box.replaceChildren(...TILES.map(([kind, cls, title, text]) =>
-    h('a', { class: `tile ${cls}`, href: `/search.html?kind=${kind}` },
-      h('h3', {}, title), h('p', {}, text),
-      h('span', { class: 'count' }, counts[kind] ? `${counts[kind]} open now` : 'Browse jobs'))));
+ const box=$('#tiles'); if(!box)return;
+ box.replaceChildren(...TILES.map(([kind,cls,title,desc])=>h('a',{class:`tile ${cls}`,href:`/search.html?kind=${kind}`},h('h3',{},title),h('p',{},desc),h('span',{class:'count'},counts[kind]?`${counts[kind]} open now`:'Browse jobs'))));
 }
-drawTiles();
-
-(async () => {
-  try {
-    const [meta, data] = await Promise.all([api('/api/meta'), api('/api/search?pageSize=8')]);
-    drawTiles(data.facets.kind);
-
-    const latest = $('#latest');
-    if (data.jobs.length) latest.replaceChildren(...data.jobs.map((j) => jobCard(j, meta)));
-    else latest.replaceChildren(h('div', { class: 'empty' },
-      h('h3', {}, 'No jobs are loading right now'),
-      h('p', {}, 'Our job sources did not respond. Try again in a minute, or use the search above.')));
-
-    const cats = Object.entries(data.facets.category).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]);
-    const shown = cats.length ? cats : Object.keys(meta.categories).filter((k) => k !== 'other').map((k) => [k, 0]);
-    $('#sectors').replaceChildren(...shown.map(([k, n]) =>
-      h('a', { href: `/search.html?category=${k}` }, meta.categories[k], n ? h('span', {}, n) : null)));
-  } catch {
-    $('#latest').replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'Could not load jobs'), h('p', {}, 'Check your connection and refresh the page.')));
-  }
+function searchUrl(item){const p=new URLSearchParams();if(item.category)p.set('category',item.category);else p.set('q',item.query);const country=$('#industryCountry')?.value,kind=$('#industryKind')?.value;if(country)p.set('country',country);if(kind)p.set('kind',kind);return '/search.html?'+p;}
+function drawIndustries(){
+ const grid=$('#industryGrid');if(!grid)return;
+ grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business OR management OR operations',energy:'energy OR environment OR climate',science:'science OR research OR laboratory',public:'government OR public service OR civil service',manufacturing:'manufacturing OR production OR quality',security:'security OR safety OR protection'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},title),h('p',{},desc),h('b',{},'Explore opportunities →'));}));
+}
+function fillSelect(select,items,first){if(!select)return;for(const [key,label] of Object.entries(items||{}))select.append(h('option',{value:key},label));}
+function startBrowserAlert(category,country){
+ const status=$('#alertStatus');if(!('Notification'in window)){status.textContent='This browser does not support notifications. You can still use job search and check back for new listings.';return;}
+ Notification.requestPermission().then(permission=>{
+  if(permission!=='granted'){status.textContent='Notifications were not enabled. Allow notifications for this site in your browser settings.';return;}
+  const pref={category,country,ids:[],createdAt:Date.now()};localStorage.setItem('nh-job-alert',JSON.stringify(pref));
+  status.textContent='Alert enabled on this device. Keep NextHorizon open to receive matching new-job notifications.';
+  checkAlert(true);
+ });
+}
+let alertBusy=false;
+async function checkAlert(initial=false){
+ if(alertBusy||Notification.permission!=='granted')return;const raw=localStorage.getItem('nh-job-alert');if(!raw)return;alertBusy=true;
+ try{const pref=JSON.parse(raw),p=new URLSearchParams({pageSize:'20'});if(pref.category)p.set('category',pref.category);if(pref.country)p.set('country',pref.country);const data=await api('/api/search?'+p);const ids=(data.jobs||[]).map(j=>j.id);if(!initial){const known=new Set(pref.ids||[]),fresh=(data.jobs||[]).filter(j=>!known.has(j.id));fresh.slice(0,3).forEach(j=>new Notification('New NextHorizon job',{body:`${j.title} · ${j.company||'Employer'} · ${j.location||'Location not specified'}`,tag:j.id}));}pref.ids=ids;localStorage.setItem('nh-job-alert',JSON.stringify(pref));}
+ catch{}finally{alertBusy=false;}
+}
+(async()=>{
+ try{
+  const [meta,data]=await Promise.all([api('/api/meta'),api('/api/search?pageSize=8')]);
+  drawTiles(data.facets.kind);
+  const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'No jobs are loading right now'),h('p',{},'Our job sources did not respond. Try again in a minute, or use the search above.')));
+  const cats=Object.entries(data.facets.category).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);const shown=cats.length?cats:Object.keys(meta.categories).filter(k=>k!=='other').map(k=>[k,0]);const sectors=$('#sectors');if(sectors)sectors.replaceChildren(...shown.map(([k,n])=>h('a',{href:`/search.html?category=${k}`},meta.categories[k],n?h('span',{},n):null)));
+  fillSelect($('#industryCountry'),meta.countries);fillSelect($('#alertCountry'),meta.countries);fillSelect($('#alertCategory'),meta.categories);drawIndustries();
+ }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'Could not load jobs'),h('p',{},'Check your connection and refresh the page.')));}
 })();
-
-$('#heroForm').addEventListener('submit', (e) => {
-  // Drop empty fields so the search URL stays clean.
-  e.preventDefault();
-  const p = new URLSearchParams();
-  for (const [k, v] of new FormData(e.target)) if (String(v).trim()) p.set(k, String(v).trim());
-  location.href = `/search.html${p.toString() ? `?${p}` : ''}`;
-});
+$('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKind')?.addEventListener('change',drawIndustries);
+$('#jobAlertForm')?.addEventListener('submit',e=>{e.preventDefault();startBrowserAlert($('#alertCategory').value,$('#alertCountry').value);});
+if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.getItem('nh-job-alert'));$('#alertCategory').value=pref.category||'';$('#alertCountry').value=pref.country||'';$('#alertStatus').textContent='Your browser alert is saved on this device.';}catch{}}
+setInterval(()=>checkAlert(false),5*60*1000);
+$('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());location.href=`/search.html${p.toString()?`?${p}`:''}`;});
