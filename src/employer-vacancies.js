@@ -1,4 +1,3 @@
-import { getJson } from './http.js';
 import { snippet, stripHtml, toIso, makeId, safeUrl } from './normalize.js';
 import { cached } from './cache.js';
 import { getJson } from './http.js';
@@ -63,7 +62,7 @@ export async function listEmployerVacancies({employerId='',country=''}={}) {
 }
 
 
-const DIRECTORY_API_URL=(process.env.DIRECTORY_API_URL||'').replace(/\\/$/,'');
+const DIRECTORY_API_URL=(process.env.DIRECTORY_API_URL||'').replace(/\/$/,'');
 const DIRECTORY_SERVICE_TOKEN=process.env.DIRECTORY_SERVICE_TOKEN||'';
 
 // The scheduled GitHub Actions job refreshes this snapshot every six hours.
