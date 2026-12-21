@@ -1,6 +1,7 @@
 import { getJson } from './http.js';
 import { snippet, stripHtml, toIso, makeId, safeUrl } from './normalize.js';
 import { cached } from './cache.js';
+import { getJson } from './http.js';
 
 // Feed identifiers are added only when an employer's public ATS board has been identified.
 const FEEDS = [
@@ -16,7 +17,7 @@ const FEEDS = [
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
- const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\\s*[:\\-]?\\s*((?:\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})|(?:[A-Za-z]+\\s+\\d{1,2},?\\s+\\d{4})|(?:\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}))/i);
+ const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\\s*[:\\-]?\\s*((?:\d{1,2}\s+[A-Za-z]+\s+\d{4})|(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}))/i);
  if(!m)return null;const d=Date.parse(m[1]);return Number.isFinite(d)?new Date(d).toISOString():null;
 }
 function normalise(feed,x) {
@@ -59,4 +60,22 @@ export async function listEmployerVacancies({employerId='',country=''}={}) {
  const unique=[...new Map(jobs.map(j=>[j.id,j])).values()].sort((a,b)=>(Date.parse(b.posted)||0)-(Date.parse(a.posted)||0));
  return {jobs:unique,feeds:results.map(({feed,jobs,ok,error})=>({employer:feed.employer,provider:feed.provider,board:feed.board,count:jobs.length,ok,...(error?{error}:{})})),updatedAt:new Date().toISOString(),
   notice:'Openings come from the employers’ public ATS job boards. Deadlines are shown only when explicitly stated in the published job description. A connected feed with zero results does not mean the employer has no vacancies elsewhere.'};
+}
+
+
+const DIRECTORY_API_URL=(process.env.DIRECTORY_API_URL||'').replace(/\\/$/,'');
+const DIRECTORY_SERVICE_TOKEN=process.env.DIRECTORY_SERVICE_TOKEN||'';
+
+// The scheduled GitHub Actions job refreshes this snapshot every six hours.
+// The live provider fetch remains as a fallback when D1 credentials are absent.
+export async function listStoredEmployerVacancies(){
+ if(!DIRECTORY_API_URL||!DIRECTORY_SERVICE_TOKEN)return null;
+ const rows=await getJson(DIRECTORY_API_URL+'/v1/vacancies',{
+  headers:{authorization:'Bearer '+DIRECTORY_SERVICE_TOKEN},timeout:10000
+ });
+ const snapshot=Array.isArray(rows)?rows.find(x=>x.id==='latest')?.payload:null;
+ if(!snapshot||!Array.isArray(snapshot.jobs))return null;
+ const age=Date.now()-Date.parse(snapshot.updatedAt||'');
+ if(!Number.isFinite(age)||age>48*60*60*1000)return {...snapshot,jobs:[],stale:true,notice:'The last scheduled refresh is older than 48 hours. Vacancies are hidden until the feeds refresh successfully.'};
+ return {...snapshot,stale:false};
 }
