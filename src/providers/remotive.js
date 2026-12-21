@@ -1,10 +1,10 @@
-// Free, no key. Remote jobs. Their terms ask for few requests and a link back, so we cache for 6 hours.
+// Disabled by default: Remotive's terms restrict third-party job aggregation. Obtain written permission first.
 import { getJson } from '../http.js';
 import { categorize, makeId, safeUrl, snippet, toIso } from '../normalize.js';
 
 export default {
   key: 'remotive', name: 'Remotive', mode: 'list', ttl: 6 * 60 * 60e3,
-  enabled: () => true,
+  enabled: () => process.env.REMOTIVE_AGGREGATION_APPROVED === 'true',
   async fetchAll() {
     const j = await getJson('https://remotive.com/api/remote-jobs');
     return (j.jobs || []).map((x) => ({
