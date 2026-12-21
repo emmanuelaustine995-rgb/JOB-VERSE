@@ -8,7 +8,7 @@ const DIRECTORY_FILE=path.resolve(process.env.PLATFORM_DATA_FILE||'./public/data
 const API_URL=(process.env.DIRECTORY_API_URL||'').replace(/\/$/,'');
 const API_TOKEN=process.env.DIRECTORY_SERVICE_TOKEN||'';
 const remote=!!(API_URL&&API_TOKEN);
-const KINDS=new Set(['remote-job-board','freelance-marketplace','job-board','ai-data','microtask','testing','transcription','translation','tutoring','survey-panel','research-panel','local-gigs','online-work']);
+const KINDS=new Set(['remote-job-board','freelance-marketplace','job-board','ai-data','microtask','testing','transcription','translation','tutoring','survey-panel','research-panel','local-gigs','online-work','game-rewards']);
 const AUDIENCES=new Set(['worker','participant']);
 const clean=(v,n)=>String(v??'').replace(/<[^>]*>/g,' ').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 function read(file,fallback){try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{return fallback;}}
