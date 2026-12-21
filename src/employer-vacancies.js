@@ -122,18 +122,6 @@ function normalise(feed,x) {
  } else if(feed.provider==='personio'){
   title=x.title;location=x.location||feed.scope;department=x.department||'';description=x.description||'';
   posted=toIso(x.publishedAt);url=x.jobUrl||feed.careerUrl;employmentType=x.employmentType||'';
- } else if(feed.provider==='breezy'){
-  title=x.name||x.title;location=[x.location?.city,x.location?.state,x.location?.country?.name||x.location?.country].filter(Boolean).join(', ')||feed.scope;
-  department=x.department?.name||x.department||'';description=x.description||'';posted=toIso(x.published_date||x.publishedAt);
-  url=x.url||x.apply_url;remote=Boolean(x.location?.is_remote||x.is_remote);
-  employmentType=x.type?.name||x.type||'';
- } else if(feed.provider==='oracle-hcm'){
-  title=x.Title||x.RequisitionTitle||x.JobTitle||'';location=x.PrimaryWorkLocationName||x.Location||feed.scope;
-  department=x.JobFunction||x.DepartmentName||'';description=x.ExternalDescription||x.JobDescription||'';
-  posted=toIso(x.PublishedJobLastUpdateDate||x.ExternalPublishedJobStartDate);
-  url=x.ExternalPostedJobUrl||x.ExternalJobUrl||x.JobURL||feed.careerUrl;
-  employmentType=x.FullTimeOrPartTime||x.WorkerType||x.JobType||'';
-  remote=/remote/i.test(x.WorkplaceTypeCode||'');
  } else if(feed.provider==='workable'){
   title=x.title||x.full_title;location=x.location?.location_str||[x.location?.city,x.location?.country].filter(Boolean).join(', ')||feed.scope;
   department=x.department||x.department_hierarchy?.map(d=>d.name).join(' / ')||'';
