@@ -56,7 +56,6 @@ const FEEDS = [
  {employerId:'vivo-energy',employer:'Vivo Energy',provider:'workable',board:'vivo-energy',scope:'Africa',careerUrl:'https://apply.workable.com/vivo-energy/'},
  {employerId:'fairmoney',employer:'FairMoney',provider:'workable',board:'fairmoney',scope:'Nigeria & Global',careerUrl:'https://apply.workable.com/fairmoney/'},
  {employerId:'gotyme',employer:'GoTyme Bank',provider:'workable',board:'gotyme-za-south-africa',scope:'South Africa',careerUrl:'https://apply.workable.com/gotyme-za-south-africa/'},
- {employerId:'deloitte-east-africa',employer:'Deloitte East Africa',provider:'workable',board:'deloitteeastafrica',scope:'East Africa',careerUrl:'https://apply.workable.com/deloitte-eastafrica/'},
  {employerId:'parallel-wireless',employer:'Parallel Wireless',provider:'lever',board:'parallelwireless',scope:'Africa & Global',careerUrl:'https://jobs.lever.co/parallelwireless'},
  {employerId:'rewardsco',employer:'Rewardsco',provider:'workable',board:'rewardsco-3',scope:'South Africa',careerUrl:'https://apply.workable.com/rewardsco-3/'}
 ];
