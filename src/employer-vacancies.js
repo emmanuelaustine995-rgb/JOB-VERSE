@@ -34,6 +34,14 @@ const FEEDS = [
  {employerId:'finom',employer:'Finom',provider:'greenhouse',board:'finom',scope:'Europe',careerUrl:'https://job-boards.greenhouse.io/finom'},
  {employerId:'modulr',employer:'Modulr',provider:'greenhouse',board:'modulrfinance',scope:'United Kingdom & Europe',careerUrl:'https://job-boards.greenhouse.io/modulrfinance'},
  {employerId:'tide',employer:'Tide',provider:'greenhouse',board:'tide',scope:'United Kingdom & Europe',careerUrl:'https://job-boards.greenhouse.io/tide'}
+,
+ {employerId:'standard-bank',employer:'Standard Bank Group',provider:'smartrecruiters',board:'StandardBankGroup',scope:'Africa',careerUrl:'https://careers.smartrecruiters.com/StandardBankGroup'},
+ {employerId:'crown-agents-bank',employer:'Crown Agents Bank',provider:'smartrecruiters',board:'CrownAgentsBank',scope:'United Kingdom & Global',careerUrl:'https://careers.smartrecruiters.com/CrownAgentsBank'},
+ {employerId:'ukaea',employer:'UK Atomic Energy Authority',provider:'smartrecruiters',board:'ukatomicenergyauthority',scope:'United Kingdom',careerUrl:'https://careers.smartrecruiters.com/ukatomicenergyauthority'},
+ {employerId:'international-sos',employer:'International SOS',provider:'smartrecruiters',board:'InternationalSOS',scope:'Global',careerUrl:'https://careers.smartrecruiters.com/InternationalSOS'},
+ {employerId:'visa',employer:'Visa',provider:'smartrecruiters',board:'visa',scope:'Global',careerUrl:'https://careers.smartrecruiters.com/visa'},
+ {employerId:'informa',employer:'Informa Group',provider:'smartrecruiters',board:'InformaGroupPlc',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/InformaGroupPlc'},
+ {employerId:'hitachi-solutions',employer:'Hitachi Solutions',provider:'smartrecruiters',board:'hitachisolutions',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/hitachisolutions'}
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
@@ -50,6 +58,18 @@ function normalise(feed,x) {
   department=[x.categories?.department,x.categories?.team].filter(Boolean).join(' / ');
   description=x.descriptionPlain||x.description||'';posted=toIso(x.createdAt);url=x.hostedUrl||x.applyUrl;remote=/remote/i.test(x.workplaceType||'');
   employmentType=x.categories?.commitment||'';
+ } else if(feed.provider==='smartrecruiters'){
+  title=x.name;location=[x.location?.city,x.location?.region,x.location?.country].filter(Boolean).join(', ')||feed.scope;
+  department=x.department?.label||x.function?.label||'';
+  description=x.jobAd?.jobDescription||x.jobAd?.additionalInformation||'';
+  posted=toIso(x.releasedDate||x.createdOn||x.postedDate);url=x.jobAdUrl||x.applyUrl;
+  employmentType=x.typeOfEmployment?.label||'';
+ } else if(feed.provider==='recruitee'){
+  title=x.title;location=[x.city,x.country].filter(Boolean).join(', ')||x.location||feed.scope;
+  department=x.department||'';description=x.description||x.requirements||'';
+  posted=toIso(x.created_at||x.createdAt);url=x.careers_url||x.url||x.careers_apply_url;
+  remote=/remote/i.test([x.remote,x.location,x.city].join(' '));
+  employmentType=x.employment_type_code||x.employment_type||'';
  } else {
   if(x.isListed===false)return null;
   title=x.title;location=x.location||feed.scope;department=[x.department,x.team].filter(Boolean).join(' / ');
@@ -64,7 +84,19 @@ function normalise(feed,x) {
 }
 async function fetchFeed(feed) {
  let raw=[];
- if(feed.provider==='greenhouse'){
+ if(feed.provider==='smartrecruiters'){
+  const all=[];let offset=0,total=Infinity;
+  while(offset<total&&offset<500){
+   const j=await getJson('https://api.smartrecruiters.com/v1/companies/'+encodeURIComponent(feed.board)+'/postings?limit=100&offset='+offset,{timeout:12000});
+   const page=Array.isArray(j.content)?j.content:(Array.isArray(j.postings)?j.postings:[]);
+   all.push(...page);total=Number(j.totalFound)||page.length;offset+=page.length;
+   if(!page.length)break;
+  }
+  raw=all;
+ } else if(feed.provider==='recruitee'){
+  const j=await getJson('https://'+encodeURIComponent(feed.board)+'.recruitee.com/api/offers/',{timeout:12000});
+  raw=Array.isArray(j)?j:(j.offers||[]);
+ } else if(feed.provider==='greenhouse'){
   const j=await getJson('https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(feed.board)+'/jobs?content=true',{timeout:12000});raw=j.jobs||[];
  } else if(feed.provider==='lever'){
   raw=await getJson('https://api.lever.co/v0/postings/'+encodeURIComponent(feed.board)+'?mode=json',{timeout:12000});if(!Array.isArray(raw))raw=[];
