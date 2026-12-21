@@ -8,6 +8,7 @@ import { CATEGORIES, KINDS } from './src/normalize.js';
 import { COUNTRIES } from './src/countries.js';
 import * as posts from './src/posts.js';
 import { listOpportunities } from './src/opportunities.js';
+import * as platformDirectory from './src/platform-directory.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -40,6 +41,8 @@ function limit(max, windowMs) {
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error(e); res.status(500).json({ error: 'Something went wrong on our side.' }); });
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.get('/api/platforms', (req, res) => { res.set('Cache-Control','no-store'); res.json({platforms:platformDirectory.listPublic()}); });
+app.post('/api/platform-submissions', limit(3,60*60e3), (req,res) => { const r=platformDirectory.submit(req.body); if(!r.ok)return res.status(400).json({error:r.error}); res.status(201).json({ok:true,status:'pending'}); });
 
 app.get('/api/opportunities', (req, res) => {
   const type = ['course','scholarship'].includes(String(req.query.type)) ? String(req.query.type) : '';
@@ -81,6 +84,9 @@ function admin(req, res, next) {
   if (!token || a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ error: 'Wrong or missing admin token.' });
   next();
 }
+app.get('/api/admin/platform-submissions', admin, (req,res)=>res.json({submissions:platformDirectory.listPending()}));
+app.post('/api/admin/platform-submissions/:id/approve', admin, (req,res)=>{const r=platformDirectory.approve(req.params.id);if(!r.ok)return res.status(r.status||404).json({error:r.error});res.json({ok:true});});
+app.post('/api/admin/platform-submissions/:id/reject', admin, (req,res)=>{const r=platformDirectory.reject(req.params.id);if(!r.ok)return res.status(404).json({error:r.error});res.json({ok:true});});
 app.get('/api/admin/posts', admin, (req, res) => res.json({ posts: posts.listAll() }));
 app.post('/api/admin/posts/:id/approve', admin, (req, res) => (posts.approve(req.params.id) ? res.json({ ok: true }) : res.status(404).json({ error: 'Not found' })));
 app.delete('/api/admin/posts/:id', admin, (req, res) => (posts.remove(req.params.id) ? res.json({ ok: true }) : res.status(404).json({ error: 'Not found' })));

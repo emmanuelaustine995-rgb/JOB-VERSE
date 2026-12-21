@@ -111,28 +111,45 @@ function showCountry(code){
 
 let PLATFORM_DIRECTORY=[];
 async function loadPlatformDirectory(){
- try {
-  const response=await fetch('/data/platforms.json',{cache:'no-cache'});
-  if(!response.ok) throw new Error('Directory data request failed: '+response.status);
-  const payload=await response.json();
-  if(!payload || payload.schemaVersion!==1 || !Array.isArray(payload.platforms)) throw new Error('Unsupported directory data format');
-  PLATFORM_DIRECTORY=payload.platforms.filter(p=>p && p.name && p.url && /^https:\/\//i.test(p.url));
- } catch(error){
-  console.error('Could not load the online work directory',error);
-  PLATFORM_DIRECTORY=[];
-  $('#workEligibilityNote').textContent='The platform directory could not load. Please refresh later.';
- }
+ try{const r=await fetch('/api/platforms',{cache:'no-store'});if(!r.ok)throw new Error('Directory request failed');const d=await r.json();PLATFORM_DIRECTORY=Array.isArray(d.platforms)?d.platforms:[];}
+ catch(e){console.error(e);PLATFORM_DIRECTORY=[];$('#workEligibilityNote').textContent='Directory could not load. Refresh later.';}
  renderWorkLists();
 }
-function renderWorkLists(){
- const q=$('#workSearch').value.trim().toLowerCase(), country=select.value, countryName=country?names.of(country):'your country';
- const draw=(items,id)=>$('#'+id).replaceChildren(...items.filter(p=>!q||(p.name+' '+p.description+' '+p.kind+' '+(p.alsoKnownFor||[]).join(' ')).toLowerCase().includes(q)).map(p=>linkCard([p.name,p.url],p.description+' · '+p.kind.replaceAll('-',' ')+' · '+(p.availabilityStatus==='confirmed'?'Eligibility verified': 'Check country eligibility and payment options'),'Global')));
- draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='worker'),'onlineWorkGrid');
- draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='participant'),'surveyWorkGrid');
- $('#workEligibilityNote').textContent=country?'Selected country: '+flag(country)+' '+countryName+'. Platform availability, tasks and payout methods have not been confirmed for every country. Check each provider’s official eligibility rules.':'Choose a country above to see it reflected in the eligibility reminder. An empty country list means eligibility is unconfirmed, not worldwide.';
+const platformKindLabels={'remote-job-board':'Remote job boards','freelance-marketplace':'Freelance marketplaces','job-board':'Job boards','ai-data':'AI & data tasks','microtask':'Microtasks','testing':'Testing & research','transcription':'Transcription','translation':'Translation','tutoring':'Tutoring & teaching','survey-panel':'Paid survey panels','research-panel':'Paid research panels','local-gigs':'Local gigs','online-work':'Other online work'};
+function platformBadge(status){const labels={confirmed:'Country eligibility checked',limited:'Limited availability','needs-review':'Needs verification',unknown:'Eligibility unknown',closed:'Closed'};const cls=status==='confirmed'?'verified':status==='limited'?'limited':status==='closed'?'closed':'review';return h('span',{class:'nh-status-badge '+cls},labels[status]||'Needs verification');}
+function platformCard(p){
+ const country=select.value,listed=country&&Array.isArray(p.countries)&&p.countries.includes(country);
+ const eligibility=listed?'Listed for '+names.of(country)+' · check provider terms':country?'Eligibility not confirmed for '+names.of(country):'Country eligibility not confirmed';
+ return h('a',{class:'nh-link-card nh-platform-card',href:p.url,'data-search':(p.name+' '+p.description+' '+p.kind).toLowerCase()},
+ h('div',{class:'nh-platform-card-head'},h('span',{},p.name),platformBadge(p.availabilityStatus)),
+ h('small',{},(platformKindLabels[p.kind]||String(p.kind||'Other').replaceAll('-',' '))+' · '+eligibility),
+ h('small',{class:'nh-verification-source'},p.lastVerified?'Last checked: '+p.lastVerified:'No verification date recorded'));
 }
-
+function renderWorkLists(){
+ const q=$('#workSearch').value.trim().toLowerCase(),country=select.value,kind=$('#workKindFilter').value,status=$('#workEligibilityFilter').value,category=$('#workCategoryFilter').value;
+ const draw=(items,id)=>$('#'+id).replaceChildren(...items.filter(p=>{
+ const query=!q||(p.name+' '+p.description+' '+p.kind).toLowerCase().includes(q);
+ const type=kind==='all'||p.kind===kind,cat=category==='all'||(p.category||'general')===category;
+ const listed=!!country&&Array.isArray(p.countries)&&p.countries.includes(country);
+ const state=status==='all'||(status==='confirmed'&&listed&&p.availabilityStatus==='confirmed')||(status==='limited'&&p.availabilityStatus==='limited')||(status==='unknown'&&!['confirmed','limited','closed'].includes(p.availabilityStatus))||(status==='closed'&&p.availabilityStatus==='closed');
+ return query&&type&&cat&&state&&(status!=='confirmed'||!!country);
+ }).map(platformCard));
+ draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='worker'&&p.availabilityStatus!=='closed'),'onlineWorkGrid');
+ draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='participant'&&p.availabilityStatus!=='closed'),'surveyWorkGrid');
+ const confirmed=country?PLATFORM_DIRECTORY.filter(p=>p.countries?.includes(country)&&p.availabilityStatus==='confirmed').length:0;
+ $('#workEligibilityNote').textContent=country?'Selected country: '+flag(country)+' '+names.of(country)+'. '+confirmed+' platforms have explicit confirmed country records. Others are unverified or may be unavailable.':'Choose a country to filter platforms with confirmed country records. Unknown eligibility is never treated as worldwide.';
+ $('#workResultsSummary').textContent=PLATFORM_DIRECTORY.length+' directory entries · '+PLATFORM_DIRECTORY.filter(p=>p.availabilityStatus==='confirmed').length+' with verified eligibility records';
+}
+async function submitPlatformSuggestion(event){
+ event.preventDefault();const form=event.currentTarget,button=$('#platformSubmitButton'),message=$('#platformSubmitMessage');
+ const payload=Object.fromEntries(new FormData(form).entries());payload.countries=payload.countries?payload.countries.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean):[];
+ button.disabled=true;message.textContent='Sending for review…';
+ try{const r=await fetch('/api/platform-submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Submission failed');form.reset();message.textContent='Thank you. Your suggestion is queued for review and will not appear publicly until approved.';}
+ catch(e){message.textContent=e.message;}finally{button.disabled=false;}
+}
+$('#platformSuggestionForm').addEventListener('submit',submitPlatformSuggestion);
 select.addEventListener('change',()=>{showCountry(select.value);renderDirectory();renderWorkLists()});
 queryInput.addEventListener('input',()=>{renderDirectory();if(select.value)showCountry(select.value)});
 typeFilter.addEventListener('change',renderDirectory);regionFilter.addEventListener('change',renderDirectory);$('#workSearch').addEventListener('input',renderWorkLists);
+['workKindFilter','workEligibilityFilter','workCategoryFilter'].forEach(id=>$('#'+id).addEventListener('change',renderWorkLists));
 renderDirectory();loadPlatformDirectory();
