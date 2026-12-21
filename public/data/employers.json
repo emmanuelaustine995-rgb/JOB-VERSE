@@ -481,7 +481,7 @@
       "scope": "Africa & Global",
       "description": "Digital products, youth programmes, communications, research and partnerships roles.",
       "careerUrl": "https://job-boards.greenhouse.io/girleffect",
-      "sourceType": "Official Greenhouse public job board"
+      "sourceType": "Official employer careers board; vacancy API endpoint unavailable"
     },
     {
       "id": "educate",
@@ -868,7 +868,7 @@
       "scope": "Switzerland & Europe & Global",
       "description": "Regulated digital asset and traditional banking opportunities across payments, client services, technology, risk and operations.",
       "careerUrl": "https://amina.jobs.personio.com/",
-      "sourceType": "Official Personio public XML careers feed"
+      "sourceType": "Official employer Personio careers page; public XML feed unavailable"
     },
     {
       "id": "ottonova",
