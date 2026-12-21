@@ -39,6 +39,7 @@ function setSector(key){$('#employerSector').value=key;render();document.querySe
   $('#sectorLinks').replaceChildren(h('button',{type:'button',onclick:()=>setSector('')},'All industries'),...directory.sectors.map(([key,label])=>h('button',{type:'button',onclick:()=>setSector(key)},label)));
   $('#employerDisclaimer').textContent=directory.notice;
   render();
+  loadEmployerVacancies();
  }catch(e){$('#employerResultCount').textContent='Directory unavailable';$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},e.message)));}
 })();
 ['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',render));
