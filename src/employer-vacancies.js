@@ -23,6 +23,17 @@ const FEEDS = [
  {employerId:'xapo-bank',employer:'Xapo Bank',provider:'greenhouse',board:'xapo61',scope:'Global & Remote',careerUrl:'https://job-boards.greenhouse.io/xapo61'},
  {employerId:'piermont-bank',employer:'Piermont Bank',provider:'greenhouse',board:'piermontbank',scope:'United States',careerUrl:'https://job-boards.greenhouse.io/piermontbank'},
  {employerId:'ifrs-foundation',employer:'IFRS Foundation',provider:'greenhouse',board:'ifrsfoundation',scope:'Global & Europe',careerUrl:'https://job-boards.greenhouse.io/ifrsfoundation'},
+ {employerId:'wave',employer:'Wave Mobile Money',provider:'greenhouse',board:'wavemm1',scope:'Africa & Global',careerUrl:'https://job-boards.greenhouse.io/wavemm1'},
+ {employerId:'pawapay',employer:'pawaPay',provider:'greenhouse',board:'pawapay',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/pawapay'},
+ {employerId:'binance',employer:'Binance',provider:'greenhouse',board:'binance',scope:'Global & Africa',careerUrl:'https://job-boards.greenhouse.io/binance'},
+ {employerId:'jumia',employer:'Jumia',provider:'greenhouse',board:'jumia',scope:'Africa & Europe',careerUrl:'https://job-boards.greenhouse.io/jumia'},
+ {employerId:'imagine-worldwide',employer:'Imagine Worldwide',provider:'greenhouse',board:'imagineworldwide',scope:'Africa & Global',careerUrl:'https://job-boards.greenhouse.io/imagineworldwide'},
+ {employerId:'solaris',employer:'Solaris',provider:'greenhouse',board:'solarisbank',scope:'Germany & Europe',careerUrl:'https://job-boards.greenhouse.io/solarisbank'},
+ {employerId:'surepay',employer:'SurePay',provider:'greenhouse',board:'surepay',scope:'Netherlands & Europe',careerUrl:'https://job-boards.greenhouse.io/surepay'},
+ {employerId:'scalapay',employer:'Scalapay',provider:'greenhouse',board:'scalapaysrl',scope:'Europe',careerUrl:'https://job-boards.greenhouse.io/scalapaysrl'},
+ {employerId:'finom',employer:'Finom',provider:'greenhouse',board:'finom',scope:'Europe',careerUrl:'https://job-boards.greenhouse.io/finom'},
+ {employerId:'modulr',employer:'Modulr',provider:'greenhouse',board:'modulrfinance',scope:'United Kingdom & Europe',careerUrl:'https://job-boards.greenhouse.io/modulrfinance'},
+ {employerId:'tide',employer:'Tide',provider:'greenhouse',board:'tide',scope:'United Kingdom & Europe',careerUrl:'https://job-boards.greenhouse.io/tide'}
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
