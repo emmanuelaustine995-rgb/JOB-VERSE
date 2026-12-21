@@ -67,7 +67,7 @@ export function updatePlatform(id,body={}){
  if(body.lastVerified!==undefined){
   const date=String(body.lastVerified||'');
   if(date&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))return {ok:false,error:'Verification date must use YYYY-MM-DD.'};
-  if(date&&Number.isNaN(Date.parse(date+'T00:00:00Z')))return {ok:false,error:'Invalid verification date.'};
+  if(date&&(Number.isNaN(Date.parse(date+'T00:00:00Z'))||date>today()))return {ok:false,error:'Verification date must be a real date and cannot be in the future.'};
   p.lastVerified=date||null;
  }
  if(p.availabilityStatus==='confirmed'&&(!p.countries?.length||!p.lastVerified||!p.verificationSource))return {ok:false,error:'To mark confirmed, provide at least one country, a verification date and an HTTPS evidence source.'};
