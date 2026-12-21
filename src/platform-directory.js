@@ -66,7 +66,7 @@ export function updatePlatform(id,body={}){
  if(body.verificationSource!==undefined){const u=httpsUrl(body.verificationSource);if(!u)return {ok:false,error:'Verification evidence must be a valid HTTPS URL.'};p.verificationSource=u;}
  if(body.lastVerified!==undefined){
   const date=String(body.lastVerified||'');
-  if(date&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))return {ok:false,error:'Verification date must use YYYY-MM-DD.'};
+  if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))return {ok:false,error:'Verification date must use YYYY-MM-DD.'};
   if(date&&(Number.isNaN(Date.parse(date+'T00:00:00Z'))||date>today()))return {ok:false,error:'Verification date must be a real date and cannot be in the future.'};
   p.lastVerified=date||null;
  }
