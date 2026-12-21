@@ -40,7 +40,7 @@ function normalise(feed,x) {
  const clean=stripHtml(description);
  return {id:makeId('employer-'+feed.provider+'-'+feed.board,x.id||url),employerId:feed.employerId,employer:feed.employer,title,
   location,department,employmentType,remote,posted,closingDate:extractDeadline(clean),summary:snippet(clean,360),url,
-  careerUrl:feed.careerUrl,source:'Official '+feed.provider[0].toUpperCase()+feed.provider.slice(1)+' job board',feedType:feed.provider,verifiedAt:new Date().toISOString()};
+  careerUrl:feed.careerUrl,feedBoard:feed.board,source:'Official '+feed.provider[0].toUpperCase()+feed.provider.slice(1)+' job board',feedType:feed.provider,verifiedAt:new Date().toISOString()};
 }
 async function fetchFeed(feed) {
  let raw=[];
