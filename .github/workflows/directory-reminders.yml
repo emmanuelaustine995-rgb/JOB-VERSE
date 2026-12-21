@@ -1,16 +1,13 @@
-name: Directory verification reminders
+name: Directory service health check
 on:
-  schedule:
-    - cron: '15 8 * * *'
   workflow_dispatch:
 jobs:
-  reminders:
+  health:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger D1 reminder digest
+      - name: Check deployed D1 service
         env:
           DIRECTORY_API_URL: ${{ secrets.DIRECTORY_API_URL }}
-          DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
         run: |
-          test -n "$DIRECTORY_API_URL" && test -n "$DIRECTORY_SERVICE_TOKEN"
+          test -n "$DIRECTORY_API_URL"
           curl --fail --silent --show-error "$DIRECTORY_API_URL/health"

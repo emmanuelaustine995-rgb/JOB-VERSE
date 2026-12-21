@@ -30,5 +30,5 @@ To roll back, remove both D1 connection variables from the Express host and rest
 ## Operational notes
 - D1 is authoritative after the Express host is configured to use the Worker.
 - The D1 database schema is in `migrations/0001_directory.sql`.
-- Cron runs inside the Worker; the extra GitHub Actions workflow is a non-invasive endpoint health check only and does not send duplicate reminders.
+- Cron runs inside the Worker. The GitHub Actions workflow is a manual health check only and does not send reminders. CI runs unit tests and syntax checks on pushes and pull requests.
 - This commit does not create a Cloudflare account, D1 database, API token, Resend account, or host secrets on your behalf.
