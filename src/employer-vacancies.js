@@ -17,7 +17,7 @@ const FEEDS = [
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
- const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\\s*[:\\-]?\\s*((?:\d{1,2}\s+[A-Za-z]+\s+\d{4})|(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}))/i);
+ const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\s*[:\-]?\s*((?:\d{1,2}\s+[A-Za-z]+\s+\d{4})|(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}))/i);
  if(!m)return null;const d=Date.parse(m[1]);return Number.isFinite(d)?new Date(d).toISOString():null;
 }
 function normalise(feed,x) {
