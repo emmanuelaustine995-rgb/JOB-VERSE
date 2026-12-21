@@ -599,6 +599,105 @@
       "description": "International financial reporting standards, research, technology, legal, editorial and operations roles.",
       "careerUrl": "https://job-boards.greenhouse.io/ifrsfoundation",
       "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "wave",
+      "name": "Wave Mobile Money",
+      "sector": "finance",
+      "scope": "Africa & Global",
+      "description": "Mobile money, inclusive financial services, payments, compliance, operations and engineering roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/wavemm1",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "pawapay",
+      "name": "pawaPay",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "Mobile money payments infrastructure, treasury, operations, partnerships and technology roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/pawapay",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "sector": "finance",
+      "scope": "Global & Africa",
+      "description": "Digital asset infrastructure, payments, compliance, risk, engineering and financial services roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/binance",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "jumia",
+      "name": "Jumia",
+      "sector": "tech",
+      "scope": "Africa & Europe",
+      "description": "E-commerce, logistics, payments, technology, commercial and operations roles across African markets.",
+      "careerUrl": "https://job-boards.greenhouse.io/jumia",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "imagine-worldwide",
+      "name": "Imagine Worldwide",
+      "sector": "ngo",
+      "scope": "Africa & Global",
+      "description": "Education technology, learning research, programme delivery, partnerships and development roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/imagineworldwide",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "solaris",
+      "name": "Solaris",
+      "sector": "finance",
+      "scope": "Germany & Europe",
+      "description": "Banking-as-a-service, regulated financial products, risk, compliance, operations and technology roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/solarisbank",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "surepay",
+      "name": "SurePay",
+      "sector": "tech",
+      "scope": "Netherlands & Europe",
+      "description": "Payment fraud prevention, financial technology, software, data and commercial roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/surepay",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "scalapay",
+      "name": "Scalapay",
+      "sector": "finance",
+      "scope": "Europe",
+      "description": "European payments and buy-now-pay-later products, risk, finance, engineering and commercial roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/scalapaysrl",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "finom",
+      "name": "Finom",
+      "sector": "finance",
+      "scope": "Europe",
+      "description": "Business banking, financial software, accounting products, data, engineering and customer operations roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/finom",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "modulr",
+      "name": "Modulr",
+      "sector": "finance",
+      "scope": "United Kingdom & Europe",
+      "description": "Embedded payments, financial infrastructure, compliance, product, engineering and customer roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/modulrfinance",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "tide",
+      "name": "Tide",
+      "sector": "finance",
+      "scope": "United Kingdom & Europe",
+      "description": "Business financial platform roles in banking services, product, engineering, operations and commercial teams.",
+      "careerUrl": "https://job-boards.greenhouse.io/tide",
+      "sourceType": "Official Greenhouse public job board"
     }
   ]
 }
