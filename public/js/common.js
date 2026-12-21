@@ -89,7 +89,8 @@ function installViewer(){
   if((u.protocol==='https:'||u.protocol==='http:')&&u.origin!==location.origin){e.preventDefault();window.JobVerseViewer.open(u.href,a.textContent.trim()||'External website')}
  });
 }
-export function renderChrome(active) {\n  installViewer();
+export function renderChrome(active) {
+  installViewer();
   const link = (href, text, key, cls = '') =>
     h('a', { href, class: cls, 'aria-current': active === key ? 'page' : null }, text);
   const header = $('#site-header');
@@ -100,7 +101,9 @@ export function renderChrome(active) {\n  installViewer();
     brand.append('JobVerse');
     header.append(h('div', { class: 'wrap' }, brand,
       h('nav', { class: 'nav', 'aria-label': 'Main' },
-        link('/search.html', 'Find jobs', 'search'),\n        link('/scholarships.html', 'Scholarships', 'scholarships'),\n        link('/courses.html', 'Free courses', 'courses'),
+        link('/search.html', 'Find jobs', 'search'),
+        link('/scholarships.html', 'Scholarships', 'scholarships'),
+        link('/courses.html', 'Free courses', 'courses'),
         link('/safety.html', 'Safety tips', 'safety'),
         link('/post.html', 'Post a job', 'post', 'cta'))));
   }
