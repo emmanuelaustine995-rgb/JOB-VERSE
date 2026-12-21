@@ -89,6 +89,43 @@ function installViewer(){
   if((u.protocol==='https:'||u.protocol==='http:')&&u.origin!==location.origin){e.preventDefault();window.NextHorizonViewer.open(u.href,a.textContent.trim()||'External website')}
  });
 }
+
+const NH_LANGUAGES=[['auto','🌐 Auto'],['en','English'],['sw','Kiswahili'],['fr','Français'],['ar','العربية'],['es','Español'],['pt','Português'],['de','Deutsch'],['zh','中文'],['hi','हिन्दी'],['bn','বাংলা'],['ur','اردو'],['am','አማርኛ'],['ha','Hausa'],['yo','Yorùbá'],['rw','Ikinyarwanda'],['so','Soomaali'],['ja','日本語'],['ko','한국어'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['tr','Türkçe'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['vi','Tiếng Việt'],['th','ไทย'],['uk','Українська'],['pl','Polski'],['sv','Svenska'],['da','Dansk'],['fi','Suomi'],['no','Norsk'],['el','Ελληνικά'],['he','עברית'],['ro','Română'],['hu','Magyar'],['cs','Čeština'],['sk','Slovenčina'],['sr','Српски'],['hr','Hrvatski'],['bg','Български'],['ta','தமிழ்'],['te','తెలుగు'],['mr','मराठी'],['pa','ਪੰਜਾਬੀ'],['gu','ગુજરાતી'],['ne','नेपाली'],['si','සිංහල'],['my','မြန်မာ'],['km','ខ្មែរ'],['lo','ລາວ'],['fil','Filipino'],['zu','isiZulu'],['xh','isiXhosa']];
+const NH_UI={
+en:{jobs:'Explore opportunities',employers:'Employers',global:'Global directory',scholarships:'Scholarships',courses:'Free courses',safety:'Safety tips',post:'Post a job',find:'Find jobs',footer:'NextHorizon brings jobs, scholarships, free courses and global opportunity directories together.',language:'Language'},
+sw:{jobs:'Chunguza fursa',employers:'Waajiri',global:'Saraka ya kimataifa',scholarships:'Masomo na ufadhili',courses:'Kozi za bure',safety:'Vidokezo vya usalama',post:'Chapisha kazi',find:'Tafuta kazi',footer:'NextHorizon huleta pamoja kazi, ufadhili wa masomo, kozi za bure na fursa za kimataifa.',language:'Lugha'},
+fr:{jobs:'Explorer les opportunités',employers:'Employeurs',global:'Annuaire mondial',scholarships:'Bourses',courses:'Cours gratuits',safety:'Conseils de sécurité',post:'Publier une offre',find:'Trouver un emploi',footer:'NextHorizon rassemble emplois, bourses, cours gratuits et opportunités internationales.',language:'Langue'},
+ar:{jobs:'استكشف الفرص',employers:'أصحاب العمل',global:'الدليل العالمي',scholarships:'المنح الدراسية',courses:'دورات مجانية',safety:'نصائح السلامة',post:'انشر وظيفة',find:'ابحث عن وظائف',footer:'يجمع NextHorizon الوظائف والمنح والدورات المجانية والفرص العالمية.',language:'اللغة'},
+es:{jobs:'Explorar oportunidades',employers:'Empleadores',global:'Directorio global',scholarships:'Becas',courses:'Cursos gratuitos',safety:'Consejos de seguridad',post:'Publicar empleo',find:'Buscar empleos',footer:'NextHorizon reúne empleos, becas, cursos gratuitos y oportunidades internacionales.',language:'Idioma'},
+pt:{jobs:'Explorar oportunidades',employers:'Empregadores',global:'Diretório global',scholarships:'Bolsas de estudo',courses:'Cursos gratuitos',safety:'Dicas de segurança',post:'Publicar vaga',find:'Encontrar empregos',footer:'NextHorizon reúne empregos, bolsas, cursos gratuitos e oportunidades globais.',language:'Idioma'},
+de:{jobs:'Möglichkeiten entdecken',employers:'Arbeitgeber',global:'Globales Verzeichnis',scholarships:'Stipendien',courses:'Kostenlose Kurse',safety:'Sicherheitstipps',post:'Stelle veröffentlichen',find:'Jobs finden',footer:'NextHorizon vereint Jobs, Stipendien, kostenlose Kurse und weltweite Chancen.',language:'Sprache'},
+zh:{jobs:'探索机会',employers:'雇主',global:'全球目录',scholarships:'奖学金',courses:'免费课程',safety:'安全提示',post:'发布职位',find:'寻找工作',footer:'NextHorizon 汇集工作、奖学金、免费课程和全球机会。',language:'语言'},
+hi:{jobs:'अवसर खोजें',employers:'नियोक्ता',global:'वैश्विक निर्देशिका',scholarships:'छात्रवृत्तियाँ',courses:'मुफ़्त पाठ्यक्रम',safety:'सुरक्षा सुझाव',post:'नौकरी पोस्ट करें',find:'नौकरी खोजें',footer:'NextHorizon नौकरियों, छात्रवृत्तियों, मुफ़्त पाठ्यक्रमों और वैश्विक अवसरों को एक जगह लाता है।',language:'भाषा'},
+bn:{jobs:'সুযোগ খুঁজুন',employers:'নিয়োগকর্তা',global:'বিশ্বব্যাপী ডিরেক্টরি',scholarships:'বৃত্তি',courses:'বিনামূল্যে কোর্স',safety:'নিরাপত্তা পরামর্শ',post:'চাকরি পোস্ট করুন',find:'চাকরি খুঁজুন',footer:'NextHorizon চাকরি, বৃত্তি, বিনামূল্যের কোর্স এবং বৈশ্বিক সুযোগ একত্র করে।',language:'ভাষা'},
+ur:{jobs:'مواقع تلاش کریں',employers:'آجر',global:'عالمی ڈائریکٹری',scholarships:'وظائف',courses:'مفت کورسز',safety:'حفاظتی مشورے',post:'ملازمت شائع کریں',find:'ملازمت تلاش کریں',footer:'NextHorizon ملازمتوں، وظائف، مفت کورسز اور عالمی مواقع کو یکجا کرتا ہے۔',language:'زبان'},
+am:{jobs:'እድሎችን ያስሱ',employers:'አሰሪዎች',global:'ዓለም አቀፍ ማውጫ',scholarships:'ስኮላርሺፖች',courses:'ነፃ ኮርሶች',safety:'የደህንነት ምክሮች',post:'ሥራ ያስታውቁ',find:'ሥራ ፈልግ',footer:'NextHorizon ሥራዎችን፣ ስኮላርሺፖችን፣ ነፃ ኮርሶችን እና ዓለም አቀፍ እድሎችን ያገናኛል።',language:'ቋንቋ'},
+ha:{jobs:'Bincika damarmaki',employers:'Masu daukar aiki',global:'Jerin duniya',scholarships:'Tallafin karatu',courses:'Darussa kyauta',safety:'Shawarwarin tsaro',post:'Sanya aikin yi',find:'Nemo aiki',footer:'NextHorizon yana haɗa ayyuka, tallafin karatu, darussa kyauta da damarmaki na duniya.',language:'Harshe'},
+yo:{jobs:'Ṣàwárí àǹfààní',employers:'Àwọn agbanisíṣẹ́',global:'Àkójọ àgbáyé',scholarships:'Ìrànlọ́wọ́ ẹ̀kọ́',courses:'Ẹ̀kọ́ ọ̀fẹ́',safety:'Àwọn ìmọ̀ràn ààbò',post:'Fi iṣẹ́ síta',find:'Wá iṣẹ́',footer:'NextHorizon so iṣẹ́, ìrànlọ́wọ́ ẹ̀kọ́, ẹ̀kọ́ ọ̀fẹ́ àti àǹfààní àgbáyé pọ̀.',language:'Èdè'},
+rw:{jobs:'Shakisha amahirwe',employers:'Abakoresha',global:'Urutonde mpuzamahanga',scholarships:'Buruse',courses:'Amasomo y'ubuntu',safety:'Inama z'umutekano',post:'Tangaza akazi',find:'Shakisha akazi',footer:'NextHorizon ihuriza hamwe akazi, buruse, amasomo y'ubuntu n'amahirwe mpuzamahanga.',language:'Ururimi'},
+so:{jobs:'Raadi fursado',employers:'Loo-shaqeeyayaasha',global:'Tusmo caalami ah',scholarships:'Deeqo waxbarasho',courses:'Koorsooyin bilaash ah',safety:'Talooyin ammaan',post:'Shaqo soo bandhig',find:'Shaqo raadi',footer:'NextHorizon wuxuu isku keenaa shaqooyin, deeqo waxbarasho, koorsooyin bilaash ah iyo fursado caalami ah.',language:'Luqad'}
+};
+function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
+function applyLanguage(code){
+ const lang=code==='auto'?'en':code,dict=NH_UI[lang]||NH_UI.en;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=['ar','ur','fa','he'].includes(lang)?'rtl':'ltr';
+ document.querySelectorAll('[data-nh-i18n]').forEach(el=>{const key=el.getAttribute('data-nh-i18n');if(dict[key])el.textContent=dict[key]});
+ document.querySelectorAll('[data-nh-placeholder]').forEach(el=>{const key=el.getAttribute('data-nh-placeholder');if(dict[key])el.setAttribute('placeholder',dict[key])});
+ document.querySelectorAll('.nh-language-select').forEach(sel=>{sel.value=code});
+ window.dispatchEvent(new CustomEvent('nh-language-change',{detail:{language:code,activeLanguage:lang}}));
+}
+function makeLanguageSelect(){
+ const select=h('select',{class:'nh-language-select','aria-label':'Website language',title:'Choose website language'});
+ for(const [code,label] of NH_LANGUAGES)select.append(h('option',{value:code},label));
+ select.value=currentLanguage();
+ select.addEventListener('change',()=>{localStorage.setItem('nh-language',select.value);applyLanguage(select.value)});
+ return select;
+}
 export function renderChrome(active) {
   installViewer();
   const link = (href, text, key, cls = '') =>
@@ -107,9 +144,9 @@ export function renderChrome(active) {
         link('/scholarships.html', 'Scholarships', 'scholarships'),
         link('/courses.html', 'Free courses', 'courses'),
         link('/safety.html', 'Safety tips', 'safety'),
-        link('/post.html', 'Post a job', 'post', 'cta'))));
+        link('/post.html', 'Post a job', 'post', 'cta'),\n        h('label',{class:'nh-language-control'},h('span',{},'Language'),makeLanguageSelect()))));
   }
-  const footer = $('#site-footer');
+  applyLanguage(currentLanguage());\n  const footer = $('#site-footer');
   if (footer) {
     footer.className = 'site-footer';
     footer.append(h('div', { class: 'wrap' },
