@@ -29,13 +29,13 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  try{
   const {listEmployerVacancies}=await import('../src/employer-vacancies.js?feed-test='+Date.now());
   const result=await listEmployerVacancies();
-  assert.equal(result.feeds.length,19);
-  assert.equal(result.feeds.filter(feed=>feed.ok).length,18);
+  assert.equal(result.feeds.length,30);
+  assert.equal(result.feeds.filter(feed=>feed.ok).length,29);
   assert.equal(result.feeds.filter(feed=>!feed.ok).length,1);
-  assert.equal(result.jobs.length,18);
+  assert.equal(result.jobs.length,29);
   assert.ok(result.jobs.some(job=>job.employerId==='tala'&&job.remote));
   assert.ok(result.jobs.some(job=>job.employerId==='mkopa'&&job.title==='Software Engineer'));
-  for(const id of ['human-rights-watch','americares','enveritas','proton','monzo','moniepoint','moneyhero','xapo-bank','piermont-bank','ifrs-foundation']){
+  for(const id of ['human-rights-watch','americares','enveritas','proton','monzo','moniepoint','moneyhero','xapo-bank','piermont-bank','ifrs-foundation','wave','pawapay','binance','jumia','imagine-worldwide','solaris','surepay','scalapay','finom','modulr','tide']){
    assert.ok(result.jobs.some(job=>job.employerId===id), 'expected public-board listing for '+id);
   }
   assert.ok(result.jobs.every(job=>job.url.startsWith('https://')&&job.feedBoard));
