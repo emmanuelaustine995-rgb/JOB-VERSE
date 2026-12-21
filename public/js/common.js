@@ -77,7 +77,7 @@ function installViewer(){
  document.body.append(dialog);
  const close=()=>{dialog.close();$('#viewer-frame').src='about:blank'};
  dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-viewer-close]'))close()});
- window.JobVerseViewer={open(url,title='External website'){
+ window.NextHorizonViewer={open(url,title='External website'){
   let u;try{u=new URL(url)}catch{return}if(!['https:','http:'].includes(u.protocol))return;
   $('#viewer-title').textContent=title;$('#viewer-fallback').href=u.href;$('#viewer-message').textContent='Some providers block embedded viewing. If the page stays blank, choose “Open separately”.';
   $('#viewer-frame').src=u.href;dialog.showModal();
@@ -86,7 +86,7 @@ function installViewer(){
   const a=e.target.closest('a[href]');
   if(!a||a.target==='_blank'||a.hasAttribute('download')||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   let u;try{u=new URL(a.href,location.href)}catch{return}
-  if((u.protocol==='https:'||u.protocol==='http:')&&u.origin!==location.origin){e.preventDefault();window.JobVerseViewer.open(u.href,a.textContent.trim()||'External website')}
+  if((u.protocol==='https:'||u.protocol==='http:')&&u.origin!==location.origin){e.preventDefault();window.NextHorizonViewer.open(u.href,a.textContent.trim()||'External website')}
  });
 }
 export function renderChrome(active) {
@@ -98,10 +98,11 @@ export function renderChrome(active) {
     header.className = 'site-header';
     const brand = h('a', { class: 'brand', href: '/' });
     brand.innerHTML = MARK; // static, trusted markup
-    brand.append('JobVerse');
+    brand.append('NextHorizon');
     header.append(h('div', { class: 'wrap' }, brand,
       h('nav', { class: 'nav', 'aria-label': 'Main' },
-        link('/search.html', 'Find jobs', 'search'),
+        link('/search.html', 'Explore opportunities', 'search'),
+        link('/global.html', 'Global directory', 'global'),
         link('/scholarships.html', 'Scholarships', 'scholarships'),
         link('/courses.html', 'Free courses', 'courses'),
         link('/safety.html', 'Safety tips', 'safety'),
@@ -112,7 +113,7 @@ export function renderChrome(active) {
     footer.className = 'site-footer';
     footer.append(h('div', { class: 'wrap' },
       h('div', {},
-        h('p', {}, h('strong', {}, 'JobVerse'), ' brings jobs from several job sites, online work and small local jobs into one search.'),
+        h('p', {}, h('strong', {}, 'NextHorizon'), ' brings jobs from several job sites, online work and small local jobs into one search.'),
         h('p', { style: 'margin-top:8px' }, 'Listings come from Arbeitnow, Remotive, RemoteOK, Jooble, Adzuna and employers who post here. We always send you to the original posting. Never pay money to get a job.')),
       h('ul', {},
         h('li', {}, h('a', { href: '/search.html' }, 'Find jobs')),

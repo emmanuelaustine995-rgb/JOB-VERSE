@@ -1,48 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JobVerse: office, casual, small and online jobs in one search</title>
-<meta name="description" content="Search jobs from Kenya and around the world: office jobs, casual and small local jobs, online work and internships in one place.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A6B47'/%3E%3Ccircle cx='16' cy='15' r='7' fill='%23F6C445'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextHorizon — Discover. Learn. Work. Grow.</title>
+<meta name="description" content="Explore global jobs, government vacancies, casual work, overseas opportunities, scholarships and free courses in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236f8fd8'/%3E%3Cpath d='M7 23 15 7l3 9 7-4-8 13-3-9z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"><link rel="stylesheet" href="/css/style.css">
 </head>
-<body data-page="home">
-<div id="site-header"></div>
+<body data-page="home"><div id="site-header"></div>
 <main class="wrap">
-  <section class="hero">
-    <h1>Every kind of job, one search.</h1>
-    <p class="lead">Office roles, casual work near you, online jobs and internships, from job sites worldwide and from people hiring in your neighbourhood.</p>
-    <form class="searchbar" id="heroForm" action="/search.html" role="search">
-      <input name="q" placeholder="Job title or skill, like driver or nurse" aria-label="Job title or skill" autocomplete="off">
-      <input name="location" placeholder="City or country, like Nairobi" aria-label="Location" autocomplete="off">
-      <button class="btn" type="submit">Find jobs</button>
-    </form>
-    <div class="tiles" id="tiles"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Newest jobs</h2><a href="/search.html">See all jobs</a></div>
-    <div class="jobs" id="latest"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Browse by sector</h2></div>
-    <div class="sectors" id="sectors"></div>
-  </section>
-
-  <section class="band">
-    <div><h2>Need someone for a job?</h2><p>Post a casual, part-time or full-time job for free. It takes about two minutes, and people contact you directly.</p></div>
-    <a class="btn" href="/post.html">Post a job</a>
-  </section>
-  <section class="discovery">
-    <div class="discovery-intro"><span class="eyebrow">MORE THAN JOBS</span><h2>Your next opportunity could be a scholarship or a new skill.</h2><p>Explore trusted official portals without losing your place in JobVerse.</p></div>
-    <a class="discovery-card scholarship" href="/scholarships.html"><span>01 / STUDY FUNDING</span><h3>Scholarships worldwide</h3><p>University funding, fellowships and research opportunities.</p><b>Explore scholarships →</b></a>
-    <a class="discovery-card learning" href="/courses.html"><span>02 / SKILLS FOR LIFE</span><h3>Free courses</h3><p>Learn across technology, business, health, science and more.</p><b>Explore free learning →</b></a>
-  </section>
-</main>
-<div id="site-footer"></div>
-<script type="module" src="/js/index.js"></script>
-</body>
-</html>
+<section class="nh-hero">
+ <div class="nh-copy"><span class="nh-pill">YOUR WORLD. YOUR NEXT STEP.</span><h1>Discover a world of <em>possibilities.</em></h1>
+ <p>Find work, fund your studies and build new skills — from your neighbourhood to anywhere in the world.</p>
+ <form class="nh-search" id="heroForm" action="/search.html" role="search">
+  <input name="q" placeholder="Job, skill or opportunity" aria-label="Job, skill or opportunity">
+  <input name="location" placeholder="City or country" aria-label="City or country">
+  <button class="nh-button" type="submit">Explore opportunities <span>→</span></button>
+ </form>
+ <div class="nh-quick"><a href="/global.html">🌍 Explore all regions</a><a href="/scholarships.html">🎓 Find scholarships</a><a href="/courses.html">📚 Learn for free</a></div></div>
+ <div class="nh-orbit" aria-hidden="true"><div class="orbit-core">NEXT<br><b>HORIZON</b><span>✦</span></div><i class="orbit-dot dot-one">💼</i><i class="orbit-dot dot-two">🎓</i><i class="orbit-dot dot-three">🌱</i><i class="orbit-dot dot-four">✈️</i></div>
+</section>
+<section class="nh-section"><div class="nh-heading"><div><span class="nh-kicker">EXPLORE YOUR PATH</span><h2>One place. Many possibilities.</h2></div><a href="/global.html">View global directory →</a></div>
+<div class="nh-categories">
+<a class="nh-category c-lilac" href="/search.html"><span>💼</span><h3>Jobs & careers</h3><p>Professional, entry-level, government and private-sector roles.</p><b>Explore jobs →</b></a>
+<a class="nh-category c-peach" href="/global.html#casual"><span>🧰</span><h3>Casual & local work</h3><p>Daily work, farm, shop, delivery, domestic and neighbourhood jobs.</p><b>Find local work →</b></a>
+<a class="nh-category c-blue" href="/global.html#abroad"><span>✈️</span><h3>Work abroad</h3><p>International recruitment and overseas pathways. Check visa rules.</p><b>Explore abroad →</b></a>
+<a class="nh-category c-mint" href="/scholarships.html"><span>🎓</span><h3>Scholarships & grants</h3><p>Study funding, fellowships, research and exchange programmes.</p><b>Find funding →</b></a>
+<a class="nh-category c-yellow" href="/courses.html"><span>📚</span><h3>Free courses</h3><p>Learn new skills, explore certificates and grow your career.</p><b>Start learning →</b></a>
+<a class="nh-category c-rose" href="/global.html#videos"><span>▶️</span><h3>Video guides</h3><p>Discover job, scholarship and learning videos from YouTube.</p><b>Watch & learn →</b></a>
+</div></section>
+<section class="nh-section"><div class="nh-heading"><div><span class="nh-kicker">FRESH OPPORTUNITIES</span><h2>Recently listed jobs</h2></div><a href="/search.html">See all jobs →</a></div><div class="jobs" id="latest"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+<section class="nh-world"><div><span class="nh-kicker">A WORLD OF OPPORTUNITY</span><h2>From local work to global careers.</h2><p>Explore regional employment networks, public-sector career portals, international organisations and country-specific job searches.</p><a class="nh-button" href="/global.html">Explore the world <span>→</span></a></div><div class="nh-world-art">🌐<small>195+ country pathways<br>6 world regions</small></div></section>
+<section class="nh-section"><div class="nh-heading"><div><span class="nh-kicker">BUILD YOUR FUTURE</span><h2>Learning that moves you forward.</h2></div></div><div class="discovery"><a class="discovery-card scholarship" href="/scholarships.html"><span>01 / STUDY FUNDING</span><h3>Scholarships worldwide</h3><p>Explore official funding portals, university awards and fellowships.</p><b>Explore scholarships →</b></a><a class="discovery-card learning" href="/courses.html"><span>02 / SKILLS FOR LIFE</span><h3>Free courses</h3><p>Learn technology, business, health, science and more.</p><b>Explore free learning →</b></a></div></section>
+<section class="band"><div><h2>Hiring someone?</h2><p>Share a local, casual, part-time or full-time opportunity with the community.</p></div><a class="btn" href="/post.html">Post a job</a></section>
+</main><div id="site-footer"></div><script type="module" src="/js/index.js"></script></body></html>

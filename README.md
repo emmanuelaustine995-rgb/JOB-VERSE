@@ -1,4 +1,6 @@
-# JobVerse
+# NextHorizon
+
+Brand: NextHorizon — Discover. Learn. Work. Grow. The global directory provides regional gateways and country-targeted discovery links; it does not claim to index every vacancy or verify every external listing. Government search links are discovery queries, not official endorsements. YouTube buttons open live searches rather than embedding unverified videos.
 
 A job board that pulls openings from several job APIs, online-work feeds and community posts into one search.
 Visitors never leave the site to see results. They open a job here, then apply on the original posting
@@ -6,7 +8,7 @@ Visitors never leave the site to see results. They open a job here, then apply o
 
 ## Opportunity discovery expansion
 
-JobVerse now includes a curated scholarships directory (/scholarships.html) and free-learning directory (/courses.html), alongside the jobs experience. Each card is sourced from an official provider portal and opens in the in-site website viewer. Some providers deliberately block iframe embedding; the viewer then offers a safe “Open separately” fallback. A website cannot force every third-party provider to render inside a frame.
+NextHorizon now includes a curated scholarships directory (/scholarships.html) and free-learning directory (/courses.html), alongside the jobs experience. Each card is sourced from an official provider portal and opens in the in-site website viewer. Some providers deliberately block iframe embedding; the viewer then offers a safe “Open separately” fallback. A website cannot force every third-party provider to render inside a frame.
 
 The catalogue is a verified-source starting directory, not a claim that every global scholarship or course has been indexed. Providers without an authorised public API are linked as discovery portals; their listings are not copied or scraped. Free course content may not include a free exam, certificate or academic credit.
 
