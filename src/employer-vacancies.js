@@ -2,31 +2,61 @@ import { getJson } from './http.js';
 import { snippet, stripHtml, toIso, makeId, safeUrl } from './normalize.js';
 import { cached } from './cache.js';
 
-// Only add boards after confirming the employer's official public Greenhouse page.
-const BOARDS = [
-  { employerId: 'one-acre', employer: 'One Acre Fund', board: 'oafkenya', scope: 'Kenya', careerUrl: 'https://job-boards.greenhouse.io/oafkenya' },
-  { employerId: 'one-acre', employer: 'One Acre Fund', board: 'oneacrefundglobal', scope: 'Global', careerUrl: 'https://job-boards.greenhouse.io/oneacrefundglobal' },
+// Feed identifiers are added only when an employer's public ATS board has been identified.
+const FEEDS = [
+ {employerId:'one-acre',employer:'One Acre Fund',provider:'greenhouse',board:'oafkenya',scope:'Kenya',careerUrl:'https://job-boards.greenhouse.io/oafkenya'},
+ {employerId:'one-acre',employer:'One Acre Fund',provider:'greenhouse',board:'oneacrefundglobal',scope:'Global',careerUrl:'https://job-boards.greenhouse.io/oneacrefundglobal'},
+ {employerId:'one-acre',employer:'One Acre Fund',provider:'greenhouse',board:'oneacrefundence',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/oneacrefundence'},
+ {employerId:'givedirectly',employer:'GiveDirectly',provider:'greenhouse',board:'givedirectly',scope:'Africa & Global',careerUrl:'https://job-boards.greenhouse.io/givedirectly'},
+ {employerId:'alx',employer:'ALX Africa',provider:'greenhouse',board:'alxafrica',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/alxafrica'},
+ {employerId:'girl-effect',employer:'Girl Effect',provider:'greenhouse',board:'girleffect',scope:'Africa & Global',careerUrl:'https://job-boards.greenhouse.io/girleffect'},
+ {employerId:'educate',employer:'Educate!',provider:'greenhouse',board:'educate',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/educate'},
+ {employerId:'mkopa',employer:'M-KOPA',provider:'ashby',board:'M-KOPA',scope:'Africa',careerUrl:'https://jobs.ashbyhq.com/M-KOPA'},
+ {employerId:'tala',employer:'Tala',provider:'lever',board:'tala',scope:'Africa & Global',careerUrl:'https://jobs.lever.co/tala'},
 ];
-function deadline(text='') {
-  const clean=stripHtml(text);
-  const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\s*[:\-]?\s*((?:\d{1,2}\s+[A-Za-z]+\s+\d{4})|(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}))/i);
-  if(!m)return null;
-  const d=Date.parse(m[1]);return Number.isFinite(d)?new Date(d).toISOString():null;
+function extractDeadline(text='') {
+ const clean=stripHtml(text);
+ const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\\s*[:\\-]?\\s*((?:\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})|(?:[A-Za-z]+\\s+\\d{1,2},?\\s+\\d{4})|(?:\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}))/i);
+ if(!m)return null;const d=Date.parse(m[1]);return Number.isFinite(d)?new Date(d).toISOString():null;
 }
-async function fetchBoard(config) {
- const payload=await getJson(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(config.board)}/jobs?content=true`,{timeout:12000});
- return (payload.jobs||[]).filter(x=>x.title&&x.absolute_url).map(x=>{
-  const description=stripHtml(x.content||'');
-  return {id:makeId('employer-'+config.board,x.id),employerId:config.employerId,employer:config.employer,title:x.title,
-   location:x.location?.name||config.scope,department:(x.departments||[]).map(d=>d.name).filter(Boolean).join(' / '),
-   posted:toIso(x.updated_at),closingDate:deadline(description),summary:snippet(description,360),
-   url:safeUrl(x.absolute_url),careerUrl:config.careerUrl,source:'Official Greenhouse job board',feedType:'greenhouse',verifiedAt:new Date().toISOString()};
- });
+function normalise(feed,x) {
+ let title='',location='',department='',description='',posted=null,url='',remote=false,employmentType='';
+ if(feed.provider==='greenhouse'){
+  title=x.title;location=x.location?.name||feed.scope;department=(x.departments||[]).map(d=>d.name).filter(Boolean).join(' / ');
+  description=x.content||'';posted=toIso(x.updated_at);url=x.absolute_url;
+ } else if(feed.provider==='lever'){
+  title=x.text;location=x.categories?.location||x.categories?.allLocations?.join(', ')||feed.scope;
+  department=[x.categories?.department,x.categories?.team].filter(Boolean).join(' / ');
+  description=x.descriptionPlain||x.description||'';posted=toIso(x.createdAt);url=x.hostedUrl||x.applyUrl;remote=/remote/i.test(x.workplaceType||'');
+  employmentType=x.categories?.commitment||'';
+ } else {
+  if(x.isListed===false)return null;
+  title=x.title;location=x.location||feed.scope;department=[x.department,x.team].filter(Boolean).join(' / ');
+  description=x.descriptionPlain||x.descriptionHtml||'';posted=toIso(x.publishedAt);url=x.jobUrl||x.applyUrl;
+  remote=/remote/i.test(x.workplaceType||'');employmentType=x.employmentType||'';
+ }
+ url=safeUrl(url);if(!title||!url)return null;
+ const clean=stripHtml(description);
+ return {id:makeId('employer-'+feed.provider+'-'+feed.board,x.id||url),employerId:feed.employerId,employer:feed.employer,title,
+  location,department,employmentType,remote,posted,closingDate:extractDeadline(clean),summary:snippet(clean,360),url,
+  careerUrl:feed.careerUrl,source:'Official '+feed.provider[0].toUpperCase()+feed.provider.slice(1)+' job board',feedType:feed.provider,verifiedAt:new Date().toISOString()};
+}
+async function fetchFeed(feed) {
+ let raw=[];
+ if(feed.provider==='greenhouse'){
+  const j=await getJson('https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(feed.board)+'/jobs?content=true',{timeout:12000});raw=j.jobs||[];
+ } else if(feed.provider==='lever'){
+  raw=await getJson('https://api.lever.co/v0/postings/'+encodeURIComponent(feed.board)+'?mode=json',{timeout:12000});if(!Array.isArray(raw))raw=[];
+ } else if(feed.provider==='ashby'){
+  const j=await getJson('https://api.ashbyhq.com/posting-api/job-board/'+encodeURIComponent(feed.board)+'?includeCompensation=true',{timeout:12000});raw=j.jobs||[];
+ }
+ return raw.map(x=>normalise(feed,x)).filter(Boolean);
 }
 export async function listEmployerVacancies({employerId='',country=''}={}) {
- const boards=BOARDS.filter(b=>(!employerId||b.employerId===employerId)&&(!country||(country.toLowerCase()==='kenya'?b.scope==='Kenya':true)));
- const results=await Promise.all(boards.map(async b=>{try{return {board:b.board,jobs:await cached('employer-feed:'+b.board,10*60e3,()=>fetchBoard(b)),ok:true};}catch(e){return {board:b.board,jobs:[],ok:false,error:String(e.message||e).slice(0,100)};}}));
+ const feeds=FEEDS.filter(f=>(!employerId||f.employerId===employerId)&&(!country||(country.toLowerCase()==='kenya'?/kenya/i.test(f.scope)||f.employerId==='one-acre':true)));
+ const results=await Promise.all(feeds.map(async f=>{try{return {feed:f,jobs:await cached('employer-feed:'+f.provider+':'+f.board,10*60e3,()=>fetchFeed(f)),ok:true};}catch(e){return {feed:f,jobs:[],ok:false,error:String(e.message||e).slice(0,100)};}}));
  const jobs=results.flatMap(x=>x.jobs).filter(j=>!j.closingDate||Date.parse(j.closingDate)>=Date.now());
  const unique=[...new Map(jobs.map(j=>[j.id,j])).values()].sort((a,b)=>(Date.parse(b.posted)||0)-(Date.parse(a.posted)||0));
- return {jobs:unique,feeds:results.map(({board,jobs,ok,error})=>({board,count:jobs.length,ok,...(error?{error}:{})})),updatedAt:new Date().toISOString(),notice:'Vacancies are fetched from the employer’s public Greenhouse job boards. Closing dates are shown only when stated in the employer’s published description; otherwise no deadline is provided.'};
+ return {jobs:unique,feeds:results.map(({feed,jobs,ok,error})=>({employer:feed.employer,provider:feed.provider,board:feed.board,count:jobs.length,ok,...(error?{error}:{})})),updatedAt:new Date().toISOString(),
+  notice:'Openings come from the employers’ public ATS job boards. Deadlines are shown only when explicitly stated in the published job description. A connected feed with zero results does not mean the employer has no vacancies elsewhere.'};
 }
