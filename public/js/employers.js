@@ -7,7 +7,8 @@ async function loadEmployerVacancies(){
  const box=$('#employerVacancies'),status=$('#vacancyFeedStatus');
  try{
   const data=await api('/api/employer-vacancies');
-  const feeds=data.feeds||[],ok=feeds.filter(x=>x.ok).length,failed=feeds.length-ok;\n  status.textContent=(data.jobs||[]).length+' listed vacancies · '+ok+'/'+feeds.length+' feeds refreshed'+(failed?' · '+failed+' temporarily unavailable':'')+(data.stale?' · snapshot stale':'');
+  const feeds=data.feeds||[],ok=feeds.filter(x=>x.ok).length,failed=feeds.length-ok;
+  status.textContent=(data.jobs||[]).length+' listed vacancies · '+ok+'/'+feeds.length+' feeds refreshed'+(failed?' · '+failed+' temporarily unavailable':'')+(data.stale?' · snapshot stale':'');
   const cards=(data.jobs||[]).map(job=>{
    const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';
    return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),...(job.snapshotRetained?[h('span',{class:'nh-status-badge limited'},'Previous listing retained — recheck employer site')]:[]),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));
