@@ -8,6 +8,7 @@ import { CATEGORIES, KINDS } from './src/normalize.js';
 import { COUNTRIES } from './src/countries.js';
 import * as posts from './src/posts.js';
 import { listOpportunities } from './src/opportunities.js';
+import { listEmployerVacancies } from './src/employer-vacancies.js';
 import * as platformDirectory from './src/platform-directory.js';
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app=express();app.set('trust proxy',1);app.disable('x-powered-by');app.use(express.json({limit:'30kb'}));
@@ -19,6 +20,7 @@ app.get('/api/health',(req,res)=>res.json({ok:true,storage:platformDirectory.sto
 app.get('/api/platforms',wrap(async(req,res)=>{res.set('Cache-Control','no-store');res.json({platforms:await platformDirectory.listPublic()});}));
 app.post('/api/platform-submissions',limit(3,60*60e3),wrap(async(req,res)=>{const r=await platformDirectory.submit(req.body);if(!r.ok)return res.status(400).json({error:r.error});res.status(201).json({ok:true,status:'pending'});}));
 app.post('/api/platform-link-reports',limit(5,60*60e3),wrap(async(req,res)=>{const r=await platformDirectory.submitLinkReport(req.body);if(!r.ok)return res.status(400).json({error:r.error});res.status(201).json({ok:true});}));
+app.get('/api/employer-vacancies',limit(30,60e3),wrap(async(req,res)=>{const employerId=String(req.query.employerId||'').slice(0,60),country=String(req.query.country||'').slice(0,60);res.set('Cache-Control','public, max-age=300');res.json(await listEmployerVacancies({employerId,country}));}));
 app.get('/api/opportunities',(req,res)=>{const type=['course','scholarship'].includes(String(req.query.type))?String(req.query.type):'';res.set('Cache-Control','public, max-age=300');res.json({items:listOpportunities(type)});});
 app.get('/api/meta',(req,res)=>res.json({categories:CATEGORIES,kinds:KINDS,countries:COUNTRIES,providers:providerInfo(),moderation:(process.env.MODERATION||'on')!=='off'}));
 app.get('/api/search',limit(60,60e3),wrap(async(req,res)=>{const{q,location,country,kind,category,source,page,pageSize}=req.query;res.json(await search({q:String(q||''),location:String(location||''),country:String(country||''),kind:KINDS[kind]?kind:'',category:CATEGORIES[category]?category:'',source:String(source||''),page,pageSize}));}));
