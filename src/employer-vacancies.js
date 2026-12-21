@@ -51,32 +51,34 @@ function extractDeadline(text='') {
  if(!m)return null;const d=Date.parse(m[1]);return Number.isFinite(d)?new Date(d).toISOString():null;
 }
 function xmlText(value='') {
- return String(value).replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,'$1').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\\s+/g,' ').trim();
+ return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]*>/g,' ')
+  .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+  .replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\s+/g,' ').trim();
 }
 function xmlTag(block,name) {
- const re=new RegExp('<'+name+'(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)<\\\\/'+name+'>','i');
+ const re=new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+name+'>','i');
  return xmlText(block.match(re)?.[1]||'');
 }
 function parseRss(xml) {
- return [...String(xml).matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)].map(([,item])=>({
+ return [...String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(([,item])=>({
   id:xmlTag(item,'guid')||xmlTag(item,'id'),title:xmlTag(item,'title'),description:xmlTag(item,'description'),
   publishedAt:xmlTag(item,'pubDate')||xmlTag(item,'published'),jobUrl:xmlTag(item,'link')||xmlTag(item,'guid'),
   location:xmlTag(item,'location')||xmlTag(item,'category')
  }));
 }
 function parsePersonio(xml) {
- return [...String(xml).matchAll(/<position\\b[^>]*>([\\s\\S]*?)<\\/position>/gi)].map(([,item])=>({
+ return [...String(xml).matchAll(/<position\b[^>]*>([\s\S]*?)<\/position>/gi)].map(([,item])=>({
   id:xmlTag(item,'id'),title:xmlTag(item,'name'),location:[xmlTag(item,'office'),xmlTag(item,'subcompany')].filter(Boolean).join(', '),
-  department:xmlTag(item,'department'),description:[...item.matchAll(/<jobDescription\\b[^>]*>([\\s\\S]*?)<\\/jobDescription>/gi)].map(([,v])=>xmlText(v)).join(' '),
-  publishedAt:xmlTag(item,'createdAt'),jobUrl:xmlTag(item,'applyUrl')||xmlTag(item,'url')
+  department:xmlTag(item,'department'),description:[...item.matchAll(/<jobDescription\b[^>]*>([\s\S]*?)<\/jobDescription>/gi)].map(([,v])=>xmlText(v)).join(' '),
+  publishedAt:xmlTag(item,'createdAt'),jobUrl:xmlTag(item,'applyUrl')||xmlTag(item,'url'),
+  employmentType:xmlTag(item,'employmentType')
  }));
 }
 function normalise(feed,x) {
  let title='',location='',department='',description='',posted=null,url='',remote=false,employmentType='';
  if(feed.provider==='personio'){
-  title=x.title;location=x.location||feed.scope;department=x.department||'';
-  description=x.description||'';posted=toIso(x.publishedAt);url=x.jobUrl||feed.careerUrl;
-  employmentType=x.employmentType||'';
+  title=x.title;location=x.location||feed.scope;department=x.department||'';description=x.description||'';
+  posted=toIso(x.publishedAt);url=x.jobUrl||feed.careerUrl;employmentType=x.employmentType||'';
  } else if(feed.provider==='workable'){
   title=x.title||x.full_title;location=x.location?.location_str||[x.location?.city,x.location?.country].filter(Boolean).join(', ')||feed.scope;
   department=x.department||x.department_hierarchy?.map(d=>d.name).join(' / ')||'';
@@ -84,9 +86,8 @@ function normalise(feed,x) {
   url=x.url||x.shortlink||x.application_url;remote=Boolean(x.location?.telecommuting)||/remote/i.test(x.location?.workplace_type||'');
   employmentType=x.employment_type||'';
  } else if(feed.provider==='teamtailor'){
-  title=x.title;location=x.location||feed.scope;department=x.department||'';
-  description=x.description||'';posted=toIso(x.publishedAt);url=x.jobUrl;
-  remote=/remote/i.test([x.location,x.description].join(' '));
+  title=x.title;location=x.location||feed.scope;department=x.department||'';description=x.description||'';
+  posted=toIso(x.publishedAt);url=x.jobUrl;remote=/remote/i.test([x.location,x.description].join(' '));
  } else if(feed.provider==='greenhouse'){
   title=x.title;location=x.location?.name||feed.scope;department=(x.departments||[]).map(d=>d.name).filter(Boolean).join(' / ');
   description=x.content||'';posted=toIso(x.updated_at);url=x.absolute_url;
@@ -95,29 +96,14 @@ function normalise(feed,x) {
   department=[x.categories?.department,x.categories?.team].filter(Boolean).join(' / ');
   description=x.descriptionPlain||x.description||'';posted=toIso(x.createdAt);url=x.hostedUrl||x.applyUrl;remote=/remote/i.test(x.workplaceType||'');
   employmentType=x.categories?.commitment||'';
- } else if(feed.provider==='personio'){
-  const response=await fetch('https://'+encodeURIComponent(feed.board)+'.jobs.personio.de/xml?language=en',{headers:{accept:'application/xml'},signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw new Error('Personio feed HTTP '+response.status);
-  raw=parsePersonio(await response.text());
- } else if(feed.provider==='workable'){
-  const j=await getJson('https://www.workable.com/api/accounts/'+encodeURIComponent(feed.board)+'?details=true',{timeout:15000});
-  raw=Array.isArray(j.jobs)?j.jobs:Array.isArray(j)?j:(j.jobs?.jobs||[]);
-  raw=raw.filter(x=>!x.state||x.state==='published');
- } else if(feed.provider==='teamtailor'){
-  const response=await fetch(feed.board,{headers:{accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw new Error('Teamtailor RSS HTTP '+response.status);
-  raw=parseRss(await response.text());
  } else if(feed.provider==='smartrecruiters'){
   title=x.name;location=[x.location?.city,x.location?.region,x.location?.country].filter(Boolean).join(', ')||feed.scope;
-  department=x.department?.label||x.function?.label||'';
-  description=x.jobAd?.jobDescription||x.jobAd?.additionalInformation||'';
-  posted=toIso(x.releasedDate||x.createdOn||x.postedDate);url=x.jobAdUrl||x.applyUrl;
-  employmentType=x.typeOfEmployment?.label||'';
+  department=x.department?.label||x.function?.label||'';description=x.jobAd?.jobDescription||x.jobAd?.additionalInformation||'';
+  posted=toIso(x.releasedDate||x.createdOn||x.postedDate);url=x.jobAdUrl||x.applyUrl;employmentType=x.typeOfEmployment?.label||'';
  } else if(feed.provider==='recruitee'){
   title=x.title;location=[x.city,x.country].filter(Boolean).join(', ')||x.location||feed.scope;
-  department=x.department||'';description=x.description||x.requirements||'';
-  posted=toIso(x.created_at||x.createdAt);url=x.careers_url||x.url||x.careers_apply_url;
-  remote=/remote/i.test([x.remote,x.location,x.city].join(' '));
+  department=x.department||'';description=x.description||x.requirements||'';posted=toIso(x.created_at||x.createdAt);
+  url=x.careers_url||x.url||x.careers_apply_url;remote=/remote/i.test([x.remote,x.location,x.city].join(' '));
   employmentType=x.employment_type_code||x.employment_type||'';
  } else {
   if(x.isListed===false)return null;
@@ -138,13 +124,24 @@ export async function fetchRecruiteeBoard(feed) {
 }
 async function fetchFeed(feed) {
  let raw=[];
- if(feed.provider==='smartrecruiters'){
+ if(feed.provider==='personio'){
+  const response=await fetch('https://'+encodeURIComponent(feed.board)+'.jobs.personio.de/xml?language=en',{headers:{accept:'application/xml'},signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw new Error('Personio feed HTTP '+response.status);
+  raw=parsePersonio(await response.text());
+ } else if(feed.provider==='workable'){
+  const j=await getJson('https://www.workable.com/api/accounts/'+encodeURIComponent(feed.board)+'?details=true',{timeout:15000});
+  raw=Array.isArray(j.jobs)?j.jobs:Array.isArray(j)?j:[];
+  raw=raw.filter(x=>!x.state||x.state==='published');
+ } else if(feed.provider==='teamtailor'){
+  const response=await fetch(feed.board,{headers:{accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw new Error('Teamtailor RSS HTTP '+response.status);
+  raw=parseRss(await response.text());
+ } else if(feed.provider==='smartrecruiters'){
   const all=[];let offset=0,total=Infinity;
   while(offset<total&&offset<500){
    const j=await getJson('https://api.smartrecruiters.com/v1/companies/'+encodeURIComponent(feed.board)+'/postings?limit=100&offset='+offset,{timeout:12000});
    const page=Array.isArray(j.content)?j.content:(Array.isArray(j.postings)?j.postings:[]);
-   all.push(...page);total=Number(j.totalFound)||page.length;offset+=page.length;
-   if(!page.length)break;
+   all.push(...page);total=Number(j.totalFound)||page.length;offset+=page.length;if(!page.length)break;
   }
   raw=all;
  } else if(feed.provider==='recruitee'){
