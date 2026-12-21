@@ -35,35 +35,72 @@ const CATEGORY_TERMS = {
   security: 'security guard safety protection'
 };
 
+const COUNTRY_BOARDS = {
+  KE:[['BrighterMonday','brightermonday.co.ke'],['Fuzu','fuzu.com'],['MyJobMag','myjobmag.co.ke'],['Career Point Kenya','careerpointkenya.co.ke']],
+  NG:[['Jobberman','jobberman.com'],['MyJobMag Nigeria','ng.myjobmag.com'],['Hot Nigerian Jobs','hotnigerianjobs.com']],
+  GH:[['Jobberman Ghana','jobberman.com.gh'],['Jobs in Ghana','jobsinghana.com'],['MyJobMag Ghana','gh.myjobmag.com']],
+  UG:[['Great Uganda Jobs','greatugandajobs.com'],['BrighterMonday Uganda','brightermonday.co.ug']],
+  RW:[['Job in Rwanda','jobinrwanda.com'],['Great Rwanda Jobs','greatrwandajobs.com']],
+  TZ:[['Ajira Portal','portal.ajira.go.tz'],['Zoom Tanzania','zoomtanzania.com']],
+  ZM:[['Go Zambia Jobs','gozambiajobs.com'],['Careers24 Zambia','careers24.com']],
+  ZA:[['Careers24 South Africa','careers24.com'],['PNet','pnet.co.za'],['CareerJunction','careerjunction.co.za']],
+  ET:[['Ethiojobs','ethiojobs.net'],['GeezJobs','geezjobs.com']],
+  US:[['USAJOBS','usajobs.gov'],['CareerOneStop','careeronestop.org']],
+  GB:[['Find a job — GOV.UK','findajob.dwp.gov.uk'],['Reed','reed.co.uk'],['Totaljobs','totaljobs.com']],
+  CA:[['Job Bank Canada','jobbank.gc.ca'],['Workopolis','workopolis.com']],
+  AU:[['SEEK Australia','seek.com.au'],['Workforce Australia','workforceaustralia.gov.au']],
+  DE:[['Arbeitsagentur','arbeitsagentur.de'],['StepStone Germany','stepstone.de']],
+  FR:[['France Travail',' francetravail.fr'],['APEC','apec.fr']],
+  IN:[['Naukri','naukri.com'],['Foundit','foundit.in']]
+};
+const SEARCH_TEXT = {
+ en:{more:'More places to discover opportunities',intro:'We search connected employer feeds first. These links then search public job boards and official employer career pages using your selected country, sector and work type.',empty:'No matching vacancy came from the connected feeds in this search. That does not mean there are no jobs. Explore these live searches across external job boards and official employer websites.',open:'Search opportunities',status:'connected sources checked'},
+ sw:{more:'Tafuta fursa kwenye tovuti nyingine',intro:'Kwanza tunakagua vyanzo vya waajiri vilivyounganishwa. Viungo hivi hutafuta bodi za kazi na tovuti rasmi za waajiri kulingana na nchi, sekta na aina ya kazi uliyochagua.',empty:'Hakuna nafasi inayolingana iliyopatikana kwenye vyanzo vilivyounganishwa. Hii haimaanishi kuwa hakuna kazi. Tafuta kwenye bodi nyingine za kazi na tovuti rasmi za waajiri.',open:'Tafuta fursa',status:'vyanzo vilivyounganishwa vimekaguliwa'},
+ fr:{more:'Découvrez des offres sur d’autres sites',intro:'Nous consultons d’abord les flux des employeurs, puis ces liens recherchent sur les sites d’emploi publics et les pages carrière officielles selon votre pays, secteur et type de travail.',empty:'Aucune offre correspondante dans les flux connectés. Cela ne signifie pas qu’il n’y a pas d’emplois. Consultez les recherches externes et les sites officiels des employeurs.',open:'Rechercher des opportunités',status:'sources connectées consultées'},
+ de:{more:'Weitere Stellenangebote entdecken',intro:'Zuerst prüfen wir verbundene Arbeitgeber-Feeds. Diese Links durchsuchen anschließend Jobbörsen und offizielle Karriereseiten passend zu Land, Branche und Arbeitsart.',empty:'In den verbundenen Feeds wurde keine passende Stelle gefunden. Das bedeutet nicht, dass es keine Jobs gibt. Durchsuchen Sie externe Jobbörsen und offizielle Karriereseiten.',open:'Möglichkeiten suchen',status:'verbundene Quellen geprüft'},
+ es:{more:'Descubre oportunidades en otros sitios',intro:'Primero consultamos las fuentes de empleadores conectadas. Estos enlaces buscan después en bolsas de empleo y páginas oficiales según país, sector y tipo de trabajo.',empty:'No encontramos una vacante coincidente en las fuentes conectadas. Eso no significa que no existan empleos. Explora bolsas externas y páginas oficiales de empleadores.',open:'Buscar oportunidades',status:'fuentes conectadas consultadas'},
+ pt:{more:'Descubra oportunidades noutros sites',intro:'Primeiro consultamos as fontes de empregadores ligadas. Estes links pesquisam depois em sites de emprego e páginas oficiais conforme país, setor e tipo de trabalho.',empty:'Não encontrámos uma vaga correspondente nas fontes ligadas. Isso não significa que não existam empregos. Pesquise em sites externos e páginas oficiais dos empregadores.',open:'Pesquisar oportunidades',status:'fontes ligadas consultadas'},
+ ar:{more:'اكتشف فرصاً في مواقع أخرى',intro:'نبحث أولاً في مصادر أصحاب العمل المتصلة، ثم تبحث هذه الروابط في مواقع التوظيف وصفحات التوظيف الرسمية وفق البلد والقطاع ونوع العمل.',empty:'لم نعثر على وظيفة مطابقة في المصادر المتصلة. هذا لا يعني عدم وجود وظائف. استكشف مواقع التوظيف الخارجية وصفحات أصحاب العمل الرسمية.',open:'ابحث عن فرص',status:'تم فحص المصادر المتصلة'},
+ hi:{more:'अन्य वेबसाइटों पर अवसर खोजें',intro:'हम पहले जुड़े नियोक्ता फ़ीड खोजते हैं। फिर ये लिंक आपके देश, क्षेत्र और काम के प्रकार के अनुसार सार्वजनिक जॉब बोर्ड और आधिकारिक करियर पेज खोजते हैं।',empty:'जुड़े स्रोतों में कोई मेल खाती रिक्ति नहीं मिली। इसका अर्थ यह नहीं कि नौकरियाँ उपलब्ध नहीं हैं। बाहरी जॉब बोर्ड और आधिकारिक करियर वेबसाइटें देखें।',open:'अवसर खोजें',status:'जुड़े स्रोत जाँचे गए'},
+ zh:{more:'在其他网站发现机会',intro:'我们先查询已连接的雇主职位源，然后根据所选国家、行业和工作类型搜索公开招聘网站及雇主官方招聘页面。',empty:'连接的职位源中暂未找到匹配职位。这并不代表没有工作。请继续查看外部招聘网站和雇主官方招聘页面。',open:'搜索机会',status:'已检查连接来源'},
+ bn:{more:'অন্যান্য ওয়েবসাইটে সুযোগ খুঁজুন',intro:'প্রথমে সংযুক্ত নিয়োগকর্তার ফিড খোঁজা হয়। এরপর এই লিংকগুলো আপনার দেশ, খাত ও কাজের ধরন অনুযায়ী চাকরির সাইট এবং অফিসিয়াল ক্যারিয়ার পেজ খোঁজে।',empty:'সংযুক্ত ফিডে মিলে যাওয়া পদ পাওয়া যায়নি। এর মানে চাকরি নেই তা নয়। বাইরের চাকরির সাইট ও নিয়োগকর্তার অফিসিয়াল পেজ দেখুন।',open:'সুযোগ খুঁজুন',status:'সংযুক্ত উৎস পরীক্ষা করা হয়েছে'},
+ ur:{more:'دوسری ویب سائٹس پر مواقع تلاش کریں',intro:'ہم پہلے منسلک آجر فیڈز تلاش کرتے ہیں، پھر یہ لنکس آپ کے ملک، شعبے اور کام کی قسم کے مطابق جاب بورڈز اور سرکاری کیریئر صفحات تلاش کرتے ہیں۔',empty:'منسلک فیڈز میں موزوں آسامی نہیں ملی۔ اس کا مطلب یہ نہیں کہ نوکریاں موجود نہیں۔ بیرونی جاب بورڈز اور آجر کی سرکاری ویب سائٹس دیکھیں۔',open:'مواقع تلاش کریں',status:'منسلک ذرائع چیک کیے گئے'},
+ am:{more:'በሌሎች ድረ-ገጾች እድሎችን ያግኙ',intro:'መጀመሪያ የተገናኙ የአሰሪ ምንጮችን እንፈልጋለን። ከዚያ እነዚህ አገናኞች በአገር፣ ዘርፍ እና የሥራ አይነት መሠረት ይፈልጋሉ።',empty:'በተገናኙ ምንጮች ውስጥ ተዛማጅ ሥራ አልተገኘም። ይህ ሥራ የለም ማለት አይደለም። ሌሎች የሥራ ድረ-ገጾችን ይመልከቱ።',open:'እድሎችን ፈልግ',status:'የተገናኙ ምንጮች ተፈትሸዋል'},
+ ha:{more:'Nemo damarmaki a wasu shafuka',intro:'Da farko muna bincika hanyoyin masu daukar aiki da aka haɗa. Waɗannan hanyoyin suna bincika shafukan ayyuka da shafukan daukar ma’aikata na hukuma bisa ƙasa, fanni da nau’in aiki.',empty:'Ba a sami aikin da ya dace a hanyoyin da aka haɗa ba. Wannan ba yana nufin babu ayyuka ba. Duba sauran shafukan ayyuka da na hukuma.',open:'Nemo damarmaki',status:'an bincika hanyoyin da aka haɗa'},
+ yo:{more:'Ṣàwárí àǹfààní lórí àwọn ojúlé mìíràn',intro:'A kọ́kọ́ ṣàyẹ̀wò àwọn orísun agbanisíṣẹ́ tí a so pọ̀. Àwọn ìjápọ̀ wọ̀nyí yóò wá iṣẹ́ ní àwọn ojúlé iṣẹ́ àti ojúlé iṣẹ́ òṣìṣẹ́ gẹ́gẹ́ bí orílẹ̀-èdè àti ẹ̀ka rẹ.',empty:'A kò rí iṣẹ́ tó bá mu nínú àwọn orísun tí a so pọ̀. Èyí kò túmọ̀ sí pé kò sí iṣẹ́. Ṣàyẹ̀wò àwọn ojúlé iṣẹ́ míì àti ojúlé osìṣẹ́.',open:'Wá àǹfààní',status:'a ti ṣàyẹ̀wò àwọn orísun'},
+ rw:{more:'Shakisha amahirwe ku zindi mbuga',intro:'Tubanza kugenzura amakuru y’akazi atangwa n’abakoresha twahuje. Izi linki zishakisha ku mbuga z’akazi no ku mbuga zemewe z’abakoresha hakurikijwe igihugu n’urwego.',empty:'Nta kazi kajyanye n’ishakisha kabonetse mu makuru twahuje. Ntibivuze ko nta kazi gahari. Reba izindi mbuga z’akazi n’iz’abakoresha.',open:'Shakisha amahirwe',status:'amakuru yahujwe yagenzuwe'},
+ so:{more:'Ka raadi fursado bogag kale',intro:'Marka hore waxaan eegnaa ilaha shaqo-bixiyeyaasha ee ku xiran. Xiriirradani waxay ka baadhaan bogagga shaqooyinka iyo bogagga rasmiga ah iyadoo lagu salaynayo dalka iyo qaybta.',empty:'Ilaha ku xiran lagama helin shaqo ku habboon. Taas macnaheedu ma aha in shaqooyin jirin. Ka eeg bogagga shaqooyinka kale iyo bogagga rasmiga ah.',open:'Raadi fursado',status:'ilaha ku xiran waa la hubiyey'}
+};
+function searchCopy(key){const lang=localStorage.getItem('nh-language')||'auto';return (SEARCH_TEXT[lang]||SEARCH_TEXT.en)[key]||SEARCH_TEXT.en[key]}
 function boardLinks() {
   const country = state.location || meta?.countries?.[state.country] || '';
+  const code = state.country || '';
   const sectorTerms = state.q || CATEGORY_TERMS[state.category] || '';
   const kindTerms = state.kind === 'casual'
     ? 'casual part-time temporary seasonal daily paid day labour harvest farm picking cleaning construction delivery hospitality'
     : state.kind === 'online' ? 'remote online work from home freelance'
     : state.kind === 'internship' ? 'internship attachment trainee graduate' : '';
   const queryText = [sectorTerms, kindTerms, country].filter(Boolean).join(' ').trim() || 'jobs vacancies opportunities';
-  const google = (terms) => 'https://www.google.com/search?q=' + encodeURIComponent(terms);
-  const site = (domain) => google(queryText + ' jobs site:' + domain);
-  const list = [
-    ['Google Jobs', google(queryText + ' jobs')],
+  const google = terms => 'https://www.google.com/search?q=' + encodeURIComponent(terms);
+  const site = domain => google(queryText + ' jobs site:' + domain.trim());
+  const links = [
+    ['Google Jobs and employer career pages', google(queryText + ' jobs careers vacancy apply')],
     ['Indeed', 'https://www.indeed.com/jobs?q=' + encodeURIComponent(queryText) + '&l=' + encodeURIComponent(country)],
-    ['LinkedIn', 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(queryText) + '&location=' + encodeURIComponent(country)],
-    ['Casual & seasonal work', google('casual daily seasonal part-time jobs ' + queryText)],
-    ['Agriculture & farm work', google('farm worker harvest picker livestock greenhouse jobs ' + queryText)],
-    ['BrighterMonday', site('brightermonday.co.ke')],
-    ['Fuzu', site('fuzu.com')],
-    ['MyJobMag', site('myjobmag.co.ke')],
-    ['Jobberman', site('jobberman.com')],
-    ['ReliefWeb', site('reliefweb.int')],
-    ['UN Jobs', site('unjobs.org')],
-    ['Impactpool', site('impactpool.org')],
-    ['Find a job on Google', google(queryText + ' vacancies application')]
+    ['LinkedIn Jobs', 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(queryText) + '&location=' + encodeURIComponent(country)],
+    ['Jooble', 'https://'+(code==='KE'?'ke':code==='NG'?'ng':code==='ZA'?'za':code==='GH'?'gh':'www')+'.jooble.org/SearchResult?rgns='+encodeURIComponent(country)+'&ukw='+encodeURIComponent(queryText)],
+    ['Talent.com', 'https://www.talent.com/jobs?k='+encodeURIComponent(queryText)+'&l='+encodeURIComponent(country)],
+    ['Casual, daily-paid and seasonal work', google('casual daily paid seasonal temporary jobs '+queryText)],
+    ['Farm, harvest and agriculture jobs', google('farm worker harvest picker agricultural jobs '+queryText)],
+    ['Remote and freelance work', google('remote freelance work from home '+queryText)],
+    ['Humanitarian and development jobs', google('NGO humanitarian development jobs '+queryText)],
+    ['Official employer career websites', google(queryText+' '+country+' official careers vacancies jobs')]
   ];
+  for(const [name,domain] of (COUNTRY_BOARDS[code]||[])) links.push([name,site(domain)]);
+  for(const [name,domain] of [['ReliefWeb','reliefweb.int'],['UN Careers','careers.un.org'],['Impactpool','impactpool.org']]) links.push([name,site(domain)]);
   $('#boards').replaceChildren(
-    h('h3', {}, 'More opportunities beyond our live feeds'),
-    h('p', {}, 'These country- and sector-targeted searches help discover vacancies on other job boards and official employer websites. Results open on the original provider site; availability and closing dates must be checked there.'),
-    h('div', { class: 'row' }, list.map(([name, url]) =>
+    h('h3', {}, searchCopy('more')),
+    h('p', {}, searchCopy('intro')),
+    h('div', { class: 'row' }, links.map(([name, url]) =>
       h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name))));
 }
 function drawKinds(counts = {}) {
@@ -98,11 +135,11 @@ async function run(scroll) {
     $('#count').textContent = `${data.total} ${data.total === 1 ? 'job' : 'jobs'}${state.q ? ` for “${state.q}”` : ''}${where ? ` in ${where}` : ''}`;
     const failed = data.providers.filter((s) => !s.ok).length;
     const used = data.providers.filter((s) => s.ok && !s.skipped).length;
-    $('#status').textContent = `${used} sources searched${failed ? `, ${failed} did not respond` : ''}`;
+    $('#status').textContent = `${used} ${searchCopy('status')}${failed ? `, ${failed} did not respond` : ''}`;
     $('#results').replaceChildren(...(data.jobs.length ? data.jobs.map((j) => jobCard(j, meta)) : [
-      h('div', { class: 'empty' }, h('h3', {}, 'No matching jobs yet'),
-        h('p', {}, 'Our connected feeds have no matching vacancy right now. Try the targeted discovery links below, broaden the location, or check official employer career pages.'),
-        h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn small', href: '/post.html' }, 'Post a job instead')))]));
+      h('div', { class: 'empty' }, h('h3', {}, searchCopy('more')),
+        h('p', {}, searchCopy('empty')),
+        h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn small', href: '/global.html' }, searchCopy('open'))))]));
     drawPager(data);
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {
