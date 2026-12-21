@@ -129,7 +129,7 @@ function makeLanguageSelect(){
 export function renderChrome(active) {
   installViewer();
   const link = (href, text, key, cls = '') =>
-    h('a', { href, class: cls, 'aria-current': active === key ? 'page' : null }, text);
+    h('a', { href, class: cls, 'aria-current': active === key ? 'page' : null, 'data-nh-i18n': ({search:'jobs',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safety',post:'post'})[key] || null }, text);
   const header = $('#site-header');
   if (header) {
     header.className = 'site-header';
@@ -145,7 +145,7 @@ export function renderChrome(active) {
         link('/courses.html', 'Free courses', 'courses'),
         link('/safety.html', 'Safety tips', 'safety'),
         link('/post.html', 'Post a job', 'post', 'cta'),
-        h('label',{class:'nh-language-control'},h('span',{},'Language'),makeLanguageSelect()))));
+        h('label',{class:'nh-language-control'},h('span',{'data-nh-i18n':'language'},'Language'),makeLanguageSelect()))));
   }
   applyLanguage(currentLanguage());
   const footer = $('#site-footer');
@@ -153,7 +153,7 @@ export function renderChrome(active) {
     footer.className = 'site-footer';
     footer.append(h('div', { class: 'wrap' },
       h('div', {},
-        h('p', {}, h('strong', {}, 'NextHorizon'), ' brings job boards, public-sector portals, scholarships, free courses and global opportunity directories into one discovery space.'),
+        h('p', {'data-nh-i18n':'footer'}, h('strong', {}, 'NextHorizon'), ' brings job boards, public-sector portals, scholarships, free courses and global opportunity directories into one discovery space.'),
         h('p', { style: 'margin-top:8px' }, 'External websites remain the source of truth. Select a destination to preview it here where embedding is permitted, or open the original site separately. Verify every employer, recruiter and opportunity before applying. We always send you to the original posting. Never pay money to get a job.')),
       h('ul', {},
         h('li', {}, h('a', { href: '/search.html' }, 'Find jobs')),
