@@ -5,6 +5,10 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  const originalFetch=globalThis.fetch;
  globalThis.fetch=async input=>{
   const url=new URL(String(input));
+  if(url.hostname.endsWith('.jobs.personio.de')||url.hostname.endsWith('.jobs.personio.com')){
+   const tenant=url.hostname.split('.')[0];
+   return new Response('<workzag-jobs><position><id>'+tenant+'-1</id><name>Operations Associate</name><office>Berlin</office><department>Operations</department><employmentType>permanent</employmentType><createdAt>2026-12-20T10:00:00Z</createdAt><jobDescriptions><jobDescription><name>Role</name><value><![CDATA[Support business operations.]]></value></jobDescription></jobDescriptions></position></workzag-jobs>',{status:200,headers:{'content-type':'application/xml'}});
+  }
   if(url.hostname==='www.workable.com'){
    return new Response(JSON.stringify({jobs:[{id:'workable-1',title:'Trade Finance Analyst',url:'https://apply.workable.com/afreximbank/j/abc/',created_at:'2026-12-20T10:00:00Z',department:'Finance',state:'published',location:{location_str:'Cairo, Egypt',country:'Egypt'}}]}),{status:200,headers:{'content-type':'application/json'}});
   }
@@ -43,10 +47,10 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  try{
   const {listEmployerVacancies,fetchRecruiteeBoard}=await import('../src/employer-vacancies.js?feed-test='+Date.now());
   const result=await listEmployerVacancies();
-  assert.equal(result.feeds.length,39);
-  assert.equal(result.feeds.filter(feed=>feed.ok).length,38);
+  assert.equal(result.feeds.length,43);
+  assert.equal(result.feeds.filter(feed=>feed.ok).length,42);
   assert.equal(result.feeds.filter(feed=>!feed.ok).length,1);
-  assert.equal(result.jobs.length,38);
+  assert.equal(result.jobs.length,42);
   assert.ok(result.jobs.some(job=>job.employerId==='tala'&&job.remote));
   assert.ok(result.jobs.some(job=>job.employerId==='mkopa'&&job.title==='Software Engineer'));
   for(const id of ['human-rights-watch','americares','enveritas','proton','monzo','moniepoint','moneyhero','xapo-bank','piermont-bank','ifrs-foundation','wave','pawapay','binance','jumia','imagine-worldwide','solaris','surepay','scalapay','finom','modulr','tide','standard-bank','crown-agents-bank','ukaea','international-sos','visa','informa','hitachi-solutions']){
@@ -55,6 +59,7 @@ test('public employer feeds normalize published jobs and isolate a failed board'
   assert.ok(result.jobs.every(job=>job.url.startsWith('https://')&&job.feedBoard));
   assert.ok(result.jobs.some(job=>job.feedType==='smartrecruiters'&&job.title==='Finance Analyst'));
   assert.ok(result.jobs.some(job=>job.employerId==='afreximbank'&&job.feedType==='workable'&&job.title==='Trade Finance Analyst'));
+  for(const id of ['personio','amina-bank','ottonova','1komma5grad'])assert.ok(result.jobs.some(job=>job.employerId===id&&job.feedType==='personio'));
   assert.ok(result.jobs.some(job=>job.employerId==='teamtailor'&&job.feedType==='teamtailor'&&job.title==='Platform Engineer'));
   const {parsePersonio}=await import('../src/employer-vacancies.js?personio-test='+Date.now());
   const personio=parsePersonio('<workzag-jobs><position><id>p-1</id><name><![CDATA[HR Specialist]]></name><office>Berlin</office><department>People</department><jobDescriptions><jobDescription><name>Role</name><value><![CDATA[Support our team.]]></value></jobDescription></jobDescriptions></position></workzag-jobs>');
