@@ -6,7 +6,7 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  globalThis.fetch=async input=>{
   const url=new URL(String(input));
   if(url.hostname==='boards-api.greenhouse.io'){
-   const board=url.pathname.split('/')[4];
+   const board=url.pathname.split('/')[3];
    if(board==='oafkenya')return new Response('temporarily unavailable',{status:503});
    return new Response(JSON.stringify({jobs:[{
     id:101,title:'Programme Associate',absolute_url:'https://boards.greenhouse.io/'+board+'/jobs/101',
