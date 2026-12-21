@@ -38,6 +38,15 @@ jobs:
         if: steps.credentials.outputs.configured == 'true'
         run: npm install
 
+      - name: Run tests and syntax checks
+        if: steps.credentials.outputs.configured == 'true'
+        run: |
+          npm test
+          node --check server.js
+          node --check src/employer-vacancies.js
+          node --check workers/directory-api.js
+          node --check scripts/refresh-employer-vacancies.js
+
       - name: Apply D1 migrations
         if: steps.credentials.outputs.configured == 'true'
         env:
