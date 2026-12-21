@@ -125,11 +125,21 @@ function platformCard(p){
  h('small',{},(platformKindLabels[p.kind]||String(p.kind||'Other').replaceAll('-',' '))+' · '+eligibility),
  h('small',{class:'nh-verification-source'},p.lastVerified?'Last checked: '+p.lastVerified:'No verification date recorded'));
 }
+function platformCategory(p){
+ if(p.category)return p.category;
+ if(['survey-panel','research-panel'].includes(p.kind))return 'research';
+ if(['tutoring'].includes(p.kind))return 'education';
+ if(['translation','transcription'].includes(p.kind))return 'language';
+ if(['ai-data','microtask','testing'].includes(p.kind)||/software|data|technology|AI/i.test(p.name+' '+p.description))return 'technology';
+ if(/design|creative|art|video/i.test(p.name+' '+p.description))return 'creative';
+ if(['freelance-marketplace','job-board','remote-job-board','local-gigs'].includes(p.kind))return 'business';
+ return 'general';
+}
 function renderWorkLists(){
  const q=$('#workSearch').value.trim().toLowerCase(),country=select.value,kind=$('#workKindFilter').value,status=$('#workEligibilityFilter').value,category=$('#workCategoryFilter').value;
  const draw=(items,id)=>$('#'+id).replaceChildren(...items.filter(p=>{
  const query=!q||(p.name+' '+p.description+' '+p.kind).toLowerCase().includes(q);
- const type=kind==='all'||p.kind===kind,cat=category==='all'||(p.category||'general')===category;
+ const type=kind==='all'||p.kind===kind,cat=category==='all'||platformCategory(p)===category;
  const listed=!!country&&Array.isArray(p.countries)&&p.countries.includes(country);
  const state=status==='all'||(status==='confirmed'&&listed&&p.availabilityStatus==='confirmed')||(status==='limited'&&p.availabilityStatus==='limited')||(status==='unknown'&&!['confirmed','limited','closed'].includes(p.availabilityStatus))||(status==='closed'&&p.availabilityStatus==='closed');
  return query&&type&&cat&&state&&(status!=='confirmed'||!!country);
