@@ -34,7 +34,7 @@ function drawTiles(counts = {}) {
 function searchUrl(item){const p=new URLSearchParams();if(item.category)p.set('category',item.category);else p.set('q',item.query);const country=$('#industryCountry')?.value,kind=$('#industryKind')?.value;if(country)p.set('country',country);if(kind)p.set('kind',kind);return '/search.html?'+p;}
 function drawIndustries(){
  const grid=$('#industryGrid');if(!grid)return;
- grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business OR management OR operations',energy:'energy OR environment OR climate',science:'science OR research OR laboratory',public:'government OR public service OR civil service',manufacturing:'manufacturing OR production OR quality',security:'security OR safety OR protection'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},title),h('p',{},desc),h('b',{},'Explore opportunities →'));}));
+ grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business',energy:'energy',science:'science',public:'government',manufacturing:'manufacturing',security:'security'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},title),h('p',{},desc),h('b',{},'Explore opportunities →'));}));
 }
 function fillSelect(select,items,first){if(!select)return;for(const [key,label] of Object.entries(items||{}))select.append(h('option',{value:key},label));}
 function startBrowserAlert(category,country){
@@ -58,7 +58,7 @@ async function checkAlert(initial=false){
   drawTiles(data.facets.kind);
   const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'No jobs are loading right now'),h('p',{},'Our job sources did not respond. Try again in a minute, or use the search above.')));
   const cats=Object.entries(data.facets.category).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);const shown=cats.length?cats:Object.keys(meta.categories).filter(k=>k!=='other').map(k=>[k,0]);const sectors=$('#sectors');if(sectors)sectors.replaceChildren(...shown.map(([k,n])=>h('a',{href:`/search.html?category=${k}`},meta.categories[k],n?h('span',{},n):null)));
-  fillSelect($('#industryCountry'),meta.countries);fillSelect($('#alertCountry'),meta.countries);fillSelect($('#alertCategory'),meta.categories);drawIndustries();
+  fillSelect($('#industryCountry'),meta.countries);fillSelect($('#alertCountry'),meta.countries);fillSelect($('#alertCategory'),meta.categories);try{const saved=JSON.parse(localStorage.getItem('nh-job-alert')||'null');if(saved){$('#alertCategory').value=saved.category||'';$('#alertCountry').value=saved.country||'';$('#alertStatus').textContent='Your browser alert is saved on this device.';}}catch{}drawIndustries();
  }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'Could not load jobs'),h('p',{},'Check your connection and refresh the page.')));}
 })();
 $('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKind')?.addEventListener('change',drawIndustries);
