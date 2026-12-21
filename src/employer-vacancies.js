@@ -24,7 +24,7 @@ async function fetchBoard(config) {
  });
 }
 export async function listEmployerVacancies({employerId='',country=''}={}) {
- const boards=BOARDS.filter(b=>(!employerId||b.employerId===employerId)&&(!country||country.toLowerCase()==='kenya'?b.scope==='Kenya':true));
+ const boards=BOARDS.filter(b=>(!employerId||b.employerId===employerId)&&(!country||(country.toLowerCase()==='kenya'?b.scope==='Kenya':true)));
  const results=await Promise.all(boards.map(async b=>{try{return {board:b.board,jobs:await cached('employer-feed:'+b.board,10*60e3,()=>fetchBoard(b)),ok:true};}catch(e){return {board:b.board,jobs:[],ok:false,error:String(e.message||e).slice(0,100)};}}));
  const jobs=results.flatMap(x=>x.jobs).filter(j=>!j.closingDate||Date.parse(j.closingDate)>=Date.now());
  const unique=[...new Map(jobs.map(j=>[j.id,j])).values()].sort((a,b)=>(Date.parse(b.posted)||0)-(Date.parse(a.posted)||0));
