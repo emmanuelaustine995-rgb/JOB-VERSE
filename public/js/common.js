@@ -113,8 +113,8 @@ export function renderChrome(active) {
     footer.className = 'site-footer';
     footer.append(h('div', { class: 'wrap' },
       h('div', {},
-        h('p', {}, h('strong', {}, 'NextHorizon'), ' brings jobs from several job sites, online work and small local jobs into one search.'),
-        h('p', { style: 'margin-top:8px' }, 'Listings come from Arbeitnow, Remotive, RemoteOK, Jooble, Adzuna and employers who post here. We always send you to the original posting. Never pay money to get a job.')),
+        h('p', {}, h('strong', {}, 'NextHorizon'), ' brings job boards, public-sector portals, scholarships, free courses and global opportunity directories into one discovery space.'),
+        h('p', { style: 'margin-top:8px' }, 'External websites remain the source of truth. Select a destination to preview it here where embedding is permitted, or open the original site separately. Verify every employer, recruiter and opportunity before applying. We always send you to the original posting. Never pay money to get a job.')),
       h('ul', {},
         h('li', {}, h('a', { href: '/search.html' }, 'Find jobs')),
         h('li', {}, h('a', { href: '/post.html' }, 'Post a job for free')),
