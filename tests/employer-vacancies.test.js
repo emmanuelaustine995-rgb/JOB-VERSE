@@ -59,6 +59,7 @@ test('public employer feeds normalize published jobs and isolate a failed board'
   assert.equal(result.feeds.length,55);
   assert.equal(result.feeds.filter(feed=>feed.ok).length,54);
   assert.equal(result.feeds.filter(feed=>!feed.ok).length,1);
+  console.log('TURACO FEED DEBUG',JSON.stringify(result.feeds.find(feed=>feed.employer==='Turaco')),JSON.stringify(result.jobs.filter(job=>job.employerId==='turaco')));
   assert.equal(result.jobs.length,54);
   assert.ok(result.jobs.some(job=>job.employerId==='tala'&&job.remote));
   assert.ok(result.jobs.some(job=>job.employerId==='turaco'&&job.feedType==='breezy'&&job.title==='Insurance Partnerships Manager'));
