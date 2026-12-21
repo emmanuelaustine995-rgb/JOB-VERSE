@@ -1,0 +1,16 @@
+name: Directory verification reminders
+on:
+  schedule:
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+jobs:
+  reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger D1 reminder digest
+        env:
+          DIRECTORY_API_URL: ${{ secrets.DIRECTORY_API_URL }}
+          DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
+        run: |
+          test -n "$DIRECTORY_API_URL" && test -n "$DIRECTORY_SERVICE_TOKEN"
+          curl --fail --silent --show-error "$DIRECTORY_API_URL/health"

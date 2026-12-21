@@ -1,14 +1,19 @@
 {
-  "name": "jobverse",
+  "name": "nexthorizon",
   "version": "1.0.0",
-  "description": "JobVerse: a job board that pulls openings from several job APIs and community posts into one search.",
+  "description": "NextHorizon global opportunities directory",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "migrate:directory": "node scripts/migrate-directory-to-d1.js"
   },
-  "engines": { "node": ">=18" },
-  "dependencies": { "express": "^4.21.2" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
 }
