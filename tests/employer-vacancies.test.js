@@ -5,6 +5,12 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  const originalFetch=globalThis.fetch;
  globalThis.fetch=async input=>{
   const url=new URL(String(input));
+  if(url.hostname==='www.workable.com'){
+   return new Response(JSON.stringify({jobs:[{id:'workable-1',title:'Trade Finance Analyst',url:'https://apply.workable.com/afreximbank/j/abc/',created_at:'2026-12-20T10:00:00Z',department:'Finance',state:'published',location:{location_str:'Cairo, Egypt',country:'Egypt'}}]}),{status:200,headers:{'content-type':'application/json'}});
+  }
+  if(url.hostname==='career.teamtailor.com'){
+   return new Response('<?xml version="1.0"?><rss><channel><item><title><![CDATA[Platform Engineer]]></title><link>https://career.teamtailor.com/jobs/123</link><guid>tt-123</guid><pubDate>Sun, 20 Dec 2026 10:00:00 GMT</pubDate><description><![CDATA[Build our hiring platform.]]></description><category>Stockholm</category></item></channel></rss>',{status:200,headers:{'content-type':'application/rss+xml'}});
+  }
   if(url.hostname==='api.smartrecruiters.com'){
    const company=url.pathname.split('/')[3];
    const rows=[{id:'sr-1',name:'Finance Analyst',jobAdUrl:'https://careers.smartrecruiters.com/'+company+'/sr-1',releasedDate:'2026-12-20T10:00:00Z',location:{city:'Nairobi',country:'Kenya'},department:{label:'Finance'},jobAd:{jobDescription:'Support finance operations.'},typeOfEmployment:{label:'Full-time'}}];
@@ -37,10 +43,10 @@ test('public employer feeds normalize published jobs and isolate a failed board'
  try{
   const {listEmployerVacancies,fetchRecruiteeBoard}=await import('../src/employer-vacancies.js?feed-test='+Date.now());
   const result=await listEmployerVacancies();
-  assert.equal(result.feeds.length,37);
-  assert.equal(result.feeds.filter(feed=>feed.ok).length,36);
+  assert.equal(result.feeds.length,39);
+  assert.equal(result.feeds.filter(feed=>feed.ok).length,38);
   assert.equal(result.feeds.filter(feed=>!feed.ok).length,1);
-  assert.equal(result.jobs.length,36);
+  assert.equal(result.jobs.length,38);
   assert.ok(result.jobs.some(job=>job.employerId==='tala'&&job.remote));
   assert.ok(result.jobs.some(job=>job.employerId==='mkopa'&&job.title==='Software Engineer'));
   for(const id of ['human-rights-watch','americares','enveritas','proton','monzo','moniepoint','moneyhero','xapo-bank','piermont-bank','ifrs-foundation','wave','pawapay','binance','jumia','imagine-worldwide','solaris','surepay','scalapay','finom','modulr','tide','standard-bank','crown-agents-bank','ukaea','international-sos','visa','informa','hitachi-solutions']){
@@ -48,6 +54,13 @@ test('public employer feeds normalize published jobs and isolate a failed board'
   }
   assert.ok(result.jobs.every(job=>job.url.startsWith('https://')&&job.feedBoard));
   assert.ok(result.jobs.some(job=>job.feedType==='smartrecruiters'&&job.title==='Finance Analyst'));
+  assert.ok(result.jobs.some(job=>job.employerId==='afreximbank'&&job.feedType==='workable'&&job.title==='Trade Finance Analyst'));
+  assert.ok(result.jobs.some(job=>job.employerId==='teamtailor'&&job.feedType==='teamtailor'&&job.title==='Platform Engineer'));
+  const {parsePersonio}=await import('../src/employer-vacancies.js?personio-test='+Date.now());
+  const personio=parsePersonio('<workzag-jobs><position><id>p-1</id><name><![CDATA[HR Specialist]]></name><office>Berlin</office><department>People</department><jobDescriptions><jobDescription><name>Role</name><value><![CDATA[Support our team.]]></value></jobDescription></jobDescriptions></position></workzag-jobs>');
+  assert.equal(personio.length,1);
+  assert.equal(personio[0].title,'HR Specialist');
+  assert.equal(personio[0].location,'Berlin');
   const recruiteeJobs=await fetchRecruiteeBoard({provider:'recruitee',board:'exampleco',employerId:'exampleco',employer:'Example Co',scope:'Netherlands',careerUrl:'https://exampleco.recruitee.com/o'});
   assert.equal(recruiteeJobs.length,1);
   assert.equal(recruiteeJobs[0].title,'People Operations Specialist');
