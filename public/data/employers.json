@@ -1121,6 +1121,114 @@
       "description": "Business process outsourcing, financial services sales, insurance products, telecommunications sales and customer operations.",
       "careerUrl": "https://apply.workable.com/rewardsco-3/",
       "sourceType": "Official Workable public job board"
+    },
+    {
+      "id": "cic-insurance",
+      "name": "CIC Insurance Group",
+      "sector": "finance",
+      "scope": "Kenya, Uganda, Malawi & South Sudan",
+      "description": "Regional insurance, microinsurance, asset management, actuarial, claims, underwriting, finance and technology careers.",
+      "careerUrl": "https://careers.cicinsurancegroup.com/",
+      "sourceType": "Official employer careers portal with live vacancies"
+    },
+    {
+      "id": "ga-insurance",
+      "name": "GA Insurance",
+      "sector": "finance",
+      "scope": "Kenya & East Africa",
+      "description": "General and life insurance careers across underwriting, claims, risk, actuarial, finance, technology and customer service.",
+      "careerUrl": "https://www.gainsuranceltd.com/ke/about-us/working-at-ga/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "turaco",
+      "name": "Turaco",
+      "sector": "finance",
+      "scope": "Kenya, Uganda, Ghana, Nigeria, Rwanda, Zambia & Tanzania",
+      "description": "Inclusive insurance and insurtech roles in partnerships, actuarial, customer operations, sales, product and technology.",
+      "careerUrl": "https://turaco.breezy.hr/",
+      "sourceType": "Official Breezy HR public careers board; no supported feed adapter configured"
+    },
+    {
+      "id": "jubilee-insurance",
+      "name": "Jubilee Insurance",
+      "sector": "finance",
+      "scope": "Kenya, Uganda & Tanzania",
+      "description": "Insurance, life assurance, health, actuarial, underwriting, claims, sales, investment and graduate careers.",
+      "careerUrl": "https://jubileeinsurance.com/ke/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "liberty-kenya",
+      "name": "Liberty Life & Heritage Insurance",
+      "sector": "finance",
+      "scope": "Kenya & East Africa",
+      "description": "Insurance and financial services careers in underwriting, distribution, claims, digital marketing, finance and branch operations.",
+      "careerUrl": "https://www.liberty.co.ke/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ag-insurance",
+      "name": "A&G Insurance Plc",
+      "sector": "finance",
+      "scope": "Nigeria",
+      "description": "Nigerian insurance careers in partnerships, growth marketing, underwriting, claims, operations and customer experience.",
+      "careerUrl": "https://aginsuranceplc.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "mutual-life-africa",
+      "name": "Mutual Life Africa",
+      "sector": "finance",
+      "scope": "Southern, East & West Africa",
+      "description": "Life, funeral and cross-border protection services with opportunities in operations, marketing, logistics and partnerships.",
+      "careerUrl": "https://mutuallife.africa/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ethiopian-airlines",
+      "name": "Ethiopian Airlines Group",
+      "sector": "logistics",
+      "scope": "Ethiopia & Global",
+      "description": "Passenger and cargo aviation careers in flight operations, engineering, maintenance, airport services, logistics, IT and corporate functions.",
+      "careerUrl": "https://corporate.ethiopianairlines.com/AboutEthiopian/careers/vacancies/",
+      "sourceType": "Official employer vacancy announcements page"
+    },
+    {
+      "id": "kenya-airways",
+      "name": "Kenya Airways",
+      "sector": "logistics",
+      "scope": "Kenya & Global",
+      "description": "Airline, cargo, airport operations, engineering, pilots, cabin crew, commercial, technology and corporate careers.",
+      "careerUrl": "https://careers.kenya-airways.com/",
+      "sourceType": "Official employer recruitment portal"
+    },
+    {
+      "id": "rwandair",
+      "name": "RwandAir",
+      "sector": "logistics",
+      "scope": "Rwanda & Global",
+      "description": "Aviation careers in flight operations, ground services, cargo, maintenance, engineering, corporate services and graduate development.",
+      "careerUrl": "https://www.rwandair.com/rw-en/information/about-us/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "airlink-south-africa",
+      "name": "Airlink",
+      "sector": "logistics",
+      "scope": "South Africa & Southern Africa",
+      "description": "Regional airline careers in pilots, flight operations, engineering, ground operations, customer service and commercial roles.",
+      "careerUrl": "https://www.flyairlink.com/pilot-careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "south-african-airways",
+      "name": "South African Airways",
+      "sector": "logistics",
+      "scope": "South Africa & Global",
+      "description": "National airline career opportunities in flight operations, engineering, cabin services, airport operations and corporate functions.",
+      "careerUrl": "https://www.flysaa.com/en/about-us/leading-carrier/careers/lets-talk-about-talent",
+      "sourceType": "Official employer careers page; recruitment site currently under redevelopment"
     }
   ]
 }
