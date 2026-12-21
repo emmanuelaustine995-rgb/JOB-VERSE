@@ -2,6 +2,21 @@ import { $, h, api, renderChrome } from './common.js';
 renderChrome('employers');
 let directory={employers:[],sectors:[]};
 const scopeOrder=['Kenya','East Africa','Africa','Kenya & Africa','Africa & Global','Global','Global & Remote'];
+
+async function loadEmployerVacancies(){
+ const box=$('#employerVacancies'),status=$('#vacancyFeedStatus');
+ try{
+  const data=await api('/api/employer-vacancies');
+  status.textContent=(data.jobs||[]).length+' current openings · '+(data.feeds||[]).filter(x=>x.ok).length+' connected feeds';
+  const cards=(data.jobs||[]).map(job=>{
+   const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';
+   return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));
+  });
+  box.replaceChildren(...(cards.length?cards:[h('div',{class:'empty'},h('h3',{},'No connected vacancies available right now'),h('p',{},'The connected official feed returned no current openings. Check the employer career page for updates.'))]));
+  $('#vacancyFeedNote').textContent=data.notice||'Vacancies are retrieved from public employer feeds.';
+ }catch(e){status.textContent='Live feed temporarily unavailable';box.replaceChildren(h('div',{class:'empty'},h('p',{},'We could not retrieve the connected employer feed. Please try again later.')));}
+}
+
 function render(){
  const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,scope=$('#employerScope').value;
  const list=directory.employers.filter(e=>(!sector||e.sector===sector)&&(!scope||e.scope===scope)&&(!q||[e.name,e.description,e.scope,e.sectorLabel].join(' ').toLowerCase().includes(q)));
