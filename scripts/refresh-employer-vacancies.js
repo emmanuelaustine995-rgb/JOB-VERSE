@@ -23,7 +23,7 @@ const previous=existingRows.find(row=>row.id==='latest')?.payload;
 const jobs=[...fresh.jobs];
 if(previous?.jobs?.length){
  for(const feed of failed){
-  const retained=previous.jobs.filter(job=>job.feedBoard===feed.board&&job.feedType===feed.provider);
+  const retained=previous.jobs.filter(job=>job.feedBoard===feed.board&&job.feedType===feed.provider&&(!job.closingDate||Date.parse(job.closingDate)>=Date.now())&&Date.now()-Date.parse(job.verifiedAt||0)<=48*60*60*1000);
   for(const job of retained)jobs.push({...job,snapshotRetained:true});
  }
 }
