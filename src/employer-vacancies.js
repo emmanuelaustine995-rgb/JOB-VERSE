@@ -1,6 +1,8 @@
 import { snippet, stripHtml, toIso, makeId, safeUrl } from './normalize.js';
 import { cached } from './cache.js';
 import { getJson } from './http.js';
+import { fetchBreezyBoard } from './employer-providers/breezy.js';
+import { fetchOracleHcmBoard } from './employer-providers/oracle-hcm.js';
 
 // Feed identifiers are added only when an employer's public ATS board has been identified.
 const FEEDS = [
@@ -58,8 +60,22 @@ const FEEDS = [
  {employerId:'gotyme',employer:'GoTyme Bank',provider:'workable',board:'gotyme-za-south-africa',scope:'South Africa',careerUrl:'https://apply.workable.com/gotyme-za-south-africa/'},
  {employerId:'parallel-wireless',employer:'Parallel Wireless',provider:'lever',board:'parallelwireless',scope:'Africa & Global',careerUrl:'https://jobs.lever.co/parallelwireless'},
  {employerId:'deloitte-east-africa',employer:'Deloitte East Africa',provider:'smartrecruiters',board:'Deloitte6',scope:'East Africa',careerUrl:'https://careers.smartrecruiters.com/Deloitte6/east-africa'},
+ {employerId:'turaco',employer:'Turaco',provider:'breezy',board:'turaco',scope:'Africa',careerUrl:'https://turaco.breezy.hr/'},
  {employerId:'rewardsco',employer:'Rewardsco',provider:'workable',board:'rewardsco-3',scope:'South Africa',careerUrl:'https://apply.workable.com/rewardsco-3/'}
 ];
+function loadOracleHcmFeeds(){
+ const token=process.env.ORACLE_HCM_PARTNER_TOKEN||'';
+ if(!token)return [];
+ try{
+  const configured=JSON.parse(process.env.ORACLE_HCM_FEEDS||'[]');
+  if(!Array.isArray(configured))return [];
+  return configured.filter(x=>x&&x.employerId&&x.employer&&x.baseUrl&&x.careerUrl&&x.scope)
+   .filter(x=>{try{const u=new URL(x.baseUrl);return u.protocol==='https:'&&u.hostname.endsWith('.oraclecloud.com');}catch{return false;}})
+   .map(x=>({...x,provider:'oracle-hcm',board:x.siteNumber||x.employerId}));
+ }catch{return [];}
+}
+const ORACLE_HCM_FEEDS=loadOracleHcmFeeds();
+
 function extractDeadline(text='') {
  const clean=stripHtml(text);
  const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\s*[:\-]?\s*((?:\d{1,2}\s+[A-Za-z]+\s+\d{4})|(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}))/i);
@@ -91,9 +107,25 @@ export function parsePersonio(xml) {
 }
 function normalise(feed,x) {
  let title='',location='',department='',description='',posted=null,url='',remote=false,employmentType='';
- if(feed.provider==='personio'){
+ if(feed.provider==='oracle-hcm'){
+  return fetchOracleHcmBoard(feed,{token:process.env.ORACLE_HCM_PARTNER_TOKEN});
+ } else if(feed.provider==='breezy'){
+  return fetchBreezyBoard(feed);
+ } else if(feed.provider==='personio'){
   title=x.title;location=x.location||feed.scope;department=x.department||'';description=x.description||'';
   posted=toIso(x.publishedAt);url=x.jobUrl||feed.careerUrl;employmentType=x.employmentType||'';
+ } else if(feed.provider==='breezy'){
+  title=x.name||x.title;location=[x.location?.city,x.location?.state,x.location?.country?.name||x.location?.country].filter(Boolean).join(', ')||feed.scope;
+  department=x.department?.name||x.department||'';description=x.description||'';posted=toIso(x.published_date||x.publishedAt);
+  url=x.url||x.apply_url;remote=Boolean(x.location?.is_remote||x.is_remote);
+  employmentType=x.type?.name||x.type||'';
+ } else if(feed.provider==='oracle-hcm'){
+  title=x.Title||x.RequisitionTitle||x.JobTitle||'';location=x.PrimaryWorkLocationName||x.Location||feed.scope;
+  department=x.JobFunction||x.DepartmentName||'';description=x.ExternalDescription||x.JobDescription||'';
+  posted=toIso(x.PublishedJobLastUpdateDate||x.ExternalPublishedJobStartDate);
+  url=x.ExternalPostedJobUrl||x.ExternalJobUrl||x.JobURL||feed.careerUrl;
+  employmentType=x.FullTimeOrPartTime||x.WorkerType||x.JobType||'';
+  remote=/remote/i.test(x.WorkplaceTypeCode||'');
  } else if(feed.provider==='workable'){
   title=x.title||x.full_title;location=x.location?.location_str||[x.location?.city,x.location?.country].filter(Boolean).join(', ')||feed.scope;
   department=x.department||x.department_hierarchy?.map(d=>d.name).join(' / ')||'';
@@ -171,7 +203,7 @@ async function fetchFeed(feed) {
  return raw.map(x=>normalise(feed,x)).filter(Boolean);
 }
 export async function listEmployerVacancies({employerId='',country=''}={}) {
- const feeds=FEEDS.filter(f=>(!employerId||f.employerId===employerId)&&(!country||(country.toLowerCase()==='kenya'?/kenya/i.test(f.scope)||f.employerId==='one-acre':true)));
+ const feeds=[...FEEDS,...ORACLE_HCM_FEEDS].filter(f=>(!employerId||f.employerId===employerId)&&(!country||(country.toLowerCase()==='kenya'?/kenya/i.test(f.scope)||f.employerId==='one-acre':true)));
  const results=await Promise.all(feeds.map(async f=>{try{return {feed:f,jobs:await cached('employer-feed:'+f.provider+':'+f.board,10*60e3,()=>fetchFeed(f)),ok:true};}catch(e){return {feed:f,jobs:[],ok:false,error:String(e.message||e).slice(0,100)};}}));
  const jobs=results.flatMap(x=>x.jobs).filter(j=>!j.closingDate||Date.parse(j.closingDate)>=Date.now());
  const unique=[...new Map(jobs.map(j=>[j.id,j])).values()].sort((a,b)=>(Date.parse(b.posted)||0)-(Date.parse(a.posted)||0));
