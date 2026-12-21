@@ -455,6 +455,60 @@
       "description": "Hotel operations, hospitality, guest experience, culinary and corporate roles.",
       "careerUrl": "https://jobs.hilton.com/",
       "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "givedirectly",
+      "name": "GiveDirectly",
+      "sector": "ngo",
+      "scope": "Africa & Global",
+      "description": "Cash transfer programmes, field operations, research, technology, finance and humanitarian roles.",
+      "careerUrl": "https://www.givedirectly.org/careers/",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "alx",
+      "name": "ALX Africa",
+      "sector": "education",
+      "scope": "Africa",
+      "description": "Technology training, learning operations, partnerships, sales and programme roles.",
+      "careerUrl": "https://www.alxafrica.com/careers/",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "girl-effect",
+      "name": "Girl Effect",
+      "sector": "ngo",
+      "scope": "Africa & Global",
+      "description": "Digital products, youth programmes, communications, research and partnerships roles.",
+      "careerUrl": "https://www.girleffect.org/careers/",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "educate",
+      "name": "Educate!",
+      "sector": "education",
+      "scope": "Africa",
+      "description": "Youth skills, education programmes, partnerships, research and operations roles.",
+      "careerUrl": "https://www.experienceeducate.org/careers/",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "mkopa",
+      "name": "M-KOPA",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "Fintech, digital lending, software engineering, sales, customer operations and risk roles.",
+      "careerUrl": "https://m-kopa.com/careers/",
+      "sourceType": "Official Ashby public job board"
+    },
+    {
+      "id": "tala",
+      "name": "Tala",
+      "sector": "finance",
+      "scope": "Africa & Global",
+      "description": "Digital credit, financial inclusion, engineering, data science, risk and operations roles.",
+      "careerUrl": "https://tala.co/careers/",
+      "sourceType": "Official Lever public job board"
     }
   ]
 }
