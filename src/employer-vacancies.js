@@ -45,7 +45,13 @@ const FEEDS = [
  {employerId:'teamtailor',employer:'Teamtailor',provider:'teamtailor',board:'https://career.teamtailor.com/jobs.rss',scope:'Europe & Global',careerUrl:'https://career.teamtailor.com/jobs'},
  {employerId:'personio',employer:'Personio',provider:'personio',board:'personio',domain:'de',scope:'Germany & Europe',careerUrl:'https://personio.jobs.personio.de/'},
  {employerId:'ottonova',employer:'ottonova',provider:'personio',board:'ottonova',domain:'de',scope:'Germany',careerUrl:'https://ottonova.jobs.personio.de/'},
- {employerId:'1komma5grad',employer:'1KOMMA5°',provider:'personio',board:'1komma5grad',domain:'com',scope:'Germany & Europe',careerUrl:'https://1komma5grad.jobs.personio.com/'}
+ {employerId:'1komma5grad',employer:'1KOMMA5°',provider:'personio',board:'1komma5grad',domain:'com',scope:'Germany & Europe',careerUrl:'https://1komma5grad.jobs.personio.com/'},
+ {employerId:'sand-technologies',employer:'Sand Technologies',provider:'greenhouse',board:'sandtechholdingslimited',scope:'Africa',careerUrl:'https://job-boards.greenhouse.io/sandtechholdingslimited'},
+ {employerId:'scangroup',employer:'WPP Scangroup',provider:'greenhouse',board:'scangroup',scope:'East & West Africa',careerUrl:'https://job-boards.greenhouse.io/scangroup'},
+ {employerId:'takealot',employer:'Takealot Group',provider:'greenhouse',board:'takealotgroup',scope:'South Africa',careerUrl:'https://job-boards.greenhouse.io/takealotgroup'},
+ {employerId:'entersekt',employer:'Entersekt',provider:'greenhouse',board:'entersekt',scope:'South Africa & Global Remote',careerUrl:'https://job-boards.greenhouse.io/entersekt'},
+ {employerId:'african-leadership-university',employer:'African Leadership University (ALU)',provider:'greenhouse',board:'alu',scope:'Rwanda & Mauritius',careerUrl:'https://job-boards.greenhouse.io/alu'},
+ {employerId:'sporty-group',employer:'Sporty Group',provider:'greenhouse',board:'sportygroup',scope:'South Africa & Africa Remote',careerUrl:'https://job-boards.greenhouse.io/sportygroup'}
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
