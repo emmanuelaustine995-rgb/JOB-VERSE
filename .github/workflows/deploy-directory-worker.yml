@@ -1,0 +1,60 @@
+name: Deploy NextHorizon Directory Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      import_existing_directory:
+        description: "Import the repository's existing directory JSON into D1 after deployment (only when the D1 platforms table is empty)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install application dependencies
+        run: npm install
+
+      - name: Run tests and syntax checks
+        run: |
+          npm test
+          node --check server.js
+          node --check src/platform-directory.js
+          node --check workers/directory-api.js
+          node --check scripts/migrate-directory-to-d1.js
+
+      - name: Apply D1 database migrations
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 d1 migrations apply next-horizon-directory --remote
+
+      - name: Deploy Cloudflare Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
+
+      - name: Import existing directory records
+        if: ${{ inputs.import_existing_directory }}
+        env:
+          DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
+          DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
+        run: |
+          if [ -z "$DIRECTORY_API_URL" ] || [ -z "$DIRECTORY_SERVICE_TOKEN" ]; then
+            echo "Set the DIRECTORY_API_URL repository variable and DIRECTORY_SERVICE_TOKEN repository secret before importing."
+            exit 1
+          fi
+          npm run migrate:directory
