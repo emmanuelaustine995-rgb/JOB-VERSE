@@ -1,6 +1,7 @@
 name = "next-horizon-directory"
 main = "workers/directory-api.js"
 compatibility_date = "2026-12-21"
+account_id = "524e1126-15d7-45fb-8eff-ad31624b4289"
 
 [[d1_databases]]
 binding = "DB"
