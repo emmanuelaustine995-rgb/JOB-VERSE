@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "notice": "This is a curated starting directory, not a list of confirmed current vacancies. Employer career pages are the source of truth; eligibility and vacancies change. NextHorizon does not claim every employer is hiring now.",
   "sectors": [
     [
@@ -509,6 +509,96 @@
       "description": "Digital credit, financial inclusion, engineering, data science, risk and operations roles.",
       "careerUrl": "https://jobs.lever.co/tala",
       "sourceType": "Official Lever public job board"
+    },
+    {
+      "id": "human-rights-watch",
+      "name": "Human Rights Watch",
+      "sector": "ngo",
+      "scope": "Global",
+      "description": "Human rights research, advocacy, investigations, communications and programme roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/humanrightswatch",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "americares",
+      "name": "Americares",
+      "sector": "health",
+      "scope": "Global",
+      "description": "Global health, medical supply, emergency response, country programmes and support roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/americaresfoundationinc",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "enveritas",
+      "name": "Enveritas",
+      "sector": "agri",
+      "scope": "Global & Africa",
+      "description": "Agricultural sustainability, field research, data science, supply chains and farmer livelihoods roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/enveritas",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "proton",
+      "name": "Proton",
+      "sector": "tech",
+      "scope": "Europe & Global",
+      "description": "Privacy technology, software engineering, product, security, design and customer operations roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/proton",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "monzo",
+      "name": "Monzo",
+      "sector": "finance",
+      "scope": "United Kingdom & Europe",
+      "description": "Digital banking, risk, compliance, data, software engineering, operations and customer roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/monzo",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "moniepoint",
+      "name": "Moniepoint",
+      "sector": "finance",
+      "scope": "Africa & Europe",
+      "description": "Digital payments, banking and microfinance operations, credit, risk, technology and financial inclusion roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/moniepoint",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "moneyhero",
+      "name": "MoneyHero Group",
+      "sector": "finance",
+      "scope": "Asia & Global",
+      "description": "Financial technology, banking and insurance comparison, data, product, engineering and commercial roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/moneyherogroup",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "xapo-bank",
+      "name": "Xapo Bank",
+      "sector": "finance",
+      "scope": "Global & Remote",
+      "description": "Digital banking, financial services, security, engineering, compliance and distributed operations roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/xapo61",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "piermont-bank",
+      "name": "Piermont Bank",
+      "sector": "finance",
+      "scope": "United States",
+      "description": "Commercial banking, lending, compliance, payments, client services and operations roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/piermontbank",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "ifrs-foundation",
+      "name": "IFRS Foundation",
+      "sector": "public",
+      "scope": "Global & Europe",
+      "description": "International financial reporting standards, research, technology, legal, editorial and operations roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/ifrsfoundation",
+      "sourceType": "Official Greenhouse public job board"
     }
   ]
 }
