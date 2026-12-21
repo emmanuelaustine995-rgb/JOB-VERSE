@@ -43,7 +43,11 @@ const FEEDS = [
  {employerId:'informa',employer:'Informa Group',provider:'smartrecruiters',board:'InformaGroupPlc',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/InformaGroupPlc'},
  {employerId:'hitachi-solutions',employer:'Hitachi Solutions',provider:'smartrecruiters',board:'hitachisolutions',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/hitachisolutions'},
  {employerId:'afreximbank',employer:'African Export-Import Bank (Afreximbank)',provider:'workable',board:'afreximbank',scope:'Africa & Caribbean',careerUrl:'https://apply.workable.com/afreximbank/'},
- {employerId:'teamtailor',employer:'Teamtailor',provider:'teamtailor',board:'https://career.teamtailor.com/jobs.rss',scope:'Europe & Global',careerUrl:'https://career.teamtailor.com/jobs'}
+ {employerId:'teamtailor',employer:'Teamtailor',provider:'teamtailor',board:'https://career.teamtailor.com/jobs.rss',scope:'Europe & Global',careerUrl:'https://career.teamtailor.com/jobs'},
+ {employerId:'personio',employer:'Personio',provider:'personio',board:'personio',domain:'de',scope:'Germany & Europe',careerUrl:'https://personio.jobs.personio.de/'},
+ {employerId:'amina-bank',employer:'AMINA Bank',provider:'personio',board:'amina',domain:'com',scope:'Switzerland & Europe & Global',careerUrl:'https://amina.jobs.personio.com/'},
+ {employerId:'ottonova',employer:'ottonova',provider:'personio',board:'ottonova',domain:'de',scope:'Germany',careerUrl:'https://ottonova.jobs.personio.de/'},
+ {employerId:'1komma5grad',employer:'1KOMMA5°',provider:'personio',board:'1komma5grad',domain:'com',scope:'Germany & Europe',careerUrl:'https://1komma5grad.jobs.personio.com/'}
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
@@ -125,7 +129,7 @@ export async function fetchRecruiteeBoard(feed) {
 async function fetchFeed(feed) {
  let raw=[];
  if(feed.provider==='personio'){
-  const response=await fetch('https://'+encodeURIComponent(feed.board)+'.jobs.personio.de/xml?language=en',{headers:{accept:'application/xml'},signal:AbortSignal.timeout(15000)});
+  const response=await fetch('https://'+encodeURIComponent(feed.board)+'.jobs.personio.'+(feed.domain||'de')+'/xml?language=en',{headers:{accept:'application/xml'},signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw new Error('Personio feed HTTP '+response.status);
   raw=parsePersonio(await response.text());
  } else if(feed.provider==='workable'){
