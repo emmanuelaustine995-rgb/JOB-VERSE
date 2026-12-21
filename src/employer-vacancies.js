@@ -51,7 +51,7 @@ const FEEDS = [
  {employerId:'takealot',employer:'Takealot Group',provider:'greenhouse',board:'takealotgroup',scope:'South Africa',careerUrl:'https://job-boards.greenhouse.io/takealotgroup'},
  {employerId:'entersekt',employer:'Entersekt',provider:'greenhouse',board:'entersekt',scope:'South Africa & Global Remote',careerUrl:'https://job-boards.greenhouse.io/entersekt'},
  {employerId:'african-leadership-university',employer:'African Leadership University (ALU)',provider:'greenhouse',board:'alu',scope:'Rwanda & Mauritius',careerUrl:'https://job-boards.greenhouse.io/alu'},
- {employerId:'sporty-group',employer:'Sporty Group',provider:'greenhouse',board:'sportygroup',scope:'South Africa & Africa Remote',careerUrl:'https://job-boards.greenhouse.io/sportygroup'}
+ {employerId:'sporty-group',employer:'Sporty Group',provider:'greenhouse',board:'sportygroup',scope:'South Africa & Africa Remote',careerUrl:'https://job-boards.greenhouse.io/sportygroup'},
  {employerId:'burn-manufacturing',employer:'BURN Manufacturing',provider:'smartrecruiters',board:'BURNManufacturing',scope:'Africa',careerUrl:'https://careers.smartrecruiters.com/BURNManufacturing'},
  {employerId:'vivo-energy',employer:'Vivo Energy',provider:'workable',board:'vivo-energy',scope:'Africa',careerUrl:'https://apply.workable.com/vivo-energy/'},
  {employerId:'fairmoney',employer:'FairMoney',provider:'workable',board:'fairmoney',scope:'Nigeria & Global',careerUrl:'https://apply.workable.com/fairmoney/'},
