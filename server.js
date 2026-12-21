@@ -44,6 +44,8 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.get('/api/platforms', (req, res) => { res.set('Cache-Control','no-store'); res.json({platforms:platformDirectory.listPublic()}); });
 app.post('/api/platform-submissions', limit(3,60*60e3), (req,res) => { const r=platformDirectory.submit(req.body); if(!r.ok)return res.status(400).json({error:r.error}); res.status(201).json({ok:true,status:'pending'}); });
 
+app.post('/api/platform-link-reports', limit(5,60*60e3), (req,res)=>{const r=platformDirectory.submitLinkReport(req.body);if(!r.ok)return res.status(400).json({error:r.error});res.status(201).json({ok:true});});
+
 app.get('/api/opportunities', (req, res) => {
   const type = ['course','scholarship'].includes(String(req.query.type)) ? String(req.query.type) : '';
   res.set('Cache-Control', 'public, max-age=300');
@@ -87,6 +89,14 @@ function admin(req, res, next) {
 app.get('/api/admin/platform-submissions', admin, (req,res)=>res.json({submissions:platformDirectory.listPending()}));
 app.post('/api/admin/platform-submissions/:id/approve', admin, (req,res)=>{const r=platformDirectory.approve(req.params.id);if(!r.ok)return res.status(r.status||404).json({error:r.error});res.json({ok:true});});
 app.post('/api/admin/platform-submissions/:id/reject', admin, (req,res)=>{const r=platformDirectory.reject(req.params.id);if(!r.ok)return res.status(404).json({error:r.error});res.json({ok:true});});
+app.get('/api/admin/platforms',admin,(req,res)=>res.json({platforms:platformDirectory.listAdmin()}));
+app.patch('/api/admin/platforms/:id',admin,(req,res)=>{const r=platformDirectory.updatePlatform(req.params.id,req.body);if(!r.ok)return res.status(r.status||400).json({error:r.error});res.json({ok:true,platform:r.platform});});
+app.get('/api/admin/link-reports',admin,(req,res)=>res.json({reports:platformDirectory.listReports()}));
+app.post('/api/admin/link-reports/:id/resolve',admin,(req,res)=>{const r=platformDirectory.resolveReport(req.params.id,'resolved');if(!r.ok)return res.status(404).json({error:r.error});res.json({ok:true});});
+app.post('/api/admin/link-reports/:id/dismiss',admin,(req,res)=>{const r=platformDirectory.resolveReport(req.params.id,'dismissed');if(!r.ok)return res.status(404).json({error:r.error});res.json({ok:true});});
+app.get('/api/admin/verification-reminders',admin,(req,res)=>res.json({reminders:platformDirectory.reminders()}));
+app.get('/api/admin/analytics',admin,(req,res)=>res.json(platformDirectory.analytics()));
+
 app.get('/api/admin/posts', admin, (req, res) => res.json({ posts: posts.listAll() }));
 app.post('/api/admin/posts/:id/approve', admin, (req, res) => (posts.approve(req.params.id) ? res.json({ ok: true }) : res.status(404).json({ error: 'Not found' })));
 app.delete('/api/admin/posts/:id', admin, (req, res) => (posts.remove(req.params.id) ? res.json({ ok: true }) : res.status(404).json({ error: 'Not found' })));

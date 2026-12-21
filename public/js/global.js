@@ -120,10 +120,17 @@ function platformBadge(status){const labels={confirmed:'Country eligibility chec
 function platformCard(p){
  const country=select.value,listed=country&&Array.isArray(p.countries)&&p.countries.includes(country);
  const eligibility=listed?'Listed for '+names.of(country)+' · check provider terms':country?'Eligibility not confirmed for '+names.of(country):'Country eligibility not confirmed';
- return h('a',{class:'nh-link-card nh-platform-card',href:p.url,'data-search':(p.name+' '+p.description+' '+p.kind).toLowerCase()},
- h('div',{class:'nh-platform-card-head'},h('span',{},p.name),platformBadge(p.availabilityStatus)),
- h('small',{},(platformKindLabels[p.kind]||String(p.kind||'Other').replaceAll('-',' '))+' · '+eligibility),
- h('small',{class:'nh-verification-source'},p.lastVerified?'Last checked: '+p.lastVerified:'No verification date recorded'));
+ return h('article',{class:'nh-link-card nh-platform-card','data-search':(p.name+' '+p.description+' '+p.kind).toLowerCase()},
+  h('div',{class:'nh-platform-card-head'},h('a',{href:p.url,target:'_blank',rel:'noopener noreferrer'},p.name),platformBadge(p.availabilityStatus)),
+  h('small',{},(platformKindLabels[p.kind]||String(p.kind||'Other').replaceAll('-',' '))+' · '+eligibility),
+  h('small',{class:'nh-verification-source'},p.lastVerified?'Last checked: '+p.lastVerified:'No verification date recorded'),
+  h('button',{class:'nh-report-link',type:'button',onclick:()=>reportPlatform(p)},'Report a problem'));
+}
+async function reportPlatform(p){
+ const reason=prompt('What is wrong? Enter: broken-link, wrong-country-info, closed-service or other','broken-link');
+ if(!reason)return;
+ const details=prompt('Optional details (do not include personal information)','')||'';
+ try{const r=await fetch('/api/platform-link-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platformId:p.id,reason,details})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Report failed');alert('Thank you. Your report has been sent for review.');}catch(e){alert(e.message);}
 }
 function platformCategory(p){
  if(p.category)return p.category;

@@ -31,3 +31,76 @@ export function approve(id){
  d.updatedAt=new Date().toISOString().slice(0,10);write(DIRECTORY_FILE,d);item.status='approved';item.reviewedAt=new Date().toISOString();write(QUEUE_FILE,q);return {ok:true};
 }
 export function reject(id){const q=read(QUEUE_FILE,[]),item=q.find(x=>x.id===id&&x.status==='pending');if(!item)return {ok:false,error:'Pending suggestion not found.'};item.status='rejected';item.reviewedAt=new Date().toISOString();write(QUEUE_FILE,q);return {ok:true};}
+
+
+// Administrator workspace and community link reports.
+const REPORT_FILE=path.join(DATA_DIR,'platform-link-reports.json');
+const VERIFICATION_MAX_AGE_DAYS=180;
+const today=()=>new Date().toISOString().slice(0,10);
+function directory(){return read(DIRECTORY_FILE,{schemaVersion:1,platforms:[]});}
+function saveDirectory(d){d.updatedAt=today();write(DIRECTORY_FILE,d);}
+function safeCountries(value){return Array.isArray(value)?[...new Set(value.slice(0,249).map(x=>clean(x,2).toUpperCase()).filter(x=>/^[A-Z]{2}$/.test(x)))]:[];}
+function verificationState(p){
+ if(!p.lastVerified)return 'unverified';
+ const age=(Date.now()-new Date(p.lastVerified+'T00:00:00Z').getTime())/86400000;
+ if(!Number.isFinite(age)||age<0)return 'unverified';
+ return age>VERIFICATION_MAX_AGE_DAYS?'expired':age>=VERIFICATION_MAX_AGE_DAYS-30?'due-soon':'current';
+}
+export function listAdmin(){return directory().platforms||[];}
+export function updatePlatform(id,body={}){
+ const d=directory(),p=d.platforms.find(x=>x.id===id);if(!p)return {ok:false,status:404,error:'Platform not found.'};
+ const name=clean(body.name,90),url=httpsUrl(body.url),description=clean(body.description,500);
+ if(body.name!==undefined&&name.length<2)return {ok:false,error:'Platform name is required.'};
+ if(body.url!==undefined&&!url)return {ok:false,error:'Use a valid HTTPS provider URL.'};
+ if(body.description!==undefined&&description.length<5)return {ok:false,error:'Description must contain at least 5 characters.'};
+ if(body.name!==undefined)p.name=name;
+ if(body.url!==undefined){if(d.platforms.some(x=>x.id!==id&&String(x.url).toLowerCase()===url.toLowerCase()))return {ok:false,error:'That URL is already used by another platform.'};p.url=url;}
+ if(body.description!==undefined)p.description=description;
+ if(body.kind!==undefined){if(!KINDS.has(body.kind))return {ok:false,error:'Unsupported platform type.'};p.kind=body.kind;}
+ if(body.category!==undefined)p.category=clean(body.category,40);
+ if(body.audience!==undefined){if(!AUDIENCES.has(body.audience))return {ok:false,error:'Unsupported audience.'};p.audience=body.audience;}
+ if(body.isFeatured!==undefined)p.isFeatured=!!body.isFeatured;
+ if(body.availabilityStatus!==undefined){if(!['confirmed','limited','needs-review','unknown','closed'].includes(body.availabilityStatus))return {ok:false,error:'Invalid verification status.'};p.availabilityStatus=body.availabilityStatus;}
+ if(body.countries!==undefined)p.countries=safeCountries(body.countries);
+ if(body.payoutMethods!==undefined)p.payoutMethods=Array.isArray(body.payoutMethods)?body.payoutMethods.slice(0,12).map(x=>clean(x,50)).filter(Boolean):[];
+ if(body.verificationSource!==undefined){const u=httpsUrl(body.verificationSource);if(!u)return {ok:false,error:'Verification evidence must be a valid HTTPS URL.'};p.verificationSource=u;}
+ if(body.lastVerified!==undefined){
+  const date=String(body.lastVerified||'');
+  if(date&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))return {ok:false,error:'Verification date must use YYYY-MM-DD.'};
+  if(date&&Number.isNaN(Date.parse(date+'T00:00:00Z')))return {ok:false,error:'Invalid verification date.'};
+  p.lastVerified=date||null;
+ }
+ if(p.availabilityStatus==='confirmed'&&(!p.countries?.length||!p.lastVerified||!p.verificationSource))return {ok:false,error:'To mark confirmed, provide at least one country, a verification date and an HTTPS evidence source.'};
+ p.countryAvailability=p.availabilityStatus==='confirmed'?'confirmed':p.availabilityStatus==='limited'?'limited':'not-confirmed';
+ p.updatedAt=new Date().toISOString();saveDirectory(d);return {ok:true,platform:p};
+}
+export function submitLinkReport(body={}){
+ if(body.website)return {ok:true};
+ const id=clean(body.platformId,100),reason=clean(body.reason,40),details=clean(body.details,500);
+ if(!id||!['broken-link','wrong-country-info','closed-service','other'].includes(reason))return {ok:false,error:'Choose a platform and a valid report reason.'};
+ if(details.length>500)return {ok:false,error:'Report details are too long.'};
+ if(!(directory().platforms||[]).some(p=>p.id===id))return {ok:false,error:'Platform not found.'};
+ const reports=read(REPORT_FILE,[]);
+ reports.push({id:crypto.randomUUID(),platformId:id,reason,details,status:'open',submittedAt:new Date().toISOString()});
+ write(REPORT_FILE,reports);return {ok:true};
+}
+export function listReports(){const ps=new Map((directory().platforms||[]).map(p=>[p.id,p]));return read(REPORT_FILE,[]).filter(r=>r.status==='open').reverse().map(r=>({...r,platformName:ps.get(r.platformId)?.name||'Removed platform',platformUrl:ps.get(r.platformId)?.url||''}));}
+export function resolveReport(id,action='resolved'){
+ const reports=read(REPORT_FILE,[]),r=reports.find(x=>x.id===id&&x.status==='open');if(!r)return {ok:false,error:'Open report not found.'};
+ if(!['resolved','dismissed'].includes(action))return {ok:false,error:'Invalid report action.'};
+ r.status=action;r.resolvedAt=new Date().toISOString();write(REPORT_FILE,reports);return {ok:true};
+}
+export function reminders(){
+ const ps=directory().platforms||[];
+ return ps.map(p=>({id:p.id,name:p.name,url:p.url,lastVerified:p.lastVerified,state:verificationState(p),availabilityStatus:p.availabilityStatus}))
+ .filter(x=>x.state==='expired'||x.state==='due-soon'||x.state==='unverified');
+}
+export function analytics(){
+ const ps=directory().platforms||[],reports=read(REPORT_FILE,[]),submissions=read(QUEUE_FILE,[]);
+ const countBy=(key)=>ps.reduce((a,p)=>{const k=p[key]||'unspecified';a[k]=(a[k]||0)+1;return a;},{});
+ return {total:ps.length,active:ps.filter(p=>p.availabilityStatus!=='closed').length,featured:ps.filter(p=>p.isFeatured).length,
+  byKind:countBy('kind'),byStatus:countBy('availabilityStatus'),verified:ps.filter(p=>p.availabilityStatus==='confirmed'&&verificationState(p)==='current').length,
+  expired:ps.filter(p=>verificationState(p)==='expired').length,unverified:ps.filter(p=>verificationState(p)==='unverified').length,
+  countries:ps.reduce((a,p)=>{for(const c of p.countries||[])a[c]=(a[c]||0)+1;return a;},{}),
+  pendingSubmissions:submissions.filter(x=>x.status==='pending').length,openReports:reports.filter(x=>x.status==='open').length};
+}
