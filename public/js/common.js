@@ -100,7 +100,7 @@ export function renderChrome(active) {\n  installViewer();
     brand.append('JobVerse');
     header.append(h('div', { class: 'wrap' }, brand,
       h('nav', { class: 'nav', 'aria-label': 'Main' },
-        link('/search.html', 'Find jobs', 'search'),
+        link('/search.html', 'Find jobs', 'search'),\n        link('/scholarships.html', 'Scholarships', 'scholarships'),\n        link('/courses.html', 'Free courses', 'courses'),
         link('/safety.html', 'Safety tips', 'safety'),
         link('/post.html', 'Post a job', 'post', 'cta'))));
   }
