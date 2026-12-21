@@ -52,6 +52,13 @@ const FEEDS = [
  {employerId:'entersekt',employer:'Entersekt',provider:'greenhouse',board:'entersekt',scope:'South Africa & Global Remote',careerUrl:'https://job-boards.greenhouse.io/entersekt'},
  {employerId:'african-leadership-university',employer:'African Leadership University (ALU)',provider:'greenhouse',board:'alu',scope:'Rwanda & Mauritius',careerUrl:'https://job-boards.greenhouse.io/alu'},
  {employerId:'sporty-group',employer:'Sporty Group',provider:'greenhouse',board:'sportygroup',scope:'South Africa & Africa Remote',careerUrl:'https://job-boards.greenhouse.io/sportygroup'}
+ {employerId:'burn-manufacturing',employer:'BURN Manufacturing',provider:'smartrecruiters',board:'BURNManufacturing',scope:'Africa',careerUrl:'https://careers.smartrecruiters.com/BURNManufacturing'},
+ {employerId:'vivo-energy',employer:'Vivo Energy',provider:'workable',board:'vivo-energy',scope:'Africa',careerUrl:'https://apply.workable.com/vivo-energy/'},
+ {employerId:'fairmoney',employer:'FairMoney',provider:'workable',board:'fairmoney',scope:'Nigeria & Global',careerUrl:'https://apply.workable.com/fairmoney/'},
+ {employerId:'gotyme',employer:'GoTyme Bank',provider:'workable',board:'gotyme-za-south-africa',scope:'South Africa',careerUrl:'https://apply.workable.com/gotyme-za-south-africa/'},
+ {employerId:'deloitte-east-africa',employer:'Deloitte East Africa',provider:'workable',board:'deloitteeastafrica',scope:'East Africa',careerUrl:'https://apply.workable.com/deloitte-eastafrica/'},
+ {employerId:'parallel-wireless',employer:'Parallel Wireless',provider:'lever',board:'parallelwireless',scope:'Africa & Global',careerUrl:'https://jobs.lever.co/parallelwireless'},
+ {employerId:'rewardsco',employer:'Rewardsco',provider:'workable',board:'rewardsco-3',scope:'South Africa',careerUrl:'https://apply.workable.com/rewardsco-3/'}
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
