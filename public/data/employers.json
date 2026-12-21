@@ -698,6 +698,69 @@
       "description": "Business financial platform roles in banking services, product, engineering, operations and commercial teams.",
       "careerUrl": "https://job-boards.greenhouse.io/tide",
       "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "standard-bank",
+      "name": "Standard Bank Group",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "African financial services roles across retail, commercial and corporate banking, risk, technology and operations.",
+      "careerUrl": "https://careers.smartrecruiters.com/StandardBankGroup",
+      "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "crown-agents-bank",
+      "name": "Crown Agents Bank",
+      "sector": "finance",
+      "scope": "United Kingdom & Global",
+      "description": "Cross-border payments, foreign exchange, financial inclusion, compliance and technology roles.",
+      "careerUrl": "https://careers.smartrecruiters.com/CrownAgentsBank",
+      "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "ukaea",
+      "name": "UK Atomic Energy Authority",
+      "sector": "engineering",
+      "scope": "United Kingdom",
+      "description": "Fusion energy research, engineering, scientific, technical and apprenticeship opportunities.",
+      "careerUrl": "https://careers.smartrecruiters.com/ukatomicenergyauthority",
+      "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "international-sos",
+      "name": "International SOS",
+      "sector": "health",
+      "scope": "Global",
+      "description": "International healthcare, medical assistance, security, operations and support roles.",
+      "careerUrl": "https://careers.smartrecruiters.com/InternationalSOS",
+      "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "visa",
+      "name": "Visa",
+      "sector": "finance",
+      "scope": "Global",
+      "description": "Payments technology, financial services, cybersecurity, data, product and commercial roles.",
+      "careerUrl": "https://careers.smartrecruiters.com/visa",
+      "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "informa",
+      "name": "Informa Group",
+      "sector": "creative",
+      "scope": "Global & Europe",
+      "description": "Events, publishing, digital content, marketing, data, technology and operations roles.",
+      "careerUrl": "https://careers.smartrecruiters.com/InformaGroupPlc",
+      "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "hitachi-solutions",
+      "name": "Hitachi Solutions",
+      "sector": "tech",
+      "scope": "Global & Europe",
+      "description": "Enterprise technology, cloud, consulting, software engineering, data and business transformation roles.",
+      "careerUrl": "https://careers.smartrecruiters.com/hitachisolutions",
+      "sourceType": "Official SmartRecruiters public careers board"
     }
   ]
 }
