@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "This is a curated starting directory, not a list of confirmed current vacancies. Employer career pages are the source of truth; eligibility and vacancies change. NextHorizon does not claim every employer is hiring now.",
+  "notice": "Curated employer directory with official career destinations and selected public ATS feeds. It is not a guarantee of current vacancies or universal eligibility; employers control hiring and application availability.",
   "sectors": [
     [
       "agri",
@@ -761,6 +761,96 @@
       "description": "Enterprise technology, cloud, consulting, software engineering, data and business transformation roles.",
       "careerUrl": "https://careers.smartrecruiters.com/hitachisolutions",
       "sourceType": "Official SmartRecruiters public careers board"
+    },
+    {
+      "id": "access-bank",
+      "name": "Access Bank",
+      "sector": "finance",
+      "scope": "Africa & Global",
+      "description": "Retail and corporate banking, digital financial services, risk, compliance, technology and early-career programmes across its markets.",
+      "careerUrl": "https://careers.accessbankplc.com/",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "absa",
+      "name": "Absa Group",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "Pan-African banking opportunities across corporate and retail banking, technology, actuarial, risk, legal, operations and graduate programmes.",
+      "careerUrl": "https://www.absa.africa/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ecobank",
+      "name": "Ecobank Group",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "Pan-African banking careers in finance, trade, payments, technology, risk, operations and regional business functions.",
+      "careerUrl": "https://www.ecobank.com/group/about-us/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "afreximbank",
+      "name": "African Export-Import Bank (Afreximbank)",
+      "sector": "finance",
+      "scope": "Africa & Caribbean",
+      "description": "Development and trade finance roles across banking, economics, legal, technology, operations and regional programmes.",
+      "careerUrl": "https://apply.workable.com/afreximbank/",
+      "sourceType": "Official Workable public careers board"
+    },
+    {
+      "id": "prosper-global",
+      "name": "Prosper Global (formerly Mercy Corps)",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "Humanitarian response, resilience, programme delivery, finance, research, partnerships and country operations opportunities.",
+      "careerUrl": "https://jobs.jobvite.com/mercycorps",
+      "sourceType": "Official employer public careers portal"
+    },
+    {
+      "id": "care-international",
+      "name": "CARE International",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "Humanitarian action, gender equality, livelihoods, climate resilience, health, education and country programme careers.",
+      "careerUrl": "https://www.care-international.org/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "save-the-children",
+      "name": "Save the Children",
+      "sector": "ngo",
+      "scope": "Global & Africa",
+      "description": "Child protection, education, health, humanitarian response, advocacy, logistics, programme quality and operations roles.",
+      "careerUrl": "https://www.savethechildren.net/careers/apply/",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "bosch",
+      "name": "Bosch",
+      "sector": "engineering",
+      "scope": "Germany & Europe & Global",
+      "description": "Engineering, manufacturing, mobility, software, research, supply chain, apprenticeships and graduate opportunities.",
+      "careerUrl": "https://jobs.bosch.com/en",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "sector": "tech",
+      "scope": "Germany & Europe & Global",
+      "description": "Enterprise software, cloud, AI, consulting, customer success, engineering, finance and student opportunities.",
+      "careerUrl": "https://jobs.sap.com/en/jobs/",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "teamtailor",
+      "name": "Teamtailor",
+      "sector": "tech",
+      "scope": "Europe & Global",
+      "description": "Recruitment technology company hiring across software, product, customer success, sales, marketing and operations.",
+      "careerUrl": "https://career.teamtailor.com/jobs",
+      "sourceType": "Official Teamtailor public RSS careers feed"
     }
   ]
 }
