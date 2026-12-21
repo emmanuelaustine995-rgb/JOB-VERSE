@@ -6,6 +6,10 @@ import path from 'node:path';
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'jobverse-'));
 
+// Enable Remotive only inside this mocked test process; production remains disabled
+// unless the operator has separately obtained and configured provider approval.
+process.env.REMOTIVE_AGGREGATION_APPROVED = 'true';
+
 // Fake the network so tests never call real job sites.
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url) => {
