@@ -968,6 +968,60 @@
       "description": "Protection, displacement response, livelihoods, mine action, humanitarian coordination, grants and country programme careers.",
       "careerUrl": "https://drc.ngo/jobs/",
       "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "sand-technologies",
+      "name": "Sand Technologies",
+      "sector": "tech",
+      "scope": "Africa",
+      "description": "AI, data engineering, healthcare technology, utilities, telco and deployment roles across African markets including Rwanda, Nigeria, Tanzania and South Africa.",
+      "careerUrl": "https://job-boards.greenhouse.io/sandtechholdingslimited",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "scangroup",
+      "name": "WPP Scangroup",
+      "sector": "creative",
+      "scope": "East & West Africa",
+      "description": "Advertising, creative, media planning, digital marketing, strategy, client service and technology careers across African agencies.",
+      "careerUrl": "https://job-boards.greenhouse.io/scangroup",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "takealot",
+      "name": "Takealot Group",
+      "sector": "sales",
+      "scope": "South Africa",
+      "description": "E-commerce, retail, software engineering, product, logistics, marketing, finance and graduate opportunities in South Africa.",
+      "careerUrl": "https://job-boards.greenhouse.io/takealotgroup",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "entersekt",
+      "name": "Entersekt",
+      "sector": "tech",
+      "scope": "South Africa & Global Remote",
+      "description": "Fintech and payment security careers in software engineering, product, customer success, information security and compliance.",
+      "careerUrl": "https://job-boards.greenhouse.io/entersekt",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "african-leadership-university",
+      "name": "African Leadership University (ALU)",
+      "sector": "education",
+      "scope": "Rwanda & Mauritius",
+      "description": "Higher education, academic leadership, student services, employer partnerships, entrepreneurship and programme roles.",
+      "careerUrl": "https://job-boards.greenhouse.io/alu",
+      "sourceType": "Official Greenhouse public job board"
+    },
+    {
+      "id": "sporty-group",
+      "name": "Sporty Group",
+      "sector": "business",
+      "scope": "South Africa & Africa Remote",
+      "description": "Sports technology, payments, operations, customer success, marketing, finance, data and software roles across African and global teams.",
+      "careerUrl": "https://job-boards.greenhouse.io/sportygroup",
+      "sourceType": "Official Greenhouse public job board"
     }
   ]
 }
