@@ -4,6 +4,12 @@ A job board that pulls openings from several job APIs, online-work feeds and com
 Visitors never leave the site to see results. They open a job here, then apply on the original posting
 (or contact the employer directly for community posts).
 
+## Opportunity discovery expansion
+
+JobVerse now includes a curated scholarships directory (/scholarships.html) and free-learning directory (/courses.html), alongside the jobs experience. Each card is sourced from an official provider portal and opens in the in-site website viewer. Some providers deliberately block iframe embedding; the viewer then offers a safe “Open separately” fallback. A website cannot force every third-party provider to render inside a frame.
+
+The catalogue is a verified-source starting directory, not a claim that every global scholarship or course has been indexed. Providers without an authorised public API are linked as discovery portals; their listings are not copied or scraped. Free course content may not include a free exam, certificate or academic credit.
+
 ## What is in it
 
 | Page | What it does |
@@ -28,7 +34,7 @@ Visitors never leave the site to see results. They open a job here, then apply o
 
 For Kenya and the rest of Africa, the best coverage is **Jooble + community posts + remote jobs open to Africa**.
 Jobs from other sites are shown as a short summary with a link back, never copied in full.
-Check each provider's terms (Remotive and RemoteOK ask for a visible credit and link back, which the site already shows).
+Provider terms differ. Remotive's API terms restrict redistribution to third-party job aggregators; do not enable its feed for public aggregation without written permission. Confirm every provider's current terms and attribution requirements before launch.
 
 ## Run it on your computer
 
@@ -41,7 +47,7 @@ npm start                # http://localhost:3000
 npm test                 # runs the tests (they use fake data, no internet)
 ```
 
-## Put it online (Render, free tier)
+## Deployment\n\nDeployment is intentionally not configured as part of this development stage. Run and test locally with the commands above; choose a hosting provider later.
 
 1. Push this folder to a GitHub repository.
 2. On https://render.com choose **New, Web Service**, and pick the repository.

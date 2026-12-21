@@ -6,7 +6,7 @@ import express from 'express';
 import { search, getJob, providerInfo } from './src/aggregate.js';
 import { CATEGORIES, KINDS } from './src/normalize.js';
 import { COUNTRIES } from './src/countries.js';
-import * as posts from './src/posts.js';
+import * as posts from './src/posts.js';\nimport { listOpportunities } from './src/opportunities.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -16,7 +16,7 @@ app.use(express.json({ limit: '30kb' }));
 
 app.use((req, res, next) => {
   res.set({
-    'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    'Content-Security-Policy': "default-src 'self'; frame-src https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
   });
@@ -40,7 +40,7 @@ const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error(e);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
-app.get('/api/meta', (req, res) => res.json({
+app.get('/api/opportunities', (req, res) => {\n  const type = ['course','scholarship'].includes(String(req.query.type)) ? String(req.query.type) : '';\n  res.set('Cache-Control', 'public, max-age=300');\n  res.json({ items: listOpportunities(type) });\n});\n\napp.get('/api/meta', (req, res) => res.json({
   categories: CATEGORIES, kinds: KINDS, countries: COUNTRIES, providers: providerInfo(),
   moderation: (process.env.MODERATION || 'on') !== 'off',
 }));

@@ -66,7 +66,30 @@ export function jobCard(j, meta) {
 
 const MARK = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#0A6B47" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="16" r="6.5" fill="#F6C445"/><rect x="1" y="16" width="28" height="13" rx="6" fill="#0A6B47" stroke="currentColor" stroke-width="2"/><path d="M5 18h20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
 
-export function renderChrome(active) {
+// One in-site viewer for external job, course and scholarship destinations.
+function installViewer(){
+ if(document.getElementById('external-viewer')) return;
+ const dialog=h('dialog',{id:'external-viewer',class:'external-viewer','aria-label':'External website viewer'},
+  h('div',{class:'viewer-head'},h('strong',{id:'viewer-title'},'Opening website'),
+   h('div',{class:'viewer-actions'},h('a',{id:'viewer-fallback',class:'btn small ghost',target:'_blank',rel:'noopener noreferrer'},'Open separately ↗'),h('button',{class:'btn small',type:'button','data-viewer-close':'1'},'Close ✕'))),
+  h('div',{class:'viewer-message',id:'viewer-message'},'Loading the provider website…'),
+  h('iframe',{id:'viewer-frame',title:'External provider website',referrerpolicy:'strict-origin-when-cross-origin',sandbox:'allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox'}));
+ document.body.append(dialog);
+ const close=()=>{dialog.close();$('#viewer-frame').src='about:blank'};
+ dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-viewer-close]'))close()});
+ window.JobVerseViewer={open(url,title='External website'){
+  let u;try{u=new URL(url)}catch{return}if(!['https:','http:'].includes(u.protocol))return;
+  $('#viewer-title').textContent=title;$('#viewer-fallback').href=u.href;$('#viewer-message').textContent='Some providers block embedded viewing. If the page stays blank, choose “Open separately”.';
+  $('#viewer-frame').src=u.href;dialog.showModal();
+ }};
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(!a||a.target==='_blank'||a.hasAttribute('download')||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  let u;try{u=new URL(a.href,location.href)}catch{return}
+  if((u.protocol==='https:'||u.protocol==='http:')&&u.origin!==location.origin){e.preventDefault();window.JobVerseViewer.open(u.href,a.textContent.trim()||'External website')}
+ });
+}
+export function renderChrome(active) {\n  installViewer();
   const link = (href, text, key, cls = '') =>
     h('a', { href, class: cls, 'aria-current': active === key ? 'page' : null }, text);
   const header = $('#site-header');
