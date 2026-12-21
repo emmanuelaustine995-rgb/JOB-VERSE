@@ -106,7 +106,7 @@ ur:{jobs:'مواقع تلاش کریں',employers:'آجر',global:'عالمی ڈ
 am:{jobs:'እድሎችን ያስሱ',employers:'አሰሪዎች',global:'ዓለም አቀፍ ማውጫ',scholarships:'ስኮላርሺፖች',courses:'ነፃ ኮርሶች',safety:'የደህንነት ምክሮች',post:'ሥራ ያስታውቁ',find:'ሥራ ፈልግ',footer:'NextHorizon ሥራዎችን፣ ስኮላርሺፖችን፣ ነፃ ኮርሶችን እና ዓለም አቀፍ እድሎችን ያገናኛል።',language:'ቋንቋ'},
 ha:{jobs:'Bincika damarmaki',employers:'Masu daukar aiki',global:'Jerin duniya',scholarships:'Tallafin karatu',courses:'Darussa kyauta',safety:'Shawarwarin tsaro',post:'Sanya aikin yi',find:'Nemo aiki',footer:'NextHorizon yana haɗa ayyuka, tallafin karatu, darussa kyauta da damarmaki na duniya.',language:'Harshe'},
 yo:{jobs:'Ṣàwárí àǹfààní',employers:'Àwọn agbanisíṣẹ́',global:'Àkójọ àgbáyé',scholarships:'Ìrànlọ́wọ́ ẹ̀kọ́',courses:'Ẹ̀kọ́ ọ̀fẹ́',safety:'Àwọn ìmọ̀ràn ààbò',post:'Fi iṣẹ́ síta',find:'Wá iṣẹ́',footer:'NextHorizon so iṣẹ́, ìrànlọ́wọ́ ẹ̀kọ́, ẹ̀kọ́ ọ̀fẹ́ àti àǹfààní àgbáyé pọ̀.',language:'Èdè'},
-rw:{jobs:'Shakisha amahirwe',employers:'Abakoresha',global:'Urutonde mpuzamahanga',scholarships:'Buruse',courses:'Amasomo y'ubuntu',safety:'Inama z'umutekano',post:'Tangaza akazi',find:'Shakisha akazi',footer:'NextHorizon ihuriza hamwe akazi, buruse, amasomo y'ubuntu n'amahirwe mpuzamahanga.',language:'Ururimi'},
+rw:{jobs:'Shakisha amahirwe',employers:'Abakoresha',global:'Urutonde mpuzamahanga',scholarships:'Buruse',courses:"Amasomo y'ubuntu",safety:"Inama z'umutekano",post:'Tangaza akazi',find:'Shakisha akazi',footer:"NextHorizon ihuriza hamwe akazi, buruse, amasomo y'ubuntu n'amahirwe mpuzamahanga.",language:'Ururimi'},
 so:{jobs:'Raadi fursado',employers:'Loo-shaqeeyayaasha',global:'Tusmo caalami ah',scholarships:'Deeqo waxbarasho',courses:'Koorsooyin bilaash ah',safety:'Talooyin ammaan',post:'Shaqo soo bandhig',find:'Shaqo raadi',footer:'NextHorizon wuxuu isku keenaa shaqooyin, deeqo waxbarasho, koorsooyin bilaash ah iyo fursado caalami ah.',language:'Luqad'}
 };
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
@@ -144,9 +144,11 @@ export function renderChrome(active) {
         link('/scholarships.html', 'Scholarships', 'scholarships'),
         link('/courses.html', 'Free courses', 'courses'),
         link('/safety.html', 'Safety tips', 'safety'),
-        link('/post.html', 'Post a job', 'post', 'cta'),\n        h('label',{class:'nh-language-control'},h('span',{},'Language'),makeLanguageSelect()))));
+        link('/post.html', 'Post a job', 'post', 'cta'),
+        h('label',{class:'nh-language-control'},h('span',{},'Language'),makeLanguageSelect()))));
   }
-  applyLanguage(currentLanguage());\n  const footer = $('#site-footer');
+  applyLanguage(currentLanguage());
+  const footer = $('#site-footer');
   if (footer) {
     footer.className = 'site-footer';
     footer.append(h('div', { class: 'wrap' },
