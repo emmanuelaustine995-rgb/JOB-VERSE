@@ -1,0 +1,460 @@
+{
+  "updatedAt": "2026-12-21",
+  "notice": "This is a curated starting directory, not a list of confirmed current vacancies. Employer career pages are the source of truth; eligibility and vacancies change. NextHorizon does not claim every employer is hiring now.",
+  "sectors": [
+    [
+      "agri",
+      "Agriculture & food systems"
+    ],
+    [
+      "finance",
+      "Banking, microfinance & fintech"
+    ],
+    [
+      "business",
+      "Business & consulting"
+    ],
+    [
+      "creative",
+      "Arts, media & entertainment"
+    ],
+    [
+      "health",
+      "Healthcare & life sciences"
+    ],
+    [
+      "education",
+      "Education & research"
+    ],
+    [
+      "tech",
+      "Technology & telecommunications"
+    ],
+    [
+      "engineering",
+      "Engineering & industry"
+    ],
+    [
+      "ngo",
+      "NGOs & development"
+    ],
+    [
+      "sales",
+      "Retail & consumer goods"
+    ],
+    [
+      "logistics",
+      "Transport & supply chain"
+    ],
+    [
+      "hospitality",
+      "Hospitality & tourism"
+    ],
+    [
+      "energy",
+      "Energy & environment"
+    ],
+    [
+      "public",
+      "Government & international organisations"
+    ]
+  ],
+  "employers": [
+    {
+      "id": "un",
+      "name": "United Nations",
+      "sector": "public",
+      "scope": "Global",
+      "description": "UN system careers across technical, policy, operations, language and support roles.",
+      "careerUrl": "https://careers.un.org/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "unicef",
+      "name": "UNICEF",
+      "sector": "ngo",
+      "scope": "Global",
+      "description": "Child rights, education, health, protection, supply, communications and programme roles.",
+      "careerUrl": "https://www.unicef.org/careers/vacancies",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "who",
+      "name": "World Health Organization",
+      "sector": "health",
+      "scope": "Global",
+      "description": "Public health, clinical, epidemiology, emergency response and administration roles.",
+      "careerUrl": "https://www.who.int/careers/apply-for-a-position",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ilo",
+      "name": "International Labour Organization",
+      "sector": "ngo",
+      "scope": "Global",
+      "description": "Labour, employment policy, economics, social protection and programme roles.",
+      "careerUrl": "https://www.ilo.org/about-ilo/employment-opportunities",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Group",
+      "sector": "finance",
+      "scope": "Global",
+      "description": "Economics, finance, development, technology, operations and specialist roles.",
+      "careerUrl": "https://www.worldbank.org/en/about/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "afdb",
+      "name": "African Development Bank",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "Development finance, infrastructure, economics, agriculture and operations roles.",
+      "careerUrl": "https://www.afdb.org/en/about-us/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "undp",
+      "name": "UN Development Programme",
+      "sector": "ngo",
+      "scope": "Global",
+      "description": "Governance, climate, poverty reduction, digital transformation and programme roles.",
+      "careerUrl": "https://www.undp.org/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "wfp",
+      "name": "World Food Programme",
+      "sector": "ngo",
+      "scope": "Global",
+      "description": "Humanitarian logistics, food security, nutrition, operations and programme roles.",
+      "careerUrl": "https://www.wfp.org/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "fao",
+      "name": "Food and Agriculture Organization",
+      "sector": "agri",
+      "scope": "Global",
+      "description": "Agronomy, food systems, fisheries, forestry, nutrition and policy roles.",
+      "careerUrl": "https://www.fao.org/employment/home/en/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "one-acre",
+      "name": "One Acre Fund",
+      "sector": "agri",
+      "scope": "Africa",
+      "description": "Agriculture, farmer services, field operations, data, finance and technology roles.",
+      "careerUrl": "https://oneacrefund.org/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "olam",
+      "name": "ofi (Olam)",
+      "sector": "agri",
+      "scope": "Global",
+      "description": "Agriculture, food ingredients, estates, manufacturing, supply chain and finance roles.",
+      "careerUrl": "https://careers.olamgroup.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "adm",
+      "name": "ADM",
+      "sector": "agri",
+      "scope": "Global",
+      "description": "Agriculture, food processing, engineering, logistics, science and commercial roles.",
+      "careerUrl": "https://www.adm.com/careers/jobs/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "bayer",
+      "name": "Bayer",
+      "sector": "health",
+      "scope": "Global",
+      "description": "Life sciences, pharmaceuticals, crop science, research, manufacturing and sales roles.",
+      "careerUrl": "https://career.bayer.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "syngenta",
+      "name": "Syngenta",
+      "sector": "agri",
+      "scope": "Global",
+      "description": "Agronomy, crop science, research, field development and commercial roles.",
+      "careerUrl": "https://www.syngenta.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "safaricom",
+      "name": "Safaricom",
+      "sector": "tech",
+      "scope": "Kenya",
+      "description": "Telecommunications, software, data, customer experience, sales and corporate roles.",
+      "careerUrl": "https://www.safaricom.co.ke/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "kcb",
+      "name": "KCB Group",
+      "sector": "finance",
+      "scope": "East Africa",
+      "description": "Banking, risk, credit, technology, operations and relationship management roles.",
+      "careerUrl": "https://www.kcbgroup.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "equity",
+      "name": "Equity Group",
+      "sector": "finance",
+      "scope": "East Africa",
+      "description": "Banking, microfinance, technology, operations, risk and customer-facing roles.",
+      "careerUrl": "https://equitygroupholdings.com/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "coop",
+      "name": "Co-operative Bank of Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Banking, credit, relationship management, operations and digital finance roles.",
+      "careerUrl": "https://www.co-opbank.co.ke/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ncba",
+      "name": "NCBA Group",
+      "sector": "finance",
+      "scope": "East Africa",
+      "description": "Banking, asset finance, digital products, risk, operations and sales roles.",
+      "careerUrl": "https://ke.ncbagroup.com/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "umba",
+      "name": "Umba",
+      "sector": "finance",
+      "scope": "Kenya & Africa",
+      "description": "Digital banking, asset finance, payments, SME lending and technology roles.",
+      "careerUrl": "https://www.umba.com/kenya/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "choice",
+      "name": "Choice Microfinance Bank",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microfinance, lending, remittance, sales, customer service and banking roles.",
+      "careerUrl": "https://www.choicebank.co.ke/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "moriental",
+      "name": "M-Oriental Bank",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Digital banking, credit, risk, operations and customer relationship roles.",
+      "careerUrl": "https://www.moriental.co.ke/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "dib",
+      "name": "DIB Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Islamic banking, credit risk, documentation, compliance and branch roles.",
+      "careerUrl": "https://www.dibkenya.co.ke/work-with-us/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "quickmart",
+      "name": "Quickmart",
+      "sector": "sales",
+      "scope": "Kenya",
+      "description": "Retail operations, stores, supply chain, technology, finance and marketing roles.",
+      "careerUrl": "https://corporate.quickmart.co.ke/people-careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "car-general",
+      "name": "Car & General",
+      "sector": "engineering",
+      "scope": "East Africa",
+      "description": "Automotive, industrial equipment, engineering, sales, service and graduate roles.",
+      "careerUrl": "https://careers.cargen.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "penda",
+      "name": "Penda Health",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Clinical care, medical centres, diagnostics, operations and support-office roles.",
+      "careerUrl": "https://www.pendahealth.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "aku",
+      "name": "Aga Khan University",
+      "sector": "education",
+      "scope": "Africa & Global",
+      "description": "Academic, research, healthcare, administration and professional services roles.",
+      "careerUrl": "https://www.aku.edu/about/Pages/careers.aspx",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "kenya-power",
+      "name": "Kenya Power",
+      "sector": "energy",
+      "scope": "Kenya",
+      "description": "Electrical engineering, energy systems, customer service, finance and technical roles.",
+      "careerUrl": "https://www.kplc.co.ke/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "kengen",
+      "name": "KenGen",
+      "sector": "energy",
+      "scope": "Kenya",
+      "description": "Power generation, engineering, geology, renewable energy and corporate roles.",
+      "careerUrl": "https://www.kengen.co.ke/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "totalenergies",
+      "name": "TotalEnergies",
+      "sector": "energy",
+      "scope": "Global",
+      "description": "Energy, engineering, renewables, trading, retail and corporate opportunities.",
+      "careerUrl": "https://careers.totalenergies.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "sector": "tech",
+      "scope": "Global",
+      "description": "Software, AI, cloud, product, sales, research and business roles.",
+      "careerUrl": "https://www.google.com/about/careers/applications/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "sector": "tech",
+      "scope": "Global",
+      "description": "Cloud, software engineering, AI, security, consulting and sales roles.",
+      "careerUrl": "https://jobs.careers.microsoft.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "sector": "tech",
+      "scope": "Global",
+      "description": "Technology, operations, logistics, customer service, finance and corporate roles.",
+      "careerUrl": "https://www.amazon.jobs/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "sector": "tech",
+      "scope": "Global",
+      "description": "Consulting, AI, software, cybersecurity, infrastructure and research roles.",
+      "careerUrl": "https://www.ibm.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "andela",
+      "name": "Andela",
+      "sector": "tech",
+      "scope": "Global & Remote",
+      "description": "Technology talent, engineering, product, operations and remote roles.",
+      "careerUrl": "https://www.andela.com/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "bbc",
+      "name": "BBC",
+      "sector": "creative",
+      "scope": "Global",
+      "description": "Journalism, production, digital media, design, technology and broadcasting roles.",
+      "careerUrl": "https://careers.bbc.co.uk/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "sector": "creative",
+      "scope": "Global",
+      "description": "Film, television, creative production, marketing, engineering and business roles.",
+      "careerUrl": "https://jobs.netflix.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "unilever",
+      "name": "Unilever",
+      "sector": "sales",
+      "scope": "Global",
+      "description": "Consumer goods, marketing, supply chain, research, finance and graduate roles.",
+      "careerUrl": "https://careers.unilever.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "pg",
+      "name": "Procter & Gamble",
+      "sector": "sales",
+      "scope": "Global",
+      "description": "Consumer products, engineering, manufacturing, sales and corporate roles.",
+      "careerUrl": "https://www.pgcareers.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "bcg",
+      "name": "Boston Consulting Group",
+      "sector": "business",
+      "scope": "Global",
+      "description": "Strategy consulting, digital, analytics, operations and business services roles.",
+      "careerUrl": "https://careers.bcg.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "deloitte",
+      "name": "Deloitte",
+      "sector": "business",
+      "scope": "Global",
+      "description": "Audit, tax, consulting, risk, technology and professional services roles.",
+      "careerUrl": "https://www.deloitte.com/global/en/careers.html",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "accenture",
+      "name": "Accenture",
+      "sector": "business",
+      "scope": "Global",
+      "description": "Technology, consulting, operations, design, data and business transformation roles.",
+      "careerUrl": "https://www.accenture.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "marriott",
+      "name": "Marriott International",
+      "sector": "hospitality",
+      "scope": "Global",
+      "description": "Hotels, food and beverage, guest services, management and corporate roles.",
+      "careerUrl": "https://careers.marriott.com/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "hilton",
+      "name": "Hilton",
+      "sector": "hospitality",
+      "scope": "Global",
+      "description": "Hotel operations, hospitality, guest experience, culinary and corporate roles.",
+      "careerUrl": "https://jobs.hilton.com/",
+      "sourceType": "Official employer careers page"
+    }
+  ]
+}
