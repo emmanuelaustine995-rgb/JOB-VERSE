@@ -35,7 +35,7 @@ test('public employer feeds normalize published jobs and isolate a failed board'
   throw new Error('Unexpected feed host: '+url.hostname);
  };
  try{
-  const {listEmployerVacancies}=await import('../src/employer-vacancies.js?feed-test='+Date.now());
+  const {listEmployerVacancies,fetchRecruiteeBoard}=await import('../src/employer-vacancies.js?feed-test='+Date.now());
   const result=await listEmployerVacancies();
   assert.equal(result.feeds.length,37);
   assert.equal(result.feeds.filter(feed=>feed.ok).length,36);
@@ -48,6 +48,9 @@ test('public employer feeds normalize published jobs and isolate a failed board'
   }
   assert.ok(result.jobs.every(job=>job.url.startsWith('https://')&&job.feedBoard));
   assert.ok(result.jobs.some(job=>job.feedType==='smartrecruiters'&&job.title==='Finance Analyst'));
-  assert.ok(result.jobs.some(job=>job.feedType==='recruitee'&&job.title==='People Operations Specialist'));
+  const recruiteeJobs=await fetchRecruiteeBoard({provider:'recruitee',board:'exampleco',employerId:'exampleco',employer:'Example Co',scope:'Netherlands',careerUrl:'https://exampleco.recruitee.com/o'});
+  assert.equal(recruiteeJobs.length,1);
+  assert.equal(recruiteeJobs[0].title,'People Operations Specialist');
+  assert.equal(recruiteeJobs[0].feedType,'recruitee');
  }finally{globalThis.fetch=originalFetch;}
 });
