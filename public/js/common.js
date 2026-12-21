@@ -102,6 +102,7 @@ export function renderChrome(active) {
     header.append(h('div', { class: 'wrap' }, brand,
       h('nav', { class: 'nav', 'aria-label': 'Main' },
         link('/search.html', 'Explore opportunities', 'search'),
+        link('/employers.html', 'Employers', 'employers'),
         link('/global.html', 'Global directory', 'global'),
         link('/scholarships.html', 'Scholarships', 'scholarships'),
         link('/courses.html', 'Free courses', 'courses'),
