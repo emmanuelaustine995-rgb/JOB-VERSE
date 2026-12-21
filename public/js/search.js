@@ -18,9 +18,9 @@ function boardLinks() {
   const q = encodeURIComponent([state.q, state.location, meta?.countries?.[state.country]].filter(Boolean).join(' ').trim());
   const site = (d) => `https://www.google.com/search?q=${encodeURIComponent(`${state.q || ''} jobs ${state.location || meta?.countries?.[state.country] || ''} site:${d}`.replace(/\s+/g, ' ').trim())}`;
   const list = [
-    ['Google Jobs', `https://www.google.com/search?q=${q}+jobs&ibp=htl;jobs`],
+    ['Google Jobs', `https://www.google.com/search?q=${q}+jobs&ibp=htl;jobs`],\n    ['Indeed search', `https://www.indeed.com/jobs?q=${encodeURIComponent(queryText)}&l=${encodeURIComponent(country)}`],\n    ['LinkedIn search', `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(queryText)}&location=${encodeURIComponent(country)}`],
     ['LinkedIn', `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(state.q || '')}&location=${encodeURIComponent(state.location || meta?.countries?.[state.country] || '')}`],
-    ['Indeed', `https://www.indeed.com/jobs?q=${encodeURIComponent(state.q || '')}&l=${encodeURIComponent(state.location || '')}`],
+    ['Casual & seasonal work', `https://www.google.com/search?q=${encodeURIComponent('casual daily seasonal farm harvest picker part-time jobs '+country)}`],\n    ['Agriculture & farm work', `https://www.google.com/search?q=${encodeURIComponent('farm worker harvest picker livestock greenhouse jobs '+country)}`],
     ['BrighterMonday', site('brightermonday.co.ke')], ['Fuzu', site('fuzu.com')],
     ['MyJobMag', site('myjobmag.co.ke')], ['Jobberman', site('jobberman.com')], ['Bayt', site('bayt.com')],
   ];
