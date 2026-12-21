@@ -7,12 +7,12 @@ async function loadEmployerVacancies(){
  const box=$('#employerVacancies'),status=$('#vacancyFeedStatus');
  try{
   const data=await api('/api/employer-vacancies');
-  status.textContent=(data.jobs||[]).length+' current openings · '+(data.feeds||[]).filter(x=>x.ok).length+' connected feeds';
+  const feeds=data.feeds||[],ok=feeds.filter(x=>x.ok).length,failed=feeds.length-ok;\n  status.textContent=(data.jobs||[]).length+' listed vacancies · '+ok+'/'+feeds.length+' feeds refreshed'+(failed?' · '+failed+' temporarily unavailable':'')+(data.stale?' · snapshot stale':'');
   const cards=(data.jobs||[]).map(job=>{
    const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';
-   return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));
+   return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),...(job.snapshotRetained?[h('span',{class:'nh-status-badge limited'},'Previous listing retained — recheck employer site')]:[]),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));
   });
-  box.replaceChildren(...(cards.length?cards:[h('div',{class:'empty'},h('h3',{},'No connected vacancies available right now'),h('p',{},'The connected official feed returned no current openings. Check the employer career page for updates.'))]));
+  box.replaceChildren(...(cards.length?cards:[h('div',{class:'empty'},h('h3',{},failed?'Some employer feeds could not be reached':'No current vacancies returned'),h('p',{},failed?'Feed failures are not treated as proof that an employer is not hiring. Visit the official career pages below.':'The connected public feeds returned no listed openings at this check. Employers may advertise elsewhere; visit their official career pages.'))]));
   $('#vacancyFeedNote').textContent=data.notice||'Vacancies are retrieved from public employer feeds.';
  }catch(e){status.textContent='Live feed temporarily unavailable';box.replaceChildren(h('div',{class:'empty'},h('p',{},'We could not retrieve the connected employer feed. Please try again later.')));}
 }
