@@ -41,16 +41,53 @@ const FEEDS = [
  {employerId:'international-sos',employer:'International SOS',provider:'smartrecruiters',board:'InternationalSOS',scope:'Global',careerUrl:'https://careers.smartrecruiters.com/InternationalSOS'},
  {employerId:'visa',employer:'Visa',provider:'smartrecruiters',board:'visa',scope:'Global',careerUrl:'https://careers.smartrecruiters.com/visa'},
  {employerId:'informa',employer:'Informa Group',provider:'smartrecruiters',board:'InformaGroupPlc',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/InformaGroupPlc'},
- {employerId:'hitachi-solutions',employer:'Hitachi Solutions',provider:'smartrecruiters',board:'hitachisolutions',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/hitachisolutions'}
+ {employerId:'hitachi-solutions',employer:'Hitachi Solutions',provider:'smartrecruiters',board:'hitachisolutions',scope:'Global & Europe',careerUrl:'https://careers.smartrecruiters.com/hitachisolutions'},
+ {employerId:'afreximbank',employer:'African Export-Import Bank (Afreximbank)',provider:'workable',board:'afreximbank',scope:'Africa & Caribbean',careerUrl:'https://apply.workable.com/afreximbank/'},
+ {employerId:'teamtailor',employer:'Teamtailor',provider:'teamtailor',board:'https://career.teamtailor.com/jobs.rss',scope:'Europe & Global',careerUrl:'https://career.teamtailor.com/jobs'}
 ];
 function extractDeadline(text='') {
  const clean=stripHtml(text);
  const m=clean.match(/(?:application deadline|apply by|closing date|deadline)\s*[:\-]?\s*((?:\d{1,2}\s+[A-Za-z]+\s+\d{4})|(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4})|(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}))/i);
  if(!m)return null;const d=Date.parse(m[1]);return Number.isFinite(d)?new Date(d).toISOString():null;
 }
+function xmlText(value='') {
+ return String(value).replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,'$1').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\\s+/g,' ').trim();
+}
+function xmlTag(block,name) {
+ const re=new RegExp('<'+name+'(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)<\\\\/'+name+'>','i');
+ return xmlText(block.match(re)?.[1]||'');
+}
+function parseRss(xml) {
+ return [...String(xml).matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)].map(([,item])=>({
+  id:xmlTag(item,'guid')||xmlTag(item,'id'),title:xmlTag(item,'title'),description:xmlTag(item,'description'),
+  publishedAt:xmlTag(item,'pubDate')||xmlTag(item,'published'),jobUrl:xmlTag(item,'link')||xmlTag(item,'guid'),
+  location:xmlTag(item,'location')||xmlTag(item,'category')
+ }));
+}
+function parsePersonio(xml) {
+ return [...String(xml).matchAll(/<position\\b[^>]*>([\\s\\S]*?)<\\/position>/gi)].map(([,item])=>({
+  id:xmlTag(item,'id'),title:xmlTag(item,'name'),location:[xmlTag(item,'office'),xmlTag(item,'subcompany')].filter(Boolean).join(', '),
+  department:xmlTag(item,'department'),description:[...item.matchAll(/<jobDescription\\b[^>]*>([\\s\\S]*?)<\\/jobDescription>/gi)].map(([,v])=>xmlText(v)).join(' '),
+  publishedAt:xmlTag(item,'createdAt'),jobUrl:xmlTag(item,'applyUrl')||xmlTag(item,'url')
+ }));
+}
 function normalise(feed,x) {
  let title='',location='',department='',description='',posted=null,url='',remote=false,employmentType='';
- if(feed.provider==='greenhouse'){
+ if(feed.provider==='personio'){
+  title=x.title;location=x.location||feed.scope;department=x.department||'';
+  description=x.description||'';posted=toIso(x.publishedAt);url=x.jobUrl||feed.careerUrl;
+  employmentType=x.employmentType||'';
+ } else if(feed.provider==='workable'){
+  title=x.title||x.full_title;location=x.location?.location_str||[x.location?.city,x.location?.country].filter(Boolean).join(', ')||feed.scope;
+  department=x.department||x.department_hierarchy?.map(d=>d.name).join(' / ')||'';
+  description=x.description||x.description_text||x.description_html||'';posted=toIso(x.created_at);
+  url=x.url||x.shortlink||x.application_url;remote=Boolean(x.location?.telecommuting)||/remote/i.test(x.location?.workplace_type||'');
+  employmentType=x.employment_type||'';
+ } else if(feed.provider==='teamtailor'){
+  title=x.title;location=x.location||feed.scope;department=x.department||'';
+  description=x.description||'';posted=toIso(x.publishedAt);url=x.jobUrl;
+  remote=/remote/i.test([x.location,x.description].join(' '));
+ } else if(feed.provider==='greenhouse'){
   title=x.title;location=x.location?.name||feed.scope;department=(x.departments||[]).map(d=>d.name).filter(Boolean).join(' / ');
   description=x.content||'';posted=toIso(x.updated_at);url=x.absolute_url;
  } else if(feed.provider==='lever'){
@@ -58,6 +95,18 @@ function normalise(feed,x) {
   department=[x.categories?.department,x.categories?.team].filter(Boolean).join(' / ');
   description=x.descriptionPlain||x.description||'';posted=toIso(x.createdAt);url=x.hostedUrl||x.applyUrl;remote=/remote/i.test(x.workplaceType||'');
   employmentType=x.categories?.commitment||'';
+ } else if(feed.provider==='personio'){
+  const response=await fetch('https://'+encodeURIComponent(feed.board)+'.jobs.personio.de/xml?language=en',{headers:{accept:'application/xml'},signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw new Error('Personio feed HTTP '+response.status);
+  raw=parsePersonio(await response.text());
+ } else if(feed.provider==='workable'){
+  const j=await getJson('https://www.workable.com/api/accounts/'+encodeURIComponent(feed.board)+'?details=true',{timeout:15000});
+  raw=Array.isArray(j.jobs)?j.jobs:Array.isArray(j)?j:(j.jobs?.jobs||[]);
+  raw=raw.filter(x=>!x.state||x.state==='published');
+ } else if(feed.provider==='teamtailor'){
+  const response=await fetch(feed.board,{headers:{accept:'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw new Error('Teamtailor RSS HTTP '+response.status);
+  raw=parseRss(await response.text());
  } else if(feed.provider==='smartrecruiters'){
   title=x.name;location=[x.location?.city,x.location?.region,x.location?.country].filter(Boolean).join(', ')||feed.scope;
   department=x.department?.label||x.function?.label||'';
