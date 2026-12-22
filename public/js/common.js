@@ -52,10 +52,12 @@ export function jobCard(j, meta) {
   const k = KIND[j.kind] || KIND.regular;
   const kindLabel=t(({regular:'kindRegular',casual:'kindCasual',online:'kindOnline',internship:'kindInternship'})[j.kind]||'kindRegular',k.label);
   const cat = meta?.categories?.[j.category];
+  const catKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',other:'industryOther'};
+  const catLabel=cat?t(catKeys[j.category]||'industryOther',cat):'';
   return h('a', { class: 'job', href: `/job.html?id=${encodeURIComponent(j.id)}` },
     h('div', { class: 'chips' },
       h('span', { class: `chip ${k.cls}` }, kindLabel),
-      cat && j.category !== 'other' ? h('span', { class: 'chip' }, cat) : null,
+      cat && j.category !== 'other' ? h('span', { class: 'chip' }, catLabel) : null,
       h('span', { class: 'chip src' }, j.via ? `${j.source} · ${j.via}` : j.source)),
     h('h3', {}, j.title),
     h('div', { class: 'meta' }, [j.company, j.location].filter(Boolean).join(', ')),
