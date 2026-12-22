@@ -1,4 +1,4 @@
-import { $, h, api, renderChrome } from './common.js';
+import { $, h, api, renderChrome, t } from './common.js';
 renderChrome('post');
 
 const form = $('#form');
@@ -42,10 +42,10 @@ form.addEventListener('submit', async (e) => {
     const body = Object.fromEntries(new FormData(form));
     const r = await api('/api/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     $('#card').replaceChildren(h('div', { class: 'ok' },
-      h('h2', {}, r.status === 'pending' ? 'Thanks, we have your job' : 'Your job is live'),
-      h('p', { style: 'color:var(--mute);margin:0 auto 20px;max-width:46ch' },
-        r.status === 'pending' ? 'We check every post to keep scams out. It usually goes live within a day.' : 'People can find it in search now.'),
-      h('a', { class: 'btn', href: '/local-work.html' }, 'Browse local work')));
+      h('h2', { 'data-nh-i18n': r.status === 'pending' ? 'thanksJob' : 'jobLive' }, t(r.status === 'pending' ? 'thanksJob' : 'jobLive')),
+      h('p', { style: 'color:var(--mute);margin:0 auto 20px;max-width:46ch', 'data-nh-i18n': r.status === 'pending' ? 'pendingInfo' : 'liveInfo' },
+        t(r.status === 'pending' ? 'pendingInfo' : 'liveInfo')),
+      h('a', { class: 'btn', href: '/local-work.html', 'data-nh-i18n': 'browseLocal' }, t('browseLocal'))));
   } catch (err) {
     if (err.data?.errors) showErrors(err.data.errors);
     $('#formErr').textContent = err.message;
