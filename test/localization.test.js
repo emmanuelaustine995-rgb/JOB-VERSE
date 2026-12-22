@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const publicDir = path.join(root, 'public');
+const common = fs.readFileSync(path.join(publicDir, 'js', 'common.js'), 'utf8');
+
+test('every added localization dictionary covers all 16 supported languages consistently', () => {
+  const languageBlock = common.match(/const NH_LANGUAGES=\[([\s\S]*?)\];/);
+  assert.ok(languageBlock, 'language selector dictionary exists');
+  const languages = [...languageBlock[1].matchAll(/\['([a-z]{2})',/g)].map((match) => match[1]);
+  assert.equal(languages.length, 16);
+  const dictionaryPattern = /const (NH_[A-Z_]+)=([\s\S]*?);\nfor\(const \[code,words\] of Object\.entries\(\1\)\)Object\.assign\(NH_UI\[code\],words\);/g;
+  let checked = 0;
+  for (const match of common.matchAll(dictionaryPattern)) {
+    const dictionary = JSON.parse(match[2]);
+    assert.deepEqual(Object.keys(dictionary).sort(), [...languages].sort(), match[1] + ' language coverage');
+    const expected = Object.keys(dictionary.en).sort();
+    for (const language of languages) {
+      assert.deepEqual(Object.keys(dictionary[language]).sort(), expected, match[1] + ' keys for ' + language);
+      for (const [key, value] of Object.entries(dictionary[language])) {
+        assert.equal(typeof value, 'string', match[1] + '.' + language + '.' + key + ' must be text');
+        assert.ok(value.trim(), match[1] + '.' + language + '.' + key + ' must not be empty');
+      }
+    }
+    checked++;
+  }
+  assert.ok(checked >= 10, 'new page dictionaries were discovered and checked');
+});
+
+test('static page translation hooks refer to known translation keys', () => {
+  const htmlFiles = fs.readdirSync(publicDir).filter((file) => file.endsWith('.html'));
+  const missing = [];
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(publicDir, file), 'utf8');
+    const keys = new Set();
+    for (const match of html.matchAll(/data-nh-(?:i18n|placeholder)="([^"]+)"/g)) keys.add(match[1]);
+    for (const match of html.matchAll(/data-nh-i18n-attr="([^"]+)"/g)) {
+      for (const pair of match[1].split(';')) {
+        const key = pair.split(':')[1]?.trim();
+        if (key) keys.add(key);
+      }
+    }
+    for (const key of keys) {
+      if (!common.includes(key + ':') && !common.includes('"' + key + '"')) missing.push(file + ': ' + key);
+    }
+  }
+  assert.deepEqual(missing, [], 'all HTML translation keys must exist in the shared dictionaries');
+});
