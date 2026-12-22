@@ -211,6 +211,27 @@ so:{kindRegular:'Shaqooyinka xafiiska iyo joogtada ah',kindCasual:'Shaqooyinka y
 };
 for(const [code,words] of Object.entries(NH_KIND_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_HOME_WORDS={
+en:{homeHero:'Discover a world of possibilities.',smartFinder:'SMART OPPORTUNITY FINDER',nextChapter:'Your next chapter starts here.'},
+sw:{homeHero:'Gundua ulimwengu wa fursa.',smartFinder:'KITAFUTAJI MAHIRI CHA FURSA',nextChapter:'Safari yako mpya inaanza hapa.'},
+fr:{homeHero:'Découvrez un monde de possibilités.',smartFinder:'RECHERCHE INTELLIGENTE D’OPPORTUNITÉS',nextChapter:'Votre prochain chapitre commence ici.'},
+de:{homeHero:'Entdecken Sie eine Welt voller Möglichkeiten.',smartFinder:'INTELLIGENTE CHANCENSUCHE',nextChapter:'Ihr nächstes Kapitel beginnt hier.'},
+es:{homeHero:'Descubre un mundo de posibilidades.',smartFinder:'BUSCADOR INTELIGENTE DE OPORTUNIDADES',nextChapter:'Tu próximo capítulo comienza aquí.'},
+pt:{homeHero:'Descubra um mundo de possibilidades.',smartFinder:'LOCALIZADOR INTELIGENTE DE OPORTUNIDADES',nextChapter:'O seu próximo capítulo começa aqui.'},
+ar:{homeHero:'اكتشف عالمًا من الفرص.',smartFinder:'الباحث الذكي عن الفرص',nextChapter:'فصلك القادم يبدأ هنا.'},
+hi:{homeHero:'संभावनाओं की दुनिया खोजें।',smartFinder:'स्मार्ट अवसर खोजक',nextChapter:'आपका अगला अध्याय यहाँ से शुरू होता है।'},
+zh:{homeHero:'探索充满无限可能的世界。',smartFinder:'智能机会搜索',nextChapter:'你的下一篇章从这里开始。'},
+bn:{homeHero:'সম্ভাবনার এক নতুন জগৎ আবিষ্কার করুন।',smartFinder:'স্মার্ট সুযোগ অনুসন্ধানকারী',nextChapter:'আপনার পরবর্তী অধ্যায় শুরু হোক এখান থেকে।'},
+ur:{homeHero:'امکانات کی ایک نئی دنیا دریافت کریں۔',smartFinder:'ذہین مواقع تلاش کرنے والا',nextChapter:'آپ کا اگلا باب یہاں سے شروع ہوتا ہے۔'},
+am:{homeHero:'የእድሎችን ዓለም ያስሱ።',smartFinder:'ብልጥ የእድል ፈላጊ',nextChapter:'ቀጣዩ ምዕራፍዎ እዚህ ይጀምራል።'},
+ha:{homeHero:'Gano duniyar damarmaki.',smartFinder:'NA’URAR NEMAN DAMARAR AIKI',nextChapter:'Sabon babinka yana farawa a nan.'},
+yo:{homeHero:'Ṣàwárí ayé tí ó kún fún àǹfààní.',smartFinder:'Ẹ̀RỌ́ ỌGBỌ́N FÍFỌ̀ ÀǸFÀÀNÍ WÁ',nextChapter:'Ìpín tuntun rẹ bẹ̀rẹ̀ níbí.'},
+rw:{homeHero:'Menya isi yuzuyemo amahirwe.',smartFinder:'IGIKORESHO GISHYIRA IMBARAGA MU GUSHAKISHA AMAHIRWE',nextChapter:'Igice cyawe gikurikira gitangirira hano.'},
+so:{homeHero:'Soo ogow adduun fursado badan leh.',smartFinder:'RAADIYAHA FURSADAHA EE CAQLIGA LEH',nextChapter:'Cutubkaaga xiga halkan ayuu ka bilaabmaa.'}
+};
+for(const [code,words] of Object.entries(NH_HOME_WORDS))Object.assign(NH_UI[code],words);
+
+
 
 
 
