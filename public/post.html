@@ -11,22 +11,22 @@
 <body data-page="post">
 <div id="site-header"></div>
 <main class="wrap">
-  <div class="page-title"><h1>Post a job for free</h1><p style="color:var(--mute);margin-top:8px;max-width:60ch">Hiring a cleaner, driver, shop assistant or a designer online? Tell people what you need. They contact you directly.</p></div>
+  <div class="page-title"><h1 data-nh-i18n="post">Post a job for free</h1><p style="color:var(--mute);margin-top:8px;max-width:60ch">Hiring a cleaner, driver, shop assistant or a designer online? Tell people what you need. They contact you directly.</p></div>
   <div class="panel form-card" id="card">
     <form id="form" novalidate>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <div class="field"><label for="title">Job title</label><input id="title" name="title" maxlength="90" placeholder="House cleaner, two days a week"><span class="err" data-for="title"></span></div>
+      <div class="field"><label for="title" data-nh-i18n="jobTitle">Job title</label><input id="title" name="title" maxlength="90" placeholder="House cleaner, two days a week"><span class="err" data-for="title"></span></div>
       <div class="two">
         <div class="field"><label for="company">Your name or business <span style="font-weight:400">(optional)</span></label><input id="company" name="company" maxlength="80"><span class="err" data-for="company"></span></div>
-        <div class="field"><label for="location">Where is the work?</label><input id="location" name="location" maxlength="80" placeholder="Nairobi, Westlands, or Online"><span class="err" data-for="location"></span></div>
+        <div class="field"><label for="location" data-nh-i18n="city">Where is the work?</label><input id="location" name="location" maxlength="80" placeholder="Nairobi, Westlands, or Online"><span class="err" data-for="location"></span></div>
       </div>
       <div class="field"><label for="occupation">Occupation / worker needed <span style="font-weight:400">(optional)</span></label><input id="occupation" name="occupation" maxlength="80" placeholder="Cleaner, gardener, cyber attendant, house help, driver"><span class="hint">Use common job titles so workers can find your post.</span></div>
-      <div class="two"><div class="field"><label for="country">Country</label><input id="country" name="country" maxlength="60" placeholder="Kenya"></div><div class="field"><label for="region">County / region</label><input id="region" name="region" maxlength="80" placeholder="Kajiado"></div></div>
-      <div class="two"><div class="field"><label for="town">Town / city</label><input id="town" name="town" maxlength="80" placeholder="Ongata Rongai"></div><div class="field"><label for="neighbourhood">Estate / neighbourhood</label><input id="neighbourhood" name="neighbourhood" maxlength="100" placeholder="Rimpa, Tuala, Maasai Lodge"></div></div>
+      <div class="two"><div class="field"><label for="country" data-nh-i18n="country">Country</label><input id="country" name="country" maxlength="60" placeholder="Kenya"></div><div class="field"><label for="region" data-nh-i18n="region">County / region</label><input id="region" name="region" maxlength="80" placeholder="Kajiado"></div></div>
+      <div class="two"><div class="field"><label for="town" data-nh-i18n="city">Town / city</label><input id="town" name="town" maxlength="80" placeholder="Ongata Rongai"></div><div class="field"><label for="neighbourhood">Estate / neighbourhood</label><input id="neighbourhood" name="neighbourhood" maxlength="100" placeholder="Rimpa, Tuala, Maasai Lodge"></div></div>
       <div class="field"><label for="employerType">Who is hiring?</label><select id="employerType" name="employerType"><option value="individual">Individual employer</option><option value="household">Household / family</option><option value="small-business">Small business / shop</option><option value="company">Company</option><option value="agency">Recruitment agency</option><option value="community">Community organisation</option></select></div>
       <div class="two">
-        <div class="field"><label for="kind">Type of work</label><select id="kind" name="kind"><option value="">Choose one</option><option value="casual">Casual or one-off</option><option value="part-time">Part-time</option><option value="full-time">Full-time</option><option value="internship">Internship or attachment</option><option value="online">Online or remote</option></select><span class="err" data-for="kind"></span></div>
-        <div class="field"><label for="category">Sector</label><select id="category" name="category"><option value="">Choose one</option></select><span class="err" data-for="category"></span></div>
+        <div class="field"><label for="kind" data-nh-i18n="workType">Type of work</label><select id="kind" name="kind"><option value="">Choose one</option><option value="casual">Casual or one-off</option><option value="part-time">Part-time</option><option value="full-time">Full-time</option><option value="internship">Internship or attachment</option><option value="online">Online or remote</option></select><span class="err" data-for="kind"></span></div>
+        <div class="field"><label for="category" data-nh-i18n="sector">Sector</label><select id="category" name="category"><option value="">Choose one</option></select><span class="err" data-for="category"></span></div>
       </div>
       <div class="field"><label for="pay">Pay <span style="font-weight:400">(optional)</span></label><input id="pay" name="pay" maxlength="60" placeholder="KES 1,500 per day"><span class="hint">Jobs that show the pay get more replies.</span></div>
       <div class="field"><label for="description">What does the work involve?</label><textarea id="description" name="description" maxlength="2000" placeholder="What needs doing, how often, what skills help, and when you want someone to start."></textarea><span class="hint" id="count">0 of 2000 characters</span><span class="err" data-for="description"></span></div>
@@ -35,7 +35,7 @@
         <div class="field"><label for="contact" id="contactLabel">Contact details</label><input id="contact" name="contact" maxlength="200"><span class="err" data-for="contact"></span></div>
       </div>
       <p class="status" style="margin-bottom:16px">Your contact details are shown to anyone who opens the job. Do not ask applicants for money.</p>
-      <button class="btn" type="submit" id="submit">Post job</button>
+      <button class="btn" type="submit" id="submit" data-nh-i18n="post">Post job</button>
       <span class="err" id="formErr" style="margin-left:12px"></span>
     </form>
   </div>
