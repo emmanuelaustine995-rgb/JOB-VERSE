@@ -2526,6 +2526,58 @@ const NH_NOTIFICATION_WORDS={
 };
 for(const [code,words] of Object.entries(NH_NOTIFICATION_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_FEED_LOADING_WORDS={
+  "en": {
+    "checkingFeeds": "Checking employer feeds…"
+  },
+  "sw": {
+    "checkingFeeds": "Inakagua mitiririko ya waajiri…"
+  },
+  "fr": {
+    "checkingFeeds": "Vérification des flux des employeurs…"
+  },
+  "de": {
+    "checkingFeeds": "Arbeitgeber-Feeds werden geprüft…"
+  },
+  "es": {
+    "checkingFeeds": "Comprobando fuentes de empleadores…"
+  },
+  "pt": {
+    "checkingFeeds": "A verificar as fontes dos empregadores…"
+  },
+  "ar": {
+    "checkingFeeds": "جارٍ التحقق من مصادر أصحاب العمل…"
+  },
+  "hi": {
+    "checkingFeeds": "नियोक्ता फ़ीड की जाँच हो रही है…"
+  },
+  "zh": {
+    "checkingFeeds": "正在检查雇主职位源…"
+  },
+  "bn": {
+    "checkingFeeds": "নিয়োগকর্তার ফিড পরীক্ষা করা হচ্ছে…"
+  },
+  "ur": {
+    "checkingFeeds": "آجر کی فیڈز کی جانچ ہو رہی ہے…"
+  },
+  "am": {
+    "checkingFeeds": "የአሰሪ ምንጮችን በመፈተሽ ላይ…"
+  },
+  "ha": {
+    "checkingFeeds": "Ana duba bayanan masu ɗaukar aiki…"
+  },
+  "yo": {
+    "checkingFeeds": "A ń ṣàyẹ̀wò àwọn orísun agbanisíṣẹ́…"
+  },
+  "rw": {
+    "checkingFeeds": "Turimo kugenzura amakuru y’abakoresha…"
+  },
+  "so": {
+    "checkingFeeds": "Waxaa la hubinayaa xogta loo-shaqeeyayaasha…"
+  }
+};
+for(const [code,words] of Object.entries(NH_FEED_LOADING_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
