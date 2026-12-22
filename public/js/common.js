@@ -171,7 +171,8 @@ export function renderChrome(active) {
       menuButton.innerHTML=open?'<span aria-hidden="true">×</span>':'<span aria-hidden="true">☰</span><span class="nh-menu-word">Menu</span>';
     }},h('span',{'aria-hidden':'true'},'☰'),h('span',{class:'nh-menu-word'},'Quick search'));
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}));
-    header.append(h('div',{class:'wrap nh-header-inner'},brand,menuButton,nav));
+    const language=h('label',{class:'nh-language-control'},h('span',{},'Language'),makeLanguageSelect());
+    header.append(h('div',{class:'wrap nh-header-inner'},brand,menuButton,nav,language));
   }
   applyLanguage(currentLanguage());
   const footer = $('#site-footer');
