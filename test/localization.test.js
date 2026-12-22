@@ -58,3 +58,17 @@ test('website language and job-search language preferences stay separate', () =>
   assert.doesNotMatch(globalScript, /getItem\('nh-language'\)/);
   assert.doesNotMatch(globalScript, /setItem\('nh-language'/);
 });
+
+test('selected language updates the document language and right-to-left direction', () => {
+  const commonScript = fs.readFileSync(path.join(publicDir, 'js', 'common.js'), 'utf8');
+  assert.match(commonScript, /document\.documentElement\.lang\s*=\s*activeLanguage/);
+  assert.match(commonScript, /document\.documentElement\.dir\s*=\s*\['ar',\s*'ur'\]\.includes\(activeLanguage\)\s*\?\s*'rtl'\s*:\s*'ltr'/);
+  assert.match(commonScript, /function detectLanguage\(\)/);
+});
+
+test('dynamic public pages refresh translated content after a language change', () => {
+  for (const file of ['index.js', 'search.js', 'global.js', 'employers.js', 'local-work.js', 'opportunities.js', 'post.js', 'job.js']) {
+    const source = fs.readFileSync(path.join(publicDir, 'js', file), 'utf8');
+    assert.match(source, /nh-language-change/, file + ' must refresh on language changes');
+  }
+});
