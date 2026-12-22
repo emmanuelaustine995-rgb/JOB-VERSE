@@ -2474,6 +2474,58 @@ const NH_HOME_TONE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_HOME_TONE_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_NOTIFICATION_WORDS={
+  "en": {
+    "browserPermissionRequired": "Browser notification permission is required."
+  },
+  "sw": {
+    "browserPermissionRequired": "Ruhusa ya arifa za kivinjari inahitajika."
+  },
+  "fr": {
+    "browserPermissionRequired": "L’autorisation des notifications du navigateur est requise."
+  },
+  "de": {
+    "browserPermissionRequired": "Die Browser-Benachrichtigung muss erlaubt sein."
+  },
+  "es": {
+    "browserPermissionRequired": "Se requiere permiso para las notificaciones del navegador."
+  },
+  "pt": {
+    "browserPermissionRequired": "É necessária autorização para notificações do navegador."
+  },
+  "ar": {
+    "browserPermissionRequired": "يلزم السماح بإشعارات المتصفح."
+  },
+  "hi": {
+    "browserPermissionRequired": "ब्राउज़र सूचनाओं की अनुमति आवश्यक है।"
+  },
+  "zh": {
+    "browserPermissionRequired": "需要允许浏览器发送通知。"
+  },
+  "bn": {
+    "browserPermissionRequired": "ব্রাউজার বিজ্ঞপ্তির অনুমতি প্রয়োজন।"
+  },
+  "ur": {
+    "browserPermissionRequired": "براؤزر اطلاعات کی اجازت درکار ہے۔"
+  },
+  "am": {
+    "browserPermissionRequired": "የአሳሽ ማሳወቂያ ፈቃድ ያስፈልጋል።"
+  },
+  "ha": {
+    "browserPermissionRequired": "Ana buƙatar izinin sanarwar burauza."
+  },
+  "yo": {
+    "browserPermissionRequired": "A nílò ìyọ̀nda ìfitónilétí aṣàwákiri."
+  },
+  "rw": {
+    "browserPermissionRequired": "Hakenewe uruhushya rw’imenyesha rw’urubuga."
+  },
+  "so": {
+    "browserPermissionRequired": "Waxaa loo baahan yahay oggolaanshaha ogeysiisyada browser-ka."
+  }
+};
+for(const [code,words] of Object.entries(NH_NOTIFICATION_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
