@@ -14,9 +14,18 @@ const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app=express();app.set('trust proxy',1);app.disable('x-powered-by');app.use(express.json({limit:'30kb'}));
 const SUPPORTED_LANGUAGE_CODES=['en','sw','fr','de','es','pt','ar','hi','zh','bn','ur','am','ha','yo','rw','so'];
 const PUBLIC_SITEMAP_PAGES=['/','/search.html','/global.html','/employers.html','/local-work.html','/post.html','/safety.html','/courses.html','/scholarships.html'];
-function publicOrigin(req){try{if(process.env.PUBLIC_SITE_URL)return new URL(process.env.PUBLIC_SITE_URL).origin;}catch{}return `${req.protocol}://${req.get('host')}`;}
+const CANONICAL_SITE_ORIGIN=(()=>{try{const configured=new URL(process.env.PUBLIC_SITE_URL||'https://nexthorizon.name.ng');return configured.hostname.toLowerCase().endsWith('.onrender.com')?'https://nexthorizon.name.ng':configured.origin;}catch{return 'https://nexthorizon.name.ng';}})();
+function publicOrigin(){return CANONICAL_SITE_ORIGIN;}
 function escapeXml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));}
 
+app.use((req,res,next)=>{
+ const hostname=String(req.hostname||'').toLowerCase();
+ if(hostname.endsWith('.onrender.com')){
+  const destination=new URL(req.originalUrl||'/',CANONICAL_SITE_ORIGIN);
+  return res.redirect(308,destination.toString());
+ }
+ next();
+});
 app.use((req,res,next)=>{res.set({'Content-Security-Policy':"default-src 'self'; frame-src https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});next();});
 app.use((req,res,next)=>{
  const match=req.path.match(/^\/(en|sw|fr|de|es|pt|ar|hi|zh|bn|ur|am|ha|yo|rw|so)(?=\/|$)/);
@@ -55,7 +64,7 @@ app.get('/api/admin/posts',admin,(req,res)=>res.json({posts:posts.listAll()}));
 app.post('/api/admin/posts/:id/approve',admin,(req,res)=>posts.approve(req.params.id)?res.json({ok:true}):res.status(404).json({error:'Not found'}));
 app.delete('/api/admin/posts/:id',admin,(req,res)=>posts.remove(req.params.id)?res.json({ok:true}):res.status(404).json({error:'Not found'}));
 app.get('/sitemap.xml',(req,res)=>{
- const origin=publicOrigin(req),urls=[];
+ const origin=publicOrigin(),urls=[];
  for(const page of PUBLIC_SITEMAP_PAGES){
   const alternates=SUPPORTED_LANGUAGE_CODES.map(lang=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(origin+'/'+lang+(page==='/'?'/':page))}"/>`).join('');
   const fallback=`<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(origin+page)}"/>`;
