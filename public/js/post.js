@@ -3,10 +3,21 @@ renderChrome('post');
 
 const form = $('#form');
 let moderation = true;
-const HINTS = {
-  whatsapp: ['WhatsApp number', '+254 712 345 678'], phone: ['Phone number', '+254 712 345 678'],
-  email: ['Email address', 'you@example.com'], link: ['Application link', 'https://'],
-};
+function refreshContactHint() {
+  const method = $('#contactMethod').value;
+  const hints = {
+    whatsapp: [t('contactWhatsApp', 'WhatsApp'), '+254 712 345 678'],
+    phone: [t('phoneNumber', 'Phone number'), '+254 712 345 678'],
+    email: [t('emailEmployer', 'Email'), 'you@example.com'],
+    link: [t('applicationLink', 'Application link'), 'https://'],
+  };
+  const [label, placeholder] = hints[method] || [t('contactDetails', 'Contact details'), ''];
+  $('#contactLabel').textContent = label;
+  $('#contact').placeholder = placeholder;
+}
+function refreshCharacterCount() {
+  $('#count').textContent = t('characters', '{count} of 2000 characters').replace('{count}', $('#description').value.length);
+}
 
 api('/api/meta').then((m) => {
   moderation = m.moderation;
@@ -14,11 +25,12 @@ api('/api/meta').then((m) => {
 }).catch(() => {});
 
 $('#contactMethod').addEventListener('change', (e) => {
-  const [label, ph] = HINTS[e.target.value] || ['Contact details', ''];
-  $('#contactLabel').textContent = label;
-  $('#contact').placeholder = ph;
+  refreshContactHint();
 });
-$('#description').addEventListener('input', (e) => { $('#count').textContent = `${e.target.value.length} of 2000 characters`; });
+$('#description').addEventListener('input', refreshCharacterCount);
+window.addEventListener('nh-language-change', () => { refreshContactHint(); refreshCharacterCount(); });
+refreshContactHint();
+refreshCharacterCount();
 
 function showErrors(errors = {}) {
   form.querySelectorAll('.field').forEach((f) => f.classList.remove('bad'));
