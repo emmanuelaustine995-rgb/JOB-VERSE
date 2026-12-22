@@ -758,6 +758,105 @@
       "url": "https://opportunity.africanofilter.org/directory",
       "authority": "Opportunity platform directory",
       "description": "Discover country-specific job boards, training, scholarships and career platforms across African countries."
+    },
+    {
+      "id": "global-wiego-informal",
+      "country": "Global",
+      "sector": "domestic",
+      "category": "Informal and household work",
+      "name": "WIEGO — Informal Economy Occupational Groups",
+      "url": "https://www.wiego.org/informal-economy/occupational-groups/",
+      "count": "Global occupational and worker-network resource",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Explore domestic work, home-based work, street vending, market trading, waste picking and other occupations often missed by conventional corporate job boards."
+    },
+    {
+      "id": "global-jobtech-map",
+      "country": "Africa",
+      "sector": "domestic",
+      "category": "Digital work and local-service platforms",
+      "name": "Jobtech Alliance — African Jobtech Platform Mapping",
+      "url": "https://jobtechalliance.com/we-mapped-1500-jobtech-platforms-in-africa-here-is-what-we-learnt/",
+      "count": "1,500+ platforms mapped in its 2026 research",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Research map of African jobtech platforms, including domestic work, care work, blue-collar trades, recruitment, creator work and other digital work marketplaces. Platform mapping is not a list of vacancies."
+    },
+    {
+      "id": "ke-househelp",
+      "country": "Kenya",
+      "sector": "domestic",
+      "category": "Domestic workers and household services",
+      "name": "HouseHelp Kenya — Worker and Household Directory",
+      "url": "https://househelp.co.ke/",
+      "count": "County and neighbourhood search",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Browse worker profiles for nannies, house managers, cooks, cleaners, caregivers, gardeners and laundry helpers."
+    },
+    {
+      "id": "ke-kaziway",
+      "country": "Kenya",
+      "sector": "cleaning",
+      "category": "Cleaning and handyman services",
+      "name": "Kaziway — Household and Office Services",
+      "url": "https://www.kaziway.com/",
+      "count": "Service-provider marketplace",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Discover service-provider onboarding and customer demand for home cleaning and handyman work in Kenya."
+    },
+    {
+      "id": "ke-kazilynk",
+      "country": "Kenya",
+      "sector": "domestic",
+      "category": "Domestic work and caregiving",
+      "name": "KaziLynk — Domestic Worker Opportunities",
+      "url": "https://www.kazilynk.com/for-workers",
+      "count": "Worker profiles and employer matching",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Domestic-work marketplace for house helps, nannies, cooks, gardeners and drivers. Check employer verification, fees and payment terms."
+    },
+    {
+      "id": "ke-jobnect",
+      "country": "Kenya",
+      "sector": "recruitment",
+      "category": "Local and entry-level work",
+      "name": "JobNect — Kenya Worker and Employer Marketplace",
+      "url": "https://www.jobnect.co.ke/",
+      "count": "Worker profiles by location and occupation",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Local profiles include cyber attendants, shop attendants, receptionists and other practical support occupations; check individual listings for availability."
+    },
+    {
+      "id": "ke-mbokaman",
+      "country": "Kenya",
+      "sector": "trades",
+      "category": "Local service providers and trades",
+      "name": "MbokaMan Africa — Find Workers by County",
+      "url": "https://www.mbokaman.com/",
+      "count": "County-based worker discovery",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Discover local workers by skill and location, including practical services and trades. Confirm identity, scope, price and payment terms."
+    },
+    {
+      "id": "ke-yellow-pages-small-business",
+      "country": "Kenya",
+      "sector": "business",
+      "category": "Small businesses and local employers",
+      "name": "Yellow Pages Kenya — Business Directory",
+      "url": "https://www.yellowpageskenya.com/",
+      "count": "Searchable business listings",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Find small businesses, shops, service firms, contractors and local employers that may recruit outside large corporate job boards. Contact businesses directly to ask about openings."
+    },
+    {
+      "id": "ke-labour-outlook",
+      "country": "Kenya",
+      "sector": "cleaning",
+      "category": "Domestic and low-skilled occupations",
+      "name": "Kenya Labour Market Information System — Demand Outlook",
+      "url": "https://www.labourmarket.go.ke/",
+      "count": "National occupation-demand research",
+      "authority": "Directory / platform / research source; verify each listing",
+      "description": "Research occupation groups such as domestic cleaners and helpers, office and hotel cleaners, drivers, messengers, kitchen helpers, freight handlers and shelf fillers. Reported demand is not a live vacancy list."
     }
   ]
 }
