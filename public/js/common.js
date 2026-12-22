@@ -31,9 +31,9 @@ export const KIND = {
 };
 
 export function timeAgo(iso) {
-  const t = Date.parse(iso);
-  if (!t) return '';
-  const d = Math.floor((Date.now() - t) / 864e5);
+  const timestamp = Date.parse(iso);
+  if (!timestamp) return '';
+  const d = Math.floor((Date.now() - timestamp) / 864e5);
   if (d <= 0) return t('today');
   if (d === 1) return t('yesterday');
   if (d < 30) return `${d} ${t('daysAgo')}`;
