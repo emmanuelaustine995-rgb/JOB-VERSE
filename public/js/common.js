@@ -6670,6 +6670,90 @@ const NH_HOME_SECTION_COPY_WORDS={
 };
 for(const [code,words] of Object.entries(NH_HOME_SECTION_COPY_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_GLOBAL_ACCESS_WORDS={
+  "en": {
+    "useCountryLanguage": "Use country language automatically",
+    "platformPages": "Platform pages",
+    "researchPanelPages": "Research panel pages"
+  },
+  "sw": {
+    "useCountryLanguage": "Tumia lugha ya nchi kiotomatiki",
+    "platformPages": "Kurasa za majukwaa",
+    "researchPanelPages": "Kurasa za paneli za utafiti"
+  },
+  "fr": {
+    "useCountryLanguage": "Utiliser automatiquement la langue du pays",
+    "platformPages": "Pages des plateformes",
+    "researchPanelPages": "Pages des panels de recherche"
+  },
+  "de": {
+    "useCountryLanguage": "Ländersprache automatisch verwenden",
+    "platformPages": "Plattformseiten",
+    "researchPanelPages": "Seiten der Forschungspanels"
+  },
+  "es": {
+    "useCountryLanguage": "Usar automáticamente el idioma del país",
+    "platformPages": "Páginas de plataformas",
+    "researchPanelPages": "Páginas de paneles de investigación"
+  },
+  "pt": {
+    "useCountryLanguage": "Usar automaticamente o idioma do país",
+    "platformPages": "Páginas das plataformas",
+    "researchPanelPages": "Páginas dos painéis de investigação"
+  },
+  "ar": {
+    "useCountryLanguage": "استخدام لغة البلد تلقائيًا",
+    "platformPages": "صفحات المنصات",
+    "researchPanelPages": "صفحات لوحات البحث"
+  },
+  "hi": {
+    "useCountryLanguage": "देश की भाषा अपने आप उपयोग करें",
+    "platformPages": "प्लेटफ़ॉर्म पेज",
+    "researchPanelPages": "शोध पैनल पेज"
+  },
+  "zh": {
+    "useCountryLanguage": "自动使用国家语言",
+    "platformPages": "平台页面",
+    "researchPanelPages": "研究小组页面"
+  },
+  "bn": {
+    "useCountryLanguage": "দেশের ভাষা স্বয়ংক্রিয়ভাবে ব্যবহার করুন",
+    "platformPages": "প্ল্যাটফর্ম পেজ",
+    "researchPanelPages": "গবেষণা প্যানেলের পেজ"
+  },
+  "ur": {
+    "useCountryLanguage": "ملک کی زبان خودکار استعمال کریں",
+    "platformPages": "پلیٹ فارم صفحات",
+    "researchPanelPages": "تحقیقی پینل صفحات"
+  },
+  "am": {
+    "useCountryLanguage": "የሀገርን ቋንቋ በራስ-ሰር ይጠቀሙ",
+    "platformPages": "የመድረክ ገጾች",
+    "researchPanelPages": "የምርምር ፓነል ገጾች"
+  },
+  "ha": {
+    "useCountryLanguage": "Yi amfani da harshen ƙasa kai tsaye",
+    "platformPages": "Shafukan dandamali",
+    "researchPanelPages": "Shafukan ƙungiyoyin bincike"
+  },
+  "yo": {
+    "useCountryLanguage": "Lo èdè orílẹ̀-èdè láìfọwọ́sí",
+    "platformPages": "Àwọn ojú-ìwé pẹpẹ",
+    "researchPanelPages": "Àwọn ojú-ìwé ẹgbẹ́ ìwádìí"
+  },
+  "rw": {
+    "useCountryLanguage": "Koresha ururimi rw’igihugu mu buryo bwikora",
+    "platformPages": "Imbuga z’imbuga z’akazi",
+    "researchPanelPages": "Imbuga z’amatsinda y’ubushakashatsi"
+  },
+  "so": {
+    "useCountryLanguage": "Si toos ah u isticmaal luqadda dalka",
+    "platformPages": "Bogagga madalaha",
+    "researchPanelPages": "Bogagga kooxaha cilmi-baarista"
+  }
+};
+for(const [code,words] of Object.entries(NH_GLOBAL_ACCESS_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
