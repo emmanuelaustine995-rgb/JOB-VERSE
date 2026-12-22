@@ -37,7 +37,16 @@ function drawIndustries(){
  const grid=$('#industryGrid');if(!grid)return;
  grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business',energy:'energy',science:'science',public:'government',manufacturing:'manufacturing',security:'security'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},t(INDUSTRY_TRANSLATIONS[key]||title)),h('p',{},t('browseIndustry')),h('b',{},t('exploreIndustry')+' →'));}));
 }
+let homepageMeta=null;
 function fillSelect(select,items,first){if(!select)return;let displayNames=null;if(['industryCountry','alertCountry'].includes(select.id)){try{displayNames=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'});}catch{}}for(const [key,label] of Object.entries(items||{})){const translated=select.id==='alertCategory'?t(INDUSTRY_TRANSLATIONS[key]||'',label):(displayNames&&/^[A-Z]{2}$/.test(key)?(displayNames.of(key)||label):label);select.append(h('option',{value:key},translated));}}
+function refreshHomeFilters(){
+ if(!homepageMeta)return;
+ for(const [id,items] of [['industryCountry',homepageMeta.countries],['alertCountry',homepageMeta.countries],['alertCategory',homepageMeta.categories]]){
+  const select=$('#'+id);if(!select)continue;
+  const previous=select.value,first=select.querySelector('option[value=""]')?.cloneNode(true)||null;
+  select.replaceChildren(...(first?[first]:[]));fillSelect(select,items);select.value=previous;
+ }
+}
 function startBrowserAlert(category,country){
  const status=$('#alertStatus');if(!('Notification'in window)){status.textContent=t('watchNoNotifications');return;}
  Notification.requestPermission().then(permission=>{
@@ -60,7 +69,7 @@ async function checkAlert(initial=false){
   drawTiles(data.facets.kind);
   const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('noLiveJobsTitle')),h('p',{},t('noLiveJobsDesc'))));
   const cats=Object.entries(data.facets.category).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);const shown=cats.length?cats:Object.keys(meta.categories).filter(k=>k!=='other').map(k=>[k,0]);const sectors=$('#sectors');if(sectors)sectors.replaceChildren(...shown.map(([k,n])=>h('a',{href:`/search.html?category=${k}`},meta.categories[k],n?h('span',{},n):null)));
-  fillSelect($('#industryCountry'),meta.countries);fillSelect($('#alertCountry'),meta.countries);fillSelect($('#alertCategory'),meta.categories);try{const saved=JSON.parse(localStorage.getItem('nh-job-alert')||'null');if(saved){$('#alertCategory').value=saved.category||'';$('#alertCountry').value=saved.country||'';$('#alertStatus').textContent=t('alertSaved');alertStatusKey='alertSaved';}}catch{}drawIndustries();
+  homepageMeta=meta;refreshHomeFilters();try{const saved=JSON.parse(localStorage.getItem('nh-job-alert')||'null');if(saved){$('#alertCategory').value=saved.category||'';$('#alertCountry').value=saved.country||'';$('#alertStatus').textContent=t('alertSaved');alertStatusKey='alertSaved';}}catch{}drawIndustries();
  }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('jobLoadError')),h('p',{},t('tryConnection'))));}
 })();
 $('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKind')?.addEventListener('change',drawIndustries);
@@ -69,4 +78,4 @@ if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.
 setInterval(()=>checkAlert(false),5*60*1000);
 $('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());location.href=`/search.html${p.toString()?`?${p}`:''}`;});
 
-window.addEventListener('nh-language-change',()=>{drawTiles();drawIndustries();$('#alertStatus').textContent=t(alertStatusKey);});
+window.addEventListener('nh-language-change',()=>{drawTiles();drawIndustries();refreshHomeFilters();$('#alertStatus').textContent=t(alertStatusKey);});
