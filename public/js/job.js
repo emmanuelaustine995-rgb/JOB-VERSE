@@ -22,23 +22,26 @@ function renderDetail() {
   const box = $('#detail');
   const k = KIND[j.kind] || KIND.regular;
   const kindKey = ({ regular:'kindRegular', casual:'kindCasual', online:'kindOnline', internship:'kindInternship' })[j.kind] || 'kindRegular';
-  document.title = j.title + (j.company ? ' at ' + j.company : '') + ' | NextHorizon';
+  document.title = j.title + ' | NextHorizon';
+  const rawLanguage=String(j.language||j.sourceLanguage||j.lang||'').trim().toLowerCase().split(/[-_]/)[0];
+  const sourceLanguage=['en','sw','fr','de','es','pt','ar','hi','zh','bn','ur','am','ha','yo','rw','so'].includes(rawLanguage)?rawLanguage:null;
+  const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',other:'industryOther'};
   const community = !!j.contact;
   const action = community ? contactAction(j.contact) : { label: t('detailApply') + ' ' + (j.via || j.source), href: safeHref(j.url) };
   const facts = h('dl', { class: 'facts' },
     j.location ? [h('div', {}, h('dt', {}, t('detailWhere')), h('dd', {}, j.location))] : null,
     j.salary ? [h('div', {}, h('dt', {}, t('detailPay')), h('dd', {}, j.salary))] : null,
     h('div', {}, h('dt', {}, t('detailPosted')), h('dd', {}, timeAgo(j.posted) || t('recently'))),
-    h('div', {}, h('dt', {}, t('detailListedBy')), h('dd', {}, j.via ? j.source + ', from ' + j.via : j.source)));
+    h('div', {}, h('dt', {}, t('detailListedBy')), h('dd', {}, j.via ? j.source + ', ' + t('fromSource') + ' ' + j.via : j.source)));
   box.replaceChildren(h('div', { class: 'detail' },
     h('article', {},
       h('div', { class: 'chips', style: 'display:flex;gap:6px;flex-wrap:wrap' },
         h('span', { class: 'chip ' + k.cls }, t(kindKey, k.label)),
-        currentMeta.categories?.[j.category] && j.category !== 'other' ? h('span', { class: 'chip' }, currentMeta.categories[j.category]) : null),
-      h('h1', {}, j.title),
-      j.company ? h('p', { class: 'who' }, j.company) : null,
+        currentMeta.categories?.[j.category] && j.category !== 'other' ? h('span', { class: 'chip' }, t(categoryKeys[j.category]||'industryOther',currentMeta.categories[j.category])) : null),
+      h('h1', { ...(sourceLanguage?{lang:sourceLanguage}:{}) }, j.title),
+      j.company ? h('p', { class: 'who', ...(sourceLanguage?{lang:sourceLanguage}:{}) }, j.company) : null,
       h('h2', { style: 'font-size:1.3rem;margin:28px 0 10px' }, t(community ? 'detailAbout' : 'detailSummary')),
-      h('div', { class: 'prose' }, j.fullDescription || j.summary || t('detailNoDescription')),
+      h('div', { class: 'prose', ...(sourceLanguage?{lang:sourceLanguage}:{}) }, j.fullDescription || j.summary || t('detailNoDescription')),
       community ? null : h('p', { class: 'status', style: 'margin-top:14px' }, t('detailShortSummary') + ' ' + (j.via || j.source) + '. ' + t('detailReadFull'))),
     h('aside', {},
       h('div', { class: 'panel' }, facts,
@@ -58,9 +61,10 @@ async function loadJob() {
     }
     renderDetail();
   } catch (e) {
-    loadError = e.message;
+    console.error('Job detail load failed', e);
+    loadError = true;
     $('#detail').replaceChildren(h('div', { class: 'empty', style: 'margin-top:26px' },
-      h('h3', {}, t('detailUnavailable')), h('p', {}, loadError),
+      h('h3', {}, t('detailUnavailable')), h('p', {}, t('detailLoadError')),
       h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn small', href: '/search.html' }, t('detailSearchJobs')))));
   }
 }
