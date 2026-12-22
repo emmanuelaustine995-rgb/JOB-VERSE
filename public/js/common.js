@@ -1198,6 +1198,202 @@ const NH_DETAIL_NAV_WORDS={
 };
 for(const [code,words] of Object.entries(NH_DETAIL_NAV_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_GLOBAL_PAGE_WORDS={
+  "en": {
+    "globalExplore": "Explore opportunities",
+    "globalAround": "around the world.",
+    "globalIntro": "Choose a region or country to find public-sector portals, employment networks, overseas work guidance and study opportunities. Open each destination to check its current information.",
+    "chooseCountry": "Choose a country or territory",
+    "preferredLanguage": "Preferred job-search language",
+    "opportunityType": "Opportunity type",
+    "regionFilterLabel": "Region",
+    "featuredWebsitesTitle": "Featured opportunity websites",
+    "continentsTitle": "Explore by continent",
+    "countryPathwaysTitle": "Country pathways"
+  },
+  "sw": {
+    "globalExplore": "Chunguza fursa",
+    "globalAround": "duniani kote.",
+    "globalIntro": "Chagua eneo au nchi ili kupata tovuti za ajira za umma, mitandao ya ajira, mwongozo wa kazi za nje na fursa za masomo. Fungua kila tovuti ili kuthibitisha taarifa za sasa.",
+    "chooseCountry": "Chagua nchi au eneo",
+    "preferredLanguage": "Lugha unayopendelea kutafuta kazi",
+    "opportunityType": "Aina ya fursa",
+    "regionFilterLabel": "Eneo",
+    "featuredWebsitesTitle": "Tovuti za fursa zilizochaguliwa",
+    "continentsTitle": "Chunguza kwa bara",
+    "countryPathwaysTitle": "Fursa kwa nchi"
+  },
+  "fr": {
+    "globalExplore": "Découvrez les opportunités",
+    "globalAround": "dans le monde entier.",
+    "globalIntro": "Choisissez une région ou un pays pour trouver des portails publics, des réseaux d’emploi, des conseils pour travailler à l’étranger et des possibilités d’études. Vérifiez les informations actuelles sur chaque site.",
+    "chooseCountry": "Choisir un pays ou territoire",
+    "preferredLanguage": "Langue de recherche d’emploi",
+    "opportunityType": "Type d’opportunité",
+    "regionFilterLabel": "Région",
+    "featuredWebsitesTitle": "Sites d’opportunités sélectionnés",
+    "continentsTitle": "Explorer par continent",
+    "countryPathwaysTitle": "Parcours par pays"
+  },
+  "de": {
+    "globalExplore": "Entdecken Sie Möglichkeiten",
+    "globalAround": "auf der ganzen Welt.",
+    "globalIntro": "Wählen Sie eine Region oder ein Land, um öffentliche Stellenportale, Jobnetzwerke, Hinweise zur Arbeit im Ausland und Studienmöglichkeiten zu finden. Prüfen Sie die aktuellen Angaben auf jeder Website.",
+    "chooseCountry": "Land oder Gebiet auswählen",
+    "preferredLanguage": "Bevorzugte Sprache für die Jobsuche",
+    "opportunityType": "Art der Möglichkeit",
+    "regionFilterLabel": "Region",
+    "featuredWebsitesTitle": "Ausgewählte Opportunity-Websites",
+    "continentsTitle": "Nach Kontinent erkunden",
+    "countryPathwaysTitle": "Möglichkeiten nach Ländern"
+  },
+  "es": {
+    "globalExplore": "Explora oportunidades",
+    "globalAround": "en todo el mundo.",
+    "globalIntro": "Elige una región o país para encontrar portales públicos, redes de empleo, orientación para trabajar en el extranjero y oportunidades de estudio. Comprueba la información vigente en cada sitio.",
+    "chooseCountry": "Elige un país o territorio",
+    "preferredLanguage": "Idioma preferido para buscar empleo",
+    "opportunityType": "Tipo de oportunidad",
+    "regionFilterLabel": "Región",
+    "featuredWebsitesTitle": "Sitios de oportunidades destacados",
+    "continentsTitle": "Explorar por continente",
+    "countryPathwaysTitle": "Oportunidades por país"
+  },
+  "pt": {
+    "globalExplore": "Explore oportunidades",
+    "globalAround": "em todo o mundo.",
+    "globalIntro": "Escolha uma região ou país para encontrar portais públicos, redes de emprego, orientação para trabalhar no estrangeiro e oportunidades de estudo. Confirme as informações atuais em cada site.",
+    "chooseCountry": "Escolha um país ou território",
+    "preferredLanguage": "Idioma preferido para procurar emprego",
+    "opportunityType": "Tipo de oportunidade",
+    "regionFilterLabel": "Região",
+    "featuredWebsitesTitle": "Sites de oportunidades em destaque",
+    "continentsTitle": "Explorar por continente",
+    "countryPathwaysTitle": "Oportunidades por país"
+  },
+  "ar": {
+    "globalExplore": "استكشف الفرص",
+    "globalAround": "في جميع أنحاء العالم.",
+    "globalIntro": "اختر منطقة أو بلدًا للعثور على بوابات التوظيف العامة وشبكات العمل وإرشادات العمل بالخارج وفرص الدراسة. تحقق من المعلومات الحالية في كل موقع.",
+    "chooseCountry": "اختر بلدًا أو إقليمًا",
+    "preferredLanguage": "لغة البحث عن الوظائف المفضلة",
+    "opportunityType": "نوع الفرصة",
+    "regionFilterLabel": "المنطقة",
+    "featuredWebsitesTitle": "مواقع فرص مختارة",
+    "continentsTitle": "استكشف حسب القارة",
+    "countryPathwaysTitle": "فرص حسب البلد"
+  },
+  "hi": {
+    "globalExplore": "अवसर खोजें",
+    "globalAround": "दुनिया भर में।",
+    "globalIntro": "सरकारी नौकरी पोर्टल, रोजगार नेटवर्क, विदेश में काम की जानकारी और अध्ययन के अवसर खोजने के लिए क्षेत्र या देश चुनें। हर वेबसाइट पर नवीनतम जानकारी जाँचें।",
+    "chooseCountry": "देश या क्षेत्र चुनें",
+    "preferredLanguage": "नौकरी खोजने की पसंदीदा भाषा",
+    "opportunityType": "अवसर का प्रकार",
+    "regionFilterLabel": "क्षेत्र",
+    "featuredWebsitesTitle": "चुनिंदा अवसर वेबसाइटें",
+    "continentsTitle": "महाद्वीप के अनुसार खोजें",
+    "countryPathwaysTitle": "देश के अनुसार अवसर"
+  },
+  "zh": {
+    "globalExplore": "探索机会",
+    "globalAround": "遍布世界各地。",
+    "globalIntro": "选择地区或国家，查找公共部门招聘门户、就业网络、海外工作指南和学习机会。请在各网站核实最新信息。",
+    "chooseCountry": "选择国家或地区",
+    "preferredLanguage": "偏好的求职语言",
+    "opportunityType": "机会类型",
+    "regionFilterLabel": "地区",
+    "featuredWebsitesTitle": "精选机会网站",
+    "continentsTitle": "按大洲探索",
+    "countryPathwaysTitle": "各国机会"
+  },
+  "bn": {
+    "globalExplore": "সুযোগ খুঁজুন",
+    "globalAround": "বিশ্বজুড়ে।",
+    "globalIntro": "সরকারি চাকরির পোর্টাল, কর্মসংস্থান নেটওয়ার্ক, বিদেশে কাজের নির্দেশনা ও পড়াশোনার সুযোগ পেতে অঞ্চল বা দেশ বেছে নিন। প্রতিটি সাইটে সর্বশেষ তথ্য যাচাই করুন।",
+    "chooseCountry": "দেশ বা অঞ্চল বেছে নিন",
+    "preferredLanguage": "চাকরি খোঁজার পছন্দের ভাষা",
+    "opportunityType": "সুযোগের ধরন",
+    "regionFilterLabel": "অঞ্চল",
+    "featuredWebsitesTitle": "নির্বাচিত সুযোগের ওয়েবসাইট",
+    "continentsTitle": "মহাদেশ অনুযায়ী খুঁজুন",
+    "countryPathwaysTitle": "দেশভিত্তিক সুযোগ"
+  },
+  "ur": {
+    "globalExplore": "مواقع تلاش کریں",
+    "globalAround": "دنیا بھر میں۔",
+    "globalIntro": "سرکاری ملازمت کے پورٹل، روزگار کے نیٹ ورک، بیرونِ ملک کام کی رہنمائی اور تعلیمی مواقع تلاش کرنے کے لیے خطہ یا ملک منتخب کریں۔ ہر ویب سائٹ پر تازہ معلومات کی تصدیق کریں۔",
+    "chooseCountry": "ملک یا علاقہ منتخب کریں",
+    "preferredLanguage": "ملازمت تلاش کرنے کی پسندیدہ زبان",
+    "opportunityType": "مواقع کی قسم",
+    "regionFilterLabel": "خطہ",
+    "featuredWebsitesTitle": "منتخب مواقع کی ویب سائٹس",
+    "continentsTitle": "براعظم کے لحاظ سے تلاش کریں",
+    "countryPathwaysTitle": "ملک کے لحاظ سے مواقع"
+  },
+  "am": {
+    "globalExplore": "እድሎችን ያስሱ",
+    "globalAround": "በዓለም ዙሪያ።",
+    "globalIntro": "የመንግሥት የሥራ መግቢያዎችን፣ የቅጥር አውታረ መረቦችን፣ የውጭ ሀገር ሥራ መመሪያዎችንና የትምህርት እድሎችን ለማግኘት ክልል ወይም ሀገር ይምረጡ።",
+    "chooseCountry": "ሀገር ወይም ግዛት ይምረጡ",
+    "preferredLanguage": "ለሥራ ፍለጋ የሚመርጡት ቋንቋ",
+    "opportunityType": "የእድል አይነት",
+    "regionFilterLabel": "ክልል",
+    "featuredWebsitesTitle": "የተመረጡ የእድል ድረ-ገጾች",
+    "continentsTitle": "በአህጉር ያስሱ",
+    "countryPathwaysTitle": "በሀገር የተደራጁ እድሎች"
+  },
+  "ha": {
+    "globalExplore": "Bincika damarmaki",
+    "globalAround": "a duk faɗin duniya.",
+    "globalIntro": "Zaɓi yanki ko ƙasa don nemo shafukan ayyukan gwamnati, hanyoyin neman aiki, jagorar aikin ƙasashen waje da damar karatu. Duba sabbin bayanai a kowane shafi.",
+    "chooseCountry": "Zaɓi ƙasa ko yanki",
+    "preferredLanguage": "Harshen neman aiki da ka fi so",
+    "opportunityType": "Nau’in dama",
+    "regionFilterLabel": "Yanki",
+    "featuredWebsitesTitle": "Fitattun shafukan damarmaki",
+    "continentsTitle": "Bincika ta nahiya",
+    "countryPathwaysTitle": "Damarmaki ta ƙasa"
+  },
+  "yo": {
+    "globalExplore": "Ṣàwárí àǹfààní",
+    "globalAround": "kárí ayé.",
+    "globalIntro": "Yan agbègbè tàbí orílẹ̀-èdè láti rí àwọn ojúlé iṣẹ́ ìjọba, àwọn nẹ́tíwọ́ọ̀kì iṣẹ́, ìtọ́sọ́nà iṣẹ́ òkèèrè àti àǹfààní ẹ̀kọ́. Jẹ́rìí ìsọfúnni tuntun lórí ojúlé kọ̀ọ̀kan.",
+    "chooseCountry": "Yan orílẹ̀-èdè tàbí agbègbè",
+    "preferredLanguage": "Èdè tí o fẹ́ fún wíwá iṣẹ́",
+    "opportunityType": "Irú àǹfààní",
+    "regionFilterLabel": "Agbègbè",
+    "featuredWebsitesTitle": "Àwọn ojúlé àǹfààní pàtàkì",
+    "continentsTitle": "Ṣàwárí nípasẹ̀ kọ́ńtínẹ́ǹtì",
+    "countryPathwaysTitle": "Àǹfààní ní orílẹ̀-èdè kọ̀ọ̀kan"
+  },
+  "rw": {
+    "globalExplore": "Shakisha amahirwe",
+    "globalAround": "hirya no hino ku isi.",
+    "globalIntro": "Hitamo akarere cyangwa igihugu kugira ngo ubone imbuga za leta z’akazi, imiyoboro y’akazi, ubuyobozi ku kazi ko mu mahanga n’amahirwe yo kwiga. Emeza amakuru mashya kuri buri rubuga.",
+    "chooseCountry": "Hitamo igihugu cyangwa agace",
+    "preferredLanguage": "Ururimi ukunda gushakiramo akazi",
+    "opportunityType": "Ubwoko bw’amahirwe",
+    "regionFilterLabel": "Akarere",
+    "featuredWebsitesTitle": "Imbuga z’amahirwe zatoranyijwe",
+    "continentsTitle": "Shakisha ukurikije umugabane",
+    "countryPathwaysTitle": "Amahirwe ukurikije igihugu"
+  },
+  "so": {
+    "globalExplore": "Raadi fursado",
+    "globalAround": "adduunka oo dhan.",
+    "globalIntro": "Dooro gobol ama dal si aad u hesho bogagga shaqooyinka dowladda, shabakadaha shaqada, hagidda shaqada dibadda iyo fursadaha waxbarasho. Xaqiiji xogta cusub ee bog kasta.",
+    "chooseCountry": "Dooro dal ama dhul",
+    "preferredLanguage": "Luqadda aad doorbidayso raadinta shaqada",
+    "opportunityType": "Nooca fursadda",
+    "regionFilterLabel": "Gobol",
+    "featuredWebsitesTitle": "Bogagga fursadaha ee la xushay",
+    "continentsTitle": "Ku raadi qaarad",
+    "countryPathwaysTitle": "Fursadaha dal kasta"
+  }
+};
+for(const [code,words] of Object.entries(NH_GLOBAL_PAGE_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
