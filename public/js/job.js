@@ -25,6 +25,7 @@ function renderDetail() {
   document.title = j.title + ' | NextHorizon';
   const rawLanguage=String(j.language||j.sourceLanguage||j.lang||'').trim().toLowerCase().split(/[-_]/)[0];
   const sourceLanguage=['en','sw','fr','de','es','pt','ar','hi','zh','bn','ur','am','ha','yo','rw','so'].includes(rawLanguage)?rawLanguage:null;
+  const originalDescription=j.fullDescription||j.summary;
   const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',other:'industryOther'};
   const community = !!j.contact;
   const action = community ? contactAction(j.contact) : { label: t('detailApply') + ' ' + (j.via || j.source), href: safeHref(j.url) };
@@ -41,7 +42,7 @@ function renderDetail() {
       h('h1', { ...(sourceLanguage?{lang:sourceLanguage}:{}) }, j.title),
       j.company ? h('p', { class: 'who', ...(sourceLanguage?{lang:sourceLanguage}:{}) }, j.company) : null,
       h('h2', { style: 'font-size:1.3rem;margin:28px 0 10px' }, t(community ? 'detailAbout' : 'detailSummary')),
-      h('div', { class: 'prose', ...(sourceLanguage?{lang:sourceLanguage}:{}) }, j.fullDescription || j.summary || t('detailNoDescription')),
+      h('div', { class: 'prose', ...(originalDescription&&sourceLanguage?{lang:sourceLanguage}:{}) }, originalDescription || t('detailNoDescription')),
       community ? null : h('p', { class: 'status', style: 'margin-top:14px' }, t('detailShortSummary') + ' ' + (j.via || j.source) + '. ' + t('detailReadFull'))),
     h('aside', {},
       h('div', { class: 'panel' }, facts,
