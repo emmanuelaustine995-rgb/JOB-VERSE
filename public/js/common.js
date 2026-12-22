@@ -2578,6 +2578,74 @@ const NH_FEED_LOADING_WORDS={
 };
 for(const [code,words] of Object.entries(NH_FEED_LOADING_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_FOOTER_WORDS={
+  "en": {
+    "footerSummary": "brings jobs, scholarships, free courses and global opportunity directories together.",
+    "footerNote": "External websites are the source of truth. Open the original listing to confirm details, verify employers and recruiters before applying, and never pay to get a job."
+  },
+  "sw": {
+    "footerSummary": "huleta pamoja kazi, ufadhili wa masomo, kozi za bure na saraka za fursa za kimataifa.",
+    "footerNote": "Tovuti za nje ndizo chanzo rasmi cha taarifa. Fungua tangazo asili kuthibitisha maelezo, hakiki waajiri na mawakala kabla ya kuomba, na usilipe ili kupata kazi."
+  },
+  "fr": {
+    "footerSummary": "réunit emplois, bourses, cours gratuits et annuaires d’opportunités internationales.",
+    "footerNote": "Les sites externes restent les sources de référence. Consultez l’annonce originale, vérifiez les employeurs et recruteurs avant de postuler et ne payez jamais pour obtenir un emploi."
+  },
+  "de": {
+    "footerSummary": "bündelt Stellenangebote, Stipendien, kostenlose Kurse und internationale Chancenverzeichnisse.",
+    "footerNote": "Die externen Websites sind maßgeblich. Prüfen Sie die Originalanzeige und Arbeitgeber vor einer Bewerbung. Zahlen Sie niemals Geld, um eine Stelle zu erhalten."
+  },
+  "es": {
+    "footerSummary": "reúne ofertas de empleo, becas, cursos gratuitos y directorios de oportunidades internacionales.",
+    "footerNote": "Los sitios externos son la fuente de referencia. Abre el anuncio original, verifica a empleadores y agencias antes de solicitar y nunca pagues para conseguir un empleo."
+  },
+  "pt": {
+    "footerSummary": "reúne empregos, bolsas, cursos gratuitos e diretórios de oportunidades internacionais.",
+    "footerNote": "Os sites externos são a fonte de referência. Consulte o anúncio original, confirme os empregadores e recrutadores antes de se candidatar e nunca pague para conseguir emprego."
+  },
+  "ar": {
+    "footerSummary": "يجمع الوظائف والمنح والدورات المجانية وأدلة الفرص العالمية.",
+    "footerNote": "المواقع الخارجية هي المصدر المعتمد. افتح الإعلان الأصلي وتحقق من أصحاب العمل ووكالات التوظيف قبل التقديم، ولا تدفع المال أبدًا للحصول على وظيفة."
+  },
+  "hi": {
+    "footerSummary": "नौकरियों, छात्रवृत्तियों, मुफ़्त पाठ्यक्रमों और वैश्विक अवसर निर्देशिकाओं को एक जगह लाता है।",
+    "footerNote": "बाहरी वेबसाइटें ही मूल स्रोत हैं। आवेदन से पहले मूल विज्ञापन खोलें और नियोक्ता व एजेंसियों की जाँच करें। नौकरी पाने के लिए कभी पैसे न दें।"
+  },
+  "zh": {
+    "footerSummary": "汇集工作、奖学金、免费课程和全球机会目录。",
+    "footerNote": "外部网站是最终信息来源。请打开原始职位信息，并在申请前核实雇主和招聘机构。切勿为了获得工作而付费。"
+  },
+  "bn": {
+    "footerSummary": "চাকরি, বৃত্তি, বিনামূল্যের কোর্স এবং বৈশ্বিক সুযোগের ডিরেক্টরি একত্র করে।",
+    "footerNote": "বাহ্যিক ওয়েবসাইটই মূল তথ্যের উৎস। আবেদনের আগে মূল বিজ্ঞপ্তি খুলুন এবং নিয়োগকর্তা ও সংস্থা যাচাই করুন। চাকরি পাওয়ার জন্য কখনো টাকা দেবেন না।"
+  },
+  "ur": {
+    "footerSummary": "ملازمتوں، وظائف، مفت کورسز اور عالمی مواقع کی ڈائریکٹریز کو یکجا کرتا ہے۔",
+    "footerNote": "بیرونی ویب سائٹس ہی اصل معلومات کا ذریعہ ہیں۔ درخواست سے پہلے اصل اشتہار کھولیں اور آجر و بھرتی کرنے والوں کی تصدیق کریں۔ ملازمت حاصل کرنے کے لیے کبھی رقم ادا نہ کریں۔"
+  },
+  "am": {
+    "footerSummary": "ሥራዎችን፣ ስኮላርሺፖችን፣ ነፃ ኮርሶችንና ዓለም አቀፍ የእድል ማውጫዎችን ያገናኛል።",
+    "footerNote": "የውጭ ድረ-ገጾች ዋና የመረጃ ምንጮች ናቸው። ከማመልከትዎ በፊት ዋናውን ማስታወቂያ ይክፈቱና አሰሪዎችን ያረጋግጡ። ሥራ ለማግኘት ፈጽሞ ገንዘብ አይክፈሉ።"
+  },
+  "ha": {
+    "footerSummary": "yana haɗa ayyuka, tallafin karatu, darussa kyauta da jerin damarmaki na duniya.",
+    "footerNote": "Shafukan waje su ne tushen bayanai na ƙarshe. Buɗe sanarwar asali, tabbatar da masu ɗaukar aiki da hukumomi kafin nema, kuma kada ka taɓa biyan kuɗi domin samun aiki."
+  },
+  "yo": {
+    "footerSummary": "so iṣẹ́, ìrànlọ́wọ́ ẹ̀kọ́, ẹ̀kọ́ ọ̀fẹ́ àti àkójọ àǹfààní àgbáyé pọ̀.",
+    "footerNote": "Àwọn ojúlé òde ni orísun ìsọfúnni gidi. Ṣí ìkéde àtilẹ̀wá, jẹ́rìí àwọn agbanisíṣẹ́ àti ilé-iṣẹ́ kí o tó béèrè, má sì san owó láti rí iṣẹ́."
+  },
+  "rw": {
+    "footerSummary": "ihuriza hamwe akazi, buruse, amasomo y’ubuntu n’urutonde rw’amahirwe mpuzamahanga.",
+    "footerNote": "Imbuga zo hanze ni zo zifite amakuru y’umwimerere. Fungura itangazo ry’umwimerere, genzura abakoresha n’abashaka abakozi mbere yo gusaba, kandi ntuzigere wishyura kugira ngo ubone akazi."
+  },
+  "so": {
+    "footerSummary": "wuxuu isku keenaa shaqooyin, deeqo waxbarasho, koorsooyin bilaash ah iyo tusmooyinka fursadaha caalamiga ah.",
+    "footerNote": "Bogagga dibadda ayaa ah isha rasmiga ah. Fur xayeysiiska asalka ah, xaqiiji loo-shaqeeyayaasha iyo wakaaladaha ka hor codsiga, waligaa lacag ha ku bixin helitaanka shaqo."
+  }
+};
+for(const [code,words] of Object.entries(NH_FOOTER_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
@@ -2665,11 +2733,11 @@ export function renderChrome(active) {
     footer.className = 'site-footer';
     footer.append(h('div', { class: 'wrap' },
       h('div', {},
-        h('p', {'data-nh-i18n':'footer'}, h('strong', {}, 'NextHorizon'), ' brings job boards, public-sector portals, scholarships, free courses and global opportunity directories into one discovery space.'),
-        h('p', { style: 'margin-top:8px' }, 'External websites remain the source of truth. Select a destination to preview it here where embedding is permitted, or open the original site separately. Verify every employer, recruiter and opportunity before applying. We always send you to the original posting. Never pay money to get a job.')),
+        h('p', {}, h('strong', {}, 'NextHorizon'), ' ', h('span', {'data-nh-i18n':'footerSummary'}, t('footerSummary'))),
+        h('p', {'data-nh-i18n':'footerNote',style: 'margin-top:8px'}, t('footerNote'))),
       h('ul', {},
-        h('li', {}, h('a', { href: '/search.html' }, 'Find jobs')),
-        h('li', {}, h('a', { href: '/post.html' }, 'Post a job for free')),
-        h('li', {}, h('a', { href: '/safety.html' }, 'Stay safe and avoid scams')))));
+        h('li', {}, h('a', { href: '/search.html','data-nh-i18n':'find' }, t('find'))),
+        h('li', {}, h('a', { href: '/post.html','data-nh-i18n':'post' }, t('post'))),
+        h('li', {}, h('a', { href: '/safety.html','data-nh-i18n':'safety' }, t('safety'))))));
   }
 }
