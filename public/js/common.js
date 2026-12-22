@@ -7780,6 +7780,7 @@ function detectLanguage(){
  const preferred=typeof navigator==='undefined'?'en':String(navigator.language||'en').split('-')[0].toLowerCase();
  return NH_UI[preferred]?preferred:'en';
 }
+syncLocalePath();
 function applyLanguage(code){
  const lang=code==='auto'?detectLanguage():code;
  activeLanguage=NH_UI[lang]?lang:'en';
