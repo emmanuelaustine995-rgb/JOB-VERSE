@@ -34,7 +34,7 @@ const posts = await import('../src/posts.js');
 const { categorize } = await import('../src/normalize.js');
 
 test('merges providers, removes duplicates, and survives a failing provider', async () => {
-  const r = await search({ q: 'backend developer' });
+  const r = await search({ q: 'backend developer', kind: 'online' });
   assert.equal(r.total, 1, 'same title+company from two sources is shown once');
   assert.equal(r.jobs[0].category, 'tech');
   assert.ok(r.providers.find((p) => p.key === 'remoteok' && p.ok === false));
