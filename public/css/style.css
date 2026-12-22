@@ -356,3 +356,5 @@ button.nh-market-card{cursor:pointer}
 .nh-report-dialog #platformReportMessage{min-height:1.4em;margin:0;color:var(--green)}
 .nh-report-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:480px){.nh-report-dialog form{padding:18px}}
+
+.nh-empty-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
