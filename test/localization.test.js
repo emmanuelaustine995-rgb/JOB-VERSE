@@ -86,3 +86,23 @@ test('homepage fallback copy stays specific and avoids unsupported directory cou
   assert.match(homeHtml, /Find work, funding and skills in one place\./);
   assert.doesNotMatch(homeHtml, /world of possibilities|your next chapter starts here|smart opportunity finder|195\+ country pathways|6 world regions/i);
 });
+
+test('generated translation dictionaries contain the same keys in all supported languages', () => {
+  const commonScript = fs.readFileSync(path.join(publicDir, 'js', 'common.js'), 'utf8');
+  const languageBlock = commonScript.match(/const NH_LANGUAGES\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(languageBlock, 'supported language list must exist');
+  const languages = [...languageBlock[1].matchAll(/\['([a-z]{2})',/g)].map(match => match[1]).sort();
+  const dictionaryPattern = /const (NH_[A-Z_]+)\s*=\s*(\{[\s\S]*?\});\s*for\s*\(const \[code,words\] of Object\.entries\(\1\)\)Object\.assign\(NH_UI\[code\],words\);/g;
+  let checked = 0;
+  for (const match of commonScript.matchAll(dictionaryPattern)) {
+    let dictionary;
+    try { dictionary = JSON.parse(match[2]); } catch { continue; }
+    checked++;
+    assert.deepEqual(Object.keys(dictionary).sort(), languages, match[1] + ' must cover every supported language');
+    const expectedKeys = Object.keys(dictionary.en || {}).sort();
+    for (const language of languages) {
+      assert.deepEqual(Object.keys(dictionary[language] || {}).sort(), expectedKeys, match[1] + ' has inconsistent keys for ' + language);
+    }
+  }
+  assert.ok(checked >= 40, 'expected to check the generated translation dictionaries');
+});
