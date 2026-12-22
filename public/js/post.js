@@ -1,5 +1,6 @@
 import { $, h, api, renderChrome, t } from './common.js';
 renderChrome('post');
+document.title = t('postFreeTitle') + ' | NextHorizon';
 
 const form = $('#form');
 let moderation = true;
@@ -28,7 +29,7 @@ $('#contactMethod').addEventListener('change', (e) => {
   refreshContactHint();
 });
 $('#description').addEventListener('input', refreshCharacterCount);
-window.addEventListener('nh-language-change', () => { refreshContactHint(); refreshCharacterCount(); });
+window.addEventListener('nh-language-change', () => { document.title = t('postFreeTitle') + ' | NextHorizon'; refreshContactHint(); refreshCharacterCount(); });
 refreshContactHint();
 refreshCharacterCount();
 
