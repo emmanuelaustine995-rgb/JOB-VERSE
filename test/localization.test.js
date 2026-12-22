@@ -51,3 +51,10 @@ test('static page translation hooks refer to known translation keys', () => {
   }
   assert.deepEqual(missing, [], 'all HTML translation keys must exist in the shared dictionaries');
 });
+
+test('website language and job-search language preferences stay separate', () => {
+  const globalScript = fs.readFileSync(path.join(publicDir, 'js', 'global.js'), 'utf8');
+  assert.match(globalScript, /nh-job-language/);
+  assert.doesNotMatch(globalScript, /getItem\('nh-language'\)/);
+  assert.doesNotMatch(globalScript, /setItem\('nh-language'/);
+});
