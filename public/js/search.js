@@ -4,13 +4,38 @@ renderChrome('search');
 const state = Object.fromEntries(new URLSearchParams(location.search));
 let meta = null, reqId = 0, timer = null;
 const fields = ['q', 'location', 'country', 'category'];
+const REGION_OPTIONS = {
+ KE:'Baringo|Bomet|Bungoma|Busia|Elgeyo-Marakwet|Embu|Garissa|Homa Bay|Isiolo|Kajiado|Kakamega|Kericho|Kiambu|Kilifi|Kirinyaga|Kisii|Kisumu|Kitui|Kwale|Laikipia|Lamu|Machakos|Makueni|Mandera|Marsabit|Meru|Migori|Mombasa|Murang’a|Nairobi City|Nakuru|Nandi|Narok|Nyamira|Nyandarua|Nyeri|Samburu|Siaya|Taita-Taveta|Tana River|Tharaka-Nithi|Trans Nzoia|Turkana|Uasin Gishu|Vihiga|Wajir|West Pokot',
+ NG:'Abia|Adamawa|Akwa Ibom|Anambra|Bauchi|Bayelsa|Benue|Borno|Cross River|Delta|Ebonyi|Edo|Ekiti|Enugu|Federal Capital Territory (Abuja)|Gombe|Imo|Jigawa|Kaduna|Kano|Katsina|Kebbi|Kogi|Kwara|Lagos|Nasarawa|Niger|Ogun|Ondo|Osun|Oyo|Plateau|Rivers|Sokoto|Taraba|Yobe|Zamfara',
+ GH:'Ahafo|Ashanti|Bono|Bono East|Central|Eastern|Greater Accra|North East|Northern|Oti|Savannah|Upper East|Upper West|Volta|Western|Western North',
+ UG:'Central Region|Eastern Region|Northern Region|Western Region',
+ TZ:'Arusha|Dar es Salaam|Dodoma|Geita|Iringa|Kagera|Katavi|Kigoma|Kilimanjaro|Lindi|Manyara|Mara|Mbeya|Morogoro|Mtwara|Mwanza|Njombe|Pemba North|Pemba South|Pwani|Rukwa|Ruvuma|Shinyanga|Simiyu|Singida|Songwe|Tabora|Tanga|Zanzibar North|Zanzibar South|Zanzibar West',
+ RW:'City of Kigali|Eastern Province|Northern Province|Southern Province|Western Province',
+ ZM:'Central|Copperbelt|Eastern|Luapula|Lusaka|Muchinga|Northern|North-Western|Southern|Western',
+ ZA:'Eastern Cape|Free State|Gauteng|KwaZulu-Natal|Limpopo|Mpumalanga|North West|Northern Cape|Western Cape',
+ ET:'Addis Ababa|Afar|Amhara|Benishangul-Gumuz|Central Ethiopia|Dire Dawa|Gambela|Harari|Oromia|Sidama|Somali|South Ethiopia|South West Ethiopia|Tigray',
+ US:'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia',
+ CA:'Alberta|British Columbia|Manitoba|New Brunswick|Newfoundland and Labrador|Northwest Territories|Nova Scotia|Nunavut|Ontario|Prince Edward Island|Quebec|Saskatchewan|Yukon',
+ AU:'Australian Capital Territory|New South Wales|Northern Territory|Queensland|South Australia|Tasmania|Victoria|Western Australia',
+ IN:'Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal Pradesh|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Delhi',
+ DE:'Baden-Württemberg|Bavaria|Berlin|Brandenburg|Bremen|Hamburg|Hesse|Mecklenburg-Vorpommern|Lower Saxony|North Rhine-Westphalia|Rhineland-Palatinate|Saarland|Saxony|Saxony-Anhalt|Schleswig-Holstein|Thuringia',
+ GB:'England|Scotland|Wales|Northern Ireland',
+ FR:'Auvergne-Rhône-Alpes|Bourgogne-Franche-Comté|Brittany|Centre-Val de Loire|Corsica|Grand Est|Hauts-de-France|Île-de-France|Normandy|Nouvelle-Aquitaine|Occitanie|Pays de la Loire|Provence-Alpes-Côte d’Azur'
+};
+function refreshRegions(){
+ const select=$('#region'), code=$('#country').value, list=(REGION_OPTIONS[code]||'').split('|').filter(Boolean), prior=state.region||'';
+ select.replaceChildren(h('option',{value:''},list.length?'All regions / states':'Region not listed — use city field'));
+ for(const name of list) select.append(h('option',{value:name},name));
+ select.disabled=!code||!list.length;
+ if(list.includes(prior))select.value=prior;else{state.region='';select.value='';}
+}
 
 if (matchMedia('(min-width:861px)').matches) $('#filtersBox').open = true;
 else if (!location.search) $('#filtersBox').open = false;
 
 function syncUrl() {
   const p = new URLSearchParams();
-  for (const k of [...fields, 'kind', 'page']) if (state[k]) p.set(k, state[k]);
+  for (const k of [...fields, 'region', 'kind', 'page']) if (state[k]) p.set(k, state[k]);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
@@ -50,7 +75,7 @@ const COUNTRY_BOARDS = {
   CA:[['Job Bank Canada','jobbank.gc.ca'],['Workopolis','workopolis.com']],
   AU:[['SEEK Australia','seek.com.au'],['Workforce Australia','workforceaustralia.gov.au']],
   DE:[['Arbeitsagentur','arbeitsagentur.de'],['StepStone Germany','stepstone.de']],
-  FR:[['France Travail',' francetravail.fr'],['APEC','apec.fr']],
+  FR:[['France Travail','francetravail.fr'],['APEC','apec.fr']],
   IN:[['Naukri','naukri.com'],['Foundit','foundit.in']]
 };
 const SEARCH_TEXT = {
@@ -73,7 +98,7 @@ const SEARCH_TEXT = {
 };
 function searchCopy(key){const lang=localStorage.getItem('nh-language')||'auto';return (SEARCH_TEXT[lang]||SEARCH_TEXT.en)[key]||SEARCH_TEXT.en[key]}
 function boardLinks() {
-  const country = state.location || meta?.countries?.[state.country] || '';
+  const country = [state.region,state.location].filter(Boolean).join(', ') || meta?.countries?.[state.country] || '';
   const code = state.country || '';
   const sectorTerms = state.q || CATEGORY_TERMS[state.category] || '';
   const kindTerms = state.kind === 'casual'
@@ -126,7 +151,9 @@ async function run(scroll) {
   $('#results').replaceChildren(h('div', { class: 'skel' }), h('div', { class: 'skel' }), h('div', { class: 'skel' }));
   $('#pager').replaceChildren();
   const p = new URLSearchParams();
-  for (const k of [...fields, 'kind', 'page']) if (state[k]) p.set(k, state[k]);
+  for (const k of fields) if (k !== 'location' && state[k]) p.set(k, state[k]);
+  const chosenLocation=[state.region,state.location].filter(Boolean).join(', ');
+  if(chosenLocation)p.set('location',chosenLocation);
   try {
     const data = await api(`/api/search?${p}`);
     if (id !== reqId) return; // a newer search replaced this one
@@ -154,13 +181,17 @@ async function run(scroll) {
   for (const [c, n] of Object.entries(meta.countries)) $('#country').append(h('option', { value: c }, n));
   for (const [c, n] of Object.entries(meta.categories)) $('#category').append(h('option', { value: c }, n));
   for (const k of fields) $(`#${k}`).value = state[k] || '';
+  refreshRegions();
   for (const k of fields) {
     $(`#${k}`).addEventListener('input', (e) => {
       state[k] = e.target.value.trim(); state.page = '';
+      if(k==='country'){state.region='';refreshRegions();}
       clearTimeout(timer);
       timer = setTimeout(run, e.target.tagName === 'SELECT' ? 0 : 450);
     });
   }
+  $('#region').value=state.region||'';
+  $('#region').addEventListener('change',(e)=>{state.region=e.target.value;state.page='';run();});
   $('#filters').addEventListener('submit', (e) => { e.preventDefault(); run(); });
   drawKinds();
   run();
