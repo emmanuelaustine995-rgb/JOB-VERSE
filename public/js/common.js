@@ -212,22 +212,22 @@ so:{kindRegular:'Shaqooyinka xafiiska iyo joogtada ah',kindCasual:'Shaqooyinka y
 for(const [code,words] of Object.entries(NH_KIND_WORDS))Object.assign(NH_UI[code],words);
 
 const NH_HOME_WORDS={
-en:{homeHero:'Find work, funding and skills in one place.',smartFinder:'SMART OPPORTUNITY FINDER',nextChapter:'Your next chapter starts here.'},
-sw:{homeHero:'Tafuta kazi, ufadhili na ujuzi sehemu moja.',smartFinder:'KITAFUTAJI MAHIRI CHA FURSA',nextChapter:'Safari yako mpya inaanza hapa.'},
-fr:{homeHero:'Trouvez un emploi, un financement et des formations au même endroit.',smartFinder:'RECHERCHE INTELLIGENTE D’OPPORTUNITÉS',nextChapter:'Votre prochain chapitre commence ici.'},
-de:{homeHero:'Finden Sie Arbeit, Förderung und Weiterbildung an einem Ort.',smartFinder:'INTELLIGENTE CHANCENSUCHE',nextChapter:'Ihr nächstes Kapitel beginnt hier.'},
-es:{homeHero:'Encuentra empleo, financiación y formación en un solo lugar.',smartFinder:'BUSCADOR INTELIGENTE DE OPORTUNIDADES',nextChapter:'Tu próximo capítulo comienza aquí.'},
-pt:{homeHero:'Encontre emprego, financiamento e formação num só lugar.',smartFinder:'LOCALIZADOR INTELIGENTE DE OPORTUNIDADES',nextChapter:'O seu próximo capítulo começa aqui.'},
-ar:{homeHero:'اعثر على العمل والتمويل والتدريب في مكان واحد.',smartFinder:'الباحث الذكي عن الفرص',nextChapter:'فصلك القادم يبدأ هنا.'},
-hi:{homeHero:'नौकरी, वित्तपोषण और कौशल प्रशिक्षण एक ही जगह खोजें।',smartFinder:'स्मार्ट अवसर खोजक',nextChapter:'आपका अगला अध्याय यहाँ से शुरू होता है।'},
-zh:{homeHero:'在一个地方查找工作、资助和技能培训。',smartFinder:'智能机会搜索',nextChapter:'你的下一篇章从这里开始。'},
-bn:{homeHero:'এক জায়গায় চাকরি, অর্থায়ন ও দক্ষতা প্রশিক্ষণ খুঁজুন।',smartFinder:'স্মার্ট সুযোগ অনুসন্ধানকারী',nextChapter:'আপনার পরবর্তী অধ্যায় শুরু হোক এখান থেকে।'},
-ur:{homeHero:'ملازمت، مالی معاونت اور مہارت کی تربیت ایک جگہ تلاش کریں۔',smartFinder:'ذہین مواقع تلاش کرنے والا',nextChapter:'آپ کا اگلا باب یہاں سے شروع ہوتا ہے۔'},
-am:{homeHero:'ሥራ፣ የትምህርት ድጋፍና የክህሎት ስልጠናን በአንድ ቦታ ያግኙ።',smartFinder:'ብልጥ የእድል ፈላጊ',nextChapter:'ቀጣዩ ምዕራፍዎ እዚህ ይጀምራል።'},
-ha:{homeHero:'Nemo aiki, tallafi da horar da ƙwarewa a wuri guda.',smartFinder:'NA’URAR NEMAN DAMARAR AIKI',nextChapter:'Sabon babinka yana farawa a nan.'},
-yo:{homeHero:'Wá iṣẹ́, ìrànlọ́wọ́ owó àti ìdánilẹ́kọ̀ọ́ ọgbọ́n ní ibi kan.',smartFinder:'Ẹ̀RỌ́ ỌGBỌ́N FÍFỌ̀ ÀǸFÀÀNÍ WÁ',nextChapter:'Ìpín tuntun rẹ bẹ̀rẹ̀ níbí.'},
-rw:{homeHero:'Shakisha akazi, inkunga n’amahugurwa y’ubumenyi ahantu hamwe.',smartFinder:'IGIKORESHO GISHYIRA IMBARAGA MU GUSHAKISHA AMAHIRWE',nextChapter:'Igice cyawe gikurikira gitangirira hano.'},
-so:{homeHero:'Hal meel ka raadi shaqo, maalgelin iyo tababar xirfadeed.',smartFinder:'RAADIYAHA FURSADAHA EE CAQLIGA LEH',nextChapter:'Cutubkaaga xiga halkan ayuu ka bilaabmaa.'}
+en:{homeHero:'Find work, funding and skills in one place.',smartFinder:'OPPORTUNITY SEARCH',nextChapter:'Start with what you need.'},
+sw:{homeHero:'Tafuta kazi, ufadhili na ujuzi sehemu moja.',smartFinder:'TAFUTA FURSA',nextChapter:'Anza na unachohitaji.'},
+fr:{homeHero:'Trouvez un emploi, un financement et des formations au même endroit.',smartFinder:'RECHERCHE D’OPPORTUNITÉS',nextChapter:'Commencez par ce dont vous avez besoin.'},
+de:{homeHero:'Finden Sie Arbeit, Förderung und Weiterbildung an einem Ort.',smartFinder:'CHANCEN SUCHEN',nextChapter:'Beginnen Sie mit dem, was Sie brauchen.'},
+es:{homeHero:'Encuentra empleo, financiación y formación en un solo lugar.',smartFinder:'BUSCAR OPORTUNIDADES',nextChapter:'Empieza por lo que necesitas.'},
+pt:{homeHero:'Encontre emprego, financiamento e formação num só lugar.',smartFinder:'PESQUISAR OPORTUNIDADES',nextChapter:'Comece pelo que precisa.'},
+ar:{homeHero:'اعثر على العمل والتمويل والتدريب في مكان واحد.',smartFinder:'البحث عن الفرص',nextChapter:'ابدأ بما تحتاج إليه.'},
+hi:{homeHero:'नौकरी, वित्तपोषण और कौशल प्रशिक्षण एक ही जगह खोजें।',smartFinder:'अवसर खोजें',nextChapter:'जिस चीज़ की ज़रूरत है, उससे शुरुआत करें।'},
+zh:{homeHero:'在一个地方查找工作、资助和技能培训。',smartFinder:'查找机会',nextChapter:'从您需要的内容开始。'},
+bn:{homeHero:'এক জায়গায় চাকরি, অর্থায়ন ও দক্ষতা প্রশিক্ষণ খুঁজুন।',smartFinder:'সুযোগ খুঁজুন',nextChapter:'আপনার প্রয়োজনীয় বিষয় দিয়ে শুরু করুন।'},
+ur:{homeHero:'ملازمت، مالی معاونت اور مہارت کی تربیت ایک جگہ تلاش کریں۔',smartFinder:'مواقع تلاش کریں',nextChapter:'اپنی ضرورت سے آغاز کریں۔'},
+am:{homeHero:'ሥራ፣ የትምህርት ድጋፍና የክህሎት ስልጠናን በአንድ ቦታ ያግኙ።',smartFinder:'እድሎችን ይፈልጉ',nextChapter:'የሚፈልጉትን በመጀመር ይጀምሩ።'},
+ha:{homeHero:'Nemo aiki, tallafi da horar da ƙwarewa a wuri guda.',smartFinder:'NEMO DAMARMaki',nextChapter:'Fara da abin da kake bukata.'},
+yo:{homeHero:'Wá iṣẹ́, ìrànlọ́wọ́ owó àti ìdánilẹ́kọ̀ọ́ ọgbọ́n ní ibi kan.',smartFinder:'WÁ ÀǸFÀÀNÍ',nextChapter:'Bẹ̀rẹ̀ pẹ̀lú ohun tí o nílò.'},
+rw:{homeHero:'Shakisha akazi, inkunga n’amahugurwa y’ubumenyi ahantu hamwe.',smartFinder:'SHAKISHA AMAHIRWE',nextChapter:'Tangira ku byo ukeneye.'},
+so:{homeHero:'Hal meel ka raadi shaqo, maalgelin iyo tababar xirfadeed.',smartFinder:'RAADI FURSADO',nextChapter:'Ka bilow waxa aad u baahan tahay.'}
 };
 for(const [code,words] of Object.entries(NH_HOME_WORDS))Object.assign(NH_UI[code],words);
 
