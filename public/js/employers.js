@@ -1,4 +1,4 @@
-import { $, h, api, renderChrome } from './common.js';
+import { $, h, api, renderChrome, t } from './common.js';
 renderChrome('employers');
 let directory={employers:[],sectors:[]};
 let vacancyRecords=[],vacancyPage=1;
@@ -18,7 +18,7 @@ function renderVacancies(){
  const visible=found.slice((vacancyPage-1)*size,vacancyPage*size);
  const cards=visible.map(job=>{const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),...(job.snapshotRetained?[h('span',{class:'nh-status-badge limited'},'Previous listing retained — recheck employer site')]:[]),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));});
  $('#employerVacancies').replaceChildren(...(cards.length?cards:[h('div',{class:'empty'},h('h3',{},'No vacancies match these filters'),h('p',{},'Try another search or select all employers. Employers may still advertise on their official websites.'))]));
- const pager=$('#vacancyPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:vacancyPage===1,onclick:()=>{vacancyPage--;renderVacancies()}},'Previous'),h('span',{class:'status'},'Page '+vacancyPage+' of '+pages),h('button',{class:'btn small ghost',disabled:vacancyPage===pages,onclick:()=>{vacancyPage++;renderVacancies()}},'Next'));
+ const pager=$('#vacancyPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:vacancyPage===1,onclick:()=>{vacancyPage--;renderVacancies()}},t('previous')),h('span',{class:'status'},t('page')+' '+vacancyPage+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:vacancyPage===pages,onclick:()=>{vacancyPage++;renderVacancies()}},t('next')));
 }
 const scopeOrder=['Kenya','East Africa','Africa','Kenya & Africa','Africa & Global','Global','Global & Remote'];
 
@@ -54,7 +54,7 @@ function render(){
  }):[h('div',{class:'empty'},h('h3',{},'No employers match those filters'),h('p',{},'Try another industry, region or search term.'))]));
  const sourceList=directorySources.filter(x=>(!selectedSector||x.sector===selectedSector)&&(!selectedMarket||x.country==='Global'||x.country===selectedMarket));
  $('#employerDirectoryLinks').replaceChildren(...sourceList.map(x=>h('article',{class:'nh-directory-link'},h('span',{class:'nh-employer-sector'},x.country+' · '+x.category),h('h3',{},x.name),h('p',{},x.description),h('small',{},x.authority+' · '+x.count),h('a',{class:'btn small ghost',href:x.url,target:'_blank',rel:'noopener noreferrer'},'Open directory ↗'))));
- const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},'Previous'),h('span',{class:'status'},'Page '+employerPage+' of '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},'Next'));
+ const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},t('previous')),h('span',{class:'status'},t('page')+' '+employerPage+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},t('next')));
 }
 function setSector(key){
  selectedSector=key;const label=directory.sectors.find(x=>x[0]===key)?.[1]||'All sectors';
@@ -114,3 +114,5 @@ $('#employerWatchForm').addEventListener('submit',async e=>{
 });
 $('#clearWatch').addEventListener('click',()=>{localStorage.removeItem(WATCH_KEY);$('#watchEmployer').value='';$('#watchStatus').textContent='Employer watchlist removed from this device.';});
 showWatch();setInterval(()=>checkWatch(false),10*60*1000);
+
+window.addEventListener('nh-language-change',()=>{render();renderVacancies();showWatch();});
