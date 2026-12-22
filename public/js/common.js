@@ -5534,6 +5534,58 @@ const NH_POST_FORM_EXTRA_WORDS={
 };
 for(const [code,words] of Object.entries(NH_POST_FORM_EXTRA_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_EMAIL_WORDS={
+  "en": {
+    "email": "Email"
+  },
+  "sw": {
+    "email": "Barua pepe"
+  },
+  "fr": {
+    "email": "E-mail"
+  },
+  "de": {
+    "email": "E-Mail"
+  },
+  "es": {
+    "email": "Correo electrónico"
+  },
+  "pt": {
+    "email": "E-mail"
+  },
+  "ar": {
+    "email": "البريد الإلكتروني"
+  },
+  "hi": {
+    "email": "ईमेल"
+  },
+  "zh": {
+    "email": "电子邮件"
+  },
+  "bn": {
+    "email": "ইমেইল"
+  },
+  "ur": {
+    "email": "ای میل"
+  },
+  "am": {
+    "email": "ኢሜይል"
+  },
+  "ha": {
+    "email": "Imel"
+  },
+  "yo": {
+    "email": "Ímeèlì"
+  },
+  "rw": {
+    "email": "Imeyili"
+  },
+  "so": {
+    "email": "Iimayl"
+  }
+};
+for(const [code,words] of Object.entries(NH_EMAIL_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
