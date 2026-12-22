@@ -4749,6 +4749,115 @@
       "sourceUrl": "https://finleyltd.com/",
       "lastVerifiedAt": "2026-12-22",
       "applicationNote": "Check the official website for current recruitment or contact the organisation to ask whether it accepts CVs. A company listing is not an open vacancy."
+    },
+    {
+      "id": "cci-global-ke",
+      "name": "CCI Global — Kenya",
+      "sector": "customer-care",
+      "scope": "Kenya, South Africa",
+      "description": "Contact-centre and business-process outsourcing employer. Explore customer care, inbound and outbound calls, sales, quality assurance, team leadership and operations careers.",
+      "careerUrl": "https://cciglobal.com/careers/",
+      "sourceType": "Official careers; named in Invest Kenya BPO sector pack"
+    },
+    {
+      "id": "teleperformance-ke",
+      "name": "Teleperformance — Kenya",
+      "sector": "customer-care",
+      "scope": "Kenya, Global",
+      "description": "Customer experience and contact-centre operations. Search for customer service, technical support, sales, quality, workforce management and multilingual support roles.",
+      "careerUrl": "https://www.teleperformance.com/en-us/careers/",
+      "sourceType": "Official global careers; Kenya BPO operator identified by Invest Kenya"
+    },
+    {
+      "id": "cloudfactory-ke",
+      "name": "CloudFactory",
+      "sector": "tech",
+      "scope": "Kenya, Nepal, Global Remote",
+      "description": "Digital operations and data services employer. Roles may include data annotation, AI data operations, quality review, team leadership and customer operations.",
+      "careerUrl": "https://www.cloudfactory.com/careers",
+      "sourceType": "Official careers; named in Invest Kenya BPO sector pack"
+    },
+    {
+      "id": "sama-ke",
+      "name": "Sama",
+      "sector": "tech",
+      "scope": "Kenya, Global",
+      "description": "AI data and digital operations company with opportunities in data annotation, AI quality, operations, engineering and people functions.",
+      "careerUrl": "https://www.sama.com/careers",
+      "sourceType": "Official careers; named in Invest Kenya BPO sector pack"
+    },
+    {
+      "id": "ison-xperiences-ke",
+      "name": "iSON Xperiences",
+      "sector": "customer-care",
+      "scope": "Kenya, Africa",
+      "description": "Customer experience, contact-centre and outsourcing company. Search customer care, call-centre agent, technical support, collections, quality and operations opportunities.",
+      "careerUrl": "https://www.isonxperiences.com/careers/",
+      "sourceType": "Official company careers; named in Invest Kenya BPO sector pack"
+    },
+    {
+      "id": "tech-mahindra-ke",
+      "name": "Tech Mahindra",
+      "sector": "customer-care",
+      "scope": "Kenya, South Africa, Global",
+      "description": "Technology and business process services provider with roles in customer support, service desk, IT, finance operations, sales and business services.",
+      "careerUrl": "https://careers.techmahindra.com/",
+      "sourceType": "Official global careers; named in Invest Kenya BPO sector pack"
+    },
+    {
+      "id": "horizon-contact-centre",
+      "name": "Horizon Contact Center",
+      "sector": "customer-care",
+      "scope": "Kenya",
+      "description": "Kenyan contact-centre operator. Enquire about inbound and outbound customer service, call-centre, quality monitoring and team support opportunities.",
+      "careerUrl": "https://www.horizoncontactcenter.com/",
+      "sourceType": "Invest Kenya BPO ecosystem operator; verify current recruitment page"
+    },
+    {
+      "id": "telesky-tech",
+      "name": "Telesky Tech",
+      "sector": "customer-care",
+      "scope": "Kenya",
+      "description": "Customer experience and front-office outsourcing operator. Explore call-centre, customer support, sales, technical support and operations roles.",
+      "careerUrl": "https://teleskytech.com/",
+      "sourceType": "Invest Kenya BPO sector pack"
+    },
+    {
+      "id": "career-serve-ke",
+      "name": "Career Serve Limited",
+      "sector": "customer-care",
+      "scope": "Kenya",
+      "description": "Customer support, call-centre solutions, HR outsourcing and workforce services provider. Check official channels for customer support, contact-centre and outsourced workforce opportunities.",
+      "careerUrl": "https://careerserve.ke/",
+      "applicationEmail": "info@careerserve.ke",
+      "sourceType": "Official company website"
+    },
+    {
+      "id": "nous-business-solutions",
+      "name": "NOUS Business Solutions",
+      "sector": "customer-care",
+      "scope": "Kenya",
+      "description": "Kenyan outsourcing company advertising customer service representatives, inbound and outbound call-centre agents and data-capture specialist opportunities.",
+      "careerUrl": "https://nousbizsupport.com/jobs/",
+      "sourceType": "Official current opportunities page"
+    },
+    {
+      "id": "pioneer-outsourcing",
+      "name": "Pioneer Outsourcing BPO",
+      "sector": "customer-care",
+      "scope": "Kenya",
+      "description": "Nairobi outsourcing provider accepting expressions of interest for call-centre agents, virtual assistants, technical support, customer service, data entry and sales representatives.",
+      "careerUrl": "https://pioneeroutsourcingbpo.com/careers",
+      "sourceType": "Official talent-pool application page"
+    },
+    {
+      "id": "marketforce-africa",
+      "name": "MarketForce",
+      "sector": "sales",
+      "scope": "Kenya, Uganda, Tanzania, Rwanda, Nigeria, Ghana",
+      "description": "African commerce and distribution technology company. Search field sales, merchant support, customer experience, operations, logistics and technology roles.",
+      "careerUrl": "https://marketforce.io/careers/",
+      "sourceType": "Official company careers; named in Invest Kenya BPO ecosystem pack"
     }
   ]
 }
