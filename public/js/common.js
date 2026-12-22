@@ -6806,6 +6806,170 @@ const NH_OVERSEAS_SAFETY_WORDS={
 };
 for(const [code,words] of Object.entries(NH_OVERSEAS_SAFETY_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_CAREER_TAG_WORDS={
+  "en": {
+    "globalCareersTag": "Global careers",
+    "africaGlobalTag": "Africa & global",
+    "eastAfricaTag": "East Africa",
+    "africaCareersTag": "Africa careers",
+    "kenyaCareersTag": "Kenya careers",
+    "kenyaRegionTag": "Kenya & region",
+    "regionalCareersTag": "Regional careers",
+    "healthEducationTag": "Health & education"
+  },
+  "sw": {
+    "globalCareersTag": "Ajira za kimataifa",
+    "africaGlobalTag": "Afrika na kimataifa",
+    "eastAfricaTag": "Afrika Mashariki",
+    "africaCareersTag": "Ajira Afrika",
+    "kenyaCareersTag": "Ajira Kenya",
+    "kenyaRegionTag": "Kenya na eneo jirani",
+    "regionalCareersTag": "Ajira za kikanda",
+    "healthEducationTag": "Afya na elimu"
+  },
+  "fr": {
+    "globalCareersTag": "Carrières mondiales",
+    "africaGlobalTag": "Afrique et monde",
+    "eastAfricaTag": "Afrique de l’Est",
+    "africaCareersTag": "Carrières en Afrique",
+    "kenyaCareersTag": "Carrières au Kenya",
+    "kenyaRegionTag": "Kenya et région",
+    "regionalCareersTag": "Carrières régionales",
+    "healthEducationTag": "Santé et éducation"
+  },
+  "de": {
+    "globalCareersTag": "Globale Karrieren",
+    "africaGlobalTag": "Afrika und weltweit",
+    "eastAfricaTag": "Ostafrika",
+    "africaCareersTag": "Karrieren in Afrika",
+    "kenyaCareersTag": "Karrieren in Kenia",
+    "kenyaRegionTag": "Kenia und Region",
+    "regionalCareersTag": "Regionale Karrieren",
+    "healthEducationTag": "Gesundheit und Bildung"
+  },
+  "es": {
+    "globalCareersTag": "Empleo global",
+    "africaGlobalTag": "África y global",
+    "eastAfricaTag": "África Oriental",
+    "africaCareersTag": "Empleo en África",
+    "kenyaCareersTag": "Empleo en Kenia",
+    "kenyaRegionTag": "Kenia y región",
+    "regionalCareersTag": "Empleo regional",
+    "healthEducationTag": "Salud y educación"
+  },
+  "pt": {
+    "globalCareersTag": "Carreiras globais",
+    "africaGlobalTag": "África e global",
+    "eastAfricaTag": "África Oriental",
+    "africaCareersTag": "Carreiras em África",
+    "kenyaCareersTag": "Carreiras no Quénia",
+    "kenyaRegionTag": "Quénia e região",
+    "regionalCareersTag": "Carreiras regionais",
+    "healthEducationTag": "Saúde e educação"
+  },
+  "ar": {
+    "globalCareersTag": "وظائف عالمية",
+    "africaGlobalTag": "أفريقيا والعالم",
+    "eastAfricaTag": "شرق أفريقيا",
+    "africaCareersTag": "وظائف في أفريقيا",
+    "kenyaCareersTag": "وظائف في كينيا",
+    "kenyaRegionTag": "كينيا والمنطقة",
+    "regionalCareersTag": "وظائف إقليمية",
+    "healthEducationTag": "الصحة والتعليم"
+  },
+  "hi": {
+    "globalCareersTag": "वैश्विक करियर",
+    "africaGlobalTag": "अफ्रीका और वैश्विक",
+    "eastAfricaTag": "पूर्वी अफ्रीका",
+    "africaCareersTag": "अफ्रीका में करियर",
+    "kenyaCareersTag": "केन्या में करियर",
+    "kenyaRegionTag": "केन्या और क्षेत्र",
+    "regionalCareersTag": "क्षेत्रीय करियर",
+    "healthEducationTag": "स्वास्थ्य और शिक्षा"
+  },
+  "zh": {
+    "globalCareersTag": "全球职业机会",
+    "africaGlobalTag": "非洲及全球",
+    "eastAfricaTag": "东非",
+    "africaCareersTag": "非洲职业机会",
+    "kenyaCareersTag": "肯尼亚职业机会",
+    "kenyaRegionTag": "肯尼亚及周边地区",
+    "regionalCareersTag": "区域职业机会",
+    "healthEducationTag": "医疗与教育"
+  },
+  "bn": {
+    "globalCareersTag": "বৈশ্বিক ক্যারিয়ার",
+    "africaGlobalTag": "আফ্রিকা ও বৈশ্বিক",
+    "eastAfricaTag": "পূর্ব আফ্রিকা",
+    "africaCareersTag": "আফ্রিকায় ক্যারিয়ার",
+    "kenyaCareersTag": "কেনিয়ায় ক্যারিয়ার",
+    "kenyaRegionTag": "কেনিয়া ও অঞ্চল",
+    "regionalCareersTag": "আঞ্চলিক ক্যারিয়ার",
+    "healthEducationTag": "স্বাস্থ্য ও শিক্ষা"
+  },
+  "ur": {
+    "globalCareersTag": "عالمی کیریئر",
+    "africaGlobalTag": "افریقہ اور عالمی",
+    "eastAfricaTag": "مشرقی افریقہ",
+    "africaCareersTag": "افریقہ میں کیریئر",
+    "kenyaCareersTag": "کینیا میں کیریئر",
+    "kenyaRegionTag": "کینیا اور خطہ",
+    "regionalCareersTag": "علاقائی کیریئر",
+    "healthEducationTag": "صحت اور تعلیم"
+  },
+  "am": {
+    "globalCareersTag": "ዓለም አቀፍ ሙያዎች",
+    "africaGlobalTag": "አፍሪካና ዓለም አቀፍ",
+    "eastAfricaTag": "ምሥራቅ አፍሪካ",
+    "africaCareersTag": "በአፍሪካ ያሉ ሙያዎች",
+    "kenyaCareersTag": "በኬንያ ያሉ ሙያዎች",
+    "kenyaRegionTag": "ኬንያና አካባቢው",
+    "regionalCareersTag": "የክልል ሙያዎች",
+    "healthEducationTag": "ጤናና ትምህርት"
+  },
+  "ha": {
+    "globalCareersTag": "Ayyukan duniya",
+    "africaGlobalTag": "Afirka da duniya",
+    "eastAfricaTag": "Gabashin Afirka",
+    "africaCareersTag": "Ayyukan Afirka",
+    "kenyaCareersTag": "Ayyukan Kenya",
+    "kenyaRegionTag": "Kenya da yankin",
+    "regionalCareersTag": "Ayyukan yankuna",
+    "healthEducationTag": "Lafiya da ilimi"
+  },
+  "yo": {
+    "globalCareersTag": "Àwọn iṣẹ́ àgbáyé",
+    "africaGlobalTag": "Áfríkà àti àgbáyé",
+    "eastAfricaTag": "Ìlà-oòrùn Áfríkà",
+    "africaCareersTag": "Àwọn iṣẹ́ ní Áfríkà",
+    "kenyaCareersTag": "Àwọn iṣẹ́ ní Kenya",
+    "kenyaRegionTag": "Kenya àti agbègbè rẹ̀",
+    "regionalCareersTag": "Àwọn iṣẹ́ agbègbè",
+    "healthEducationTag": "Ìlera àti ẹ̀kọ́"
+  },
+  "rw": {
+    "globalCareersTag": "Imirimo mpuzamahanga",
+    "africaGlobalTag": "Afurika n’isi yose",
+    "eastAfricaTag": "Afurika y’Iburasirazuba",
+    "africaCareersTag": "Akazi muri Afurika",
+    "kenyaCareersTag": "Akazi muri Kenya",
+    "kenyaRegionTag": "Kenya n’akarere",
+    "regionalCareersTag": "Akazi ko mu karere",
+    "healthEducationTag": "Ubuzima n’uburezi"
+  },
+  "so": {
+    "globalCareersTag": "Shaqooyin caalami ah",
+    "africaGlobalTag": "Afrika iyo caalami",
+    "eastAfricaTag": "Bariga Afrika",
+    "africaCareersTag": "Shaqooyin Afrika",
+    "kenyaCareersTag": "Shaqooyin Kenya",
+    "kenyaRegionTag": "Kenya iyo gobolka",
+    "regionalCareersTag": "Shaqooyin goboleed",
+    "healthEducationTag": "Caafimaad iyo waxbarasho"
+  }
+};
+for(const [code,words] of Object.entries(NH_CAREER_TAG_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
