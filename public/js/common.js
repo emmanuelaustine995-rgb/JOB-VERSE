@@ -161,6 +161,7 @@ export function renderChrome(active) {
         link('/search.html','Find jobs','search'),
         link('/global.html#online-work','Online jobs','online'),
         link('/global.html#casual','Casual work','casual'),
+        link('/local-work.html','Local work','local-work'),
         link('/employers.html','Employers','employers'),
         link('/global.html','Global directory','global'),
         link('/scholarships.html','Scholarships','scholarships'),
