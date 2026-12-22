@@ -7138,6 +7138,58 @@ const NH_COURSE_PROVIDER_WORDS={
 };
 for(const [code,words] of Object.entries(NH_COURSE_PROVIDER_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_SCHOLARSHIP_REGION_WORDS={
+  "en": {
+    "germanyWorldwide": "Germany / Worldwide"
+  },
+  "sw": {
+    "germanyWorldwide": "Ujerumani / Dunia nzima"
+  },
+  "fr": {
+    "germanyWorldwide": "Allemagne / Monde entier"
+  },
+  "de": {
+    "germanyWorldwide": "Deutschland / Weltweit"
+  },
+  "es": {
+    "germanyWorldwide": "Alemania / En todo el mundo"
+  },
+  "pt": {
+    "germanyWorldwide": "Alemanha / Todo o mundo"
+  },
+  "ar": {
+    "germanyWorldwide": "ألمانيا / جميع أنحاء العالم"
+  },
+  "hi": {
+    "germanyWorldwide": "जर्मनी / दुनिया भर में"
+  },
+  "zh": {
+    "germanyWorldwide": "德国 / 全球"
+  },
+  "bn": {
+    "germanyWorldwide": "জার্মানি / বিশ্বব্যাপী"
+  },
+  "ur": {
+    "germanyWorldwide": "جرمنی / دنیا بھر میں"
+  },
+  "am": {
+    "germanyWorldwide": "ጀርመን / በዓለም ዙሪያ"
+  },
+  "ha": {
+    "germanyWorldwide": "Jamus / A duk duniya"
+  },
+  "yo": {
+    "germanyWorldwide": "Germany / Káàkiri ayé"
+  },
+  "rw": {
+    "germanyWorldwide": "Ubudage / Ku isi hose"
+  },
+  "so": {
+    "germanyWorldwide": "Jarmalka / Adduunka oo dhan"
+  }
+};
+for(const [code,words] of Object.entries(NH_SCHOLARSHIP_REGION_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
