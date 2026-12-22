@@ -2,6 +2,14 @@ import { $, h, api, renderChrome, t } from './common.js';
 renderChrome('employers');
 let directory={employers:[],sectors:[]};
 let vacancyRecords=[],vacancyPage=1;
+let feedStatus=null;
+function renderFeedStatus(){
+ const status=$('#vacancyFeedStatus');
+ if(!status)return;
+ if(!feedStatus){status.textContent=t('liveFeedUnavailable');return;}
+ const {count,ok,total,failed,stale}=feedStatus;
+ status.textContent=count+' '+t('listedVacancies')+' · '+ok+'/'+total+' '+t('feedsRefreshed')+(failed?' · '+failed+' '+t('feedsUnavailable'):'')+(stale?' · '+t('snapshotStale'):'');
+}
 let selectedSector='',selectedMarket='';
 let directorySources=[];
 const AFRICAN_MARKETS=new Set('Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cameroon|Central African Republic|Chad|Comoros|Congo|Côte d’Ivoire|Democratic Republic of the Congo|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe'.split('|'));
@@ -27,13 +35,13 @@ async function loadEmployerVacancies(){
  try{
   const data=await api('/api/employer-vacancies');
   const feeds=data.feeds||[],ok=feeds.filter(x=>x.ok).length,failed=feeds.length-ok;
-  status.textContent=(data.jobs||[]).length+' '+t('listedVacancies')+' · '+ok+'/'+feeds.length+' '+t('feedsRefreshed')+(failed?' · '+failed+' '+t('feedsUnavailable'):'')+(data.stale?' · '+t('snapshotStale'):'');
+  feedStatus={count:(data.jobs||[]).length,ok,total:feeds.length,failed,stale:!!data.stale};renderFeedStatus();
   vacancyRecords=data.jobs||[];vacancyPage=1;
   const employers=[...new Set(vacancyRecords.map(j=>j.employer).filter(Boolean))].sort();
   const employerSelect=$('#vacancyEmployerFilter');employerSelect.replaceChildren(h('option',{value:''},t('allEmployers')),...employers.map(name=>h('option',{value:name},name)));
   renderVacancies();
   $('#vacancyFeedNote').textContent=t('officialVacancyNote');
- }catch(e){status.textContent=t('liveFeedUnavailable');box.replaceChildren(h('div',{class:'empty'},h('p',{},t('liveFeedRetry'))));}
+ }catch(e){feedStatus=null;renderFeedStatus();box.replaceChildren(h('div',{class:'empty'},h('p',{},t('liveFeedRetry'))));}
 }
 
 const employerPageSize=12;let employerPage=1;
@@ -98,7 +106,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
 ['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
 $('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
 const WATCH_KEY='nh-employer-watch';
-function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent=t('watchActive').replace('{name}',w.name)+' '+t('watchKeepOpen');}}catch{}}
+function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent=t('watchActive').replace('{name}',w.name)+' '+t('watchKeepOpen');}else $('#watchStatus').textContent=t('browserPermissionRequired');}catch{$('#watchStatus').textContent=t('browserPermissionRequired');}}
 async function checkWatch(initial=false){
  let watch;try{watch=JSON.parse(localStorage.getItem(WATCH_KEY)||'null')}catch{return}if(!watch||!('Notification'in window)||Notification.permission!=='granted')return;
  try{const p=new URLSearchParams({q:watch.name,pageSize:'20'}),data=await api('/api/search?'+p),jobs=data.jobs||[],ids=jobs.map(j=>j.id),known=new Set(watch.ids||[]);
@@ -115,4 +123,4 @@ $('#employerWatchForm').addEventListener('submit',async e=>{
 $('#clearWatch').addEventListener('click',()=>{localStorage.removeItem(WATCH_KEY);$('#watchEmployer').value='';$('#watchStatus').textContent=t('watchRemoved');});
 showWatch();setInterval(()=>checkWatch(false),10*60*1000);
 
-window.addEventListener('nh-language-change',()=>{render();renderVacancies();showWatch();});
+window.addEventListener('nh-language-change',()=>{render();renderVacancies();renderFeedStatus();$('#vacancyFeedNote').textContent=t('officialVacancyNote');showWatch();});
