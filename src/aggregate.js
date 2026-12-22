@@ -32,6 +32,15 @@ function locationMatch(job, loc, kind) {
   return kind === 'online' && job.kind === 'online' && /(worldwide|anywhere|global|africa|remote|^$)/.test(jl);
 }
 
+function countryMatch(job, countryName, kind) {
+  if (!countryName) return true;
+  // Online work is intentionally worldwide and is not restricted to a country.
+  if (kind === 'online' && job.kind === 'online') return true;
+  const wanted = norm(countryName);
+  const place = norm([job.location, job.country, job.countryName].filter(Boolean).join(' '));
+  return place.split(' ').some((_, index, words) => words.slice(index, index + wanted.split(' ').length).join(' ') === wanted);
+}
+
 export const publicJob = ({ contact, fullDescription, ...rest }) => rest;
 
 export async function search({ q = '', location = '', country = '', kind = '', category = '', source = '', page = 1, pageSize = 20 } = {}) {
@@ -59,6 +68,7 @@ export async function search({ q = '', location = '', country = '', kind = '', c
       // Apply the same work-type boundary to every provider, including
       // search-based APIs. Some providers return remote roles for country queries.
       jobs = jobs.filter((job) => {
+        if (!countryMatch(job, cname, kind)) return false;
         if (kind) return kind === 'regular' ? job.kind !== 'online' && job.kind !== 'casual' : job.kind === kind;
         return job.kind !== 'online';
       });
