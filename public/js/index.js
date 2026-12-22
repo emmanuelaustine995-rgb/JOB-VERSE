@@ -67,10 +67,10 @@ async function checkAlert(initial=false){
  try{
   const [meta,data]=await Promise.all([api('/api/meta'),api('/api/search?kind=regular&pageSize=8')]);
   drawTiles(data.facets.kind);
-  const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('noLiveJobsTitle')),h('p',{},t('noLiveJobsDesc'))));
+  const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('noLiveJobsTitle')),h('p',{},t('noLiveJobsDesc')),h('div',{class:'nh-empty-actions'},h('a',{class:'btn small',href:'/search.html'},t('browseJobs')),h('a',{class:'btn small ghost',href:'/global.html'},t('homeGlobalDirectory')),h('a',{class:'btn small ghost',href:'/employers.html'},t('homeEmployerDirectory')))));
   const cats=Object.entries(data.facets.category).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);const shown=cats.length?cats:Object.keys(meta.categories).filter(k=>k!=='other').map(k=>[k,0]);const sectors=$('#sectors');if(sectors)sectors.replaceChildren(...shown.map(([k,n])=>h('a',{href:`/search.html?category=${k}`},meta.categories[k],n?h('span',{},n):null)));
   homepageMeta=meta;refreshHomeFilters();try{const saved=JSON.parse(localStorage.getItem('nh-job-alert')||'null');if(saved){$('#alertCategory').value=saved.category||'';$('#alertCountry').value=saved.country||'';$('#alertStatus').textContent=t('alertSaved');alertStatusKey='alertSaved';}}catch{}drawIndustries();
- }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('jobLoadError')),h('p',{},t('tryConnection'))));}
+ }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('jobLoadError')),h('p',{},t('tryConnection')),h('div',{class:'nh-empty-actions'},h('a',{class:'btn small',href:'/search.html'},t('browseJobs')),h('a',{class:'btn small ghost',href:'/global.html'},t('homeGlobalDirectory')))));}
 })();
 $('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKind')?.addEventListener('change',drawIndustries);
 $('#jobAlertForm')?.addEventListener('submit',e=>{e.preventDefault();startBrowserAlert($('#alertCategory').value,$('#alertCountry').value);});
