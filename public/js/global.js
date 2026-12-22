@@ -225,6 +225,6 @@ queryInput.addEventListener('input',()=>{directoryPages.featured=1;renderDirecto
 typeFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});regionFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});$('#workSearch').addEventListener('input',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()});
 ['workKindFilter','workEligibilityFilter','workCategoryFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()}));
 languageSelect?.addEventListener('change',()=>{localStorage.setItem('nh-language',languageSelect.value);if(select.value)showCountry(select.value)});
-window.addEventListener('nh-language-change',e=>{if(languageSelect&&e.detail.language)languageSelect.value=e.detail.language;if(select.value)showCountry(select.value)});
+window.addEventListener('nh-language-change',e=>{if(languageSelect&&e.detail.language)languageSelect.value=e.detail.language;renderDirectory();renderWorkLists();if(select.value)showCountry(select.value)});
 const savedLanguage=localStorage.getItem('nh-language');if(savedLanguage&&[...languageSelect.options].some(o=>o.value===savedLanguage))languageSelect.value=savedLanguage;
 renderDirectory();loadPlatformDirectory();
