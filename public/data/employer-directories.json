@@ -568,6 +568,196 @@
       "url": "https://www.retailjobs.com/",
       "authority": "Sector job board",
       "description": "Retail sales, cashier, merchandising, store management, customer service and distribution roles."
+    },
+    {
+      "id": "ke-neaims",
+      "country": "Kenya",
+      "sector": "recruitment",
+      "category": "Public jobs, employers & licensed recruitment agencies",
+      "name": "National Employment Authority — NEAIMS",
+      "url": "https://neaims.go.ke/",
+      "authority": "National Employment Authority",
+      "description": "Official Kenyan employment system for job opportunities, local employers and registered private employment agencies. Verify agencies before engaging."
+    },
+    {
+      "id": "ke-oak",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "Customer experience, contact centres & BPO",
+      "name": "Outsourcing Alliance of Kenya",
+      "url": "https://kenyaoutsourcing.com/",
+      "authority": "National BPO and IT-enabled services industry association",
+      "description": "Industry hub for Kenya's global business services sector. Explore contact-centre, customer experience, IT-enabled services and outsourcing employers."
+    },
+    {
+      "id": "ke-invest-bpo",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "BPO, front office, customer service & AI data operations",
+      "name": "Invest Kenya — BPO sector pack",
+      "url": "https://www.investkenya.go.ke/wp-content/uploads/2026/03/202603_Invest-Kenya_Sector-pack_BPO_vPublish.pdf",
+      "authority": "Kenya Investment Authority",
+      "description": "Official sector research names operators including CCI Kenya, Teleperformance, Telesky Tech, CloudFactory, Sama, iSON and Tech Mahindra across front office, IT-enabled services and AI data services."
+    },
+    {
+      "id": "ke-fuzu-customer",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "Customer support and client care vacancies",
+      "name": "Fuzu — Customer support and client care jobs",
+      "url": "https://www.fuzu.com/kenya/job/customer-support-client-care",
+      "authority": "Recruitment platform",
+      "description": "Search customer service representatives, call-centre agents, customer care, client support and contact-centre supervisors."
+    },
+    {
+      "id": "ke-work-customer",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "Customer care and BPO vacancies",
+      "name": "Work.ke — BPO and digital operations jobs",
+      "url": "https://work.ke/guides/bpo-jobs-kenya-cloudfactory-sama",
+      "authority": "Recruitment platform and career guide",
+      "description": "Explore customer support, digital operations, data work, quality assurance and employer career links."
+    },
+    {
+      "id": "ke-callcentre",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "Call centre and customer service employers",
+      "name": "NOUS Business Solutions — Customer service vacancies",
+      "url": "https://nousbizsupport.com/jobs/",
+      "authority": "Official employer careers page",
+      "description": "Advertises customer service representatives, inbound/outbound call-centre agents and data capture roles."
+    },
+    {
+      "id": "ke-pioneer",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "Call centre, virtual assistant and support talent pool",
+      "name": "Pioneer Outsourcing — Talent pool",
+      "url": "https://pioneeroutsourcingbpo.com/careers",
+      "authority": "Official employer application page",
+      "description": "Accepts interest for call-centre agent, virtual assistant, technical support, customer service, data entry and sales roles."
+    },
+    {
+      "id": "rw-work",
+      "country": "Rwanda",
+      "sector": "business",
+      "category": "All sectors and job types",
+      "name": "Work Rwanda — Jobs and employers",
+      "url": "https://workrwanda.net/",
+      "authority": "Multi-country jobs network",
+      "description": "Country-specific vacancy search and employer application links for Rwanda."
+    },
+    {
+      "id": "et-work",
+      "country": "Ethiopia",
+      "sector": "business",
+      "category": "All sectors and job types",
+      "name": "Work Ethiopia — Jobs and employers",
+      "url": "https://workethiopia.net/",
+      "authority": "Multi-country jobs network",
+      "description": "Country-specific job search and employer application links for Ethiopia."
+    },
+    {
+      "id": "zm-gozambia",
+      "country": "Zambia",
+      "sector": "business",
+      "category": "All sectors and job types",
+      "name": "Go Zambia Jobs",
+      "url": "https://gozambiajobs.com/",
+      "authority": "Recruitment platform",
+      "description": "Zambia-focused job board with employer listings, internships, training and vacancy discovery."
+    },
+    {
+      "id": "tz-ajira",
+      "country": "Tanzania",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "Ajira Portal Tanzania",
+      "url": "https://portal.ajira.go.tz/",
+      "authority": "Public Service Recruitment Secretariat",
+      "description": "Official public-service recruitment portal for Tanzania government vacancies."
+    },
+    {
+      "id": "ug-public",
+      "country": "Uganda",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "Uganda Public Service Commission",
+      "url": "https://psc.go.ug/",
+      "authority": "Uganda Public Service Commission",
+      "description": "Official public service recruitment notices and application guidance."
+    },
+    {
+      "id": "za-public",
+      "country": "South Africa",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "South African Government — Jobs",
+      "url": "https://www.gov.za/about-government/government-jobs",
+      "authority": "Government of South Africa",
+      "description": "Official government vacancy notices and public service application information."
+    },
+    {
+      "id": "ng-public",
+      "country": "Nigeria",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "Federal Civil Service Commission Nigeria",
+      "url": "https://fedcivilservice.gov.ng/",
+      "authority": "Federal Civil Service Commission",
+      "description": "Official federal civil service recruitment announcements and application information."
+    },
+    {
+      "id": "gh-public",
+      "country": "Ghana",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "Ghana Public Services Commission",
+      "url": "https://psc.gov.gh/",
+      "authority": "Public Services Commission",
+      "description": "Public service recruitment notices and information."
+    },
+    {
+      "id": "rw-public",
+      "country": "Rwanda",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "Rwanda Public Service Recruitment Secretariat",
+      "url": "https://www.psc.gov.rw/",
+      "authority": "Public Service Commission",
+      "description": "Public service recruitment and government employment information."
+    },
+    {
+      "id": "et-public",
+      "country": "Ethiopia",
+      "sector": "public",
+      "category": "Government and public-service recruitment",
+      "name": "Ethiopian Civil Service Commission",
+      "url": "https://www.ecsc.gov.et/",
+      "authority": "Ethiopian Civil Service Commission",
+      "description": "Public-sector recruitment and civil-service information."
+    },
+    {
+      "id": "global-workafro",
+      "country": "Global",
+      "sector": "business",
+      "category": "Africa-wide and remote jobs",
+      "name": "WorkAfro — Africa-wide remote and local jobs",
+      "url": "https://workafro.com/",
+      "authority": "Multi-country jobs network",
+      "description": "Search remote roles open to African countries and navigate local job sites for Kenya, Tanzania, Uganda, South Africa, Ghana, Zambia, Nigeria, Ethiopia and Rwanda."
+    },
+    {
+      "id": "global-opportunityhub",
+      "country": "Global",
+      "sector": "business",
+      "category": "African jobs, scholarships and training",
+      "name": "Africanofilter Opportunity Hub",
+      "url": "https://opportunity.africanofilter.org/directory",
+      "authority": "Opportunity platform directory",
+      "description": "Discover country-specific job boards, training, scholarships and career platforms across African countries."
     }
   ]
 }
