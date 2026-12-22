@@ -4858,6 +4858,71 @@
       "description": "African commerce and distribution technology company. Search field sales, merchant support, customer experience, operations, logistics and technology roles.",
       "careerUrl": "https://marketforce.io/careers/",
       "sourceType": "Official company careers; named in Invest Kenya BPO ecosystem pack"
+    },
+    {
+      "id": "househelp-ke",
+      "name": "HouseHelp Kenya",
+      "sector": "domestic",
+      "scope": "Kenya",
+      "careerUrl": "https://househelp.co.ke/",
+      "description": "Domestic-work marketplace for nannies, house managers, cooks, cleaners, caregivers, gardeners and laundry helpers; searchable by county and neighbourhood.",
+      "sourceType": "Worker / service marketplace",
+      "directoryLinkType": "member",
+      "sourceUrl": "https://househelp.co.ke/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Worker marketplace; workers can list skills, households can browse profiles. Not a guaranteed vacancy."
+    },
+    {
+      "id": "kaziway-ke",
+      "name": "Kaziway",
+      "sector": "cleaning",
+      "scope": "Kenya",
+      "careerUrl": "https://www.kaziway.com/",
+      "description": "Connects households and offices with independent service providers, including home cleaning and handyman services.",
+      "sourceType": "Worker / service marketplace",
+      "directoryLinkType": "member",
+      "sourceUrl": "https://www.kaziway.com/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Service marketplace; check worker onboarding coverage and terms. Not a confirmed vacancy board."
+    },
+    {
+      "id": "kazilynk-ke",
+      "name": "KaziLynk",
+      "sector": "domestic",
+      "scope": "Kenya",
+      "careerUrl": "https://www.kazilynk.com/for-workers",
+      "description": "Domestic-work platform connecting workers with families seeking house helps, nannies, cooks, gardeners and drivers.",
+      "sourceType": "Worker / service marketplace",
+      "directoryLinkType": "member",
+      "sourceUrl": "https://www.kazilynk.com/for-workers",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Workers can create profiles and browse opportunities. Verify employer, location, pay and terms."
+    },
+    {
+      "id": "jobnect-ke",
+      "name": "JobNect Kenya",
+      "sector": "recruitment",
+      "scope": "Kenya",
+      "careerUrl": "https://www.jobnect.co.ke/",
+      "description": "Worker-employer marketplace with profiles for cyber attendants, shop attendants, receptionists and other local support roles.",
+      "sourceType": "Worker / service marketplace",
+      "directoryLinkType": "member",
+      "sourceUrl": "https://www.jobnect.co.ke/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Create a worker profile and check local listings; profiles are not necessarily open vacancies."
+    },
+    {
+      "id": "mbokaman-africa",
+      "name": "MbokaMan Africa",
+      "sector": "trades",
+      "scope": "Kenya",
+      "careerUrl": "https://www.mbokaman.com/",
+      "description": "County-based worker discovery marketplace for people offering practical skills and local services.",
+      "sourceType": "Worker / service marketplace",
+      "directoryLinkType": "member",
+      "sourceUrl": "https://www.mbokaman.com/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Workers can list skills and location. Confirm customer identity, scope and payment terms."
     }
   ]
 }
