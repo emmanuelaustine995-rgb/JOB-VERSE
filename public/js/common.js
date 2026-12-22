@@ -2606,8 +2606,12 @@ function translateTree(root=document){
  root.querySelectorAll?.('[data-nh-i18n],[data-nh-placeholder],[data-nh-i18n-attr]').forEach(translateElement);
 }
 let languageObserver;
+function detectLanguage(){
+ const preferred=typeof navigator==='undefined'?'en':String(navigator.language||'en').split('-')[0].toLowerCase();
+ return NH_UI[preferred]?preferred:'en';
+}
 function applyLanguage(code){
- const lang=code==='auto'?'en':code;
+ const lang=code==='auto'?detectLanguage():code;
  activeLanguage=NH_UI[lang]?lang:'en';
  document.documentElement.lang=activeLanguage;
  document.documentElement.dir=['ar','ur'].includes(activeLanguage)?'rtl':'ltr';
