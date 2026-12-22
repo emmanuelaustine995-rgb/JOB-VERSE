@@ -22,6 +22,16 @@ const REGION_OPTIONS = {
  GB:'England|Scotland|Wales|Northern Ireland',
  FR:'Auvergne-Rhône-Alpes|Bourgogne-Franche-Comté|Brittany|Centre-Val de Loire|Corsica|Grand Est|Hauts-de-France|Île-de-France|Normandy|Nouvelle-Aquitaine|Occitanie|Pays de la Loire|Provence-Alpes-Côte d’Azur'
 };
+function refreshSearchOptions(){
+ if(!meta)return;
+ const countrySelect=$('#country'),categorySelect=$('#category');
+ const selectedCountry=countrySelect.value||state.country||'',selectedCategory=categorySelect.value||state.category||'';
+ const localNames=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'}),englishNames=new Intl.DisplayNames(['en'],{type:'region'});
+ const countryFirst=countrySelect.querySelector('option[value=""]')?.cloneNode(true),categoryFirst=categorySelect.querySelector('option[value=""]')?.cloneNode(true);
+ if(countryFirst){countrySelect.replaceChildren(countryFirst);for(const [code,name] of Object.entries(meta.countries||{})){const local=localNames.of(code);countrySelect.append(h('option',{value:code},local&&local!==code?local:name||englishNames.of(code)||code));}countrySelect.value=selectedCountry;}
+ const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',other:'industryOther'};
+ if(categoryFirst){categorySelect.replaceChildren(categoryFirst);for(const [code,name] of Object.entries(meta.categories||{}))categorySelect.append(h('option',{value:code},t(categoryKeys[code]||'industryOther',name)));categorySelect.value=selectedCategory;}
+}
 function refreshRegions(){
  const input=$('#region'), list=$('#regionOptions'), code=$('#country').value, options=(REGION_OPTIONS[code]||'').split('|').filter(Boolean);
  list.replaceChildren(...options.map(name=>h('option',{value:name})));
@@ -328,8 +338,7 @@ window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){boardLink
 
 (async () => {
   try { meta = await api('/api/meta'); } catch { meta = { categories: {}, countries: {} }; }
-  for (const [c, n] of Object.entries(meta.countries)) $('#country').append(h('option', { value: c }, n));
-  for (const [c, n] of Object.entries(meta.categories)) $('#category').append(h('option', { value: c }, n));
+  refreshSearchOptions();
   for (const k of fields) $(`#${k}`).value = state[k] || '';
   refreshRegions();
   for (const k of fields) {
