@@ -256,7 +256,7 @@ function boardLinks() {
   ];
   if(state.kind==='casual') boardContent.push(casualDiscovery(code,queryText));
   boardContent.push(h('div', { class: 'row' }, links.map(([name, url]) =>
-      h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name)));
+      h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name))));
   $('#boards').replaceChildren(...boardContent);
 }
 function drawKinds(counts = {}) {
