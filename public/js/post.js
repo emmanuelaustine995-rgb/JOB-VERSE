@@ -42,6 +42,17 @@ window.addEventListener('nh-language-change', () => { document.title = t('postFr
 refreshContactHint();
 refreshCharacterCount();
 
+const POST_ERROR_KEYS={
+ 'Give the job a clear title (at least 4 characters).':'jobTitleTooShort',
+ 'Add a town, neighbourhood or work location.':'addWorkLocation',
+ 'Choose the type of work.':'chooseWorkType',
+ 'Choose a sector.':'chooseSector',
+ 'Describe the work in at least 30 characters.':'jobDescriptionTooShort',
+ 'Enter a valid email address.':'validEmailRequired',
+ 'Enter a phone number with 7 to 15 digits.':'validPhoneRequired',
+ 'Enter a full link starting with https://':'httpsLinkRequired',
+ 'Choose how people should apply.':'chooseApplyMethod'
+};
 function showErrors(errors = {}) {
   form.querySelectorAll('.field').forEach((f) => f.classList.remove('bad'));
   form.querySelectorAll('.err[data-for]').forEach((s) => { s.textContent = ''; });
@@ -49,7 +60,7 @@ function showErrors(errors = {}) {
   for (const [k, msg] of Object.entries(errors)) {
     const span = form.querySelector(`.err[data-for="${k}"]`);
     if (!span) continue;
-    span.textContent = msg;
+    span.textContent = t(POST_ERROR_KEYS[msg]||'postError',msg);
     span.closest('.field').classList.add('bad');
     first = first || span.closest('.field').querySelector('input,select,textarea');
   }
