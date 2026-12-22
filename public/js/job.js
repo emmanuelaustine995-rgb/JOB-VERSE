@@ -7,8 +7,8 @@ $('#back').addEventListener('click', (e) => {
 
 function contactAction(c) {
   const v = c.value;
-  if (c.method === 'phone') return { label: t('callEmployer','Call') + ' ' + v, href: 'tel:' + v.replace(/[^\\d+]/g, '') };
-  if (c.method === 'whatsapp') return { label: t('contactWhatsApp','WhatsApp') + ' ' + v, href: 'https://wa.me/' + v.replace(/\\D/g, '') };
+  if (c.method === 'phone') return { label: t('callEmployer','Call') + ' ' + v, href: 'tel:' + v.replace(/[^\d+]/g, '') };
+  if (c.method === 'whatsapp') return { label: t('contactWhatsApp','WhatsApp') + ' ' + v, href: 'https://wa.me/' + v.replace(/\D/g, '') };
   if (c.method === 'email') return { label: t('emailEmployer','Email') + ' ' + v, href: 'mailto:' + v };
   return { label: t('detailOpenApplication'), href: safeHref(v) };
 }
