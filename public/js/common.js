@@ -2754,6 +2754,10 @@ function makeLanguageSelect(){
 }
 export function renderChrome(active) {
   installViewer();
+  const titleKey = ({search:'searchTitle',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safetyTitle','local-work':'localListings'})[active];
+  const updatePageTitle = () => { if(titleKey) document.title = t(titleKey) + ' | NextHorizon'; };
+  updatePageTitle();
+  window.addEventListener('nh-language-change', updatePageTitle);
   const link = (href, text, key, cls = '') =>
     h('a', { href, class: cls, 'aria-current': active === key ? 'page' : null, 'data-nh-i18n': ({search:'jobs',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safety',post:'post'})[key] || null }, text);
   const header = $('#site-header');
