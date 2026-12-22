@@ -1673,6 +1673,182 @@
       "description": "Auctioneering, debt collection and credit services employer. Its official career page describes support-staff recruitment and invites candidates to register interest for future vacancies.",
       "careerUrl": "https://bcsl.co.ke/career/",
       "sourceType": "Official career and talent-interest page"
+    },
+    {
+      "id": "visionfund-ethiopia",
+      "name": "VisionFund Microfinance Ethiopia",
+      "sector": "finance",
+      "scope": "Ethiopia",
+      "description": "Microfinance employer supporting small businesses and communities, with an official career centre for opportunities in finance, credit, branch operations, technology and development.",
+      "careerUrl": "https://visionfundmfi.com/am/career-center/",
+      "sourceType": "Official careers centre"
+    },
+    {
+      "id": "anchor-financials-ethiopia",
+      "name": "Anchor Financials",
+      "sector": "tech",
+      "scope": "Ethiopia",
+      "description": "Ethiopian financial software startup building core banking and performance systems for SACCOs and microfinance institutions. Its careers page accepts applications and speculative CVs.",
+      "careerUrl": "https://anchorfinancials.et/careers",
+      "applicationEmail": "hello@anchorfinancials.com",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "mesob-wallet",
+      "name": "Mesob Wallet",
+      "sector": "tech",
+      "scope": "Ethiopia",
+      "description": "Ethiopian fintech startup with roles across software engineering, community operations, agent networks and credit data science. Its careers page accepts general applications.",
+      "careerUrl": "https://mesobwallet.com/careers/",
+      "applicationEmail": "careers@mesobwallet.com",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "marketplace-ethiopia",
+      "name": "Marketplace Ethiopia",
+      "sector": "sales",
+      "scope": "Ethiopia",
+      "description": "E-commerce and SME-enablement startup with opportunities in technology, marketing, customer support, operations and online commerce.",
+      "careerUrl": "https://www.marketplace.com.et/career",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "kitovu-rwanda",
+      "name": "Kitovu",
+      "sector": "tech",
+      "scope": "Rwanda",
+      "description": "Kigali payments infrastructure startup with opportunities in engineering, merchant operations, compliance, product design and partnerships; supports Kigali and remote roles.",
+      "careerUrl": "https://www.kitovupay.com/resources/careers",
+      "applicationEmail": "careers@kitovu.com",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "kayko-rwanda",
+      "name": "Kayko",
+      "sector": "tech",
+      "scope": "Rwanda",
+      "description": "Rwandan SME software and fintech company with roles across engineering, sales, customer success, compliance, finance and product.",
+      "careerUrl": "https://www.kayko.rw/careers",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "ab-rwanda",
+      "name": "AB Rwanda Plc",
+      "sector": "finance",
+      "scope": "Rwanda",
+      "description": "Inclusive-finance institution serving micro, small and medium enterprises. Its careers page accepts speculative applications and lists credit, digital, risk and branch roles when available.",
+      "careerUrl": "https://abr.rw/careers",
+      "applicationEmail": "careers@abr.rw",
+      "sourceType": "Official careers and speculative-application page"
+    },
+    {
+      "id": "swavu-rwanda",
+      "name": "Swavu",
+      "sector": "business",
+      "scope": "Rwanda",
+      "description": "Rwandan retail and trade social-enterprise startup with opportunities in finance, logistics, sales, administration and community development; its careers page invites CVs for future roles.",
+      "careerUrl": "https://swavu.com/careers/",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "ep-fintech-rwanda",
+      "name": "EP FinTech Solution",
+      "sector": "tech",
+      "scope": "Rwanda",
+      "description": "Rwandan technology company recruiting builders, designers and business operators; its official careers page accepts CVs and brief introductions.",
+      "careerUrl": "https://www.epfintech.com/careers",
+      "applicationEmail": "careers@epfintech.com",
+      "sourceType": "Official startup careers page"
+    },
+    {
+      "id": "lupiya-zambia",
+      "name": "Lupiya",
+      "sector": "finance",
+      "scope": "Zambia",
+      "description": "Zambian digital finance and lending company with career paths in technology, credit, compliance, operations and marketing.",
+      "careerUrl": "https://www.lupiya.com/careers",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "efc-zambia",
+      "name": "Entrepreneurs Financial Centre (EFC) Zambia",
+      "sector": "finance",
+      "scope": "Zambia",
+      "description": "Licensed deposit-taking microfinance institution serving MSMEs, with career opportunities in product, lending, retail banking and operations.",
+      "careerUrl": "https://efczambia.com.zm/efc-zambia-careers/",
+      "sourceType": "Official careers and vacancies page"
+    },
+    {
+      "id": "natsave-zambia",
+      "name": "NATSAVE Bank",
+      "sector": "finance",
+      "scope": "Zambia",
+      "description": "Zambia's National Savings and Credit Bank with recruitment opportunities across banking, finance, operations, technology and customer service.",
+      "careerUrl": "https://natsave.co.zm/careers",
+      "applicationEmail": "jobs@natsave.co.zm",
+      "sourceType": "Official bank careers page"
+    },
+    {
+      "id": "jobhouse-ghana",
+      "name": "JobHouse Recruitment Agency",
+      "sector": "business",
+      "scope": "Ghana",
+      "description": "Ghanaian recruitment and executive-search agency supporting permanent, temporary and contract placements across industries. Its website states it is a licensed private employment agency; verify licence status before engaging.",
+      "careerUrl": "https://jobhouse.com.gh/recruitment/",
+      "organisationType": "recruitment-agency",
+      "sourceType": "Agency website; licence claim should be checked against Ghana GLMIS"
+    },
+    {
+      "id": "joblink-ghana",
+      "name": "JobLink International Ghana",
+      "sector": "business",
+      "scope": "Ghana",
+      "description": "Recruitment and HR consultancy with a live job board spanning finance, technology, logistics, HR and professional services.",
+      "careerUrl": "https://www.joblinkgh.com/",
+      "organisationType": "recruitment-agency",
+      "sourceType": "Official recruitment and vacancy website"
+    },
+    {
+      "id": "manpower-ghana",
+      "name": "Manpower Ghana",
+      "sector": "business",
+      "scope": "Ghana",
+      "description": "Recruitment, staffing, outsourcing and executive-search provider with a job portal advertising technical, industrial and professional vacancies.",
+      "careerUrl": "https://manpowerghana.com/",
+      "organisationType": "recruitment-agency",
+      "sourceType": "Official recruitment agency and job portal"
+    },
+    {
+      "id": "elidel-prestige",
+      "name": "Elidel Prestige",
+      "sector": "business",
+      "scope": "Ghana",
+      "description": "Ghanaian human-resources consultancy and recruitment firm advertising roles and accepting CVs for future opportunities.",
+      "careerUrl": "https://elidelprestige.com/",
+      "applicationEmail": "careers@elidelprestige.com",
+      "organisationType": "recruitment-agency",
+      "sourceType": "Official recruitment and vacancies website"
+    },
+    {
+      "id": "jobberman-ng",
+      "name": "Jobberman Nigeria",
+      "sector": "business",
+      "scope": "Nigeria",
+      "description": "Recruitment and career-development platform connecting job seekers with employers and offering job search, employer recruitment and career support services.",
+      "careerUrl": "https://www.jobberman.com/",
+      "organisationType": "recruitment-platform",
+      "sourceType": "Official recruitment platform"
+    },
+    {
+      "id": "avant-tech-ng",
+      "name": "Avant Tech Nigeria",
+      "sector": "business",
+      "scope": "Nigeria",
+      "description": "Recruitment and staffing firm placing candidates in banking, insurance, healthcare, manufacturing, retail, technology and professional services.",
+      "careerUrl": "https://avant-techng.net/company/careers",
+      "applicationEmail": "careers@avant-tech.net",
+      "organisationType": "recruitment-agency",
+      "sourceType": "Official recruitment company careers page"
     }
   ]
 }
