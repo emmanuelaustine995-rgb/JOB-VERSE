@@ -5638,6 +5638,122 @@ const NH_DETAIL_ERROR_WORDS={
 };
 for(const [code,words] of Object.entries(NH_DETAIL_ERROR_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_EMPLOYER_FILTER_WORDS={
+  "en": {
+    "allIndustries": "All industries",
+    "chooseEmployer": "Choose an employer",
+    "searchVacancies": "Search vacancies",
+    "vacancyFeedNote": "Employers without accessible public feeds remain linked to their official career pages.",
+    "employerPages": "Employer pages"
+  },
+  "sw": {
+    "allIndustries": "Sekta zote",
+    "chooseEmployer": "Chagua mwajiri",
+    "searchVacancies": "Tafuta nafasi za kazi",
+    "vacancyFeedNote": "Waajiri wasio na mitiririko ya wazi ya nafasi bado wameunganishwa na kurasa zao rasmi za ajira.",
+    "employerPages": "Kurasa za waajiri"
+  },
+  "fr": {
+    "allIndustries": "Tous les secteurs",
+    "chooseEmployer": "Choisir un employeur",
+    "searchVacancies": "Rechercher des offres",
+    "vacancyFeedNote": "Les employeurs sans flux public accessible restent liés à leurs pages carrière officielles.",
+    "employerPages": "Pages des employeurs"
+  },
+  "de": {
+    "allIndustries": "Alle Branchen",
+    "chooseEmployer": "Arbeitgeber auswählen",
+    "searchVacancies": "Stellen suchen",
+    "vacancyFeedNote": "Arbeitgeber ohne zugängliche öffentliche Feeds bleiben mit ihren offiziellen Karriereseiten verlinkt.",
+    "employerPages": "Arbeitgeberseiten"
+  },
+  "es": {
+    "allIndustries": "Todos los sectores",
+    "chooseEmployer": "Elegir un empleador",
+    "searchVacancies": "Buscar vacantes",
+    "vacancyFeedNote": "Los empleadores sin fuentes públicas accesibles siguen enlazados a sus páginas oficiales de empleo.",
+    "employerPages": "Páginas de empleadores"
+  },
+  "pt": {
+    "allIndustries": "Todos os setores",
+    "chooseEmployer": "Escolher um empregador",
+    "searchVacancies": "Pesquisar vagas",
+    "vacancyFeedNote": "Os empregadores sem feeds públicos acessíveis continuam ligados às respetivas páginas oficiais de carreira.",
+    "employerPages": "Páginas de empregadores"
+  },
+  "ar": {
+    "allIndustries": "جميع القطاعات",
+    "chooseEmployer": "اختر صاحب عمل",
+    "searchVacancies": "ابحث عن الوظائف",
+    "vacancyFeedNote": "يظل أصحاب العمل الذين لا يملكون مصادر عامة متاحة مرتبطين بصفحات التوظيف الرسمية الخاصة بهم.",
+    "employerPages": "صفحات أصحاب العمل"
+  },
+  "hi": {
+    "allIndustries": "सभी उद्योग",
+    "chooseEmployer": "नियोक्ता चुनें",
+    "searchVacancies": "रिक्तियाँ खोजें",
+    "vacancyFeedNote": "जिन नियोक्ताओं के सार्वजनिक फ़ीड उपलब्ध नहीं हैं, उनके आधिकारिक करियर पेज के लिंक उपलब्ध रहेंगे।",
+    "employerPages": "नियोक्ता पेज"
+  },
+  "zh": {
+    "allIndustries": "所有行业",
+    "chooseEmployer": "选择雇主",
+    "searchVacancies": "搜索职位",
+    "vacancyFeedNote": "没有可访问公开职位源的雇主仍会链接到其官方招聘页面。",
+    "employerPages": "雇主页面"
+  },
+  "bn": {
+    "allIndustries": "সব খাত",
+    "chooseEmployer": "নিয়োগকর্তা বেছে নিন",
+    "searchVacancies": "চাকরি খুঁজুন",
+    "vacancyFeedNote": "যেসব নিয়োগকর্তার উন্মুক্ত ফিড নেই, তাদের অফিসিয়াল ক্যারিয়ার পেজের লিংক রাখা হয়েছে।",
+    "employerPages": "নিয়োগকর্তার পেজ"
+  },
+  "ur": {
+    "allIndustries": "تمام شعبے",
+    "chooseEmployer": "آجر منتخب کریں",
+    "searchVacancies": "ملازمتیں تلاش کریں",
+    "vacancyFeedNote": "جن آجروں کی عوامی فیڈ دستیاب نہیں، ان کے سرکاری کیریئر صفحات کے روابط برقرار ہیں۔",
+    "employerPages": "آجر کے صفحات"
+  },
+  "am": {
+    "allIndustries": "ሁሉም ዘርፎች",
+    "chooseEmployer": "አሰሪ ይምረጡ",
+    "searchVacancies": "የሥራ ክፍት ቦታዎችን ይፈልጉ",
+    "vacancyFeedNote": "የሚደረስባቸው የሕዝብ ምንጮች የሌላቸው አሰሪዎች ከኦፊሴላዊ የሥራ ገጾቻቸው ጋር ተያይዘው ይቆያሉ።",
+    "employerPages": "የአሰሪ ገጾች"
+  },
+  "ha": {
+    "allIndustries": "Duk fannoni",
+    "chooseEmployer": "Zaɓi mai ɗaukar aiki",
+    "searchVacancies": "Nemo guraben aiki",
+    "vacancyFeedNote": "Masu ɗaukar aiki da ba su da bayanan jama’a masu samuwa suna nan da hanyoyin shafukan sana’arsu na hukuma.",
+    "employerPages": "Shafukan masu ɗaukar aiki"
+  },
+  "yo": {
+    "allIndustries": "Gbogbo ẹ̀ka iṣẹ́",
+    "chooseEmployer": "Yan agbanisíṣẹ́",
+    "searchVacancies": "Wá àwọn iṣẹ́ òfo",
+    "vacancyFeedNote": "Àwọn agbanisíṣẹ́ tí kò ní orísun ìkéde gbangba ṣì ní ìjápọ̀ sí ojúlé iṣẹ́ òfin wọn.",
+    "employerPages": "Àwọn ojúlé agbanisíṣẹ́"
+  },
+  "rw": {
+    "allIndustries": "Inzego zose",
+    "chooseEmployer": "Hitamo umukoresha",
+    "searchVacancies": "Shakisha imyanya y’akazi",
+    "vacancyFeedNote": "Abakoresha badafite amakuru rusange ashobora kugerwaho bakomeza kugira imiyoboro ijya ku mbuga zabo zemewe z’akazi.",
+    "employerPages": "Imbuga z’abakoresha"
+  },
+  "so": {
+    "allIndustries": "Dhammaan qaybaha",
+    "chooseEmployer": "Dooro loo-shaqeeye",
+    "searchVacancies": "Raadi shaqooyin bannaan",
+    "vacancyFeedNote": "Loo-shaqeeyayaasha aan lahayn xog dadweyne oo la heli karo weli waxay ku xiran yihiin bogaggooda shaqo ee rasmiga ah.",
+    "employerPages": "Bogagga loo-shaqeeyayaasha"
+  }
+};
+for(const [code,words] of Object.entries(NH_EMPLOYER_FILTER_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
