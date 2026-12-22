@@ -7715,7 +7715,40 @@ const NH_FROM_SOURCE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_FROM_SOURCE_WORDS))Object.assign(NH_UI[code],words);
 
-function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
+const LANGUAGE_PATH_RE=/^\/(en|sw|fr|de|es|pt|ar|hi|zh|bn|ur|am|ha|yo|rw|so)(?=\/|$)/;
+function pathLanguage(){const match=window.location.pathname.match(LANGUAGE_PATH_RE);return match?match[1]:null;}
+function stripLocalePath(pathname){return pathname.replace(LANGUAGE_PATH_RE,'')||'/';}
+function currentLanguage(){const pathLang=pathLanguage();if(pathLang)return pathLang;const saved=localStorage.getItem('nh-language')||'auto';return saved==='auto'||NH_UI[saved]?saved:'auto';}
+function syncLocalePath(){
+ const pathLang=pathLanguage();
+ if(pathLang){localStorage.setItem('nh-language',pathLang);return false;}
+ const saved=localStorage.getItem('nh-language')||'auto';
+ if(saved!=='auto'&&NH_UI[saved]){
+  const pathname=window.location.pathname||'/';
+  window.location.replace(`/${saved}${pathname==='/'?'/':pathname}${window.location.search}${window.location.hash}`);
+  return true;
+ }
+ return false;
+}
+function localizeInternalLinks(root=document){
+ const lang=pathLanguage();if(!lang)return;
+ const links=[];
+ if(root instanceof Element&&root.matches('a[href]'))links.push(root);
+ root.querySelectorAll?.('a[href]').forEach(link=>links.push(link));
+ for(const link of links){
+  const href=link.getAttribute('href');
+  if(!href||href.startsWith('#')||/^(mailto:|tel:|javascript:)/i.test(href))continue;
+  try{
+   const url=new URL(href,window.location.origin);
+   if(url.origin!==window.location.origin)continue;
+   const clean=stripLocalePath(url.pathname);
+   if(clean==='/api'||clean.startsWith('/api/'))continue;
+   url.pathname=`/${lang}${clean==='/'?'/':clean}`;
+   const localized=url.pathname+url.search+url.hash;
+   if(localized!==href)link.setAttribute('href',localized);
+  }catch{}
+ }
+}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
 export function t(key,fallback=''){
@@ -7753,10 +7786,11 @@ function applyLanguage(code){
  document.documentElement.lang=activeLanguage;
  document.documentElement.dir=['ar','ur'].includes(activeLanguage)?'rtl':'ltr';
  translateTree();
+ localizeInternalLinks();
  document.querySelectorAll('.nh-language-select').forEach(sel=>{sel.value=code});
  if(!languageObserver){
   languageObserver=new MutationObserver(records=>{
-   for(const record of records)for(const node of record.addedNodes)if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);
+   for(const record of records)for(const node of record.addedNodes)if(node.nodeType===Node.ELEMENT_NODE){translateTree(node);localizeInternalLinks(node);}
   });
   languageObserver.observe(document.body,{childList:true,subtree:true});
  }
@@ -7766,7 +7800,7 @@ function makeLanguageSelect(){
  const select=h('select',{class:'nh-language-select','aria-label':'Website language',title:'Choose website language'});
  for(const [code,label] of NH_LANGUAGES)select.append(h('option',{value:code},label));
  select.value=currentLanguage();
- select.addEventListener('change',()=>{localStorage.setItem('nh-language',select.value);applyLanguage(select.value)});
+ select.addEventListener('change',()=>{const selected=select.value;localStorage.setItem('nh-language',selected);const clean=stripLocalePath(window.location.pathname||'/');const nextPath=selected==='auto'?clean:`/${selected}${clean==='/'?'/':clean}`;const nextUrl=nextPath+window.location.search+window.location.hash;const currentUrl=window.location.pathname+window.location.search+window.location.hash;if(nextUrl!==currentUrl)window.location.assign(nextUrl);else applyLanguage(selected);});
  return select;
 }
 export function renderChrome(active) {
