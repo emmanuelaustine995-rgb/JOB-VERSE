@@ -5986,6 +5986,186 @@ const NH_404_WORDS={
 };
 for(const [code,words] of Object.entries(NH_404_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_PLATFORM_REPORT_UI_WORDS={
+  "en": {
+    "platformReportTitle": "Report an issue with this platform",
+    "platformReportReasonLabel": "What is wrong with this platform?",
+    "platformReportDetailsLabel": "Additional details (optional)",
+    "platformReportSubmit": "Send report",
+    "platformReportCancel": "Cancel",
+    "reasonBrokenLink": "The link does not work",
+    "reasonWrongCountry": "Country information is incorrect",
+    "reasonClosedService": "The service is closed",
+    "reasonOther": "Other"
+  },
+  "sw": {
+    "platformReportTitle": "Ripoti tatizo kwenye jukwaa hili",
+    "platformReportReasonLabel": "Tatizo la jukwaa hili ni nini?",
+    "platformReportDetailsLabel": "Maelezo ya ziada (si lazima)",
+    "platformReportSubmit": "Tuma ripoti",
+    "platformReportCancel": "Ghairi",
+    "reasonBrokenLink": "Kiungo hakifanyi kazi",
+    "reasonWrongCountry": "Taarifa za nchi si sahihi",
+    "reasonClosedService": "Huduma imefungwa",
+    "reasonOther": "Nyingine"
+  },
+  "fr": {
+    "platformReportTitle": "Signaler un problème sur cette plateforme",
+    "platformReportReasonLabel": "Quel est le problème avec cette plateforme ?",
+    "platformReportDetailsLabel": "Informations complémentaires (facultatif)",
+    "platformReportSubmit": "Envoyer le signalement",
+    "platformReportCancel": "Annuler",
+    "reasonBrokenLink": "Le lien ne fonctionne pas",
+    "reasonWrongCountry": "Les informations sur le pays sont incorrectes",
+    "reasonClosedService": "Le service est fermé",
+    "reasonOther": "Autre"
+  },
+  "de": {
+    "platformReportTitle": "Problem mit dieser Plattform melden",
+    "platformReportReasonLabel": "Was stimmt mit dieser Plattform nicht?",
+    "platformReportDetailsLabel": "Weitere Angaben (optional)",
+    "platformReportSubmit": "Meldung senden",
+    "platformReportCancel": "Abbrechen",
+    "reasonBrokenLink": "Der Link funktioniert nicht",
+    "reasonWrongCountry": "Die Länderangaben sind falsch",
+    "reasonClosedService": "Der Dienst ist geschlossen",
+    "reasonOther": "Sonstiges"
+  },
+  "es": {
+    "platformReportTitle": "Informar de un problema con esta plataforma",
+    "platformReportReasonLabel": "¿Qué problema tiene esta plataforma?",
+    "platformReportDetailsLabel": "Detalles adicionales (opcional)",
+    "platformReportSubmit": "Enviar informe",
+    "platformReportCancel": "Cancelar",
+    "reasonBrokenLink": "El enlace no funciona",
+    "reasonWrongCountry": "La información del país es incorrecta",
+    "reasonClosedService": "El servicio está cerrado",
+    "reasonOther": "Otro"
+  },
+  "pt": {
+    "platformReportTitle": "Comunicar um problema nesta plataforma",
+    "platformReportReasonLabel": "Qual é o problema desta plataforma?",
+    "platformReportDetailsLabel": "Detalhes adicionais (opcional)",
+    "platformReportSubmit": "Enviar relatório",
+    "platformReportCancel": "Cancelar",
+    "reasonBrokenLink": "O link não funciona",
+    "reasonWrongCountry": "As informações do país estão incorretas",
+    "reasonClosedService": "O serviço está encerrado",
+    "reasonOther": "Outro"
+  },
+  "ar": {
+    "platformReportTitle": "الإبلاغ عن مشكلة في هذه المنصة",
+    "platformReportReasonLabel": "ما المشكلة في هذه المنصة؟",
+    "platformReportDetailsLabel": "تفاصيل إضافية (اختياري)",
+    "platformReportSubmit": "إرسال البلاغ",
+    "platformReportCancel": "إلغاء",
+    "reasonBrokenLink": "الرابط لا يعمل",
+    "reasonWrongCountry": "معلومات البلد غير صحيحة",
+    "reasonClosedService": "الخدمة مغلقة",
+    "reasonOther": "أخرى"
+  },
+  "hi": {
+    "platformReportTitle": "इस प्लेटफ़ॉर्म की समस्या रिपोर्ट करें",
+    "platformReportReasonLabel": "इस प्लेटफ़ॉर्म में क्या समस्या है?",
+    "platformReportDetailsLabel": "अतिरिक्त विवरण (वैकल्पिक)",
+    "platformReportSubmit": "रिपोर्ट भेजें",
+    "platformReportCancel": "रद्द करें",
+    "reasonBrokenLink": "लिंक काम नहीं करता",
+    "reasonWrongCountry": "देश की जानकारी गलत है",
+    "reasonClosedService": "सेवा बंद है",
+    "reasonOther": "अन्य"
+  },
+  "zh": {
+    "platformReportTitle": "报告此平台的问题",
+    "platformReportReasonLabel": "此平台有什么问题？",
+    "platformReportDetailsLabel": "补充说明（可选）",
+    "platformReportSubmit": "发送报告",
+    "platformReportCancel": "取消",
+    "reasonBrokenLink": "链接无法使用",
+    "reasonWrongCountry": "国家信息不正确",
+    "reasonClosedService": "服务已关闭",
+    "reasonOther": "其他"
+  },
+  "bn": {
+    "platformReportTitle": "এই প্ল্যাটফর্মের সমস্যা জানান",
+    "platformReportReasonLabel": "এই প্ল্যাটফর্মে কী সমস্যা?",
+    "platformReportDetailsLabel": "অতিরিক্ত বিবরণ (ঐচ্ছিক)",
+    "platformReportSubmit": "প্রতিবেদন পাঠান",
+    "platformReportCancel": "বাতিল",
+    "reasonBrokenLink": "লিংক কাজ করছে না",
+    "reasonWrongCountry": "দেশের তথ্য ভুল",
+    "reasonClosedService": "সেবা বন্ধ",
+    "reasonOther": "অন্যান্য"
+  },
+  "ur": {
+    "platformReportTitle": "اس پلیٹ فارم کے مسئلے کی اطلاع دیں",
+    "platformReportReasonLabel": "اس پلیٹ فارم میں کیا مسئلہ ہے؟",
+    "platformReportDetailsLabel": "اضافی تفصیل (اختیاری)",
+    "platformReportSubmit": "رپورٹ بھیجیں",
+    "platformReportCancel": "منسوخ",
+    "reasonBrokenLink": "لنک کام نہیں کرتا",
+    "reasonWrongCountry": "ملک کی معلومات غلط ہیں",
+    "reasonClosedService": "سروس بند ہے",
+    "reasonOther": "دیگر"
+  },
+  "am": {
+    "platformReportTitle": "በዚህ መድረክ ላይ ችግር ሪፖርት ያድርጉ",
+    "platformReportReasonLabel": "በዚህ መድረክ ላይ ችግሩ ምንድን ነው?",
+    "platformReportDetailsLabel": "ተጨማሪ ዝርዝር (አማራጭ)",
+    "platformReportSubmit": "ሪፖርት ላክ",
+    "platformReportCancel": "ሰርዝ",
+    "reasonBrokenLink": "አገናኙ አይሰራም",
+    "reasonWrongCountry": "የሀገር መረጃው ትክክል አይደለም",
+    "reasonClosedService": "አገልግሎቱ ተዘግቷል",
+    "reasonOther": "ሌላ"
+  },
+  "ha": {
+    "platformReportTitle": "Kai rahoton matsala a wannan dandamali",
+    "platformReportReasonLabel": "Mene ne matsalar wannan dandamali?",
+    "platformReportDetailsLabel": "Ƙarin bayani (na zaɓi)",
+    "platformReportSubmit": "Aika rahoto",
+    "platformReportCancel": "Soke",
+    "reasonBrokenLink": "Hanyar ba ta aiki",
+    "reasonWrongCountry": "Bayanan ƙasa ba daidai ba ne",
+    "reasonClosedService": "An rufe hidimar",
+    "reasonOther": "Wani abu"
+  },
+  "yo": {
+    "platformReportTitle": "Jabọ ìṣòro lórí pẹpẹ yìí",
+    "platformReportReasonLabel": "Kí ni ìṣòro pẹpẹ yìí?",
+    "platformReportDetailsLabel": "Àlàyé míì (kì í ṣe dandan)",
+    "platformReportSubmit": "Fi ìròyìn ránṣẹ́",
+    "platformReportCancel": "Fagilé",
+    "reasonBrokenLink": "Ìjápọ̀ náà kò ṣiṣẹ́",
+    "reasonWrongCountry": "Ìsọfúnni orílẹ̀-èdè kò tọ́",
+    "reasonClosedService": "A ti pa iṣẹ́ náà",
+    "reasonOther": "Òmíràn"
+  },
+  "rw": {
+    "platformReportTitle": "Tanga raporo y’ikibazo kuri uru rubuga",
+    "platformReportReasonLabel": "Ni ikihe kibazo kiri kuri uru rubuga?",
+    "platformReportDetailsLabel": "Andi makuru (si ngombwa)",
+    "platformReportSubmit": "Ohereza raporo",
+    "platformReportCancel": "Kureka",
+    "reasonBrokenLink": "Ihuza ntirikora",
+    "reasonWrongCountry": "Amakuru y’igihugu si yo",
+    "reasonClosedService": "Serivisi yarafunzwe",
+    "reasonOther": "Ikindi"
+  },
+  "so": {
+    "platformReportTitle": "Soo sheeg dhibaatada madalkan",
+    "platformReportReasonLabel": "Waa maxay dhibaatada madalkan?",
+    "platformReportDetailsLabel": "Faahfaahin dheeraad ah (ikhtiyaari)",
+    "platformReportSubmit": "Dir warbixinta",
+    "platformReportCancel": "Jooji",
+    "reasonBrokenLink": "Xiriirku ma shaqeynayo",
+    "reasonWrongCountry": "Xogta dalku waa khaldan tahay",
+    "reasonClosedService": "Adeeggu waa xiran yahay",
+    "reasonOther": "Wax kale"
+  }
+};
+for(const [code,words] of Object.entries(NH_PLATFORM_REPORT_UI_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
