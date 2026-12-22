@@ -7,7 +7,13 @@ let directorySources=[];
 const AFRICAN_MARKETS=new Set('Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cameroon|Central African Republic|Chad|Comoros|Congo|Côte d’Ivoire|Democratic Republic of the Congo|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe'.split('|'));
 function renderVacancies(){
  const q=$('#vacancyQuery').value.trim().toLowerCase(),employer=$('#vacancyEmployerFilter').value;
- const found=vacancyRecords.filter(j=>(!employer||j.employer===employer)&&(!q||[j.title,j.employer,j.location,j.department,j.source].join(' ').toLowerCase().includes(q)));
+ const found=vacancyRecords.filter(j=>{
+  const e=directory.employers.find(x=>x.name===j.employer);
+  const sectorMatch=!selectedSector||(e&&e.sector===selectedSector);
+  const scope=(e?.scope||'').toLowerCase(),market=selectedMarket.toLowerCase();
+  const marketMatch=!selectedMarket||scope.includes(market)||scope.includes('global')||(AFRICAN_MARKETS.has(selectedMarket)&&(scope.includes('africa')||scope.includes('east africa')));
+  return sectorMatch&&marketMatch&&(!employer||j.employer===employer)&&(!q||[j.title,j.employer,j.location,j.department,j.source].join(' ').toLowerCase().includes(q));
+ });
  const size=12,pages=Math.max(1,Math.ceil(found.length/size));vacancyPage=Math.min(vacancyPage,pages);
  const visible=found.slice((vacancyPage-1)*size,vacancyPage*size);
  const cards=visible.map(job=>{const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),...(job.snapshotRetained?[h('span',{class:'nh-status-badge limited'},'Previous listing retained — recheck employer site')]:[]),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));});
