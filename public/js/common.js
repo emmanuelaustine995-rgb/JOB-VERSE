@@ -734,6 +734,90 @@ const NH_POST_FORM_WORDS={
 };
 for(const [code,words] of Object.entries(NH_POST_FORM_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_POST_CONTACT_WORDS={
+  "en": {
+    "contactDetails": "Contact details",
+    "applicationLink": "Application link",
+    "phoneNumber": "Phone number"
+  },
+  "sw": {
+    "contactDetails": "Maelezo ya mawasiliano",
+    "applicationLink": "Kiungo cha kutuma ombi",
+    "phoneNumber": "Nambari ya simu"
+  },
+  "fr": {
+    "contactDetails": "Coordonnées",
+    "applicationLink": "Lien de candidature",
+    "phoneNumber": "Numéro de téléphone"
+  },
+  "de": {
+    "contactDetails": "Kontaktdaten",
+    "applicationLink": "Bewerbungslink",
+    "phoneNumber": "Telefonnummer"
+  },
+  "es": {
+    "contactDetails": "Datos de contacto",
+    "applicationLink": "Enlace de solicitud",
+    "phoneNumber": "Número de teléfono"
+  },
+  "pt": {
+    "contactDetails": "Dados de contacto",
+    "applicationLink": "Link de candidatura",
+    "phoneNumber": "Número de telefone"
+  },
+  "ar": {
+    "contactDetails": "بيانات الاتصال",
+    "applicationLink": "رابط التقديم",
+    "phoneNumber": "رقم الهاتف"
+  },
+  "hi": {
+    "contactDetails": "संपर्क विवरण",
+    "applicationLink": "आवेदन लिंक",
+    "phoneNumber": "फ़ोन नंबर"
+  },
+  "zh": {
+    "contactDetails": "联系方式",
+    "applicationLink": "申请链接",
+    "phoneNumber": "电话号码"
+  },
+  "bn": {
+    "contactDetails": "যোগাযোগের তথ্য",
+    "applicationLink": "আবেদনের লিংক",
+    "phoneNumber": "ফোন নম্বর"
+  },
+  "ur": {
+    "contactDetails": "رابطے کی تفصیلات",
+    "applicationLink": "درخواست کا لنک",
+    "phoneNumber": "فون نمبر"
+  },
+  "am": {
+    "contactDetails": "የመገናኛ መረጃ",
+    "applicationLink": "የማመልከቻ አገናኝ",
+    "phoneNumber": "ስልክ ቁጥር"
+  },
+  "ha": {
+    "contactDetails": "Bayanan tuntuɓa",
+    "applicationLink": "Hanyar neman aiki",
+    "phoneNumber": "Lambar waya"
+  },
+  "yo": {
+    "contactDetails": "Àlàyé ìbánisọ̀rọ̀",
+    "applicationLink": "Ọ̀nà ìbéèrè iṣẹ́",
+    "phoneNumber": "Nọ́mbà fóònù"
+  },
+  "rw": {
+    "contactDetails": "Amakuru yo kuguhamagara",
+    "applicationLink": "Ihuza ryo gusaba akazi",
+    "phoneNumber": "Nimero ya telefoni"
+  },
+  "so": {
+    "contactDetails": "Xogta xiriirka",
+    "applicationLink": "Xiriirka codsiga",
+    "phoneNumber": "Lambarka telefoonka"
+  }
+};
+for(const [code,words] of Object.entries(NH_POST_CONTACT_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
