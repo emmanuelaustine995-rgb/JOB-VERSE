@@ -18,15 +18,18 @@ async function loadEmployerVacancies(){
  }catch(e){status.textContent='Live feed temporarily unavailable';box.replaceChildren(h('div',{class:'empty'},h('p',{},'We could not retrieve the connected employer feed. Please try again later.')));}
 }
 
+const employerPageSize=12;let employerPage=1;
 function render(){
  const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,scope=$('#employerScope').value;
  const list=directory.employers.filter(e=>(!sector||e.sector===sector)&&(!scope||e.scope===scope)&&(!q||[e.name,e.description,e.scope,e.sectorLabel].join(' ').toLowerCase().includes(q)));
  $('#employerResultCount').textContent=list.length+' '+(list.length===1?'employer':'employers');
- $('#employerResults').replaceChildren(...(list.length?list.map(e=>{
+ const pages=Math.max(1,Math.ceil(list.length/employerPageSize));employerPage=Math.min(employerPage,pages);const visible=list.slice((employerPage-1)*employerPageSize,employerPage*employerPageSize);
+ $('#employerResults').replaceChildren(...(visible.length?visible.map(e=>{
   const sectorName=directory.sectors.find(s=>s[0]===e.sector)?.[1]||'Other';
   const card=h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-avatar'},e.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()),h('span',{class:'nh-employer-scope'},e.scope)),h('h3',{},e.name),h('span',{class:'nh-employer-sector'},sectorName),h('p',{},e.description),h('div',{class:'nh-employer-actions'},h('a',{class:'btn small',href:e.careerUrl,target:'_blank',rel:'noopener noreferrer'},'Official careers ↗'),h('a',{class:'btn small ghost',href:'/search.html?q='+encodeURIComponent(e.name)},'Find matching jobs →')));
   return card;
  }):[h('div',{class:'empty'},h('h3',{},'No employers match those filters'),h('p',{},'Try another industry, region or search term.'))]));
+ const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},'Previous'),h('span',{class:'status'},'Page '+employerPage+' of '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},'Next'));
 }
 function setSector(key){$('#employerSector').value=key;render();document.querySelector('.nh-employer-results').scrollIntoView({behavior:'smooth',block:'start'});}
 (async()=>{
@@ -43,7 +46,7 @@ function setSector(key){$('#employerSector').value=key;render();document.querySe
   loadEmployerVacancies();
  }catch(e){$('#employerResultCount').textContent='Directory unavailable';$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},e.message)));}
 })();
-['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',render));
+['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{employerPage=1;render()}));
 const WATCH_KEY='nh-employer-watch';
 function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent='Watching '+w.name+' on this device. Keep this page open for periodic checks.';}}catch{}}
 async function checkWatch(initial=false){
