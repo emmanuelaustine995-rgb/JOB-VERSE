@@ -291,3 +291,13 @@ body{background:var(--bg);color:var(--ink)}.site-header{background:#ffffffdf;bor
 .quick-casual{background:#fbefe5}.quick-study{background:#eee9fb}.quick-learn{background:#e2f1e9}
 @media(max-width:760px){.nh-quickstart{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 35px}.nh-quick-card,.nh-quick-card.quick-jobs,.nh-quick-card.quick-online{grid-column:span 1;min-height:185px;padding:15px}.nh-quick-card.quick-jobs{grid-column:span 2}}
 @media(max-width:420px){.nh-quickstart{grid-template-columns:1fr}.nh-quick-card,.nh-quick-card.quick-jobs,.nh-quick-card.quick-online{grid-column:1;min-height:150px}.nh-quick-card.quick-jobs{grid-column:1}}
+
+
+.nh-course-featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:18px 0 26px}
+.nh-course-featured a{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f0f3fb);color:var(--ink);text-decoration:none;box-shadow:0 5px 16px #35456a0b;transition:transform .15s,box-shadow .15s}
+.nh-course-featured a:hover{transform:translateY(-3px);box-shadow:0 10px 22px #35456a14}
+.nh-course-featured span{font-size:.65rem;font-weight:850;letter-spacing:.12em;color:#788bbd}
+.nh-course-featured b{font:800 1.1rem var(--display)}
+.nh-course-featured small{font-size:.78rem;color:var(--mute);line-height:1.45}
+@media(max-width:700px){.nh-course-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.nh-course-featured{grid-template-columns:1fr 1fr}.nh-course-featured a{padding:12px}}
