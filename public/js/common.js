@@ -7663,6 +7663,58 @@ const NH_POST_VALIDATION_WORDS={
 };
 for(const [code,words] of Object.entries(NH_POST_VALIDATION_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_FROM_SOURCE_WORDS={
+  "en": {
+    "fromSource": "from"
+  },
+  "sw": {
+    "fromSource": "kutoka"
+  },
+  "fr": {
+    "fromSource": "de"
+  },
+  "de": {
+    "fromSource": "von"
+  },
+  "es": {
+    "fromSource": "de"
+  },
+  "pt": {
+    "fromSource": "de"
+  },
+  "ar": {
+    "fromSource": "من"
+  },
+  "hi": {
+    "fromSource": "से"
+  },
+  "zh": {
+    "fromSource": "来自"
+  },
+  "bn": {
+    "fromSource": "থেকে"
+  },
+  "ur": {
+    "fromSource": "سے"
+  },
+  "am": {
+    "fromSource": "ከ"
+  },
+  "ha": {
+    "fromSource": "daga"
+  },
+  "yo": {
+    "fromSource": "láti"
+  },
+  "rw": {
+    "fromSource": "aturutse kuri"
+  },
+  "so": {
+    "fromSource": "ka yimid"
+  }
+};
+for(const [code,words] of Object.entries(NH_FROM_SOURCE_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
