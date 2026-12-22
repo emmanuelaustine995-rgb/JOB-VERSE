@@ -131,7 +131,24 @@ const SEARCH_TEXT = {
  rw:{more:'Shakisha amahirwe ku zindi mbuga',intro:'Tubanza kugenzura amakuru y’akazi atangwa n’abakoresha twahuje. Izi linki zishakisha ku mbuga z’akazi no ku mbuga zemewe z’abakoresha hakurikijwe igihugu n’urwego.',empty:'Nta kazi kajyanye n’ishakisha kabonetse mu makuru twahuje. Ntibivuze ko nta kazi gahari. Reba izindi mbuga z’akazi n’iz’abakoresha.',open:'Shakisha amahirwe',status:'amakuru yahujwe yagenzuwe'},
  so:{more:'Ka raadi fursado bogag kale',intro:'Marka hore waxaan eegnaa ilaha shaqo-bixiyeyaasha ee ku xiran. Xiriirradani waxay ka baadhaan bogagga shaqooyinka iyo bogagga rasmiga ah iyadoo lagu salaynayo dalka iyo qaybta.',empty:'Ilaha ku xiran lagama helin shaqo ku habboon. Taas macnaheedu ma aha in shaqooyin jirin. Ka eeg bogagga shaqooyinka kale iyo bogagga rasmiga ah.',open:'Raadi fursado',status:'ilaha ku xiran waa la hubiyey'}
 };
-function searchCopy(key){const lang=localStorage.getItem('nh-language')||'auto';return (SEARCH_TEXT[lang]||SEARCH_TEXT.en)[key]||SEARCH_TEXT.en[key]}
+function searchCopy(key){
+ const lang=localStorage.getItem('nh-language')||'auto';
+ const extra={
+  pt:{more:'Descubra oportunidades noutros sites',intro:'Primeiro consultamos os feeds de empregadores ligados. Estes links pesquisam depois em portais de emprego e páginas oficiais.',empty:'Nenhuma vaga correspondente foi encontrada nos feeds ligados. Isso não significa que não existam empregos.',open:'Pesquisar oportunidades',status:'fontes ligadas verificadas'},
+  ar:{more:'اكتشف فرصًا في مواقع أخرى',intro:'نفحص أولاً مصادر الوظائف المتصلة، ثم تبحث هذه الروابط في مواقع التوظيف وصفحات أصحاب العمل الرسمية.',empty:'لم نعثر على وظيفة مطابقة في المصادر المتصلة. هذا لا يعني عدم وجود وظائف.',open:'ابحث عن فرص',status:'مصادر متصلة تم فحصها'},
+  hi:{more:'अन्य वेबसाइटों पर अवसर खोजें',intro:'पहले जुड़े हुए नियोक्ता स्रोतों की जाँच होती है। ये लिंक फिर नौकरी वेबसाइटों और आधिकारिक करियर पेजों पर खोजते हैं।',empty:'जुड़े स्रोतों में मेल खाती नौकरी नहीं मिली। इसका अर्थ यह नहीं कि नौकरियाँ उपलब्ध नहीं हैं।',open:'अवसर खोजें',status:'जुड़े स्रोत जाँचे गए'},
+  zh:{more:'在其他网站发现机会',intro:'我们先检查已连接的雇主职位来源，然后通过这些链接搜索招聘网站和官方招聘页面。',empty:'连接的职位来源中没有找到匹配职位。这并不代表没有工作。',open:'搜索机会',status:'已检查连接来源'},
+  bn:{more:'অন্যান্য ওয়েবসাইটে সুযোগ খুঁজুন',intro:'প্রথমে সংযুক্ত নিয়োগকর্তার উৎস পরীক্ষা করা হয়। এরপর এই লিংকগুলো চাকরির সাইট ও অফিসিয়াল ক্যারিয়ার পেজে খোঁজে।',empty:'সংযুক্ত উৎসে মিলে যাওয়া চাকরি পাওয়া যায়নি। এর মানে এই নয় যে চাকরি নেই।',open:'সুযোগ খুঁজুন',status:'সংযুক্ত উৎস পরীক্ষা করা হয়েছে'},
+  ur:{more:'دوسری ویب سائٹس پر مواقع دیکھیں',intro:'پہلے منسلک آجر ذرائع دیکھے جاتے ہیں، پھر یہ روابط جاب بورڈز اور سرکاری کیریئر صفحات تلاش کرتے ہیں۔',empty:'منسلک ذرائع میں کوئی مماثل ملازمت نہیں ملی۔ اس کا مطلب یہ نہیں کہ نوکریاں موجود نہیں۔',open:'مواقع تلاش کریں',status:'منسلک ذرائع دیکھے گئے'},
+  am:{more:'በሌሎች ድረ-ገጾች እድሎችን ያግኙ',intro:'መጀመሪያ የተገናኙ የአሰሪ ምንጮችን እንፈትሻለን። ከዚያ እነዚህ አገናኞች የሥራ ጣቢያዎችን ይፈልጋሉ።',empty:'በተገናኙ ምንጮች ተስማሚ ሥራ አልተገኘም። ይህ ሥራ የለም ማለት አይደለም።',open:'እድሎችን ፈልግ',status:'የተገናኙ ምንጮች ተፈትሸዋል'},
+  ha:{more:'Nemo damarmaki a wasu shafuka',intro:'Da farko muna duba hanyoyin ayyukan da aka haɗa, sannan waɗannan hanyoyin suna bincika shafukan aiki da na kamfanoni.',empty:'Ba a sami aikin da ya dace a hanyoyin da aka haɗa ba. Wannan ba yana nufin babu ayyuka ba.',open:'Nemo damarmaki',status:'an duba hanyoyin da aka haɗa'},
+  yo:{more:'Ṣàwárí àǹfààní lórí àwọn ojúlé míì',intro:'A kọ́kọ́ ṣàyẹ̀wò àwọn orísun iṣẹ́ agbanisíṣẹ́ tó so pọ̀, lẹ́yìn náà àwọn ìjápọ̀ yìí á wá iṣẹ́ lórí àwọn ojúlé míì.',empty:'A kò rí iṣẹ́ tó bá mu nínú àwọn orísun tó so pọ̀. Èyí kò túmọ̀ sí pé kò sí iṣẹ́.',open:'Wá àǹfààní',status:'a ti ṣàyẹ̀wò àwọn orísun'},
+  rw:{more:'Shakisha amahirwe ku zindi mbuga',intro:'Tubanza kugenzura amakuru y’akazi y’abakoresha twahuje. Iyi miyoboro ishakisha ku mbuga z’akazi no ku mbuga z’abakoresha.',empty:'Nta kazi kajyanye n’ibyo washakishije kabonetse mu makuru ahujwe. Ibi ntibivuze ko nta kazi kariho.',open:'Shakisha amahirwe',status:'amakuru ahujwe yasuzumwe'},
+  so:{more:'Ka raadi fursado bogag kale',intro:'Marka hore waxaan hubinnaa ilaha shaqo ee ku xiran, dabadeed xiriirradani waxay ka raadiyaan bogagga shaqada iyo bogagga rasmiga ah.',empty:'Shaqo ku habboon lagama helin ilaha ku xiran. Taas macnaheedu ma aha in shaqooyin jirin.',open:'Raadi fursado',status:'ilaha ku xiran waa la hubiyey'}
+ };
+ const dict=extra[lang]||SEARCH_TEXT[lang]||SEARCH_TEXT.en;
+ return dict[key]||SEARCH_TEXT.en[key];
+}
 const CASUAL_TASKS = {
   'Home & care':['house cleaning','laundry','ironing','dishwashing','cooking helper','babysitting','elderly companion','pet sitting','dog walking','gardening','grass cutting','compound sweeping','window cleaning','carpet washing','house sitting'],
   'Errands & delivery':['errand running','grocery shopping','parcel delivery','food delivery','bicycle delivery','motorbike delivery','market porter','luggage carrying','queueing assistant','handcart pushing'],
@@ -306,6 +323,8 @@ async function run(scroll) {
     $('#results').replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'We could not load jobs'), h('p', {}, e.message)));
   }
 }
+
+window.addEventListener('nh-language-change',()=>{if(meta){boardLinks();run();}});
 
 (async () => {
   try { meta = await api('/api/meta'); } catch { meta = { categories: {}, countries: {} }; }
