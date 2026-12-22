@@ -72,3 +72,11 @@ test('dynamic public pages refresh translated content after a language change', 
     assert.match(source, /nh-language-change/, file + ' must refresh on language changes');
   }
 });
+
+test('global directory issue reporting uses an accessible in-page dialog', () => {
+  const globalHtml = fs.readFileSync(path.join(publicDir, 'global.html'), 'utf8');
+  const globalScript = fs.readFileSync(path.join(publicDir, 'js', 'global.js'), 'utf8');
+  assert.match(globalHtml, /<dialog[^>]+id="platformReportDialog"/);
+  assert.match(globalScript, /function submitPlatformReport\(/);
+  assert.doesNotMatch(globalScript, /\bprompt\(|\balert\(/);
+});
