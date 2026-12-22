@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "This directory combines official employer career pages, regulator and industry registers, and verified organisation websites. Inclusion is not proof of an open vacancy, current licence, or endorsement. Verify licensing with the relevant regulator, confirm each vacancy on the employer's own website, and never pay a recruiter to secure a job.",
+  "notice": "Directory entries are employer and recruitment destinations, not confirmed vacancies. Official regulatory registers and sector directories are linked separately for broad, changing lists. Verify licences, employer identity, vacancy status, eligibility and deadlines on the source website. Never pay a recruiter to apply.",
   "sectors": [
     [
       "agri",
@@ -3077,6 +3077,173 @@
       "sourceUrl": "https://amiz.org.zm/members/",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Member institution listed by Association of Microfinance Institutions of Zambia; verify current licence and operating status"
+    },
+    {
+      "id": "onit-mfb",
+      "name": "On It Microfinance Bank",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "CBK-licensed nationwide microfinance bank (formerly Maisha Microfinance Bank). Explore branch banking, credit, collections, customer service, operations and technology roles.",
+      "careerUrl": "https://www.maishabank.com/",
+      "sourceType": "CBK Bank Supervision Annual Report 2025 directory"
+    },
+    {
+      "id": "muungano-mfb",
+      "name": "Muungano Microfinance Bank",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "CBK-licensed community microfinance bank based in Murang'a. Potential roles include branch banking, credit, field operations, customer service and administration.",
+      "careerUrl": "https://www.muunganomfbank.com/",
+      "sourceType": "CBK Bank Supervision Annual Report 2025 directory"
+    },
+    {
+      "id": "salaam-mfb-kenya",
+      "name": "Salaam Microfinance Bank",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "CBK-licensed microfinance bank with opportunities across branch banking, credit, collections, customer service, operations and financial inclusion.",
+      "careerUrl": "https://www.salaammfbank.com/",
+      "sourceType": "CBK Bank Supervision Annual Report 2025 directory"
+    },
+    {
+      "id": "continental-collectors",
+      "name": "Continental Collectors International",
+      "sector": "finance",
+      "scope": "Kenya, East Africa",
+      "description": "Debt recovery and receivables management firm serving banks, SACCOs, government, NGOs, retailers, healthcare and commercial clients. Use its contact page to enquire about collections, tracing, call-centre and field roles.",
+      "careerUrl": "https://continentalcollectors.com/",
+      "applicationEmail": "info@continentalcollectors.com",
+      "sourceType": "Official company website"
+    },
+    {
+      "id": "calm-recoveries",
+      "name": "Calm Recoveries Limited",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Consumer, commercial and international debt collection provider serving financial institutions, manufacturers, wholesalers, retailers and individuals. Enquire about field collections, call-centre and recovery roles.",
+      "careerUrl": "https://www.calmrecoveriesltd.co.ke/",
+      "applicationEmail": "info@calmrecoveriesltd.co.ke",
+      "sourceType": "Official company website"
+    },
+    {
+      "id": "aztec-auctioneers",
+      "name": "Aztec Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, repossession, investigations and debt collection services in Nairobi. Enquire about auction operations, field recovery and support vacancies.",
+      "careerUrl": "https://yellow.co.ke/aztec-auctioneers-nairobi",
+      "sourceType": "Business directory listing; verify licence with Auctioneers Licensing Board"
+    },
+    {
+      "id": "white-silver-auctioneers",
+      "name": "White Silver Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, repossession and private investigation services listed in Nakuru. Enquire directly about field operations and auction support roles.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "indomitable-auctioneers",
+      "name": "Indomitable Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, repossession and commission agency services listed in the Rift Valley region. Verify current licence status before engaging.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "integra-auctioneering",
+      "name": "Integra Auctioneering (K) Company",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, repossession and general commission services listed in Nairobi. Contact the company about field and auction support roles.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "immediate-auctioneers",
+      "name": "Immediate Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, private investigation, repossession and debt collection services listed in Nairobi. Verify licence status before engaging.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "yamuko-auctioneers",
+      "name": "Yamuko Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering and repossession services listed in Kisumu. Contact the firm for regional field and auction support opportunities.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "jo-mwaka-auctioneers",
+      "name": "Jo-Mwaka Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering and commission agency services listed in Nairobi. Check current licence status and contact the business for opportunities.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "leakeys-auctioneers",
+      "name": "Leakey's Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering business with a Nairobi auction premises and public auction activity. Enquire about auction operations, sales and administration roles.",
+      "careerUrl": "https://yellow.co.ke/categories/auctioneers",
+      "sourceType": "Yellow Pages Kenya directory"
+    },
+    {
+      "id": "simba-corporation",
+      "name": "Simba Corporation",
+      "sector": "engineering",
+      "scope": "Kenya",
+      "description": "Diversified Kenyan group spanning automotive distribution, assembly and manufacturing, leasing, hospitality and real estate. Official careers page and speculative CV contact available.",
+      "careerUrl": "https://www.simbacorp.com/",
+      "applicationEmail": "vacancies@simbacolt.com",
+      "sourceType": "Official group careers page"
+    },
+    {
+      "id": "janitorial-supplies",
+      "name": "Janitorial Supplies Limited (JSL)",
+      "sector": "engineering",
+      "scope": "Kenya",
+      "description": "Nairobi-based hygiene, cleaning and water-treatment chemical manufacturer. Official careers site lists production, operations, quality and supply-chain roles and a talent pool.",
+      "careerUrl": "https://careers.jsl.co.ke/",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "tamarind-group",
+      "name": "Tamarind Group",
+      "sector": "hospitality",
+      "scope": "Kenya",
+      "description": "Hospitality group with restaurants and hotels in Nairobi, Tatu City and Mombasa. Roles include kitchen, service, finance, maintenance, events and internships.",
+      "careerUrl": "https://www.tamarind.co.ke/careers",
+      "applicationEmail": "human.resources@tamarind.co.ke",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "car-and-general",
+      "name": "Car & General",
+      "sector": "engineering",
+      "scope": "Kenya, Uganda, Tanzania, Rwanda, Ethiopia",
+      "description": "Regional engineering, machinery, automotive and equipment group. Its careers portal lists country-based sales, procurement, stores, finance, technician and internship roles.",
+      "careerUrl": "https://careers.cargen.com/",
+      "sourceType": "Official multi-country careers portal"
+    },
+    {
+      "id": "nakibolis-heirs",
+      "name": "Nakibolis Heirs Limited (NHL Group)",
+      "sector": "agri",
+      "scope": "Kenya",
+      "description": "Kenyan SME group active in agribusiness, cold chain, logistics, fintech, real estate and impact investing. Publishes roles and accepts CVs for future opportunities and internships.",
+      "careerUrl": "https://www.nhl.co.ke/careers/",
+      "applicationEmail": "grow@nhl.co.ke",
+      "sourceType": "Official SME careers page"
     }
   ]
 }
