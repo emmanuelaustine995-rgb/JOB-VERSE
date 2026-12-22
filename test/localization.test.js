@@ -106,3 +106,15 @@ test('generated translation dictionaries contain the same keys in all supported 
   }
   assert.ok(checked >= 40, 'expected to check the generated translation dictionaries');
 });
+
+test('locale-specific routes and hreflang sitemap are available for search engines', () => {
+  const serverScript = fs.readFileSync(path.join(rootDir, 'server.js'), 'utf8');
+  const commonScript = fs.readFileSync(path.join(publicDir, 'js', 'common.js'), 'utf8');
+  assert.match(serverScript, /req\.path\.match\(\/\^\\\//);
+  assert.match(serverScript, /app\.get\('\/sitemap\.xml'/);
+  assert.match(serverScript, /hreflang=/);
+  assert.match(serverScript, /app\.get\('\/robots\.txt'/);
+  assert.match(commonScript, /function pathLanguage\(\)/);
+  assert.match(commonScript, /function localizeInternalLinks\(/);
+  assert.match(commonScript, /window\.location\.assign\(nextUrl\)/);
+});
