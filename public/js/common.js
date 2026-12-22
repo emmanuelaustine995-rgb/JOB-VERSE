@@ -3942,7 +3942,7 @@ function makeLanguageSelect(){
 }
 export function renderChrome(active) {
   installViewer();
-  const titleKey = ({search:'searchTitle',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safetyTitle','local-work':'localListings'})[active];
+  const titleKey = ({home:'homeHero',search:'searchTitle',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safetyTitle','local-work':'localListings'})[active];
   const updatePageTitle = () => { if(titleKey) document.title = t(titleKey) + ' | NextHorizon'; };
   updatePageTitle();
   window.addEventListener('nh-language-change', updatePageTitle);
