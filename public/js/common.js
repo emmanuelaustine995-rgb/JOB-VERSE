@@ -5902,6 +5902,90 @@ const NH_EMPLOYER_ACTION_WORDS={
 };
 for(const [code,words] of Object.entries(NH_EMPLOYER_ACTION_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_404_WORDS={
+  "en": {
+    "pageNotFoundTitle": "We could not find that page",
+    "pageNotFoundDesc": "The link may be old or mistyped.",
+    "goHome": "Go to the home page"
+  },
+  "sw": {
+    "pageNotFoundTitle": "Hatukuweza kupata ukurasa huo",
+    "pageNotFoundDesc": "Huenda kiungo ni cha zamani au kimeandikwa vibaya.",
+    "goHome": "Nenda kwenye ukurasa wa mwanzo"
+  },
+  "fr": {
+    "pageNotFoundTitle": "Cette page est introuvable",
+    "pageNotFoundDesc": "Le lien est peut-être ancien ou mal saisi.",
+    "goHome": "Aller à la page d’accueil"
+  },
+  "de": {
+    "pageNotFoundTitle": "Diese Seite wurde nicht gefunden",
+    "pageNotFoundDesc": "Der Link ist möglicherweise veraltet oder falsch eingegeben.",
+    "goHome": "Zur Startseite"
+  },
+  "es": {
+    "pageNotFoundTitle": "No encontramos esa página",
+    "pageNotFoundDesc": "Es posible que el enlace sea antiguo o esté mal escrito.",
+    "goHome": "Ir a la página de inicio"
+  },
+  "pt": {
+    "pageNotFoundTitle": "Não foi possível encontrar esta página",
+    "pageNotFoundDesc": "O link pode estar desatualizado ou mal escrito.",
+    "goHome": "Ir para a página inicial"
+  },
+  "ar": {
+    "pageNotFoundTitle": "تعذر العثور على هذه الصفحة",
+    "pageNotFoundDesc": "قد يكون الرابط قديمًا أو مكتوبًا بشكل غير صحيح.",
+    "goHome": "الانتقال إلى الصفحة الرئيسية"
+  },
+  "hi": {
+    "pageNotFoundTitle": "यह पृष्ठ नहीं मिला",
+    "pageNotFoundDesc": "लिंक पुराना हो सकता है या गलत लिखा गया हो सकता है।",
+    "goHome": "होम पेज पर जाएँ"
+  },
+  "zh": {
+    "pageNotFoundTitle": "找不到此页面",
+    "pageNotFoundDesc": "链接可能已过期或输入有误。",
+    "goHome": "返回首页"
+  },
+  "bn": {
+    "pageNotFoundTitle": "এই পৃষ্ঠাটি পাওয়া যায়নি",
+    "pageNotFoundDesc": "লিংকটি পুরোনো বা ভুল লেখা হতে পারে।",
+    "goHome": "হোম পেজে যান"
+  },
+  "ur": {
+    "pageNotFoundTitle": "یہ صفحہ نہیں ملا",
+    "pageNotFoundDesc": "ممکن ہے لنک پرانا ہو یا غلط لکھا گیا ہو۔",
+    "goHome": "ہوم پیج پر جائیں"
+  },
+  "am": {
+    "pageNotFoundTitle": "ይህን ገጽ ማግኘት አልተቻለም",
+    "pageNotFoundDesc": "አገናኙ ያረጀ ወይም በስህተት የተጻፈ ሊሆን ይችላል።",
+    "goHome": "ወደ መነሻ ገጽ ይሂዱ"
+  },
+  "ha": {
+    "pageNotFoundTitle": "Ba a sami wannan shafin ba",
+    "pageNotFoundDesc": "Hanyar na iya zama tsohuwa ko an rubuta ta ba daidai ba.",
+    "goHome": "Je zuwa shafin farko"
+  },
+  "yo": {
+    "pageNotFoundTitle": "A kò rí ojú-ìwé yẹn",
+    "pageNotFoundDesc": "Ìjápọ̀ náà lè ti di àtijọ́ tàbí a kọ ọ́ lọ́nà tí kò tọ́.",
+    "goHome": "Lọ sí ojú-ìwé ìbẹ̀rẹ̀"
+  },
+  "rw": {
+    "pageNotFoundTitle": "Ntabwo twabonye uru rubuga",
+    "pageNotFoundDesc": "Ihuza rishobora kuba rishaje cyangwa ryanditswe nabi.",
+    "goHome": "Jya ku rupapuro rw’ibanze"
+  },
+  "so": {
+    "pageNotFoundTitle": "Boggan lama helin",
+    "pageNotFoundDesc": "Xiriirku wuu duugoobay ama si khaldan ayaa loo qoray.",
+    "goHome": "Tag bogga hore"
+  }
+};
+for(const [code,words] of Object.entries(NH_404_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
@@ -5958,7 +6042,7 @@ function makeLanguageSelect(){
 }
 export function renderChrome(active) {
   installViewer();
-  const titleKey = ({home:'homeHero',search:'searchTitle',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safetyTitle','local-work':'localListings'})[active];
+  const titleKey = ({home:'homeHero','404':'pageNotFoundTitle',search:'searchTitle',employers:'employers',global:'global',scholarships:'scholarships',courses:'courses',safety:'safetyTitle','local-work':'localListings'})[active];
   const updatePageTitle = () => { if(titleKey) document.title = t(titleKey) + ' | NextHorizon'; };
   updatePageTitle();
   window.addEventListener('nh-language-change', updatePageTitle);
