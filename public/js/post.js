@@ -45,7 +45,7 @@ form.addEventListener('submit', async (e) => {
       h('h2', {}, r.status === 'pending' ? 'Thanks, we have your job' : 'Your job is live'),
       h('p', { style: 'color:var(--mute);margin:0 auto 20px;max-width:46ch' },
         r.status === 'pending' ? 'We check every post to keep scams out. It usually goes live within a day.' : 'People can find it in search now.'),
-      h('a', { class: 'btn', href: '/search.html' }, 'Browse jobs')));
+      h('a', { class: 'btn', href: '/local-work.html' }, 'Browse local work')));
   } catch (err) {
     if (err.data?.errors) showErrors(err.data.errors);
     $('#formErr').textContent = err.message;
