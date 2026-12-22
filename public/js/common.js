@@ -5202,6 +5202,74 @@ const NH_PLATFORM_WORDS={
 };
 for(const [code,words] of Object.entries(NH_PLATFORM_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_COUNTRY_NOTE_WORDS={
+  "en": {
+    "officialCountrySourcesNote": "Official sources are listed first. These are government agencies or government-backed public employment and recruitment services.",
+    "noOfficialCountryPortal": "No country-specific official employment portal has been confirmed in this directory yet. The links below are discovery searches, not verified government portals."
+  },
+  "sw": {
+    "officialCountrySourcesNote": "Vyanzo rasmi vimeorodheshwa kwanza. Hivi ni mashirika ya serikali au huduma za ajira na uajiri zinazoungwa mkono na serikali.",
+    "noOfficialCountryPortal": "Bado hakuna tovuti rasmi ya ajira ya nchi hii iliyothibitishwa katika saraka hii. Viungo vilivyo hapa chini ni utafutaji wa kugundua tovuti, si tovuti za serikali zilizothibitishwa."
+  },
+  "fr": {
+    "officialCountrySourcesNote": "Les sources officielles sont présentées en premier. Il s’agit d’organismes publics ou de services de l’emploi et du recrutement soutenus par l’État.",
+    "noOfficialCountryPortal": "Aucun portail officiel d’emploi propre à ce pays n’a encore été confirmé dans cet annuaire. Les liens ci-dessous sont des recherches exploratoires, pas des portails gouvernementaux vérifiés."
+  },
+  "de": {
+    "officialCountrySourcesNote": "Offizielle Quellen stehen zuerst. Dazu gehören Behörden und staatlich unterstützte Arbeits- und Vermittlungsdienste.",
+    "noOfficialCountryPortal": "Für dieses Land wurde hier noch kein offizielles Beschäftigungsportal bestätigt. Die folgenden Links sind Suchanfragen und keine verifizierten Regierungsportale."
+  },
+  "es": {
+    "officialCountrySourcesNote": "Las fuentes oficiales aparecen primero. Son organismos públicos o servicios de empleo y contratación respaldados por el gobierno.",
+    "noOfficialCountryPortal": "Todavía no se ha confirmado un portal oficial de empleo específico de este país. Los enlaces siguientes son búsquedas exploratorias, no portales gubernamentales verificados."
+  },
+  "pt": {
+    "officialCountrySourcesNote": "As fontes oficiais aparecem primeiro. São organismos públicos ou serviços de emprego e recrutamento apoiados pelo governo.",
+    "noOfficialCountryPortal": "Ainda não foi confirmado neste diretório um portal oficial de emprego específico deste país. Os links abaixo são pesquisas exploratórias, não portais governamentais verificados."
+  },
+  "ar": {
+    "officialCountrySourcesNote": "تُعرض المصادر الرسمية أولًا. وهي جهات حكومية أو خدمات توظيف واستقدام مدعومة من الحكومة.",
+    "noOfficialCountryPortal": "لم يتم حتى الآن تأكيد بوابة توظيف حكومية خاصة بهذا البلد في الدليل. الروابط أدناه عمليات بحث استكشافية وليست بوابات حكومية تم التحقق منها."
+  },
+  "hi": {
+    "officialCountrySourcesNote": "आधिकारिक स्रोत पहले दिखाए जाते हैं। इनमें सरकारी एजेंसियाँ और सरकार-समर्थित रोजगार सेवाएँ शामिल हैं।",
+    "noOfficialCountryPortal": "इस निर्देशिका में अभी इस देश का कोई आधिकारिक रोजगार पोर्टल सत्यापित नहीं हुआ है। नीचे दिए गए लिंक खोज परिणाम हैं, सत्यापित सरकारी पोर्टल नहीं।"
+  },
+  "zh": {
+    "officialCountrySourcesNote": "官方来源优先列出，包括政府机构及政府支持的公共就业和招聘服务。",
+    "noOfficialCountryPortal": "此目录尚未确认该国的官方就业门户。以下链接为探索性搜索，并非已核实的政府门户。"
+  },
+  "bn": {
+    "officialCountrySourcesNote": "সরকারি উৎসগুলো আগে দেখানো হয়েছে। এগুলো সরকারি সংস্থা বা সরকার-সমর্থিত কর্মসংস্থান ও নিয়োগ সেবা।",
+    "noOfficialCountryPortal": "এই ডিরেক্টরিতে এখনো এই দেশের কোনো সরকারি চাকরির পোর্টাল নিশ্চিত করা যায়নি। নিচের লিংকগুলো অনুসন্ধানের জন্য, যাচাইকৃত সরকারি পোর্টাল নয়।"
+  },
+  "ur": {
+    "officialCountrySourcesNote": "سرکاری ذرائع پہلے درج ہیں۔ ان میں حکومتی ادارے اور حکومت کی معاونت یافتہ عوامی روزگار و بھرتی خدمات شامل ہیں۔",
+    "noOfficialCountryPortal": "اس ڈائریکٹری میں ابھی اس ملک کا کوئی سرکاری ملازمت پورٹل تصدیق شدہ نہیں۔ نیچے دیے گئے روابط تلاش کے لیے ہیں، تصدیق شدہ سرکاری پورٹل نہیں۔"
+  },
+  "am": {
+    "officialCountrySourcesNote": "ኦፊሴላዊ ምንጮች በመጀመሪያ ተዘርዝረዋል። እነዚህ የመንግሥት ተቋማት ወይም በመንግሥት የሚደገፉ የሥራ አገልግሎቶች ናቸው።",
+    "noOfficialCountryPortal": "በዚህ ማውጫ ውስጥ ለዚህ ሀገር የተረጋገጠ ኦፊሴላዊ የሥራ መግቢያ ገና የለም። ከታች ያሉት አገናኞች የፍለጋ ውጤቶች ናቸው፣ የተረጋገጡ የመንግሥት መግቢያዎች አይደሉም።"
+  },
+  "ha": {
+    "officialCountrySourcesNote": "An jera hanyoyin hukuma da farko. Waɗannan hukumomin gwamnati ne ko hidimomin aikin jama’a da gwamnati ke tallafawa.",
+    "noOfficialCountryPortal": "Ba a tabbatar da shafin aikin gwamnati na wannan ƙasa a wannan kundin ba tukuna. Hanyoyin da ke ƙasa bincike ne, ba shafukan gwamnati da aka tantance ba."
+  },
+  "yo": {
+    "officialCountrySourcesNote": "A kọ́kọ́ fi àwọn orísun òfin hàn. Àwọn wọ̀nyí ni ilé-iṣẹ́ ìjọba tàbí iṣẹ́ ìgbaniṣẹ́ tí ìjọba ń ṣe àtìlẹ́yìn fún.",
+    "noOfficialCountryPortal": "A kò tíì jẹ́rìí ojúlé iṣẹ́ ìjọba pàtó fún orílẹ̀-èdè yìí nínú àkójọ yìí. Àwọn ìjápọ̀ tó wà ní ìsàlẹ̀ jẹ́ ìwádìí, kì í ṣe ojúlé ìjọba tí a ti jẹ́rìí."
+  },
+  "rw": {
+    "officialCountrySourcesNote": "Amasoko yemewe ashyirwa imbere. Ni inzego za leta cyangwa serivisi z’akazi n’ishakisha abakozi zishyigikiwe na leta.",
+    "noOfficialCountryPortal": "Nta rubuga rwa leta rwemewe rw’akazi rw’iki gihugu ruremejwe muri uru rutonde. Imiyoboro iri hepfo ni iyo gushakisha, si imbuga za leta zemejwe."
+  },
+  "so": {
+    "officialCountrySourcesNote": "Ilaha rasmiga ah ayaa marka hore la taxay. Waa hay’ado dowladeed ama adeegyo shaqo iyo shaqaaleysiin oo dowladdu taageerto.",
+    "noOfficialCountryPortal": "Tusmadan weli laguma xaqiijin bog shaqo oo rasmi ah oo dalkaas u gaar ah. Xiriirrada hoose waa raadisyo sahamin ah, ma aha bogag dowladeed oo la xaqiijiyey."
+  }
+};
+for(const [code,words] of Object.entries(NH_COUNTRY_NOTE_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
