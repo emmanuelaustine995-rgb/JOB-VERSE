@@ -132,6 +132,76 @@ const SEARCH_TEXT = {
  so:{more:'Ka raadi fursado bogag kale',intro:'Marka hore waxaan eegnaa ilaha shaqo-bixiyeyaasha ee ku xiran. Xiriirradani waxay ka baadhaan bogagga shaqooyinka iyo bogagga rasmiga ah iyadoo lagu salaynayo dalka iyo qaybta.',empty:'Ilaha ku xiran lagama helin shaqo ku habboon. Taas macnaheedu ma aha in shaqooyin jirin. Ka eeg bogagga shaqooyinka kale iyo bogagga rasmiga ah.',open:'Raadi fursado',status:'ilaha ku xiran waa la hubiyey'}
 };
 function searchCopy(key){const lang=localStorage.getItem('nh-language')||'auto';return (SEARCH_TEXT[lang]||SEARCH_TEXT.en)[key]||SEARCH_TEXT.en[key]}
+const CASUAL_TASKS = {
+  'Home & care':['house cleaning','laundry','ironing','dishwashing','cooking helper','babysitting','elderly companion','pet sitting','dog walking','gardening','grass cutting','compound sweeping','window cleaning','carpet washing','house sitting'],
+  'Errands & delivery':['errand running','grocery shopping','parcel delivery','food delivery','bicycle delivery','motorbike delivery','market porter','luggage carrying','queueing assistant','handcart pushing'],
+  'Shops & markets':['shop attendant','stall attendant','hawking','fruit selling','vegetable selling','car washing','motorbike washing','shoe shining','parking attendant','flyer distribution','street sweeping','snack selling'],
+  'Construction & labour':['construction helper','loading and offloading','painting assistant','digging','brick carrying','concrete mixing','fence repair','roof repair','plumbing helper','electrical helper','welding helper','carpentry helper','furniture moving','site cleanup'],
+  'Farm work':['weeding','planting','harvesting','fruit picking','tea picking','coffee picking','milking','herding','poultry care','crop sorting','greenhouse assistant'],
+  'Events & hospitality':['waiter','kitchen helper','event setup','tent setup','usher','event security','event cleanup','catering helper','hotel housekeeping','barista'],
+  'Skills & services':['tailoring','clothes mending','shoe repair','phone repair','bicycle repair','hair braiding','barbering','manicure','makeup artist','tutoring','typing','translation','photography assistant']
+};
+const CASUAL_SITES = {
+  KE:[['Fuzu','fuzu.com'],['BrighterMonday','brightermonday.co.ke'],['MyJobMag','myjobmag.co.ke'],['Corporate Staffing','corporatestaffing.co.ke'],['Jiji','jiji.co.ke'],['Lynk','lynk.co.ke'],['Kaziway','kaziway.com'],['KaziLynk','kazilynk.com/for-workers']],
+  UG:[['Jiji Uganda','jiji.ug'],['BrighterMonday Uganda','brightermonday.co.ug']],
+  TZ:[['BrighterMonday Tanzania','brightermonday.co.tz'],['Zoom Tanzania','zoomtanzania.com']],
+  RW:[['Job in Rwanda','jobinrwanda.com'],['Great Rwanda Jobs','greatrwandajobs.com']],
+  ET:[['Ethiojobs','ethiojobs.net'],['GeezJobs','geezjobs.com']],
+  NG:[['Jiji Nigeria','jiji.ng'],['Jobberman','jobberman.com'],['MyJobMag Nigeria','ng.myjobmag.com']],
+  GH:[['Jiji Ghana','jiji.com.gh'],['Jobberman Ghana','jobberman.com.gh'],['MyJobMag Ghana','gh.myjobmag.com']],
+  ZA:[['SweepSouth','sweepsouth.com'],['Gumtree','gumtree.co.za'],['Careers24','careers24.com']],
+  EG:[['Wuzzuf','wuzzuf.net'],['Forasna','forasna.com']],
+  MA:[['Rekrute','rekrute.com'],['Emploi.ma','emploi.ma']],
+  US:[['Instawork','instawork.com'],['Wonolo','wonolo.com'],['Taskrabbit','taskrabbit.com'],['Craigslist Gigs','craigslist.org'],['Indeed Flex','indeedflex.com'],['SeasonalJobs.gov','seasonaljobs.dol.gov']],
+  CA:[['Kijiji','kijiji.ca'],['Canada Job Bank','jobbank.gc.ca']],
+  MX:[['Computrabajo','mx.computrabajo.com']],
+  BR:[['GetNinjas','getninjas.com.br']],
+  GB:[['Indeed Flex','indeedflex.co.uk'],['Airtasker UK','airtasker.com/uk'],['Gumtree','gumtree.com']],
+  IE:[['Jobs.ie','jobs.ie']],
+  DE:[['Zenjob','zenjob.com'],['Kleinanzeigen','kleinanzeigen.de']],
+  FR:[['StaffMe','staffme.fr']],
+  ES:[['InfoJobs','infojobs.net'],['Job Today','jobtoday.com']],
+  IT:[['Subito','subito.it']],
+  NL:[['YoungOnes','youngones.com']],
+  CH:[['Coople','coople.com']],
+  AE:[['Dubizzle','dubizzle.com'],['Bayt','bayt.com'],['Naukrigulf','naukrigulf.com']],
+  QA:[['Bayt','bayt.com'],['GulfTalent','gulftalent.com'],['Naukrigulf','naukrigulf.com'],['Qatar Living','qatarliving.com']],
+  IN:[['Apna','apna.co'],['WorkIndia','workindia.in'],['Urban Company','urbancompany.com']],
+  PK:[['Rozee','rozee.pk']],
+  BD:[['Bdjobs','bdjobs.com']],
+  PH:[['Jobstreet Philippines','ph.jobstreet.com']],
+  MY:[['Jobstreet Malaysia','my.jobstreet.com']],
+  ID:[['Jobstreet Indonesia','id.jobstreet.com']],
+  JP:[['Townwork','townwork.net']],
+  KR:[['Albamon','albamon.com']],
+  AU:[['Airtasker','airtasker.com'],['Sidekicker','sidekicker.com']],
+  NZ:[['Student Job Search','sjs.co.nz'],['Trade Me Jobs','trademe.co.nz/jobs']]
+};
+const CASUAL_GLOBAL_SITES = [['Indeed','indeed.com'],['Jooble','jooble.org'],['Glovo','glovoapp.com'],['Bolt','bolt.eu'],['Uber','uber.com']];
+function casualDiscovery(country, queryText) {
+  const wrap=h('section',{class:'casual-discovery panel',style:'margin:18px 0;padding:18px'});
+  wrap.append(h('span',{class:'eyebrow'},'CASUAL WORK DISCOVERY'));
+  wrap.append(h('h3',{},'Explore small jobs and flexible shifts'));
+  wrap.append(h('p',{},'Choose a type of work to search public listings for your selected country and town. These are discovery searches, not confirmed vacancies.'));
+  const groups=h('div',{class:'casual-task-groups'});
+  for(const [group,tasks] of Object.entries(CASUAL_TASKS)){
+    const section=h('div',{class:'casual-task-group'},h('h4',{},group));
+    section.append(h('div',{class:'row'},tasks.map(task=>h('a',{class:'chip',href:'https://www.google.com/search?q='+encodeURIComponent(task+' casual jobs '+[state.location,state.region,country].filter(Boolean).join(' ')),target:'_blank',rel:'noopener noreferrer'},task))));
+    groups.append(section);
+  }
+  wrap.append(groups);
+  const countrySites=CASUAL_SITES[country]||[];
+  const siteList=[...countrySites,...CASUAL_GLOBAL_SITES];
+  const siteSection=h('div',{class:'casual-site-list'},h('h4',{},'Job sites and local marketplaces'));
+  siteSection.append(h('p',{},'Availability and worker eligibility vary by platform and location. Check each listing and employer before applying.'));
+  siteSection.append(h('div',{class:'row'},siteList.map(([name,domain])=>h('a',{class:'btn small ghost',href:'https://'+domain,target:'_blank',rel:'noopener noreferrer'},name+' ↗'))));
+  wrap.append(siteSection);
+  if(country==='CA')wrap.append(h('p',{},h('a',{href:'https://www.jobbank.gc.ca/findajob/foreign-candidates',target:'_blank',rel:'noopener noreferrer'},'Canada Job Bank: jobs for foreign candidates ↗'),' · ',h('a',{href:'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html',target:'_blank',rel:'noopener noreferrer'},'Work permit guidance ↗')));
+  if(country==='US')wrap.append(h('p',{},h('a',{href:'https://seasonaljobs.dol.gov/',target:'_blank',rel:'noopener noreferrer'},'Official US seasonal jobs ↗'),' · ',h('a',{href:'https://www.uscis.gov/working-in-the-united-states/temporary-workers',target:'_blank',rel:'noopener noreferrer'},'Temporary worker visa guidance ↗')));
+  if(country==='AE'||country==='QA'||country==='LU')wrap.append(h('p',{},'For overseas work, confirm the employer, written offer, work authorisation and recruitment rules with the official government authority before travelling.'));
+  return wrap;
+}
+
 function boardLinks() {
   const country = [state.region,state.location].filter(Boolean).join(', ') || meta?.countries?.[state.country] || '';
   const code = state.country || '';
@@ -180,11 +250,14 @@ function boardLinks() {
   for(const [name,domain] of (COUNTRY_BOARDS[code]||[])) links.push([name,site(domain)]);
   if(code==='KE')links.push(['Verify a recruitment agency — NEA official register','https://neaims.go.ke/EmploymentAgencyList.aspx']);
   for(const [name,domain] of [['ReliefWeb','reliefweb.int'],['UN Careers','careers.un.org'],['Impactpool','impactpool.org']]) links.push([name,site(domain)]);
-  $('#boards').replaceChildren(
+  const boardContent=[
     h('h3', {}, searchCopy('more')),
-    h('p', {}, searchCopy('intro')),
-    h('div', { class: 'row' }, links.map(([name, url]) =>
-      h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name))));
+    h('p', {}, searchCopy('intro'))
+  ];
+  if(state.kind==='casual') boardContent.push(casualDiscovery(code,queryText));
+  boardContent.push(h('div', { class: 'row' }, links.map(([name, url]) =>
+      h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name)));
+  $('#boards').replaceChildren(...boardContent);
 }
 function drawKinds(counts = {}) {
   $('#kinds').replaceChildren(...Object.keys(KIND).map((k) =>
