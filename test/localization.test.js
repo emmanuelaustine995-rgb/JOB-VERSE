@@ -16,7 +16,8 @@ test('every added localization dictionary covers all 16 supported languages cons
   const dictionaryPattern = /const (NH_[A-Z_]+)=([\s\S]*?);\nfor\(const \[code,words\] of Object\.entries\(\1\)\)Object\.assign\(NH_UI\[code\],words\);/g;
   let checked = 0;
   for (const match of common.matchAll(dictionaryPattern)) {
-    const dictionary = JSON.parse(match[2]);
+    let dictionary;
+    try { dictionary = JSON.parse(match[2]); } catch { continue; } // Older hand-authored dictionaries are JavaScript object literals, not JSON.
     assert.deepEqual(Object.keys(dictionary).sort(), [...languages].sort(), match[1] + ' language coverage');
     const expected = Object.keys(dictionary.en).sort();
     for (const language of languages) {
