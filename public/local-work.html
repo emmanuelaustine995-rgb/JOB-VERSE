@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Local Work | NextHorizon</title><meta name="description" content="Find nearby household, casual, small-business and community jobs by occupation, county, town and neighbourhood."><link rel="stylesheet" href="/css/style.css"></head>
 <body data-page="local-work"><div id="site-header"></div><main class="wrap">
-<section class="op-hero"><span class="eyebrow">LOCAL WORK · HOUSEHOLDS · SMALL BUSINESSES</span><h1 data-nh-i18n="searchTitle">Find work close to home.</h1><p>Search for cleaners, gardeners, house helps, cyber attendants, shop assistants, drivers, casual workers and many more. Local listings are reviewed before they appear.</p><a class="btn" href="/post.html">＋ Post a local job</a></section>
+<section class="op-hero"><span class="eyebrow">LOCAL WORK · HOUSEHOLDS · SMALL BUSINESSES</span><h1 data-nh-i18n="searchTitle">Find work close to home.</h1><p data-nh-i18n="localIntro">Search for cleaners, gardeners, house helps, cyber attendants, shop assistants, drivers, casual workers and many more. Local listings are reviewed before they appear.</p><a class="btn" href="/post.html" data-nh-i18n="postLocal">＋ Post a local job</a></section>
 <section class="panel" style="margin:20px 0;padding:20px"><form id="localSearch" class="nh-employer-controls">
-<label><span data-nh-i18n="jobTitle">Occupation or keyword</span><input id="q" placeholder="Cleaner, gardener, cyber attendant…" type="search"></label>
+<label><span data-nh-i18n="jobTitle">Occupation or keyword</span><input id="q" placeholder="Cleaner, gardener, cyber attendant…" data-nh-placeholder="localSearchPlaceholder" type="search"></label>
 <label><span data-nh-i18n="country">Country</span><input id="country" value="Kenya" placeholder="Country"></label>
 <label><span data-nh-i18n="region">County / region</span><input id="region" placeholder="County or region"></label>
 <label><span data-nh-i18n="city">Town / city</span><input id="town" placeholder="Town or city"></label>
-<label><span>Estate / neighbourhood</span><input id="neighbourhood" placeholder="Neighbourhood"></label>
+<label><span data-nh-i18n="neighbourhood">Estate / neighbourhood</span><input id="neighbourhood" placeholder="Neighbourhood" data-nh-placeholder="neighbourhood"></label>
 <label><span data-nh-i18n="workType">Work arrangement</span><select id="kind"><option value="">Any arrangement</option><option value="casual">Casual / one-off</option><option value="regular">Full-time</option><option value="internship">Internship</option><option value="online">Online</option></select></label>
-<div><button class="nh-button" type="submit">Search local work →</button> <button class="btn ghost" id="reset" type="button">Clear filters</button></div>
+<div><button class="nh-button" type="submit" data-nh-i18n="searchLocal">Search local work →</button> <button class="btn ghost" id="reset" type="button" data-nh-i18n="clearFilters">Clear filters</button></div>
 </form></section><div class="result-head"><h2 id="count">Available local listings</h2><span class="status" id="status" role="status">Loading approved listings…</span></div>
 <div id="results" class="jobs" aria-live="polite"><div class="skel"></div></div>
-<p class="warn" style="margin-top:20px">Safety: confirm the employer, exact duties, location, pay and working hours before accepting. Never pay a person to secure a job. Do not share identity documents or sensitive details with an unverified poster.</p>
+<p class="warn" style="margin-top:20px" data-nh-i18n="localSafety">Safety: confirm the employer, exact duties, location, pay and working hours before accepting. Never pay a person to secure a job. Do not share identity documents or sensitive details with an unverified poster.</p>
 </main><div id="site-footer"></div><script type="module" src="/js/local-work.js"></script></body></html>
