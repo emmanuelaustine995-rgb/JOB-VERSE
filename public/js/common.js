@@ -3722,6 +3722,170 @@ const NH_INDUSTRY_WORDS={
 };
 for(const [code,words] of Object.entries(NH_INDUSTRY_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_HOME_CATEGORY_DESC_WORDS={
+  "en": {
+    "homeJobsDesc": "Professional, entry-level, government and private-sector roles.",
+    "homeCasualDesc": "Daily-paid, part-time, temporary, farm, shop and seasonal vacancies.",
+    "homeOnlineDesc": "Remote employment and online roles open to eligible countries.",
+    "homeLocalDesc": "Cleaning, gardening, house help, cyber attendants and neighbourhood jobs.",
+    "homeAbroadDesc": "International recruitment and overseas pathways. Check visa rules.",
+    "homeScholarshipsDesc": "Study funding, fellowships, research and exchange programmes.",
+    "homeCoursesDesc": "Learn new skills, explore certificates and develop your career.",
+    "homeVideoDesc": "Watch job, scholarship and learning guides from video publishers."
+  },
+  "sw": {
+    "homeJobsDesc": "Kazi za kitaalamu, za kuanzia, serikalini na katika sekta binafsi.",
+    "homeCasualDesc": "Kazi za kulipwa kila siku, za muda, za muda mfupi, mashambani, madukani na za msimu.",
+    "homeOnlineDesc": "Kazi za mbali na za mtandaoni zinazopatikana katika nchi zinazostahili.",
+    "homeLocalDesc": "Usafi, bustani, wasaidizi wa nyumbani, wahudumu wa cyber na kazi za mitaani.",
+    "homeAbroadDesc": "Ajira za kimataifa na njia za kufanya kazi nje ya nchi. Hakiki masharti ya visa.",
+    "homeScholarshipsDesc": "Ufadhili wa masomo, ufadhili wa utafiti na programu za kubadilishana.",
+    "homeCoursesDesc": "Jifunze ujuzi mpya, chunguza vyeti na endeleza taaluma yako.",
+    "homeVideoDesc": "Tazama video za mwongozo kuhusu kazi, ufadhili wa masomo na mafunzo."
+  },
+  "fr": {
+    "homeJobsDesc": "Postes professionnels, débutants, publics et dans le secteur privé.",
+    "homeCasualDesc": "Emplois payés à la journée, à temps partiel, temporaires, agricoles, en magasin et saisonniers.",
+    "homeOnlineDesc": "Emplois à distance et en ligne accessibles dans les pays admissibles.",
+    "homeLocalDesc": "Ménage, jardinage, aide à domicile, assistance informatique et emplois de quartier.",
+    "homeAbroadDesc": "Recrutement international et parcours à l’étranger. Vérifiez les règles de visa.",
+    "homeScholarshipsDesc": "Financement des études, bourses de recherche et programmes d’échange.",
+    "homeCoursesDesc": "Apprenez de nouvelles compétences, découvrez des certificats et développez votre carrière.",
+    "homeVideoDesc": "Regardez des vidéos sur l’emploi, les bourses et la formation."
+  },
+  "de": {
+    "homeJobsDesc": "Fachkräfte-, Einstiegs-, öffentliche und privatwirtschaftliche Stellen.",
+    "homeCasualDesc": "Tages-, Teilzeit-, befristete, landwirtschaftliche, Einzelhandels- und Saisonarbeit.",
+    "homeOnlineDesc": "Remote- und Online-Stellen in Ländern, deren Bewerber zugelassen sind.",
+    "homeLocalDesc": "Reinigung, Gartenarbeit, Haushaltshilfe, Computerhilfe und Nachbarschaftsjobs.",
+    "homeAbroadDesc": "Internationale Vermittlung und Wege zur Arbeit im Ausland. Visabestimmungen prüfen.",
+    "homeScholarshipsDesc": "Studienförderung, Forschungsstipendien und Austauschprogramme.",
+    "homeCoursesDesc": "Lernen Sie neue Fähigkeiten, entdecken Sie Zertifikate und entwickeln Sie Ihre Karriere.",
+    "homeVideoDesc": "Sehen Sie Videos zu Jobs, Stipendien und Weiterbildung."
+  },
+  "es": {
+    "homeJobsDesc": "Puestos profesionales, de nivel inicial, públicos y del sector privado.",
+    "homeCasualDesc": "Empleos diarios, a tiempo parcial, temporales, agrícolas, en tiendas y de temporada.",
+    "homeOnlineDesc": "Empleo remoto y puestos en línea disponibles en países elegibles.",
+    "homeLocalDesc": "Limpieza, jardinería, ayuda doméstica, asistencia informática y trabajos de barrio.",
+    "homeAbroadDesc": "Contratación internacional y vías para trabajar en el extranjero. Comprueba las normas de visado.",
+    "homeScholarshipsDesc": "Financiación de estudios, becas de investigación y programas de intercambio.",
+    "homeCoursesDesc": "Aprende nuevas habilidades, explora certificados y desarrolla tu carrera.",
+    "homeVideoDesc": "Mira vídeos sobre empleo, becas y aprendizaje."
+  },
+  "pt": {
+    "homeJobsDesc": "Vagas profissionais, de entrada, no setor público e no setor privado.",
+    "homeCasualDesc": "Trabalho diário, a tempo parcial, temporário, agrícola, em lojas e sazonal.",
+    "homeOnlineDesc": "Emprego remoto e funções online disponíveis em países elegíveis.",
+    "homeLocalDesc": "Limpeza, jardinagem, apoio doméstico, assistência informática e trabalhos locais.",
+    "homeAbroadDesc": "Recrutamento internacional e caminhos para trabalhar no estrangeiro. Verifique as regras de visto.",
+    "homeScholarshipsDesc": "Financiamento de estudos, bolsas de investigação e programas de intercâmbio.",
+    "homeCoursesDesc": "Aprenda novas competências, explore certificados e desenvolva a sua carreira.",
+    "homeVideoDesc": "Veja vídeos sobre emprego, bolsas e aprendizagem."
+  },
+  "ar": {
+    "homeJobsDesc": "وظائف مهنية ووظائف للمبتدئين ووظائف حكومية وخاصة.",
+    "homeCasualDesc": "وظائف يومية وجزئية ومؤقتة وزراعية ومتاجر وموسمية.",
+    "homeOnlineDesc": "وظائف عن بُعد وعبر الإنترنت متاحة في البلدان المؤهلة.",
+    "homeLocalDesc": "التنظيف والبستنة والمساعدة المنزلية وخدمات الحاسوب وأعمال الأحياء.",
+    "homeAbroadDesc": "التوظيف الدولي ومسارات العمل بالخارج. تحقق من شروط التأشيرة.",
+    "homeScholarshipsDesc": "تمويل الدراسة والزمالات البحثية وبرامج التبادل.",
+    "homeCoursesDesc": "تعلم مهارات جديدة واستكشف الشهادات وطوّر مسارك المهني.",
+    "homeVideoDesc": "شاهد مقاطع إرشادية عن الوظائف والمنح والتعلم."
+  },
+  "hi": {
+    "homeJobsDesc": "पेशेवर, शुरुआती स्तर, सरकारी और निजी क्षेत्र की भूमिकाएँ।",
+    "homeCasualDesc": "दैनिक भुगतान, अंशकालिक, अस्थायी, कृषि, दुकान और मौसमी काम।",
+    "homeOnlineDesc": "योग्य देशों के लिए उपलब्ध दूरस्थ और ऑनलाइन नौकरियाँ।",
+    "homeLocalDesc": "सफाई, बागवानी, घरेलू सहायता, साइबर सहायक और मोहल्ले के काम।",
+    "homeAbroadDesc": "अंतरराष्ट्रीय भर्ती और विदेश में काम के रास्ते। वीज़ा नियम जाँचें।",
+    "homeScholarshipsDesc": "अध्ययन सहायता, शोध फ़ेलोशिप और विनिमय कार्यक्रम।",
+    "homeCoursesDesc": "नए कौशल सीखें, प्रमाणपत्र देखें और अपना करियर विकसित करें।",
+    "homeVideoDesc": "नौकरी, छात्रवृत्ति और सीखने से जुड़े वीडियो देखें।"
+  },
+  "zh": {
+    "homeJobsDesc": "专业岗位、入门岗位、政府职位和私营部门工作。",
+    "homeCasualDesc": "日薪、兼职、临时、农业、商店及季节性工作。",
+    "homeOnlineDesc": "面向符合条件国家申请者的远程和在线岗位。",
+    "homeLocalDesc": "清洁、园艺、家政、电脑服务及社区工作。",
+    "homeAbroadDesc": "国际招聘和海外就业途径。请核实签证规定。",
+    "homeScholarshipsDesc": "学习资助、研究奖学金和交流项目。",
+    "homeCoursesDesc": "学习新技能、了解证书课程并发展职业。",
+    "homeVideoDesc": "观看有关工作、奖学金和学习的指导视频。"
+  },
+  "bn": {
+    "homeJobsDesc": "পেশাদার, প্রাথমিক স্তর, সরকারি ও বেসরকারি খাতের চাকরি।",
+    "homeCasualDesc": "দৈনিক মজুরি, খণ্ডকালীন, অস্থায়ী, কৃষি, দোকান ও মৌসুমি কাজ।",
+    "homeOnlineDesc": "যোগ্য দেশের আবেদনকারীদের জন্য দূরবর্তী ও অনলাইন কাজ।",
+    "homeLocalDesc": "পরিচ্ছন্নতা, বাগান, গৃহসহায়তা, সাইবার সহায়তা ও এলাকার কাজ।",
+    "homeAbroadDesc": "আন্তর্জাতিক নিয়োগ ও বিদেশে কাজের পথ। ভিসার নিয়ম যাচাই করুন।",
+    "homeScholarshipsDesc": "শিক্ষার অর্থায়ন, গবেষণা ফেলোশিপ ও বিনিময় কর্মসূচি।",
+    "homeCoursesDesc": "নতুন দক্ষতা শিখুন, সনদ কোর্স দেখুন এবং ক্যারিয়ার গড়ুন।",
+    "homeVideoDesc": "চাকরি, বৃত্তি ও শেখার নির্দেশনামূলক ভিডিও দেখুন।"
+  },
+  "ur": {
+    "homeJobsDesc": "پیشہ ورانہ، ابتدائی سطح، سرکاری اور نجی شعبے کی ملازمتیں۔",
+    "homeCasualDesc": "روزانہ اجرت، جزوقتی، عارضی، زرعی، دکانوں اور موسمی کام۔",
+    "homeOnlineDesc": "اہل ممالک کے امیدواروں کے لیے دور دراز اور آن لائن ملازمتیں۔",
+    "homeLocalDesc": "صفائی، باغبانی، گھریلو مدد، سائبر معاونت اور محلے کے کام۔",
+    "homeAbroadDesc": "بین الاقوامی بھرتی اور بیرونِ ملک کام کے راستے۔ ویزا کے قواعد دیکھیں۔",
+    "homeScholarshipsDesc": "تعلیمی مالی معاونت، تحقیقی فیلوشپس اور تبادلے کے پروگرام۔",
+    "homeCoursesDesc": "نئی مہارتیں سیکھیں، سرٹیفکیٹس دیکھیں اور کیریئر بنائیں۔",
+    "homeVideoDesc": "ملازمت، وظائف اور تعلیم سے متعلق رہنما ویڈیوز دیکھیں۔"
+  },
+  "am": {
+    "homeJobsDesc": "የሙያ፣ የመጀመሪያ ደረጃ፣ የመንግሥትና የግል ዘርፍ ሥራዎች።",
+    "homeCasualDesc": "የቀን ክፍያ፣ የትርፍ ጊዜ፣ ጊዜያዊ፣ የእርሻ፣ የሱቅና ወቅታዊ ሥራዎች።",
+    "homeOnlineDesc": "ብቁ ሀገራት ለሚገኙ አመልካቾች የርቀትና የመስመር ላይ ሥራዎች።",
+    "homeLocalDesc": "ጽዳት፣ የአትክልት ሥራ፣ የቤት እርዳታ፣ የኮምፒውተር እርዳታና የሰፈር ሥራዎች።",
+    "homeAbroadDesc": "ዓለም አቀፍ ቅጥርና በውጭ ሀገር የሥራ መንገዶች። የቪዛ ሕጎችን ያረጋግጡ።",
+    "homeScholarshipsDesc": "የትምህርት ድጋፍ፣ የምርምር ፌሎውሺፖችና የልውውጥ ፕሮግራሞች።",
+    "homeCoursesDesc": "አዲስ ክህሎቶችን ይማሩ፣ ሰርቲፊኬቶችን ያስሱ እና ሙያዎን ያዳብሩ።",
+    "homeVideoDesc": "ስለ ሥራ፣ ስኮላርሺፕና ትምህርት የቪዲዮ መመሪያዎችን ይመልከቱ።"
+  },
+  "ha": {
+    "homeJobsDesc": "Ayyukan ƙwararru, na matakin farko, na gwamnati da na kamfanoni masu zaman kansu.",
+    "homeCasualDesc": "Aikin biyan kuɗin rana, rabin lokaci, na wucin gadi, gonaki, shaguna da na kaka.",
+    "homeOnlineDesc": "Ayyukan nesa da na yanar gizo da ake samu ga ƙasashen da suka cancanta.",
+    "homeLocalDesc": "Tsaftacewa, lambu, taimakon gida, masu taimakon kwamfuta da ayyukan unguwa.",
+    "homeAbroadDesc": "Daukar ma’aikata na duniya da hanyoyin aiki a ƙasashen waje. Duba dokokin biza.",
+    "homeScholarshipsDesc": "Tallafin karatu, tallafin bincike da shirye-shiryen musayar ɗalibai.",
+    "homeCoursesDesc": "Koyi sabbin ƙwarewa, bincika takardun shaida kuma inganta sana’arka.",
+    "homeVideoDesc": "Kalli bidiyon jagora game da ayyuka, tallafin karatu da koyo."
+  },
+  "yo": {
+    "homeJobsDesc": "Iṣẹ́ amọ̀ja, iṣẹ́ ìbẹ̀rẹ̀, iṣẹ́ ìjọba àti ti aládàáni.",
+    "homeCasualDesc": "Iṣẹ́ owó ojoojúmọ́, àkókò díẹ̀, iṣẹ́ ìgbà díẹ̀, oko, ṣọ́ọ̀bù àti iṣẹ́ àsìkò.",
+    "homeOnlineDesc": "Iṣẹ́ láti ọ̀nà jíjìn àti lórí ayélujára fún àwọn orílẹ̀-èdè tó yẹ.",
+    "homeLocalDesc": "Ìmọ́tótó, ọgbà, ìrànlọ́wọ́ ilé, ìrànlọ́wọ́ kọ̀mpútà àti iṣẹ́ àdúgbò.",
+    "homeAbroadDesc": "Ìgbaniṣẹ́ àgbáyé àti àwọn ọ̀nà iṣẹ́ òkèèrè. Ṣàyẹ̀wò òfin fisa.",
+    "homeScholarshipsDesc": "Ìrànlọ́wọ́ owó ẹ̀kọ́, ìrànlọ́wọ́ ìwádìí àti ètò pàṣípààrọ̀.",
+    "homeCoursesDesc": "Kọ́ ọgbọ́n tuntun, ṣàwárí ìwé-ẹ̀rí kí o sì mú iṣẹ́ rẹ dàgbà.",
+    "homeVideoDesc": "Wo àwọn fídíò ìtọ́sọ́nà nípa iṣẹ́, ìrànlọ́wọ́ ẹ̀kọ́ àti ẹ̀kọ́."
+  },
+  "rw": {
+    "homeJobsDesc": "Akazi k’umwuga, ako gutangira, ak’leta n’ako mu bigo byigenga.",
+    "homeCasualDesc": "Akazi gahembwa ku munsi, k’igihe gito, k’igihe gito cy’amasezerano, mu mirima, amaduka n’ibihe by’isarura.",
+    "homeOnlineDesc": "Akazi ko kure n’ako kuri interineti kaboneka mu bihugu byemerewe.",
+    "homeLocalDesc": "Isuku, kwita ku busitani, gufasha mu rugo, mudasobwa n’akazi ko mu baturanyi.",
+    "homeAbroadDesc": "Gushaka abakozi mpuzamahanga n’inzira zo gukorera mu mahanga. Reba amategeko ya visa.",
+    "homeScholarshipsDesc": "Inkunga y’amasomo, buruse z’ubushakashatsi n’izo guhanahana abanyeshuri.",
+    "homeCoursesDesc": "Iga ubumenyi bushya, reba impamyabumenyi kandi uteze imbere umwuga wawe.",
+    "homeVideoDesc": "Reba amashusho y’ubuyobozi ku kazi, buruse no kwiga."
+  },
+  "so": {
+    "homeJobsDesc": "Shaqooyin xirfadeed, heer-bilow ah, dowladeed iyo shirkado gaar loo leeyahay.",
+    "homeCasualDesc": "Shaqo maalinle ah, waqti-dhiman, ku meel gaar ah, beeraha, duka iyo xilliyeed.",
+    "homeOnlineDesc": "Shaqo fog iyo online ah oo u furan dalalka u qalma.",
+    "homeLocalDesc": "Nadaafad, beer-fal, caawinta guriga, kaaliyeyaasha kombiyuutarka iyo shaqooyinka xaafadda.",
+    "homeAbroadDesc": "Shaqaaleysiin caalami ah iyo waddooyin shaqo oo dibadda ah. Hubi shuruudaha fiisaha.",
+    "homeScholarshipsDesc": "Maalgelinta waxbarashada, deeqaha cilmi-baarista iyo barnaamijyada is-weydaarsiga.",
+    "homeCoursesDesc": "Baro xirfado cusub, sahami shahaadooyin oo horumari xirfaddaada.",
+    "homeVideoDesc": "Daawo muuqaallo hagitaan ah oo ku saabsan shaqo, deeqo iyo waxbarasho."
+  }
+};
+for(const [code,words] of Object.entries(NH_HOME_CATEGORY_DESC_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
