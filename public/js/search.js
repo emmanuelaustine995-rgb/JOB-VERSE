@@ -23,11 +23,10 @@ const REGION_OPTIONS = {
  FR:'Auvergne-Rhône-Alpes|Bourgogne-Franche-Comté|Brittany|Centre-Val de Loire|Corsica|Grand Est|Hauts-de-France|Île-de-France|Normandy|Nouvelle-Aquitaine|Occitanie|Pays de la Loire|Provence-Alpes-Côte d’Azur'
 };
 function refreshRegions(){
- const select=$('#region'), code=$('#country').value, list=(REGION_OPTIONS[code]||'').split('|').filter(Boolean), prior=state.region||'';
- select.replaceChildren(h('option',{value:''},list.length?'All regions / states':'Region not listed — use city field'));
- for(const name of list) select.append(h('option',{value:name},name));
- select.disabled=!code||!list.length;
- if(list.includes(prior))select.value=prior;else{state.region='';select.value='';}
+ const input=$('#region'), list=$('#regionOptions'), code=$('#country').value, options=(REGION_OPTIONS[code]||'').split('|').filter(Boolean);
+ list.replaceChildren(...options.map(name=>h('option',{value:name})));
+ input.disabled=!code;input.placeholder=code?(options.length?'Choose or type a region':'Type your state, province or region'):'Choose a country first';
+ input.value=state.region||'';
 }
 
 if (matchMedia('(min-width:861px)').matches) $('#filtersBox').open = true;
