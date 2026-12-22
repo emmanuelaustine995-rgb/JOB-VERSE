@@ -154,6 +154,7 @@ function boardLinks() {
     ['Official employer career websites', google(queryText+' '+country+' official careers vacancies jobs')]
   ];
   for(const [name,domain] of (COUNTRY_BOARDS[code]||[])) links.push([name,site(domain)]);
+  if(code==='KE')links.push(['Verify a recruitment agency — NEA official register','https://neaims.go.ke/EmploymentAgencyList.aspx']);
   for(const [name,domain] of [['ReliefWeb','reliefweb.int'],['UN Careers','careers.un.org'],['Impactpool','impactpool.org']]) links.push([name,site(domain)]);
   $('#boards').replaceChildren(
     h('h3', {}, searchCopy('more')),
