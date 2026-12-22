@@ -6754,6 +6754,58 @@ const NH_GLOBAL_ACCESS_WORDS={
 };
 for(const [code,words] of Object.entries(NH_GLOBAL_ACCESS_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_OVERSEAS_SAFETY_WORDS={
+  "en": {
+    "overseasSafetyNote": "Before accepting an overseas job, verify the employer and recruiter, confirm the work permit through the destination country’s official immigration authority, read the contract and never pay for a guaranteed job or visa."
+  },
+  "sw": {
+    "overseasSafetyNote": "Kabla ya kukubali kazi nje ya nchi, hakiki mwajiri na wakala, thibitisha kibali cha kazi kupitia mamlaka rasmi ya uhamiaji ya nchi unakoenda, soma mkataba na usilipe mtu anayehakikisha kazi au visa."
+  },
+  "fr": {
+    "overseasSafetyNote": "Avant d’accepter un emploi à l’étranger, vérifiez l’employeur et le recruteur, confirmez le permis de travail auprès de l’autorité officielle d’immigration du pays de destination, lisez le contrat et ne payez jamais pour une promesse d’emploi ou de visa."
+  },
+  "de": {
+    "overseasSafetyNote": "Prüfen Sie vor Annahme einer Stelle im Ausland den Arbeitgeber und Vermittler, bestätigen Sie die Arbeitserlaubnis bei der offiziellen Einwanderungsbehörde des Ziellandes, lesen Sie den Vertrag und zahlen Sie niemals für eine garantierte Stelle oder ein Visum."
+  },
+  "es": {
+    "overseasSafetyNote": "Antes de aceptar un empleo en el extranjero, verifica al empleador y al reclutador, confirma el permiso de trabajo con la autoridad oficial de inmigración del país de destino, lee el contrato y nunca pagues por un empleo o visado garantizado."
+  },
+  "pt": {
+    "overseasSafetyNote": "Antes de aceitar um emprego no estrangeiro, confirme o empregador e o recrutador, verifique a autorização de trabalho junto da autoridade oficial de imigração do destino, leia o contrato e nunca pague por uma vaga ou visto garantido."
+  },
+  "ar": {
+    "overseasSafetyNote": "قبل قبول وظيفة في الخارج، تحقق من صاحب العمل ووكيل التوظيف، وتأكد من تصريح العمل عبر سلطة الهجرة الرسمية في بلد الوجهة، واقرأ العقد ولا تدفع أبدًا مقابل وظيفة أو تأشيرة مضمونة."
+  },
+  "hi": {
+    "overseasSafetyNote": "विदेश में नौकरी स्वीकार करने से पहले नियोक्ता और भर्ती एजेंट की जाँच करें, गंतव्य देश के आधिकारिक आव्रजन प्राधिकरण से वर्क परमिट की पुष्टि करें, अनुबंध पढ़ें और गारंटीकृत नौकरी या वीज़ा के लिए कभी भुगतान न करें।"
+  },
+  "zh": {
+    "overseasSafetyNote": "接受海外工作前，请核实雇主和招聘人员，通过目的地国家官方移民机构确认工作许可，仔细阅读合同，切勿为所谓保证的工作或签证付费。"
+  },
+  "bn": {
+    "overseasSafetyNote": "বিদেশে চাকরি গ্রহণের আগে নিয়োগকর্তা ও নিয়োগকারীকে যাচাই করুন, গন্তব্য দেশের সরকারি অভিবাসন কর্তৃপক্ষের মাধ্যমে ওয়ার্ক পারমিট নিশ্চিত করুন, চুক্তি পড়ুন এবং নিশ্চিত চাকরি বা ভিসার জন্য কখনো অর্থ দেবেন না।"
+  },
+  "ur": {
+    "overseasSafetyNote": "بیرونِ ملک ملازمت قبول کرنے سے پہلے آجر اور بھرتی کنندہ کی تصدیق کریں، منزل کے ملک کے سرکاری امیگریشن ادارے سے ورک پرمٹ کی تصدیق لیں، معاہدہ پڑھیں اور یقینی ملازمت یا ویزا کے لیے کبھی ادائیگی نہ کریں۔"
+  },
+  "am": {
+    "overseasSafetyNote": "በውጭ ሀገር ሥራ ከመቀበልዎ በፊት አሰሪውንና ቅጥር ወኪሉን ያረጋግጡ፣ የሥራ ፈቃዱን በመዳረሻ ሀገር ኦፊሴላዊ የኢሚግሬሽን ባለሥልጣን ያረጋግጡ፣ ውሉን ያንብቡ እና ለተረጋገጠ ሥራ ወይም ቪዛ ፈጽሞ አይክፈሉ።"
+  },
+  "ha": {
+    "overseasSafetyNote": "Kafin ka amince da aiki a ƙasashen waje, tabbatar da mai ɗaukar aiki da wakilin daukar ma’aikata, duba izinin aiki ta hukumar shige da fice ta hukuma ta ƙasar da za ka je, karanta kwangila, kuma kada ka biya kuɗi don aikin ko biza da aka ce tabbatacce ne."
+  },
+  "yo": {
+    "overseasSafetyNote": "Kí o tó gba iṣẹ́ ní òkèèrè, jẹ́rìí agbanisíṣẹ́ àti aṣojú ìgbaniṣẹ́, ṣàyẹ̀wò ìwé àṣẹ iṣẹ́ nípasẹ̀ àjọ ìṣílọ òfin orílẹ̀-èdè tí o ń lọ, ka àdéhùn, má sì san owó fún iṣẹ́ tàbí fisa tí wọ́n sọ pé ó dájú."
+  },
+  "rw": {
+    "overseasSafetyNote": "Mbere yo kwemera akazi mu mahanga, genzura umukoresha n’umuhuza, wemeze uruhushya rwo gukora ukoresheje urwego rwemewe rushinzwe abinjira n’abasohoka mu gihugu ujya, soma amasezerano kandi ntuzigere wishyura ngo ugurirwe akazi cyangwa visa byizewe."
+  },
+  "so": {
+    "overseasSafetyNote": "Ka hor intaadan aqbalin shaqo dibadda ah, xaqiiji loo-shaqeeyaha iyo wakiilka shaqaaleysiinta, ka hubi oggolaanshaha shaqada hay’adda socdaalka rasmiga ah ee dalka aad tegayso, akhri heshiiska, hana bixin lacag shaqo ama fiiso la hubo."
+  }
+};
+for(const [code,words] of Object.entries(NH_OVERSEAS_SAFETY_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
