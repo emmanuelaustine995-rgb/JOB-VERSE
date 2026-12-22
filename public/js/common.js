@@ -4178,6 +4178,138 @@ const NH_EMPLOYER_UI_WORDS={
 };
 for(const [code,words] of Object.entries(NH_EMPLOYER_UI_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_OPPORTUNITY_UI_WORDS={
+  "en": {
+    "courseHeroTitle": "Skills open doors. Start learning.",
+    "courseProviderNote": "Providers serve learners internationally; availability, language and certificate fees vary.",
+    "scholarshipKicker": "Study · funding · research",
+    "scholarshipHeroTitle": "Make your next study move possible.",
+    "scholarshipProviderNote": "Official-source directory · check each provider’s current deadline and eligibility",
+    "worldwideLabel": "Worldwide"
+  },
+  "sw": {
+    "courseHeroTitle": "Ujuzi hufungua milango. Anza kujifunza.",
+    "courseProviderNote": "Watoa mafunzo huhudumia wanafunzi kimataifa; upatikanaji, lugha na ada za vyeti hutofautiana.",
+    "scholarshipKicker": "Masomo · ufadhili · utafiti",
+    "scholarshipHeroTitle": "Fanya hatua yako inayofuata ya masomo iwezekane.",
+    "scholarshipProviderNote": "Saraka ya vyanzo rasmi · hakiki tarehe za mwisho na masharti ya sasa ya kila mtoa ufadhili",
+    "worldwideLabel": "Dunia nzima"
+  },
+  "fr": {
+    "courseHeroTitle": "Les compétences ouvrent des portes. Commencez à apprendre.",
+    "courseProviderNote": "Les organismes accueillent des apprenants à l’international ; disponibilité, langue et frais de certificat varient.",
+    "scholarshipKicker": "Études · financement · recherche",
+    "scholarshipHeroTitle": "Réalisez votre prochain projet d’études.",
+    "scholarshipProviderNote": "Annuaire de sources officielles · vérifiez les délais et critères de chaque organisme",
+    "worldwideLabel": "Monde entier"
+  },
+  "de": {
+    "courseHeroTitle": "Fähigkeiten öffnen Türen. Beginnen Sie zu lernen.",
+    "courseProviderNote": "Anbieter richten sich an Lernende weltweit; Verfügbarkeit, Sprache und Zertifikatsgebühren variieren.",
+    "scholarshipKicker": "Studium · Förderung · Forschung",
+    "scholarshipHeroTitle": "Machen Sie Ihren nächsten Studienabschnitt möglich.",
+    "scholarshipProviderNote": "Verzeichnis offizieller Quellen · prüfen Sie Fristen und Voraussetzungen der Anbieter",
+    "worldwideLabel": "Weltweit"
+  },
+  "es": {
+    "courseHeroTitle": "Las habilidades abren puertas. Empieza a aprender.",
+    "courseProviderNote": "Los proveedores atienden a estudiantes de distintos países; la disponibilidad, el idioma y las tasas de certificados varían.",
+    "scholarshipKicker": "Estudios · financiación · investigación",
+    "scholarshipHeroTitle": "Haz posible tu próximo paso académico.",
+    "scholarshipProviderNote": "Directorio de fuentes oficiales · comprueba los plazos y requisitos de cada entidad",
+    "worldwideLabel": "En todo el mundo"
+  },
+  "pt": {
+    "courseHeroTitle": "As competências abrem portas. Comece a aprender.",
+    "courseProviderNote": "Os fornecedores recebem alunos de vários países; a disponibilidade, o idioma e as taxas de certificados variam.",
+    "scholarshipKicker": "Estudos · financiamento · investigação",
+    "scholarshipHeroTitle": "Torne possível o seu próximo passo nos estudos.",
+    "scholarshipProviderNote": "Diretório de fontes oficiais · confirme os prazos e requisitos de cada entidade",
+    "worldwideLabel": "Todo o mundo"
+  },
+  "ar": {
+    "courseHeroTitle": "المهارات تفتح الأبواب. ابدأ التعلم.",
+    "courseProviderNote": "يخدم مقدمو الدورات متعلمين دوليًا؛ ويختلف التوفر واللغة ورسوم الشهادات.",
+    "scholarshipKicker": "الدراسة · التمويل · البحث",
+    "scholarshipHeroTitle": "اجعل خطوتك الدراسية التالية ممكنة.",
+    "scholarshipProviderNote": "دليل للمصادر الرسمية · تحقق من المواعيد النهائية وشروط كل جهة",
+    "worldwideLabel": "جميع أنحاء العالم"
+  },
+  "hi": {
+    "courseHeroTitle": "कौशल नए रास्ते खोलते हैं। सीखना शुरू करें।",
+    "courseProviderNote": "प्रदाता अंतरराष्ट्रीय शिक्षार्थियों को सेवाएँ देते हैं; उपलब्धता, भाषा और प्रमाणपत्र शुल्क अलग-अलग होते हैं।",
+    "scholarshipKicker": "पढ़ाई · वित्तपोषण · शोध",
+    "scholarshipHeroTitle": "अपना अगला शैक्षणिक कदम संभव बनाएँ।",
+    "scholarshipProviderNote": "आधिकारिक स्रोतों की निर्देशिका · हर संस्था की समय-सीमा और पात्रता जाँचें",
+    "worldwideLabel": "दुनिया भर में"
+  },
+  "zh": {
+    "courseHeroTitle": "技能开启机会。现在开始学习。",
+    "courseProviderNote": "课程面向国际学习者；课程可用性、语言和证书费用各不相同。",
+    "scholarshipKicker": "学习 · 资助 · 研究",
+    "scholarshipHeroTitle": "让下一阶段的学习成为可能。",
+    "scholarshipProviderNote": "官方来源目录 · 请核实各机构的最新截止日期和资格条件",
+    "worldwideLabel": "全球"
+  },
+  "bn": {
+    "courseHeroTitle": "দক্ষতা নতুন দরজা খুলে দেয়। শেখা শুরু করুন।",
+    "courseProviderNote": "প্রশিক্ষণদাতারা আন্তর্জাতিক শিক্ষার্থীদের সেবা দেন; প্রাপ্যতা, ভাষা ও সনদের খরচ ভিন্ন হতে পারে।",
+    "scholarshipKicker": "পড়াশোনা · অর্থায়ন · গবেষণা",
+    "scholarshipHeroTitle": "আপনার পরবর্তী শিক্ষার পদক্ষেপ সম্ভব করুন।",
+    "scholarshipProviderNote": "সরকারি উৎসের ডিরেক্টরি · প্রতিটি প্রতিষ্ঠানের সময়সীমা ও যোগ্যতা যাচাই করুন",
+    "worldwideLabel": "বিশ্বব্যাপী"
+  },
+  "ur": {
+    "courseHeroTitle": "مہارتیں نئے راستے کھولتی ہیں۔ سیکھنا شروع کریں۔",
+    "courseProviderNote": "فراہم کنندگان بین الاقوامی سیکھنے والوں کو خدمات دیتے ہیں؛ دستیابی، زبان اور سرٹیفکیٹ کی فیس مختلف ہو سکتی ہے۔",
+    "scholarshipKicker": "تعلیم · مالی معاونت · تحقیق",
+    "scholarshipHeroTitle": "اپنا اگلا تعلیمی قدم ممکن بنائیں۔",
+    "scholarshipProviderNote": "سرکاری ذرائع کی ڈائریکٹری · ہر ادارے کی آخری تاریخ اور اہلیت کی تصدیق کریں",
+    "worldwideLabel": "دنیا بھر میں"
+  },
+  "am": {
+    "courseHeroTitle": "ክህሎቶች በሮችን ይከፍታሉ። መማር ይጀምሩ።",
+    "courseProviderNote": "አቅራቢዎች በዓለም ዙሪያ ላሉ ተማሪዎች ያገለግላሉ፤ መገኘት፣ ቋንቋና የሰርቲፊኬት ክፍያ ይለያያሉ።",
+    "scholarshipKicker": "ትምህርት · ድጋፍ · ምርምር",
+    "scholarshipHeroTitle": "ቀጣዩን የትምህርት እርምጃዎን ያሳኩ።",
+    "scholarshipProviderNote": "የኦፊሴላዊ ምንጮች ማውጫ · የእያንዳንዱን አቅራቢ ቀንና መስፈርት ያረጋግጡ",
+    "worldwideLabel": "በዓለም ዙሪያ"
+  },
+  "ha": {
+    "courseHeroTitle": "Ƙwarewa tana buɗe ƙofofi. Fara koyo.",
+    "courseProviderNote": "Masu bayarwa suna koyar da ɗalibai a ƙasashe daban-daban; samuwa, harshe da kuɗin takardar shaida suna bambanta.",
+    "scholarshipKicker": "Karatu · tallafi · bincike",
+    "scholarshipHeroTitle": "Ka sa matakin karatunka na gaba ya yiwu.",
+    "scholarshipProviderNote": "Jerin tushen hukuma · tabbatar da ranar ƙarshe da cancanta ga kowane mai bayarwa",
+    "worldwideLabel": "A duk duniya"
+  },
+  "yo": {
+    "courseHeroTitle": "Ọgbọ́n ń ṣí ilẹ̀kùn. Bẹ̀rẹ̀ sí kọ́ ẹ̀kọ́.",
+    "courseProviderNote": "Àwọn olùpèsè ń ṣiṣẹ́ fún akẹ́kọ̀ọ́ káàkiri ayé; wíwà, èdè àti owó ìwé-ẹ̀rí yàtọ̀.",
+    "scholarshipKicker": "Ẹ̀kọ́ · ìrànlọ́wọ́ owó · ìwádìí",
+    "scholarshipHeroTitle": "Jẹ́ kí ìgbésẹ̀ ẹ̀kọ́ rẹ tó kàn ṣeé ṣe.",
+    "scholarshipProviderNote": "Àkójọ orísun òfin · jẹ́rìí ọjọ́ ìparí àti àdéhùn olùpèsè kọ̀ọ̀kan",
+    "worldwideLabel": "Káàkiri ayé"
+  },
+  "rw": {
+    "courseHeroTitle": "Ubumenyi bufungura imiryango. Tangira kwiga.",
+    "courseProviderNote": "Abatanga amasomo bakorera abanyeshuri bo ku isi hose; kuboneka, ururimi n’amafaranga y’impamyabumenyi biratandukanye.",
+    "scholarshipKicker": "Kwiga · inkunga · ubushakashatsi",
+    "scholarshipHeroTitle": "Gira intambwe yawe ikurikira mu masomo ishoboke.",
+    "scholarshipProviderNote": "Urutonde rw’amasoko yemewe · genzura igihe ntarengwa n’ibisabwa kuri buri mutanga",
+    "worldwideLabel": "Ku isi hose"
+  },
+  "so": {
+    "courseHeroTitle": "Xirfaduhu waxay furaan albaabbo. Bilow waxbarashada.",
+    "courseProviderNote": "Bixiyeyaashu waxay adeegaan arday caalami ah; helitaanka, luqadda iyo kharashka shahaadadu way kala duwan yihiin.",
+    "scholarshipKicker": "Waxbarasho · maalgelin · cilmi-baaris",
+    "scholarshipHeroTitle": "Suurtageli tallaabadaada waxbarasho ee xigta.",
+    "scholarshipProviderNote": "Tusmo ilo rasmi ah · hubi waqtiga kama dambaysta ah iyo shuruudaha bixiye kasta",
+    "worldwideLabel": "Adduunka oo dhan"
+  }
+};
+for(const [code,words] of Object.entries(NH_OPPORTUNITY_UI_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
