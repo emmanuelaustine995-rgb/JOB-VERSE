@@ -301,3 +301,7 @@ body{background:var(--bg);color:var(--ink)}.site-header{background:#ffffffdf;bor
 .nh-course-featured small{font-size:.78rem;color:var(--mute);line-height:1.45}
 @media(max-width:700px){.nh-course-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.nh-course-featured{grid-template-columns:1fr 1fr}.nh-course-featured a{padding:12px}}
+
+
+#filters .field:has(#region){grid-column:1/-1}
+#region{width:100%}
