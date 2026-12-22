@@ -50,10 +50,11 @@ export function safeHref(u) {
 
 export function jobCard(j, meta) {
   const k = KIND[j.kind] || KIND.regular;
+  const kindLabel=t(({regular:'kindRegular',casual:'kindCasual',online:'kindOnline',internship:'kindInternship'})[j.kind]||'kindRegular',k.label);
   const cat = meta?.categories?.[j.category];
   return h('a', { class: 'job', href: `/job.html?id=${encodeURIComponent(j.id)}` },
     h('div', { class: 'chips' },
-      h('span', { class: `chip ${k.cls}` }, k.label),
+      h('span', { class: `chip ${k.cls}` }, kindLabel),
       cat && j.category !== 'other' ? h('span', { class: 'chip' }, cat) : null,
       h('span', { class: 'chip src' }, j.via ? `${j.source} · ${j.via}` : j.source)),
     h('h3', {}, j.title),
@@ -189,6 +190,27 @@ rw:{regular:'Akazi ko mu biro n’akazi gasanzwe',online:'Akazi ko kuri murandas
 so:{regular:'Shaqooyinka xafiiska iyo joogtada ah',online:'Shaqooyinka internetka iyo fogaan',casual:'Shaqooyinka ku-meelgaarka iyo xilliyada',internship:'Tababar shaqo',local:'Shaqooyinka deegaanka iyo guriga',menu:'Liiska',quickSearch:'Raadin degdeg ah'}
 };
 for(const [code,words] of Object.entries(NH_NAV_WORDS))Object.assign(NH_UI[code],words);
+
+const NH_KIND_WORDS={
+en:{kindRegular:'Office & regular',kindCasual:'Casual & small job',kindOnline:'Online & remote',kindInternship:'Internship'},
+sw:{kindRegular:'Ofisini na ajira za kawaida',kindCasual:'Kazi za muda na ndogo',kindOnline:'Kazi za mtandaoni',kindInternship:'Mafunzo kazini'},
+fr:{kindRegular:'Bureau et emploi régulier',kindCasual:'Emploi occasionnel et petits travaux',kindOnline:'En ligne et à distance',kindInternship:'Stage'},
+de:{kindRegular:'Büro- und reguläre Arbeit',kindCasual:'Gelegenheits- und kleine Jobs',kindOnline:'Online und remote',kindInternship:'Praktikum'},
+es:{kindRegular:'Oficina y empleo regular',kindCasual:'Trabajo ocasional y pequeño',kindOnline:'En línea y remoto',kindInternship:'Prácticas'},
+pt:{kindRegular:'Escritório e emprego regular',kindCasual:'Trabalho ocasional e pequenos serviços',kindOnline:'Online e remoto',kindInternship:'Estágio'},
+ar:{kindRegular:'وظائف مكتبية ومنتظمة',kindCasual:'أعمال مؤقتة وصغيرة',kindOnline:'عمل عبر الإنترنت وعن بُعد',kindInternship:'تدريب عملي'},
+hi:{kindRegular:'कार्यालय और नियमित काम',kindCasual:'अस्थायी और छोटे काम',kindOnline:'ऑनलाइन और रिमोट',kindInternship:'इंटर्नशिप'},
+zh:{kindRegular:'办公室及常规工作',kindCasual:'临时及零工',kindOnline:'在线与远程工作',kindInternship:'实习'},
+bn:{kindRegular:'অফিস ও নিয়মিত কাজ',kindCasual:'অস্থায়ী ও ছোট কাজ',kindOnline:'অনলাইন ও দূরবর্তী কাজ',kindInternship:'ইন্টার্নশিপ'},
+ur:{kindRegular:'دفتری اور باقاعدہ کام',kindCasual:'عارضی اور چھوٹے کام',kindOnline:'آن لائن اور دور سے کام',kindInternship:'انٹرن شپ'},
+am:{kindRegular:'የቢሮ እና መደበኛ ሥራ',kindCasual:'ጊዜያዊ እና አነስተኛ ሥራ',kindOnline:'የመስመር ላይ እና የርቀት ሥራ',kindInternship:'ልምምድ'},
+ha:{kindRegular:'Aikin ofis da na yau da kullum',kindCasual:'Ƙananan ayyuka na wucin gadi',kindOnline:'Aikin intanet da na nesa',kindInternship:'Horon aiki'},
+yo:{kindRegular:'Iṣẹ́ ọ́fíìsì àti déédéé',kindCasual:'Iṣẹ́ kékeré àti ti àkókò díẹ̀',kindOnline:'Iṣẹ́ orí ayélujára àti jíjìn',kindInternship:'Ìdánilẹ́kọ̀ọ́'},
+rw:{kindRegular:'Akazi ko mu biro n’akazi gasanzwe',kindCasual:'Akazi k’igihe gito n’utundi duto',kindOnline:'Akazi ko kuri murandasi no kure',kindInternship:'Imenyerezamwuga'},
+so:{kindRegular:'Shaqooyinka xafiiska iyo joogtada ah',kindCasual:'Shaqooyinka yaryar iyo ku-meelgaarka',kindOnline:'Shaqooyinka internetka iyo fogaan',kindInternship:'Tababar shaqo'}
+};
+for(const [code,words] of Object.entries(NH_KIND_WORDS))Object.assign(NH_UI[code],words);
+
 
 
 
