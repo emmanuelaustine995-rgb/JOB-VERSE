@@ -23,12 +23,13 @@ function textMatch(job, terms) {
   return terms.every((t) => hay.includes(t));
 }
 
-function locationMatch(job, loc) {
+function locationMatch(job, loc, kind) {
   if (!loc) return true;
   const l = norm(loc), jl = norm(job.location);
   if (jl.includes(l)) return true;
-  // Online jobs open to everyone (or to Africa) should still show for a local search.
-  return job.kind === 'online' && /(worldwide|anywhere|global|africa|remote|^$)/.test(jl);
+  // Keep remote roles in the Online & remote search; never mix them into
+  // ordinary country or town searches unless the user explicitly selects online.
+  return kind === 'online' && job.kind === 'online' && /(worldwide|anywhere|global|africa|remote|^$)/.test(jl);
 }
 
 export const publicJob = ({ contact, fullDescription, ...rest }) => rest;
@@ -49,7 +50,7 @@ export async function search({ q = '', location = '', country = '', kind = '', c
       let jobs;
       if (p.mode === 'list') {
         jobs = p.live ? await p.fetchAll() : await cached(`list:${p.key}`, p.ttl, () => p.fetchAll());
-        jobs = jobs.filter((j) => textMatch(j, terms) && locationMatch(j, effLoc));
+        jobs = jobs.filter((j) => textMatch(j, terms) && locationMatch(j, effLoc, kind));
       } else {
         if (!q && !effLoc) { status.push({ key: p.key, name: p.name, ok: true, count: 0, skipped: true }); return; }
         jobs = await cached(`q:${p.key}:${JSON.stringify([q, location, country])}`, 15 * 60e3,
