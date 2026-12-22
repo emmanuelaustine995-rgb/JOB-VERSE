@@ -157,24 +157,19 @@ export function renderChrome(active) {
     const brand = h('a', { class: 'brand', href: '/' });
     brand.innerHTML = MARK; // static, trusted markup
     brand.append(h('span',{class:'brand-word'},'Ne',h('span',{class:'brand-x'},'X'),'tHorizon'));
-    const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Main','id':'nh-main-menu'},
-        link('/search.html','Find jobs','search'),
-        link('/global.html#online-work','Online jobs','online'),
-        link('/global.html#casual','Casual work','casual'),
-        link('/local-work.html','Local work','local-work'),
-        link('/employers.html','Employers','employers'),
-        link('/global.html','Global directory','global'),
-        link('/scholarships.html','Scholarships','scholarships'),
-        link('/courses.html','Free courses','courses'),
-        link('/safety.html','Safety tips','safety'),
-        link('/post.html','Post a job','post','cta'),
-        h('label',{class:'nh-language-control'},h('span',{'data-nh-i18n':'language'},'Language'),makeLanguageSelect()));
-    const menuButton=h('button',{type:'button',class:'nh-menu-toggle','aria-label':'Open navigation menu','aria-controls':'nh-main-menu','aria-expanded':'false',onclick:()=>{
+    const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Quick job search','id':'nh-main-menu'},
+        link('/search.html','All jobs','search'),
+        h('a',{href:'/search.html?kind=regular'},'Office & regular'),
+        h('a',{href:'/search.html?kind=online'},'Online & remote'),
+        h('a',{href:'/search.html?kind=casual'},'Casual & seasonal'),
+        h('a',{href:'/search.html?kind=internship'},'Internships'),
+        h('a',{href:'/local-work.html'},'Local & household'));
+    const menuButton=h('button',{type:'button',class:'nh-menu-toggle','aria-label':'Open quick job search','aria-controls':'nh-main-menu','aria-expanded':'false',onclick:()=>{
       const open=nav.classList.toggle('is-open');
       menuButton.setAttribute('aria-expanded',String(open));
-      menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      menuButton.setAttribute('aria-label',open?'Close quick job search':'Open quick job search');
       menuButton.innerHTML=open?'<span aria-hidden="true">×</span>':'<span aria-hidden="true">☰</span><span class="nh-menu-word">Menu</span>';
-    }},h('span',{'aria-hidden':'true'},'☰'),h('span',{class:'nh-menu-word'},'Menu'));
+    }},h('span',{'aria-hidden':'true'},'☰'),h('span',{class:'nh-menu-word'},'Quick search'));
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}));
     header.append(h('div',{class:'wrap nh-header-inner'},brand,menuButton,nav));
   }
