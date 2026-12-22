@@ -1146,6 +1146,58 @@ const NH_OPPORTUNITY_PAGE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_OPPORTUNITY_PAGE_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_DETAIL_NAV_WORDS={
+  "en": {
+    "backToResults": "Back to results"
+  },
+  "sw": {
+    "backToResults": "Rudi kwenye matokeo"
+  },
+  "fr": {
+    "backToResults": "Retour aux résultats"
+  },
+  "de": {
+    "backToResults": "Zurück zu den Ergebnissen"
+  },
+  "es": {
+    "backToResults": "Volver a los resultados"
+  },
+  "pt": {
+    "backToResults": "Voltar aos resultados"
+  },
+  "ar": {
+    "backToResults": "العودة إلى النتائج"
+  },
+  "hi": {
+    "backToResults": "परिणामों पर वापस जाएँ"
+  },
+  "zh": {
+    "backToResults": "返回结果"
+  },
+  "bn": {
+    "backToResults": "ফলাফলে ফিরে যান"
+  },
+  "ur": {
+    "backToResults": "نتائج پر واپس جائیں"
+  },
+  "am": {
+    "backToResults": "ወደ ውጤቶች ተመለስ"
+  },
+  "ha": {
+    "backToResults": "Koma zuwa sakamako"
+  },
+  "yo": {
+    "backToResults": "Padà sí àbájáde"
+  },
+  "rw": {
+    "backToResults": "Subira ku bisubizo"
+  },
+  "so": {
+    "backToResults": "Ku noqo natiijooyinka"
+  }
+};
+for(const [code,words] of Object.entries(NH_DETAIL_NAV_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
