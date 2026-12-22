@@ -1,4 +1,4 @@
-import { $, h, api, jobCard, renderChrome, KIND } from './common.js';
+import { $, h, api, jobCard, renderChrome, KIND, t } from './common.js';
 renderChrome('search');
 
 const state = Object.fromEntries(new URLSearchParams(location.search));
@@ -281,7 +281,7 @@ function drawKinds(counts = {}) {
     h('button', {
       type: 'button', 'aria-pressed': state.kind === k ? 'true' : 'false',
       onclick: () => { state.kind = state.kind === k ? '' : k; state.page = ''; run(); },
-    }, KIND[k].label, h('small', {}, counts[k] ?? ''))));
+    }, t(({regular:'kindRegular',casual:'kindCasual',online:'kindOnline',internship:'kindInternship'})[k],KIND[k].label), h('small', {}, counts[k] ?? ''))));
 }
 
 function drawPager(data) {
@@ -324,7 +324,7 @@ async function run(scroll) {
   }
 }
 
-window.addEventListener('nh-language-change',()=>{if(meta){boardLinks();run();}});
+window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){boardLinks();run();}});
 
 (async () => {
   try { meta = await api('/api/meta'); } catch { meta = { categories: {}, countries: {} }; }
