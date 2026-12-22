@@ -7396,6 +7396,90 @@ const NH_LOADING_WORDS={
 };
 for(const [code,words] of Object.entries(NH_LOADING_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_REGION_PLACEHOLDER_WORDS={
+  "en": {
+    "chooseOrTypeRegion": "Choose or type a region",
+    "typeStateProvinceRegion": "Type your state, province or region",
+    "chooseCountryFirst": "Choose a country first"
+  },
+  "sw": {
+    "chooseOrTypeRegion": "Chagua au andika eneo",
+    "typeStateProvinceRegion": "Andika jimbo, mkoa au eneo lako",
+    "chooseCountryFirst": "Chagua nchi kwanza"
+  },
+  "fr": {
+    "chooseOrTypeRegion": "Choisissez ou saisissez une région",
+    "typeStateProvinceRegion": "Saisissez votre État, province ou région",
+    "chooseCountryFirst": "Choisissez d’abord un pays"
+  },
+  "de": {
+    "chooseOrTypeRegion": "Region auswählen oder eingeben",
+    "typeStateProvinceRegion": "Bundesland, Provinz oder Region eingeben",
+    "chooseCountryFirst": "Wählen Sie zuerst ein Land"
+  },
+  "es": {
+    "chooseOrTypeRegion": "Elige o escribe una región",
+    "typeStateProvinceRegion": "Escribe tu estado, provincia o región",
+    "chooseCountryFirst": "Primero elige un país"
+  },
+  "pt": {
+    "chooseOrTypeRegion": "Escolha ou escreva uma região",
+    "typeStateProvinceRegion": "Escreva o seu estado, província ou região",
+    "chooseCountryFirst": "Escolha primeiro um país"
+  },
+  "ar": {
+    "chooseOrTypeRegion": "اختر منطقة أو اكتبها",
+    "typeStateProvinceRegion": "اكتب الولاية أو المقاطعة أو المنطقة",
+    "chooseCountryFirst": "اختر بلدًا أولًا"
+  },
+  "hi": {
+    "chooseOrTypeRegion": "क्षेत्र चुनें या लिखें",
+    "typeStateProvinceRegion": "अपना राज्य, प्रांत या क्षेत्र लिखें",
+    "chooseCountryFirst": "पहले देश चुनें"
+  },
+  "zh": {
+    "chooseOrTypeRegion": "选择或输入地区",
+    "typeStateProvinceRegion": "输入您的州、省或地区",
+    "chooseCountryFirst": "请先选择国家"
+  },
+  "bn": {
+    "chooseOrTypeRegion": "অঞ্চল বেছে নিন বা লিখুন",
+    "typeStateProvinceRegion": "আপনার রাজ্য, প্রদেশ বা অঞ্চল লিখুন",
+    "chooseCountryFirst": "প্রথমে একটি দেশ বেছে নিন"
+  },
+  "ur": {
+    "chooseOrTypeRegion": "علاقہ منتخب کریں یا لکھیں",
+    "typeStateProvinceRegion": "اپنی ریاست، صوبہ یا علاقہ لکھیں",
+    "chooseCountryFirst": "پہلے ملک منتخب کریں"
+  },
+  "am": {
+    "chooseOrTypeRegion": "ክልል ይምረጡ ወይም ይጻፉ",
+    "typeStateProvinceRegion": "ግዛትዎን፣ ክፍለ ሀገርዎን ወይም ክልልዎን ይጻፉ",
+    "chooseCountryFirst": "መጀመሪያ ሀገር ይምረጡ"
+  },
+  "ha": {
+    "chooseOrTypeRegion": "Zaɓi ko rubuta yanki",
+    "typeStateProvinceRegion": "Rubuta jiharka, lardi ko yankinka",
+    "chooseCountryFirst": "Da farko zaɓi ƙasa"
+  },
+  "yo": {
+    "chooseOrTypeRegion": "Yan agbègbè tàbí kọ ọ́ sílẹ̀",
+    "typeStateProvinceRegion": "Kọ ìpínlẹ̀, agbègbè tàbí ìpín rẹ sílẹ̀",
+    "chooseCountryFirst": "Yan orílẹ̀-èdè kọ́kọ́"
+  },
+  "rw": {
+    "chooseOrTypeRegion": "Hitamo cyangwa wandike akarere",
+    "typeStateProvinceRegion": "Andika intara cyangwa akarere kawe",
+    "chooseCountryFirst": "Banza uhitemo igihugu"
+  },
+  "so": {
+    "chooseOrTypeRegion": "Dooro ama qor gobol",
+    "typeStateProvinceRegion": "Qor gobolka ama maamulka deegaankaaga",
+    "chooseCountryFirst": "Marka hore dooro dal"
+  }
+};
+for(const [code,words] of Object.entries(NH_REGION_PLACEHOLDER_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
