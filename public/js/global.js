@@ -203,12 +203,28 @@ function platformCard(p){
   h('small',{class:'nh-verification-source'},p.lastVerified?t('platformLastChecked')+': '+p.lastVerified:t('platformNoVerificationDate')),
   h('button',{class:'nh-report-link',type:'button',onclick:()=>reportPlatform(p)},t('platformReportProblem')));
 }
-async function reportPlatform(p){
- const reason=prompt(t('platformReportReasonPrompt'),'broken-link');
- if(!reason)return;
- const details=prompt(t('platformReportDetailsPrompt'),'')||'';
- try{const r=await fetch('/api/platform-link-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platformId:p.id,reason,details})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Report failed');alert(t('platformReportThanks'));}catch(e){alert(t('platformReportFailed'));}
+async let reportedPlatform=null;
+function reportPlatform(p){
+ reportedPlatform=p;
+ const form=$('#platformReportForm'),dialog=$('#platformReportDialog');
+ form.reset();$('#platformReportMessage').textContent='';
+ if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
+async function submitPlatformReport(event){
+ event.preventDefault();if(!reportedPlatform)return;
+ const form=event.currentTarget,button=$('#platformReportSubmit'),message=$('#platformReportMessage');
+ const payload={platformId:reportedPlatform.id,reason:form.elements.reason.value,details:form.elements.details.value||''};
+ button.disabled=true;message.textContent=t('platformSendingReview');
+ try{
+  const response=await fetch('/api/platform-link-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Report failed');
+  message.textContent=t('platformReportThanks');form.reset();reportedPlatform=null;
+ }catch(error){message.textContent=t('platformReportFailed');}
+ finally{button.disabled=false;}
+}
+$('#platformReportForm').addEventListener('submit',submitPlatformReport);
+$('#platformReportCancel').addEventListener('click',()=>{const dialog=$('#platformReportDialog');if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');});
+$('#platformReportDialog').addEventListener('close',()=>{reportedPlatform=null;});
 function platformCategory(p){
  if(p.category)return p.category;
  if(['survey-panel','research-panel'].includes(p.kind))return 'research';
