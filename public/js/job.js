@@ -45,7 +45,7 @@ function renderDetail() {
         h('a', { class: 'btn', style: 'width:100%', href: action.href, target: community && j.contact.method !== 'link' ? null : '_blank', rel: 'noopener noreferrer nofollow' }, action.label),
         h('p', { class: 'status', style: 'margin-top:10px' }, t(community ? 'detailContactDirect' : 'detailLeaveSite'))),
       h('div', { class: 'panel warn' }, h('strong', {}, t('detailStaySafe') + ' '), t('detailNeverPay') + ' ',
-        h('a', { href: '/safety.html' }, t('detailSafetyTips')))));
+        h('a', { href: '/safety.html' }, t('detailSafetyTips'))))));
 }
 
 let loadError = '';
