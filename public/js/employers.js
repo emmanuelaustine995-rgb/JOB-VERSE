@@ -2,6 +2,7 @@ import { $, h, api, renderChrome } from './common.js';
 renderChrome('employers');
 let directory={employers:[],sectors:[]};
 let vacancyRecords=[],vacancyPage=1;
+let selectedSector='',selectedMarket='';
 function renderVacancies(){
  const q=$('#vacancyQuery').value.trim().toLowerCase(),employer=$('#vacancyEmployerFilter').value;
  const found=vacancyRecords.filter(j=>(!employer||j.employer===employer)&&(!q||[j.title,j.employer,j.location,j.department,j.source].join(' ').toLowerCase().includes(q)));
@@ -30,7 +31,12 @@ async function loadEmployerVacancies(){
 const employerPageSize=12;let employerPage=1;
 function render(){
  const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,scope=$('#employerScope').value;
- const list=directory.employers.filter(e=>(!sector||e.sector===sector)&&(!scope||e.scope===scope)&&(!q||[e.name,e.description,e.scope,e.sectorLabel].join(' ').toLowerCase().includes(q)));
+ const market=selectedMarket.toLowerCase();
+ const list=directory.employers.filter(e=>{
+  const scopeText=(e.scope||'').toLowerCase();
+  const marketMatch=!selectedMarket||scopeText.includes(market)||scopeText.includes('global')||scopeText.includes('africa')||scopeText.includes('east africa');
+  return (!selectedSector||e.sector===selectedSector)&&(!sector||e.sector===sector)&&(!scope||e.scope===scope)&&marketMatch&&(!q||[e.name,e.description,e.scope,e.sectorLabel].join(' ').toLowerCase().includes(q));
+ });
  $('#employerResultCount').textContent=list.length+' '+(list.length===1?'employer':'employers');
  const pages=Math.max(1,Math.ceil(list.length/employerPageSize));employerPage=Math.min(employerPage,pages);const visible=list.slice((employerPage-1)*employerPageSize,employerPage*employerPageSize);
  $('#employerResults').replaceChildren(...(visible.length?visible.map(e=>{
@@ -40,22 +46,44 @@ function render(){
  }):[h('div',{class:'empty'},h('h3',{},'No employers match those filters'),h('p',{},'Try another industry, region or search term.'))]));
  const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},'Previous'),h('span',{class:'status'},'Page '+employerPage+' of '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},'Next'));
 }
-function setSector(key){$('#employerSector').value=key;render();document.querySelector('.nh-employer-results').scrollIntoView({behavior:'smooth',block:'start'});}
+function setSector(key){
+ selectedSector=key;const label=directory.sectors.find(x=>x[0]===key)?.[1]||'All sectors';
+ $('#chosenSectorTitle').textContent=label+' — where would you like to work?';
+ $('#sectorStep').hidden=true;$('#marketStep').hidden=false;$('#careerResultsStep').hidden=true;
+ $('#marketStep').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setMarket(country){
+ selectedMarket=country||'';$('#marketStep').hidden=true;$('#careerResultsStep').hidden=false;
+ $('#employerSector').value=selectedSector;$('#employerScope').value='';
+ $('#careerMarketLabel').textContent=selectedMarket?'Showing '+selectedMarket+' and relevant wider-market employers':'Showing global opportunities';
+ employerPage=1;vacancyPage=1;render();renderVacancies();
+ if(!vacancyRecords.length)loadEmployerVacancies();
+ $('#careerResultsStep').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Costa Rica|Côte d’Ivoire|Croatia|Cuba|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe';
 (async()=>{
  try{
   const res=await fetch('/data/employers.json');if(!res.ok)throw Error('Could not load employer directory');directory=await res.json();
   $('#employerTotal').textContent=directory.employers.length;
-  for(const [key,label] of directory.sectors)$('#employerSector').append(h('option',{value:key},label));
+  for(const [key,label] of directory.sectors){
+   $('#employerSector').append(h('option',{value:key},label));
+  }
+  $('#sectorCards').replaceChildren(...directory.sectors.map(([key,label],i)=>h('button',{type:'button',class:'nh-sector-card',onclick:()=>setSector(key)},h('span',{class:'nh-sector-number'},String(i+1).padStart(2,'0')),h('b',{},label),h('small',{},directory.employers.filter(e=>e.sector===key).length+' employer destinations'),h('strong',{},'Explore sector →'))));
+  for(const name of COUNTRIES.split('|'))$('#careerCountry').append(h('option',{value:name},name));
+  $('#globalMarket').addEventListener('click',()=>setMarket(''));
+  $('#countryMarket').addEventListener('click',()=>{const country=$('#careerCountry').value;if(!country){$('#careerCountry').focus();return;}setMarket(country);});
+  $('#backToSectors').addEventListener('click',()=>{$('#marketStep').hidden=true;$('#sectorStep').hidden=false;});
+  $('#changeMarket').addEventListener('click',()=>{$('#careerResultsStep').hidden=true;$('#marketStep').hidden=false;});
+  $('#employerSector').value=selectedSector;
   const scopes=[...new Set(directory.employers.map(e=>e.scope))].sort((a,b)=>scopeOrder.indexOf(a)-scopeOrder.indexOf(b));
   for(const s of scopes)$('#employerScope').append(h('option',{value:s},s));
   directory.employers.forEach(e=>$('#watchEmployer').append(h('option',{value:e.id},e.name)));
-  $('#sectorLinks').replaceChildren(h('button',{type:'button',onclick:()=>setSector('')},'All industries'),...directory.sectors.map(([key,label])=>h('button',{type:'button',onclick:()=>setSector(key)},label)));
+  $('#sectorLinks').replaceChildren();
   $('#employerDisclaimer').textContent=directory.notice;
   render();
-  loadEmployerVacancies();
  }catch(e){$('#employerResultCount').textContent='Directory unavailable';$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},e.message)));}
 })();
-['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{employerPage=1;render()}));
+['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
 $('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
 const WATCH_KEY='nh-employer-watch';
 function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent='Watching '+w.name+' on this device. Keep this page open for periodic checks.';}}catch{}}
