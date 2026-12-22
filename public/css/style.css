@@ -330,3 +330,14 @@ button.nh-market-card{cursor:pointer}
 [hidden]{display:none!important}
 @media(max-width:760px){.nh-sector-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nh-market-choice{grid-template-columns:1fr}.nh-sector-card{min-height:155px;padding:15px}}
 @media(max-width:420px){.nh-sector-cards{grid-template-columns:1fr}.nh-career-toolbar{align-items:flex-start;flex-direction:column}}
+
+
+/* Expanded sector-specific employer registers */
+.nh-registry-section{margin:36px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.nh-directory-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.nh-directory-link{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+.nh-directory-link h3{font:800 1.06rem/1.2 var(--display);margin:0}
+.nh-directory-link p{font-size:.92rem;line-height:1.5;color:var(--mute);margin:0}
+.nh-directory-link small{font-size:.76rem;color:var(--mute);margin-top:auto}
+.nh-directory-link .btn{margin-top:5px}
+@media(max-width:640px){.nh-directory-links{grid-template-columns:1fr}}
