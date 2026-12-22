@@ -5586,6 +5586,58 @@ const NH_EMAIL_WORDS={
 };
 for(const [code,words] of Object.entries(NH_EMAIL_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_DETAIL_ERROR_WORDS={
+  "en": {
+    "detailLoadError": "We could not load this job. Check your connection and try again."
+  },
+  "sw": {
+    "detailLoadError": "Hatukuweza kupakia kazi hii. Angalia muunganisho wako kisha ujaribu tena."
+  },
+  "fr": {
+    "detailLoadError": "Impossible de charger cette offre. Vérifiez votre connexion et réessayez."
+  },
+  "de": {
+    "detailLoadError": "Diese Stelle konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "es": {
+    "detailLoadError": "No se pudo cargar este empleo. Comprueba tu conexión e inténtalo de nuevo."
+  },
+  "pt": {
+    "detailLoadError": "Não foi possível carregar esta vaga. Verifique a ligação e tente novamente."
+  },
+  "ar": {
+    "detailLoadError": "تعذر تحميل هذه الوظيفة. تحقق من اتصالك وحاول مرة أخرى."
+  },
+  "hi": {
+    "detailLoadError": "यह नौकरी लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर प्रयास करें।"
+  },
+  "zh": {
+    "detailLoadError": "无法加载此职位。请检查网络连接后重试。"
+  },
+  "bn": {
+    "detailLoadError": "এই চাকরিটি লোড করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+  },
+  "ur": {
+    "detailLoadError": "یہ ملازمت لوڈ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔"
+  },
+  "am": {
+    "detailLoadError": "ይህን ሥራ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።"
+  },
+  "ha": {
+    "detailLoadError": "Ba a iya loda wannan aikin ba. Duba haɗin intanet ɗinka sannan sake gwadawa."
+  },
+  "yo": {
+    "detailLoadError": "A kò lè gbé iṣẹ́ yìí wọlé. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì tún gbìyànjú."
+  },
+  "rw": {
+    "detailLoadError": "Ntitwashoboye gufungura aka kazi. Reba interineti yawe wongere ugerageze."
+  },
+  "so": {
+    "detailLoadError": "Shaqadan lama soo rari karin. Hubi isku xirkaaga oo mar kale isku day."
+  }
+};
+for(const [code,words] of Object.entries(NH_DETAIL_ERROR_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
