@@ -15,7 +15,7 @@ function draw(){
   h('div',{class:'op-facts'},h('span',{},x.sector),h('span',{},x.level),h('span',{},x.region),h('span',{class:'op-funding'},x.funding)),
   h('a',{class:'btn op-open',href:x.url,target:'_blank',rel:'noopener noreferrer'},type==='course'?t('openCourse'):t('openScholarship'))
   )));
- if(!found.length)grid.replaceChildren(h('div',{class:'empty'},h('h3',{},t('noResults')),h('p',{},t('broaderSearch'))));
+ if(!found.length)grid.replaceChildren(h('div',{class:'empty'},h('h3',{},t('noResults')),h('p',{},t('broaderSearch')),h('a',{class:'btn small',href:'/global.html'},t('homeGlobalDirectory'))));
  const pager=document.getElementById('opPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:page===1,onclick:()=>{page--;draw()}},t('previous')),h('span',{class:'status'},t('page')+' '+page+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:page===pages,onclick:()=>{page++;draw()}},t('next')));
 }
 query.addEventListener('input',()=>{page=1;draw()});region.addEventListener('change',()=>{page=1;draw()});
