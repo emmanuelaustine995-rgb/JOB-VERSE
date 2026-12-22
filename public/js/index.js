@@ -76,6 +76,6 @@ $('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKin
 $('#jobAlertForm')?.addEventListener('submit',e=>{e.preventDefault();startBrowserAlert($('#alertCategory').value,$('#alertCountry').value);});
 if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.getItem('nh-job-alert'));$('#alertCategory').value=pref.category||'';$('#alertCountry').value=pref.country||'';$('#alertStatus').textContent=t('alertSaved');alertStatusKey='alertSaved';}catch{}}
 setInterval(()=>checkAlert(false),5*60*1000);
-$('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());location.href=`/search.html${p.toString()?`?${p}`:''}`;});
+$('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());const locale=location.pathname.match(/^\/(en|sw|fr|de|es|pt|ar|hi|zh|bn|ur|am|ha|yo|rw|so)(?=\/|$)/)?.[1];location.href=`${locale?`/${locale}`:''}/search.html${p.toString()?`?${p}`:''}`;});
 
 window.addEventListener('nh-language-change',()=>{drawTiles();drawIndustries();refreshHomeFilters();$('#alertStatus').textContent=t(alertStatusKey);});
