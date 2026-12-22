@@ -11,16 +11,16 @@
 <body data-page="search">
 <div id="site-header"></div>
 <main class="wrap">
-  <div class="page-title"><h1>Find jobs</h1></div>
+  <div class="page-title"><h1 data-nh-i18n="searchTitle">Find jobs</h1></div>
   <div class="layout">
     <details class="filters" id="filtersBox" open>
-      <summary>Search and filters</summary>
+      <summary data-nh-i18n="filterTitle">Search and filters</summary>
       <form id="filters" role="search" autocomplete="off">
-        <div class="field"><label for="q">Job title or skill</label><input id="q" name="q" placeholder="driver, nurse, designer"></div>
-        <div class="field"><label for="location">City</label><input id="location" name="location" placeholder="Nairobi"></div>
-        <div class="field"><label for="country">Country</label><select id="country" name="country"><option value="">Any country</option></select></div>
-        <div class="field"><label for="category">Sector</label><select id="category" name="category"><option value="">All sectors</option></select></div>
-        <div class="field"><span class="label" style="font-weight:600">Kind of work</span><div class="kinds" id="kinds"></div></div>
+        <div class="field"><label for="q" data-nh-i18n="jobTitle">Job title or skill</label><input id="q" name="q" placeholder="driver, nurse, designer" data-nh-placeholder="searchPlaceholder"></div>
+        <div class="field"><label for="location" data-nh-i18n="city">City</label><input id="location" name="location" placeholder="Nairobi"></div>
+        <div class="field"><label for="country" data-nh-i18n="country">Country</label><select id="country" name="country"><option value="" data-nh-i18n="anyCountry">Any country</option></select></div>
+        <div class="field"><label for="category" data-nh-i18n="sector">Sector</label><select id="category" name="category"><option value="" data-nh-i18n="allSectors">All sectors</option></select></div>
+        <div class="field"><span class="label" style="font-weight:600" data-nh-i18n="workType">Kind of work</span><div class="kinds" id="kinds"></div></div>
       </form>
     </details>
     <section aria-live="polite">
