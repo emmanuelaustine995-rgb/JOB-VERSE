@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "These are live external registers and broad sector directories. They help users discover organisations beyond the hand-curated employer list. Listing a business is not an endorsement or confirmation of a current vacancy. Verify licensing and recruitment details at the original source.",
+  "notice": "Directories include regulators, employer associations, recruitment platforms and sector job boards. They are discovery routes, not vacancy guarantees. Check posting date, employer identity, licence status and original application instructions. Never pay to apply for a job.",
   "directories": [
     {
       "id": "ke-mfb",
@@ -298,6 +298,276 @@
       "url": "https://umra.go.ug/",
       "authority": "Uganda Microfinance Regulatory Authority",
       "description": "Find regulated Tier 4 microfinance institutions, non-deposit-taking lenders and SACCO-related providers; verify each entity's current authorisation."
+    },
+    {
+      "id": "ke-work",
+      "country": "Kenya",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Work.ke — Kenya jobs and employers",
+      "url": "https://work.ke/",
+      "authority": "Multi-sector vacancy board",
+      "description": "Jobs across customer care, finance, administration, retail, hospitality, field work, logistics, trades and professional roles."
+    },
+    {
+      "id": "gh-work",
+      "country": "Ghana",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Work Ghana — jobs and employers",
+      "url": "https://workghana.net/",
+      "authority": "Multi-sector vacancy board",
+      "description": "Search Ghanaian employers and jobs across industries; verify the original employer and application page."
+    },
+    {
+      "id": "ng-work",
+      "country": "Nigeria",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Work Nigeria — jobs and employers",
+      "url": "https://worknigeria.ng/",
+      "authority": "Multi-sector vacancy board",
+      "description": "Search Nigeria vacancies across professional, frontline, operations and entry-level roles."
+    },
+    {
+      "id": "ug-work",
+      "country": "Uganda",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Work Uganda — jobs and employers",
+      "url": "https://work.co.ug/",
+      "authority": "Multi-sector vacancy board",
+      "description": "Search jobs by employer and location across Uganda."
+    },
+    {
+      "id": "tz-work",
+      "country": "Tanzania",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Work Tanzania — jobs and employers",
+      "url": "https://work.tz/",
+      "authority": "Multi-sector vacancy board",
+      "description": "Search Tanzania vacancies across sectors and regions."
+    },
+    {
+      "id": "rw-brighter",
+      "country": "Rwanda",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "BrighterMonday Rwanda",
+      "url": "https://www.brightermonday.co.rw/",
+      "authority": "Recruitment platform",
+      "description": "Search customer service, finance, sales, operations, NGO, technical and professional vacancies."
+    },
+    {
+      "id": "zm-work",
+      "country": "Zambia",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Work Zambia — jobs and employers",
+      "url": "https://workzambia.net/",
+      "authority": "Multi-sector vacancy board",
+      "description": "Search Zambia jobs and employer listings; check the original posting for application instructions."
+    },
+    {
+      "id": "za-careers",
+      "country": "South Africa",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Careers24 South Africa",
+      "url": "https://www.careers24.com/",
+      "authority": "Recruitment platform",
+      "description": "Search vacancies across customer service, finance, retail, administration, manufacturing, logistics, healthcare and trades."
+    },
+    {
+      "id": "et-ethioworks",
+      "country": "Ethiopia",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Ethioworks",
+      "url": "https://ethioworks.com/",
+      "authority": "Recruitment platform",
+      "description": "Ethiopian job listings and education opportunities across industries."
+    },
+    {
+      "id": "af-work",
+      "country": "Global",
+      "sector": "business",
+      "category": "Africa-wide jobs",
+      "name": "Work Africa country network",
+      "url": "https://work.ke/",
+      "authority": "Multi-country jobs network",
+      "description": "The Work country network lists job destinations for Kenya, Tanzania, Uganda, South Africa, Ghana, Zambia, Nigeria and Ethiopia."
+    },
+    {
+      "id": "af-jobtech",
+      "country": "Global",
+      "sector": "tech",
+      "category": "African job platforms and digital work",
+      "name": "Jobtech Alliance platform directory",
+      "url": "https://jobtechalliance.com/platform-membership/",
+      "authority": "Ecosystem directory",
+      "description": "Discover African job boards, blue-collar marketplaces, sales-agent networks, creator platforms and digital work providers."
+    },
+    {
+      "id": "ke-associations",
+      "country": "Kenya",
+      "sector": "business",
+      "category": "SMEs, manufacturers & private sector",
+      "name": "KEPSA — Private sector membership",
+      "url": "https://kepsa.or.ke/",
+      "authority": "Employer association",
+      "description": "Discover private-sector organisations, SMEs and employer networks across the Kenyan economy."
+    },
+    {
+      "id": "ke-kam",
+      "country": "Kenya",
+      "sector": "engineering",
+      "category": "Manufacturing, production & industrial jobs",
+      "name": "Kenya Association of Manufacturers",
+      "url": "https://kam.co.ke/",
+      "authority": "Industry association",
+      "description": "Manufacturer and industrial member discovery for production, quality, engineering, maintenance, stores and supply-chain roles."
+    },
+    {
+      "id": "ke-kapea",
+      "country": "Kenya",
+      "sector": "recruitment",
+      "category": "Recruitment agencies & staffing",
+      "name": "KAPEA — Private Employment Agencies",
+      "url": "https://www.kapea-ke.org/",
+      "authority": "Recruitment association",
+      "description": "Find recruitment agency members and verify recruitment channels before sharing personal information."
+    },
+    {
+      "id": "ke-asmak",
+      "country": "Kenya",
+      "sector": "recruitment",
+      "category": "Overseas recruitment & staffing",
+      "name": "ASMAK — Association of Skilled Migrant Agencies",
+      "url": "https://asmak.co.ke/",
+      "authority": "Recruitment association",
+      "description": "Discover recruiter members; verify agency licensing with the National Employment Authority before paying or signing."
+    },
+    {
+      "id": "ke-bpo",
+      "country": "Kenya",
+      "sector": "customer-care",
+      "category": "Customer care, contact centres & BPO",
+      "name": "Kenya ICT Action Network / ICT ecosystem",
+      "url": "https://www.kenet.or.ke/",
+      "authority": "ICT ecosystem directory",
+      "description": "Explore ICT and digital services employers for customer support, help desk, contact-centre, technical support and BPO roles."
+    },
+    {
+      "id": "global-linkedin",
+      "country": "Global",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "LinkedIn Jobs — country and role search",
+      "url": "https://www.linkedin.com/jobs/",
+      "authority": "Global job platform",
+      "description": "Search by exact job title, employer, country, town and remote work. Verify the employer's own career page."
+    },
+    {
+      "id": "global-indeed",
+      "country": "Global",
+      "sector": "business",
+      "category": "All sectors & job types",
+      "name": "Indeed — international jobs",
+      "url": "https://www.indeed.com/worldwide",
+      "authority": "Global job platform",
+      "description": "Search frontline, shift, casual, contract, permanent, remote and professional roles by country."
+    },
+    {
+      "id": "global-relief",
+      "country": "Global",
+      "sector": "ngo",
+      "category": "Humanitarian, NGO & development",
+      "name": "ReliefWeb Jobs",
+      "url": "https://reliefweb.int/jobs",
+      "authority": "Humanitarian job platform",
+      "description": "Humanitarian response, programme, logistics, health, protection, finance and field roles."
+    },
+    {
+      "id": "global-impact",
+      "country": "Global",
+      "sector": "ngo",
+      "category": "International development & NGOs",
+      "name": "Impactpool",
+      "url": "https://www.impactpool.org/jobs",
+      "authority": "International organisation jobs",
+      "description": "UN agencies, development banks, NGOs, international programmes and consultancies."
+    },
+    {
+      "id": "global-workable",
+      "country": "Global",
+      "sector": "business",
+      "category": "Startups & SMEs using ATS",
+      "name": "Workable public job boards",
+      "url": "https://apply.workable.com/",
+      "authority": "Employer ATS job boards",
+      "description": "Find startups and SMEs publishing vacancies through Workable-hosted employer job pages."
+    },
+    {
+      "id": "global-greenhouse",
+      "country": "Global",
+      "sector": "tech",
+      "category": "Technology & startups",
+      "name": "Greenhouse-hosted employer job boards",
+      "url": "https://boards.greenhouse.io/",
+      "authority": "Employer ATS job boards",
+      "description": "Discover direct employer vacancies hosted on Greenhouse; apply on the employer's own board."
+    },
+    {
+      "id": "global-lever",
+      "country": "Global",
+      "sector": "business",
+      "category": "Startups & growing companies",
+      "name": "Lever-hosted employer job boards",
+      "url": "https://jobs.lever.co/",
+      "authority": "Employer ATS job boards",
+      "description": "Discover vacancies from employers using Lever; listings are employer-specific."
+    },
+    {
+      "id": "global-hospitality",
+      "country": "Global",
+      "sector": "hospitality",
+      "category": "Hotels, restaurants & tourism",
+      "name": "Hospitality job discovery",
+      "url": "https://www.hcareers.com/",
+      "authority": "Sector job board",
+      "description": "Hotels, restaurants, catering, front desk, housekeeping, kitchen, events and tourism roles."
+    },
+    {
+      "id": "global-health",
+      "country": "Global",
+      "sector": "health",
+      "category": "Healthcare & life sciences",
+      "name": "Health eCareers",
+      "url": "https://www.healthecareers.com/",
+      "authority": "Sector job board",
+      "description": "Healthcare, clinical, laboratory, allied health and medical administration vacancies."
+    },
+    {
+      "id": "global-construction",
+      "country": "Global",
+      "sector": "trades",
+      "category": "Construction & skilled trades",
+      "name": "Construction job discovery",
+      "url": "https://www.constructionjobs.com/",
+      "authority": "Sector job board",
+      "description": "Construction, site operations, skilled trades, maintenance, safety and engineering roles."
+    },
+    {
+      "id": "global-retail",
+      "country": "Global",
+      "sector": "sales",
+      "category": "Retail, wholesale & customer service",
+      "name": "Retail job discovery",
+      "url": "https://www.retailjobs.com/",
+      "authority": "Sector job board",
+      "description": "Retail sales, cashier, merchandising, store management, customer service and distribution roles."
     }
   ]
 }
