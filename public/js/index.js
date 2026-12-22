@@ -66,3 +66,5 @@ $('#jobAlertForm')?.addEventListener('submit',e=>{e.preventDefault();startBrowse
 if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.getItem('nh-job-alert'));$('#alertCategory').value=pref.category||'';$('#alertCountry').value=pref.country||'';$('#alertStatus').textContent='Your browser alert is saved on this device.';}catch{}}
 setInterval(()=>checkAlert(false),5*60*1000);
 $('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());location.href=`/search.html${p.toString()?`?${p}`:''}`;});
+
+window.addEventListener('nh-language-change',()=>{drawTiles();drawIndustries();});
