@@ -5270,6 +5270,122 @@ const NH_COUNTRY_NOTE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_COUNTRY_NOTE_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_FILTER_ALL_WORDS={
+  "en": {
+    "allOpportunityTypes": "All opportunity types",
+    "allRegions": "All regions",
+    "allPlatformTypes": "All platform types",
+    "allStatuses": "All statuses",
+    "allCategories": "All categories"
+  },
+  "sw": {
+    "allOpportunityTypes": "Aina zote za fursa",
+    "allRegions": "Maeneo yote",
+    "allPlatformTypes": "Aina zote za majukwaa",
+    "allStatuses": "Hali zote",
+    "allCategories": "Makundi yote"
+  },
+  "fr": {
+    "allOpportunityTypes": "Tous les types d’opportunités",
+    "allRegions": "Toutes les régions",
+    "allPlatformTypes": "Tous les types de plateformes",
+    "allStatuses": "Tous les statuts",
+    "allCategories": "Toutes les catégories"
+  },
+  "de": {
+    "allOpportunityTypes": "Alle Opportunity-Arten",
+    "allRegions": "Alle Regionen",
+    "allPlatformTypes": "Alle Plattformtypen",
+    "allStatuses": "Alle Status",
+    "allCategories": "Alle Kategorien"
+  },
+  "es": {
+    "allOpportunityTypes": "Todos los tipos de oportunidades",
+    "allRegions": "Todas las regiones",
+    "allPlatformTypes": "Todos los tipos de plataforma",
+    "allStatuses": "Todos los estados",
+    "allCategories": "Todas las categorías"
+  },
+  "pt": {
+    "allOpportunityTypes": "Todos os tipos de oportunidade",
+    "allRegions": "Todas as regiões",
+    "allPlatformTypes": "Todos os tipos de plataforma",
+    "allStatuses": "Todos os estados",
+    "allCategories": "Todas as categorias"
+  },
+  "ar": {
+    "allOpportunityTypes": "جميع أنواع الفرص",
+    "allRegions": "جميع المناطق",
+    "allPlatformTypes": "جميع أنواع المنصات",
+    "allStatuses": "جميع الحالات",
+    "allCategories": "جميع الفئات"
+  },
+  "hi": {
+    "allOpportunityTypes": "सभी अवसर प्रकार",
+    "allRegions": "सभी क्षेत्र",
+    "allPlatformTypes": "सभी प्लेटफ़ॉर्म प्रकार",
+    "allStatuses": "सभी स्थितियाँ",
+    "allCategories": "सभी श्रेणियाँ"
+  },
+  "zh": {
+    "allOpportunityTypes": "所有机会类型",
+    "allRegions": "所有地区",
+    "allPlatformTypes": "所有平台类型",
+    "allStatuses": "所有状态",
+    "allCategories": "所有类别"
+  },
+  "bn": {
+    "allOpportunityTypes": "সব ধরনের সুযোগ",
+    "allRegions": "সব অঞ্চল",
+    "allPlatformTypes": "সব প্ল্যাটফর্মের ধরন",
+    "allStatuses": "সব অবস্থা",
+    "allCategories": "সব বিভাগ"
+  },
+  "ur": {
+    "allOpportunityTypes": "تمام اقسام کے مواقع",
+    "allRegions": "تمام خطے",
+    "allPlatformTypes": "تمام پلیٹ فارم اقسام",
+    "allStatuses": "تمام حالتیں",
+    "allCategories": "تمام زمرے"
+  },
+  "am": {
+    "allOpportunityTypes": "ሁሉም የእድል አይነቶች",
+    "allRegions": "ሁሉም ክልሎች",
+    "allPlatformTypes": "ሁሉም የመድረክ አይነቶች",
+    "allStatuses": "ሁሉም ሁኔታዎች",
+    "allCategories": "ሁሉም ምድቦች"
+  },
+  "ha": {
+    "allOpportunityTypes": "Duk nau’in damarmaki",
+    "allRegions": "Duk yankuna",
+    "allPlatformTypes": "Duk nau’in dandamali",
+    "allStatuses": "Duk yanayi",
+    "allCategories": "Duk rukunai"
+  },
+  "yo": {
+    "allOpportunityTypes": "Gbogbo irú àǹfààní",
+    "allRegions": "Gbogbo agbègbè",
+    "allPlatformTypes": "Gbogbo irú pẹpẹ",
+    "allStatuses": "Gbogbo ipò",
+    "allCategories": "Gbogbo ẹ̀ka"
+  },
+  "rw": {
+    "allOpportunityTypes": "Ubwoko bw’amahirwe bwose",
+    "allRegions": "Uturere twose",
+    "allPlatformTypes": "Ubwoko bw’imbuga bwose",
+    "allStatuses": "Imiterere yose",
+    "allCategories": "Ibyiciro byose"
+  },
+  "so": {
+    "allOpportunityTypes": "Dhammaan noocyada fursadaha",
+    "allRegions": "Dhammaan gobollada",
+    "allPlatformTypes": "Dhammaan noocyada madalaha",
+    "allStatuses": "Dhammaan xaaladaha",
+    "allCategories": "Dhammaan qaybaha"
+  }
+};
+for(const [code,words] of Object.entries(NH_FILTER_ALL_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
