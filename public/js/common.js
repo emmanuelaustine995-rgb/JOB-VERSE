@@ -1998,6 +1998,106 @@ const NH_EMPLOYER_STATUS_WORDS={
 };
 for(const [code,words] of Object.entries(NH_EMPLOYER_STATUS_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_EMPLOYER_FEED_COUNT_WORDS={
+  "en": {
+    "listedVacancies": "listed vacancies",
+    "feedsRefreshed": "feeds refreshed",
+    "feedsUnavailable": "temporarily unavailable",
+    "snapshotStale": "snapshot is stale"
+  },
+  "sw": {
+    "listedVacancies": "nafasi zilizoorodheshwa",
+    "feedsRefreshed": "mitiririko imesasishwa",
+    "feedsUnavailable": "hazipatikani kwa sasa",
+    "snapshotStale": "taarifa zilizohifadhiwa zimepitwa na wakati"
+  },
+  "fr": {
+    "listedVacancies": "offres répertoriées",
+    "feedsRefreshed": "flux actualisés",
+    "feedsUnavailable": "temporairement indisponibles",
+    "snapshotStale": "données en cache anciennes"
+  },
+  "de": {
+    "listedVacancies": "aufgeführte Stellen",
+    "feedsRefreshed": "Feeds aktualisiert",
+    "feedsUnavailable": "vorübergehend nicht verfügbar",
+    "snapshotStale": "Datenstand ist veraltet"
+  },
+  "es": {
+    "listedVacancies": "vacantes publicadas",
+    "feedsRefreshed": "fuentes actualizadas",
+    "feedsUnavailable": "temporalmente no disponibles",
+    "snapshotStale": "datos desactualizados"
+  },
+  "pt": {
+    "listedVacancies": "vagas listadas",
+    "feedsRefreshed": "feeds atualizados",
+    "feedsUnavailable": "temporariamente indisponíveis",
+    "snapshotStale": "dados desatualizados"
+  },
+  "ar": {
+    "listedVacancies": "وظائف مدرجة",
+    "feedsRefreshed": "مصادر تم تحديثها",
+    "feedsUnavailable": "غير متاحة مؤقتًا",
+    "snapshotStale": "البيانات قديمة"
+  },
+  "hi": {
+    "listedVacancies": "सूचीबद्ध रिक्तियाँ",
+    "feedsRefreshed": "फ़ीड अपडेट हुए",
+    "feedsUnavailable": "अस्थायी रूप से अनुपलब्ध",
+    "snapshotStale": "डेटा पुराना है"
+  },
+  "zh": {
+    "listedVacancies": "个已列出的职位",
+    "feedsRefreshed": "个信息源已刷新",
+    "feedsUnavailable": "暂时不可用",
+    "snapshotStale": "数据快照已过期"
+  },
+  "bn": {
+    "listedVacancies": "টি তালিকাভুক্ত পদ",
+    "feedsRefreshed": "টি ফিড হালনাগাদ হয়েছে",
+    "feedsUnavailable": "সাময়িকভাবে অনুপলব্ধ",
+    "snapshotStale": "তথ্য পুরোনো"
+  },
+  "ur": {
+    "listedVacancies": "درج شدہ آسامیاں",
+    "feedsRefreshed": "فیڈز تازہ ہوئیں",
+    "feedsUnavailable": "عارضی طور پر دستیاب نہیں",
+    "snapshotStale": "ڈیٹا پرانا ہے"
+  },
+  "am": {
+    "listedVacancies": "የተዘረዘሩ ክፍት ቦታዎች",
+    "feedsRefreshed": "ምንጮች ታድሰዋል",
+    "feedsUnavailable": "ለጊዜው አይገኙም",
+    "snapshotStale": "የተቀመጠው መረጃ ያረጀ ነው"
+  },
+  "ha": {
+    "listedVacancies": "guraben aiki da aka jera",
+    "feedsRefreshed": "an sabunta hanyoyin bayanai",
+    "feedsUnavailable": "ba sa samuwa na ɗan lokaci",
+    "snapshotStale": "bayanan da aka ajiye sun tsufa"
+  },
+  "yo": {
+    "listedVacancies": "àwọn iṣẹ́ tí a ṣe àkójọ",
+    "feedsRefreshed": "àwọn orísun ti tún ṣe àtúnṣe",
+    "feedsUnavailable": "kò sí fún ìgbà díẹ̀",
+    "snapshotStale": "àwòrán dátà ti di àtijọ́"
+  },
+  "rw": {
+    "listedVacancies": "imyanya y’akazi yagaragajwe",
+    "feedsRefreshed": "amakuru mashya yabonetse",
+    "feedsUnavailable": "ntiboneka by’agateganyo",
+    "snapshotStale": "amakuru yabitswe yarashaje"
+  },
+  "so": {
+    "listedVacancies": "shaqooyin la taxay",
+    "feedsRefreshed": "xogaha waa la cusboonaysiiyey",
+    "feedsUnavailable": "si ku meel gaar ah lama heli karo",
+    "snapshotStale": "xogtii kaydsanayd waa duugowday"
+  }
+};
+for(const [code,words] of Object.entries(NH_EMPLOYER_FEED_COUNT_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
