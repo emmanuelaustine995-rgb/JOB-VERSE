@@ -41,11 +41,12 @@ test('merges providers, removes duplicates, and survives a failing provider', as
   assert.ok(r.providers.find((p) => p.key === 'arbeitnow' && p.ok === true));
 });
 
-test('online jobs open to Africa show for a Kenya search', async () => {
-  const r = await search({ q: 'customer support', country: 'KE' });
-  assert.equal(r.total, 1);
-  assert.equal(r.jobs[0].kind, 'online');
-  assert.equal(r.facets.kind.online, 1);
+test('online jobs stay separate from ordinary country searches', async () => {
+  const ordinary = await search({ q: 'customer support', country: 'KE' });
+  assert.equal(ordinary.total, 0, 'remote roles do not spill into ordinary local job results');
+  const online = await search({ q: 'customer support', country: 'KE', kind: 'online' });
+  assert.equal(online.total, 1, 'Africa-eligible remote roles remain discoverable in Online & remote');
+  assert.equal(online.jobs[0].kind, 'online');
 });
 
 test('community posts: validation, moderation, and publishing', async () => {
