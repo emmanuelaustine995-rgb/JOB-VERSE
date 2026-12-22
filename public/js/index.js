@@ -27,6 +27,7 @@ const INDUSTRIES = [
  ['manufacturing','🏭','Manufacturing & quality','Production, factory operations, quality assurance and maintenance.'],
  ['security','🛡️','Security & protection','Safety, security operations, risk and emergency response.'],
 ];
+const INDUSTRY_TRANSLATIONS={agri:'industryAgriculture',finance:'industryFinance',business:'industryBusiness',creative:'industryCreative',health:'industryHealth',education:'industryEducation',tech:'industryTech',engineering:'industryEngineering',ngo:'industryNgo',sales:'industrySales',logistics:'industryLogistics',hospitality:'industryHospitality',legal:'industryLegal',energy:'industryEnergy',science:'industryScience',public:'industryPublic',manufacturing:'industryManufacturing',security:'industrySecurity'};
 function drawTiles(counts = {}) {
  const box=$('#tiles'); if(!box)return;
  box.replaceChildren(...TILES.map(([kind,cls,titleKey,descKey])=>h('a',{class:`tile ${cls}`,href:`/search.html?kind=${kind}`},h('h3',{},t(titleKey)),h('p',{},t(descKey)),h('span',{class:'count'},counts[kind]>0?`${counts[kind]} ${t('jobsListed')}`:t('browseJobs')))));
@@ -34,7 +35,7 @@ function drawTiles(counts = {}) {
 function searchUrl(item){const p=new URLSearchParams();if(item.category)p.set('category',item.category);else p.set('q',item.query);const country=$('#industryCountry')?.value,kind=$('#industryKind')?.value;if(country)p.set('country',country);if(kind)p.set('kind',kind);return '/search.html?'+p;}
 function drawIndustries(){
  const grid=$('#industryGrid');if(!grid)return;
- grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business',energy:'energy',science:'science',public:'government',manufacturing:'manufacturing',security:'security'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},title),h('p',{},desc),h('b',{},'Explore opportunities →'));}));
+ grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business',energy:'energy',science:'science',public:'government',manufacturing:'manufacturing',security:'security'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},t(INDUSTRY_TRANSLATIONS[key]||title)),h('p',{},t('browseIndustry')),h('b',{},t('exploreIndustry')+' →'));}));
 }
 function fillSelect(select,items,first){if(!select)return;for(const [key,label] of Object.entries(items||{}))select.append(h('option',{value:key},label));}
 function startBrowserAlert(category,country){
