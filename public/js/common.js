@@ -5386,6 +5386,154 @@ const NH_FILTER_ALL_WORDS={
 };
 for(const [code,words] of Object.entries(NH_FILTER_ALL_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_POST_FORM_EXTRA_WORDS={
+  "en": {
+    "neighbourhood": "Estate / neighbourhood",
+    "neighbourhoodPlaceholder": "Area or neighbourhood",
+    "occupationPlaceholder": "Cleaner, gardener, cyber attendant, house help, driver",
+    "jobDescriptionPlaceholder": "Describe the tasks, schedule, useful skills and expected start date.",
+    "payExample": "KES 1,500 per day",
+    "phoneCall": "Phone call",
+    "applicationLink": "Application link"
+  },
+  "sw": {
+    "neighbourhood": "Mtaa / kitongoji",
+    "neighbourhoodPlaceholder": "Eneo au kitongoji",
+    "occupationPlaceholder": "Msafishaji, mtunza bustani, mhudumu wa cyber, msaidizi wa nyumbani, dereva",
+    "jobDescriptionPlaceholder": "Eleza kazi, ratiba, ujuzi unaohitajika na tarehe ya kuanza.",
+    "payExample": "KES 1,500 kwa siku",
+    "phoneCall": "Simu",
+    "applicationLink": "Kiungo cha maombi"
+  },
+  "fr": {
+    "neighbourhood": "Quartier",
+    "neighbourhoodPlaceholder": "Zone ou quartier",
+    "occupationPlaceholder": "Agent d’entretien, jardinier, assistant informatique, aide à domicile, chauffeur",
+    "jobDescriptionPlaceholder": "Décrivez les tâches, les horaires, les compétences utiles et la date de début prévue.",
+    "payExample": "KES 1 500 par jour",
+    "phoneCall": "Appel téléphonique",
+    "applicationLink": "Lien de candidature"
+  },
+  "de": {
+    "neighbourhood": "Stadtteil / Wohngebiet",
+    "neighbourhoodPlaceholder": "Gebiet oder Stadtteil",
+    "occupationPlaceholder": "Reinigungskraft, Gärtner, Computerhilfe, Haushaltshilfe, Fahrer",
+    "jobDescriptionPlaceholder": "Beschreiben Sie Aufgaben, Zeitplan, nützliche Fähigkeiten und den voraussichtlichen Starttermin.",
+    "payExample": "KES 1.500 pro Tag",
+    "phoneCall": "Telefonanruf",
+    "applicationLink": "Bewerbungslink"
+  },
+  "es": {
+    "neighbourhood": "Barrio / zona",
+    "neighbourhoodPlaceholder": "Zona o barrio",
+    "occupationPlaceholder": "Personal de limpieza, jardinero, asistente informático, ayuda doméstica, conductor",
+    "jobDescriptionPlaceholder": "Describe las tareas, el horario, las habilidades útiles y la fecha prevista de inicio.",
+    "payExample": "KES 1.500 al día",
+    "phoneCall": "Llamada telefónica",
+    "applicationLink": "Enlace de solicitud"
+  },
+  "pt": {
+    "neighbourhood": "Bairro / zona",
+    "neighbourhoodPlaceholder": "Zona ou bairro",
+    "occupationPlaceholder": "Profissional de limpeza, jardineiro, assistente informático, apoio doméstico, motorista",
+    "jobDescriptionPlaceholder": "Descreva as tarefas, o horário, as competências úteis e a data prevista de início.",
+    "payExample": "KES 1.500 por dia",
+    "phoneCall": "Chamada telefónica",
+    "applicationLink": "Link de candidatura"
+  },
+  "ar": {
+    "neighbourhood": "الحي / المنطقة",
+    "neighbourhoodPlaceholder": "المنطقة أو الحي",
+    "occupationPlaceholder": "عامل نظافة، بستاني، مساعد حاسوب، مساعد منزلي، سائق",
+    "jobDescriptionPlaceholder": "صف المهام والجدول والمهارات المفيدة وتاريخ البدء المتوقع.",
+    "payExample": "1,500 شلن كيني يوميًا",
+    "phoneCall": "مكالمة هاتفية",
+    "applicationLink": "رابط التقديم"
+  },
+  "hi": {
+    "neighbourhood": "मोहल्ला / क्षेत्र",
+    "neighbourhoodPlaceholder": "क्षेत्र या मोहल्ला",
+    "occupationPlaceholder": "सफाईकर्मी, माली, कंप्यूटर सहायक, घरेलू सहायक, चालक",
+    "jobDescriptionPlaceholder": "काम, समय-सारणी, उपयोगी कौशल और अपेक्षित प्रारंभ तिथि बताएँ।",
+    "payExample": "KES 1,500 प्रतिदिन",
+    "phoneCall": "फ़ोन कॉल",
+    "applicationLink": "आवेदन लिंक"
+  },
+  "zh": {
+    "neighbourhood": "社区 / 街区",
+    "neighbourhoodPlaceholder": "区域或社区",
+    "occupationPlaceholder": "清洁工、园丁、电脑服务员、家政帮工、司机",
+    "jobDescriptionPlaceholder": "请描述工作任务、时间安排、所需技能和预计开始日期。",
+    "payExample": "每天 1,500 肯尼亚先令",
+    "phoneCall": "电话联系",
+    "applicationLink": "申请链接"
+  },
+  "bn": {
+    "neighbourhood": "এলাকা / পাড়া",
+    "neighbourhoodPlaceholder": "এলাকা বা পাড়া",
+    "occupationPlaceholder": "পরিচ্ছন্নতাকর্মী, মালী, কম্পিউটার সহকারী, গৃহসহায়ক, চালক",
+    "jobDescriptionPlaceholder": "কাজের বিবরণ, সময়সূচি, প্রয়োজনীয় দক্ষতা ও সম্ভাব্য শুরুর তারিখ লিখুন।",
+    "payExample": "প্রতিদিন KES 1,500",
+    "phoneCall": "ফোন কল",
+    "applicationLink": "আবেদনের লিংক"
+  },
+  "ur": {
+    "neighbourhood": "علاقہ / محلہ",
+    "neighbourhoodPlaceholder": "علاقہ یا محلہ",
+    "occupationPlaceholder": "صفائی کرنے والا، مالی، کمپیوٹر معاون، گھریلو مددگار، ڈرائیور",
+    "jobDescriptionPlaceholder": "کام، اوقات، مفید مہارتیں اور متوقع آغاز کی تاریخ بیان کریں۔",
+    "payExample": "روزانہ KES 1,500",
+    "phoneCall": "فون کال",
+    "applicationLink": "درخواست کا لنک"
+  },
+  "am": {
+    "neighbourhood": "ሰፈር / አካባቢ",
+    "neighbourhoodPlaceholder": "አካባቢ ወይም ሰፈር",
+    "occupationPlaceholder": "ጽዳት ሠራተኛ፣ አትክልተኛ፣ የኮምፒውተር ረዳት፣ የቤት ረዳት፣ ሾፌር",
+    "jobDescriptionPlaceholder": "ተግባራትን፣ የሥራ ሰዓትን፣ አስፈላጊ ክህሎቶችንና የሚጀምርበትን ቀን ይግለጹ።",
+    "payExample": "KES 1,500 በቀን",
+    "phoneCall": "የስልክ ጥሪ",
+    "applicationLink": "የማመልከቻ አገናኝ"
+  },
+  "ha": {
+    "neighbourhood": "Unguwa / yanki",
+    "neighbourhoodPlaceholder": "Yanki ko unguwa",
+    "occupationPlaceholder": "Mai tsaftacewa, mai lambu, mai taimakon kwamfuta, mai taimakon gida, direba",
+    "jobDescriptionPlaceholder": "Bayyana ayyukan, jadawali, ƙwarewar da ake buƙata da ranar farawa.",
+    "payExample": "KES 1,500 a rana",
+    "phoneCall": "Kiran waya",
+    "applicationLink": "Hanyar neman aiki"
+  },
+  "yo": {
+    "neighbourhood": "Àdúgbò / agbègbè",
+    "neighbourhoodPlaceholder": "Agbègbè tàbí àdúgbò",
+    "occupationPlaceholder": "Olùmọ́tótó, olùtọ́jú ọgbà, olùrànlọ́wọ́ kọ̀mpútà, olùrànlọ́wọ́ ilé, awakọ̀",
+    "jobDescriptionPlaceholder": "Ṣàlàyé iṣẹ́ náà, àkókò iṣẹ́, ọgbọ́n tó yẹ àti ọjọ́ tí iṣẹ́ yóò bẹ̀rẹ̀.",
+    "payExample": "KES 1,500 lójoojúmọ́",
+    "phoneCall": "Ìpè fóònù",
+    "applicationLink": "Ìjápọ̀ ìbéèrè iṣẹ́"
+  },
+  "rw": {
+    "neighbourhood": "Umudugudu / agace",
+    "neighbourhoodPlaceholder": "Agace cyangwa umudugudu",
+    "occupationPlaceholder": "Umunyasukura, umurimyi, umufasha wa mudasobwa, umufasha wo mu rugo, umushoferi",
+    "jobDescriptionPlaceholder": "Sobanura imirimo, gahunda, ubumenyi bukenewe n’itariki uteganya gutangiriraho.",
+    "payExample": "KES 1.500 ku munsi",
+    "phoneCall": "Guhamagara kuri telefoni",
+    "applicationLink": "Ihuza ryo gusaba akazi"
+  },
+  "so": {
+    "neighbourhood": "Xaafad / deegaan",
+    "neighbourhoodPlaceholder": "Goob ama xaafad",
+    "occupationPlaceholder": "Nadaafadle, beeraley, kaaliye kombiyuutar, caawiye guri, darawal",
+    "jobDescriptionPlaceholder": "Sharax hawlaha, jadwalka, xirfadaha loo baahan yahay iyo taariikhda la filayo in shaqadu bilaabato.",
+    "payExample": "KES 1,500 maalintii",
+    "phoneCall": "Wicitaan telefoon",
+    "applicationLink": "Xiriirka codsiga"
+  }
+};
+for(const [code,words] of Object.entries(NH_POST_FORM_EXTRA_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
