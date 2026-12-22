@@ -1,11 +1,11 @@
-import { $, h, api, jobCard, renderChrome } from './common.js';
+import { $, h, api, jobCard, renderChrome, t } from './common.js';
 renderChrome('home');
 
 const TILES = [
-  ['regular', 't-regular', 'Office & regular jobs', 'Full-time and contract roles at companies and organisations.'],
-  ['casual', 't-casual', 'Casual & small jobs', 'Part-time, one-off and local work: cleaning, delivery, shops, farms.'],
-  ['online', 't-online', 'Online & remote', 'Work from anywhere: support, writing, design, software.'],
-  ['internship', 't-intern', 'Internships & attachments', 'A first step for students and recent graduates.'],
+  ['regular', 't-regular', 'kindRegular', 'tileRegularDesc'],
+  ['casual', 't-casual', 'kindCasual', 'tileCasualDesc'],
+  ['online', 't-online', 'kindOnline', 'tileOnlineDesc'],
+  ['internship', 't-intern', 'kindInternship', 'tileInternshipDesc'],
 ];
 const INDUSTRIES = [
  ['agri','🌱','Agriculture & agribusiness','Farming, agronomy, livestock, food systems and agricultural finance.'],
@@ -29,7 +29,7 @@ const INDUSTRIES = [
 ];
 function drawTiles(counts = {}) {
  const box=$('#tiles'); if(!box)return;
- box.replaceChildren(...TILES.map(([kind,cls,title,desc])=>h('a',{class:`tile ${cls}`,href:`/search.html?kind=${kind}`},h('h3',{},title),h('p',{},desc),h('span',{class:'count'},counts[kind]?`${counts[kind]} open now`:'Browse jobs'))));
+ box.replaceChildren(...TILES.map(([kind,cls,titleKey,descKey])=>h('a',{class:`tile ${cls}`,href:`/search.html?kind=${kind}`},h('h3',{},t(titleKey)),h('p',{},t(descKey)),h('span',{class:'count'},counts[kind]>0?`${counts[kind]} ${t('jobsListed')}`:t('browseJobs')))));
 }
 function searchUrl(item){const p=new URLSearchParams();if(item.category)p.set('category',item.category);else p.set('q',item.query);const country=$('#industryCountry')?.value,kind=$('#industryKind')?.value;if(country)p.set('country',country);if(kind)p.set('kind',kind);return '/search.html?'+p;}
 function drawIndustries(){
@@ -38,28 +38,29 @@ function drawIndustries(){
 }
 function fillSelect(select,items,first){if(!select)return;for(const [key,label] of Object.entries(items||{}))select.append(h('option',{value:key},label));}
 function startBrowserAlert(category,country){
- const status=$('#alertStatus');if(!('Notification'in window)){status.textContent='This browser does not support notifications. You can still use job search and check back for new listings.';return;}
+ const status=$('#alertStatus');if(!('Notification'in window)){status.textContent=t('watchNoNotifications');return;}
  Notification.requestPermission().then(permission=>{
-  if(permission!=='granted'){status.textContent='Notifications were not enabled. Allow notifications for this site in your browser settings.';return;}
+  if(permission!=='granted'){status.textContent=t('watchAllowNotifications');return;}
   const pref={category,country,ids:[],createdAt:Date.now()};localStorage.setItem('nh-job-alert',JSON.stringify(pref));
-  status.textContent='Alert enabled on this device. Keep NextHorizon open to receive matching new-job notifications.';
+  status.textContent=t('alertEnabled');alertStatusKey='alertEnabled';
   checkAlert(true);
  });
 }
 let alertBusy=false;
+let alertStatusKey='alertSaved';
 async function checkAlert(initial=false){
  if(alertBusy||Notification.permission!=='granted')return;const raw=localStorage.getItem('nh-job-alert');if(!raw)return;alertBusy=true;
- try{const pref=JSON.parse(raw),p=new URLSearchParams({pageSize:'20'});if(pref.category)p.set('category',pref.category);if(pref.country)p.set('country',pref.country);const data=await api('/api/search?'+p);const ids=(data.jobs||[]).map(j=>j.id);if(!initial){const known=new Set(pref.ids||[]),fresh=(data.jobs||[]).filter(j=>!known.has(j.id));fresh.slice(0,3).forEach(j=>new Notification('New NextHorizon job',{body:`${j.title} · ${j.company||'Employer'} · ${j.location||'Location not specified'}`,tag:j.id}));}pref.ids=ids;localStorage.setItem('nh-job-alert',JSON.stringify(pref));}
+ try{const pref=JSON.parse(raw),p=new URLSearchParams({pageSize:'20'});if(pref.category)p.set('category',pref.category);if(pref.country)p.set('country',pref.country);const data=await api('/api/search?'+p);const ids=(data.jobs||[]).map(j=>j.id);if(!initial){const known=new Set(pref.ids||[]),fresh=(data.jobs||[]).filter(j=>!known.has(j.id));fresh.slice(0,3).forEach(j=>new Notification(t('newJobNotification'),{body:`${j.title} · ${j.company||t('localEmployer')} · ${j.location||t('locationUnspecified')}`,tag:j.id}));}pref.ids=ids;localStorage.setItem('nh-job-alert',JSON.stringify(pref));}
  catch{}finally{alertBusy=false;}
 }
 (async()=>{
  try{
   const [meta,data]=await Promise.all([api('/api/meta'),api('/api/search?kind=regular&pageSize=8')]);
   drawTiles(data.facets.kind);
-  const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'Explore opportunities across the web'),h('p',{},'Live employer feeds may be temporarily unavailable. Search public job boards and official employer career websites by country and sector instead.')));
+  const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('noLiveJobsTitle')),h('p',{},t('noLiveJobsDesc'))));
   const cats=Object.entries(data.facets.category).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);const shown=cats.length?cats:Object.keys(meta.categories).filter(k=>k!=='other').map(k=>[k,0]);const sectors=$('#sectors');if(sectors)sectors.replaceChildren(...shown.map(([k,n])=>h('a',{href:`/search.html?category=${k}`},meta.categories[k],n?h('span',{},n):null)));
-  fillSelect($('#industryCountry'),meta.countries);fillSelect($('#alertCountry'),meta.countries);fillSelect($('#alertCategory'),meta.categories);try{const saved=JSON.parse(localStorage.getItem('nh-job-alert')||'null');if(saved){$('#alertCategory').value=saved.category||'';$('#alertCountry').value=saved.country||'';$('#alertStatus').textContent='Your browser alert is saved on this device.';}}catch{}drawIndustries();
- }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'Could not load jobs'),h('p',{},'Check your connection and refresh the page.')));}
+  fillSelect($('#industryCountry'),meta.countries);fillSelect($('#alertCountry'),meta.countries);fillSelect($('#alertCategory'),meta.categories);try{const saved=JSON.parse(localStorage.getItem('nh-job-alert')||'null');if(saved){$('#alertCategory').value=saved.category||'';$('#alertCountry').value=saved.country||'';$('#alertStatus').textContent=t('alertSaved');alertStatusKey='alertSaved';}}catch{}drawIndustries();
+ }catch{drawIndustries();const latest=$('#latest');if(latest)latest.replaceChildren(h('div',{class:'empty'},h('h3',{},t('jobLoadError')),h('p',{},t('tryConnection'))));}
 })();
 $('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKind')?.addEventListener('change',drawIndustries);
 $('#jobAlertForm')?.addEventListener('submit',e=>{e.preventDefault();startBrowserAlert($('#alertCategory').value,$('#alertCountry').value);});
@@ -67,4 +68,4 @@ if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.
 setInterval(()=>checkAlert(false),5*60*1000);
 $('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());location.href=`/search.html${p.toString()?`?${p}`:''}`;});
 
-window.addEventListener('nh-language-change',()=>{drawTiles();drawIndustries();});
+window.addEventListener('nh-language-change',()=>{drawTiles();drawIndustries();$('#alertStatus').textContent=t(alertStatusKey);});
