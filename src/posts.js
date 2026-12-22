@@ -52,13 +52,18 @@ export function add(body, moderation = true) {
   return { ok: true, status: post.status, id: post.id };
 }
 
-export const toJob = (p) => ({
+export const toJob = (p) => {
+  // Older/community records may already store contact as { method, value }.
+  // Normalize both legacy strings and structured contacts to one public shape.
+  const contact = p.contact && typeof p.contact === 'object' ? p.contact : { method: p.contactMethod, value: p.contact };
+  return ({
   id: p.id, title: p.title, company: p.company, location: [p.neighbourhood,p.town,p.region,p.country,p.location].filter(Boolean).join(', '), country:p.country||'', region:p.region||'', town:p.town||'', neighbourhood:p.neighbourhood||'', occupation:p.occupation||'', employerType:p.employerType||'individual',
   remote: p.kind === 'online', kind: KIND_MAP[p.kind], category: p.category,
   salary: p.pay || '', posted: p.createdAt, summary: p.description, url: '',
-  source: 'JobVerse community', via: '', tags: [], contact: { method: p.contactMethod, value: p.contact },
+  source: 'JobVerse community', via: '', tags: [], contact: { method: contact.method || p.contactMethod || '', value: String(contact.value ?? '') },
   fullDescription: p.description,
-});
+  });
+};
 
 const live = (p) => Date.now() - Date.parse(p.createdAt) < EXPIRE_MS;
 export const listPublic = ({q='',country='',region='',town='',neighbourhood='',occupation='',kind='',category=''}={}) => posts.filter((p) => p.status === 'approved' && live(p)).filter(p=>{const hay=[p.title,p.company,p.location,p.country,p.region,p.town,p.neighbourhood,p.occupation,p.description].join(' ').toLowerCase();return (!q||q.toLowerCase().split(/\s+/).every(t=>hay.includes(t)))&&(!country||String(p.country||'').toLowerCase()===country.toLowerCase())&&(!region||String(p.region||'').toLowerCase().includes(region.toLowerCase()))&&(!town||String(p.town||'').toLowerCase().includes(town.toLowerCase()))&&(!neighbourhood||String(p.neighbourhood||'').toLowerCase().includes(neighbourhood.toLowerCase()))&&(!occupation||[p.occupation,p.title,p.description].join(' ').toLowerCase().includes(occupation.toLowerCase()))&&(!kind||KIND_MAP[p.kind]===kind)&&(!category||p.category===category);}).reverse();
