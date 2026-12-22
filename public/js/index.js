@@ -49,7 +49,7 @@ function startBrowserAlert(category,country){
 let alertBusy=false;
 let alertStatusKey='alertSaved';
 async function checkAlert(initial=false){
- if(alertBusy||Notification.permission!=='granted')return;const raw=localStorage.getItem('nh-job-alert');if(!raw)return;alertBusy=true;
+ if(alertBusy||!('Notification'in window)||Notification.permission!=='granted')return;const raw=localStorage.getItem('nh-job-alert');if(!raw)return;alertBusy=true;
  try{const pref=JSON.parse(raw),p=new URLSearchParams({pageSize:'20'});if(pref.category)p.set('category',pref.category);if(pref.country)p.set('country',pref.country);const data=await api('/api/search?'+p);const ids=(data.jobs||[]).map(j=>j.id);if(!initial){const known=new Set(pref.ids||[]),fresh=(data.jobs||[]).filter(j=>!known.has(j.id));fresh.slice(0,3).forEach(j=>new Notification(t('newJobNotification'),{body:`${j.title} · ${j.company||t('localEmployer')} · ${j.location||t('locationUnspecified')}`,tag:j.id}));}pref.ids=ids;localStorage.setItem('nh-job-alert',JSON.stringify(pref));}
  catch{}finally{alertBusy=false;}
 }
@@ -64,7 +64,7 @@ async function checkAlert(initial=false){
 })();
 $('#industryCountry')?.addEventListener('change',drawIndustries);$('#industryKind')?.addEventListener('change',drawIndustries);
 $('#jobAlertForm')?.addEventListener('submit',e=>{e.preventDefault();startBrowserAlert($('#alertCategory').value,$('#alertCountry').value);});
-if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.getItem('nh-job-alert'));$('#alertCategory').value=pref.category||'';$('#alertCountry').value=pref.country||'';$('#alertStatus').textContent='Your browser alert is saved on this device.';}catch{}}
+if(localStorage.getItem('nh-job-alert')){try{const pref=JSON.parse(localStorage.getItem('nh-job-alert'));$('#alertCategory').value=pref.category||'';$('#alertCountry').value=pref.country||'';$('#alertStatus').textContent=t('alertSaved');alertStatusKey='alertSaved';}catch{}}
 setInterval(()=>checkAlert(false),5*60*1000);
 $('#heroForm')?.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams();for(const[k,v]of new FormData(e.target))if(String(v).trim())p.set(k,String(v).trim());location.href=`/search.html${p.toString()?`?${p}`:''}`;});
 
