@@ -170,6 +170,27 @@ const NH_LOCAL_PAGE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_LOCAL_PAGE_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_NAV_WORDS={
+en:{regular:'Office & regular',online:'Online & remote',casual:'Casual & seasonal',internship:'Internships',local:'Local & household',menu:'Menu',quickSearch:'Quick search'},
+sw:{regular:'Ofisini na ajira za kawaida',online:'Kazi za mtandaoni',casual:'Kazi za muda na msimu',internship:'Mafunzo kazini',local:'Kazi za karibu na nyumbani',menu:'Menyu',quickSearch:'Tafuta kazi haraka'},
+fr:{regular:'Bureau et emplois réguliers',online:'En ligne et à distance',casual:'Emplois occasionnels et saisonniers',internship:'Stages',local:'Emplois locaux et à domicile',menu:'Menu',quickSearch:'Recherche rapide'},
+de:{regular:'Büro- und reguläre Jobs',online:'Online und remote',casual:'Gelegenheits- und Saisonarbeit',internship:'Praktika',local:'Lokale Arbeit und Haushalt',menu:'Menü',quickSearch:'Schnellsuche'},
+es:{regular:'Oficina y empleos regulares',online:'En línea y remoto',casual:'Trabajos ocasionales y temporales',internship:'Prácticas',local:'Trabajo local y doméstico',menu:'Menú',quickSearch:'Búsqueda rápida'},
+pt:{regular:'Escritório e empregos regulares',online:'Online e remoto',casual:'Trabalho ocasional e sazonal',internship:'Estágios',local:'Trabalho local e doméstico',menu:'Menu',quickSearch:'Pesquisa rápida'},
+ar:{regular:'وظائف مكتبية ومنتظمة',online:'عمل عبر الإنترنت وعن بُعد',casual:'عمل مؤقت وموسمي',internship:'تدريب عملي',local:'عمل محلي ومنزلي',menu:'القائمة',quickSearch:'بحث سريع'},
+hi:{regular:'कार्यालय और नियमित नौकरियाँ',online:'ऑनलाइन और रिमोट',casual:'अस्थायी और मौसमी काम',internship:'इंटर्नशिप',local:'स्थानीय और घरेलू काम',menu:'मेनू',quickSearch:'त्वरित खोज'},
+zh:{regular:'办公室及常规工作',online:'在线与远程工作',casual:'临时及季节性工作',internship:'实习',local:'本地及家政工作',menu:'菜单',quickSearch:'快速搜索'},
+bn:{regular:'অফিস ও নিয়মিত চাকরি',online:'অনলাইন ও দূরবর্তী কাজ',casual:'অস্থায়ী ও মৌসুমি কাজ',internship:'ইন্টার্নশিপ',local:'স্থানীয় ও গৃহস্থালি কাজ',menu:'মেনু',quickSearch:'দ্রুত অনুসন্ধান'},
+ur:{regular:'دفتری اور باقاعدہ ملازمتیں',online:'آن لائن اور دور سے کام',casual:'عارضی اور موسمی کام',internship:'انٹرن شپ',local:'مقامی اور گھریلو کام',menu:'مینو',quickSearch:'فوری تلاش'},
+am:{regular:'የቢሮ እና መደበኛ ሥራዎች',online:'የመስመር ላይ እና የርቀት ሥራ',casual:'ጊዜያዊ እና ወቅታዊ ሥራ',internship:'ልምምድ',local:'የአካባቢ እና የቤት ሥራ',menu:'ምናሌ',quickSearch:'ፈጣን ፍለጋ'},
+ha:{regular:'Aikin ofis da na yau da kullum',online:'Aikin intanet da na nesa',casual:'Aikin wucin gadi da na yanayi',internship:'Horon aiki',local:'Aikin gida da na kusa',menu:'Menu',quickSearch:'Bincike da sauri'},
+yo:{regular:'Iṣẹ́ ọ́fíìsì àti iṣẹ́ déédéé',online:'Iṣẹ́ orí ayélujára àti ti ọ̀nà jíjìn',casual:'Iṣẹ́ àkókò díẹ̀ àti ti àsìkò',internship:'Ìdánilẹ́kọ̀ọ́ iṣẹ́',local:'Iṣẹ́ agbègbè àti ilé',menu:'Àkójọ',quickSearch:'Ìwádìí kíákíá'},
+rw:{regular:'Akazi ko mu biro n’akazi gasanzwe',online:'Akazi ko kuri murandasi no kure',casual:'Akazi k’igihe gito n’ibihe by’isarura',internship:'Imenyerezamwuga',local:'Akazi ko mu gace no mu rugo',menu:'Ibikubiyemo',quickSearch:'Shakisha vuba'},
+so:{regular:'Shaqooyinka xafiiska iyo joogtada ah',online:'Shaqooyinka internetka iyo fogaan',casual:'Shaqooyinka ku-meelgaarka iyo xilliyada',internship:'Tababar shaqo',local:'Shaqooyinka deegaanka iyo guriga',menu:'Liiska',quickSearch:'Raadin degdeg ah'}
+};
+for(const [code,words] of Object.entries(NH_NAV_WORDS))Object.assign(NH_UI[code],words);
+
+
 
 
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
@@ -233,19 +254,19 @@ export function renderChrome(active) {
     brand.append(h('span',{class:'brand-word'},'Ne',h('span',{class:'brand-x'},'X'),'tHorizon'));
     const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Quick job search','id':'nh-main-menu'},
         link('/search.html','All jobs','search'),
-        h('a',{href:'/search.html?kind=regular'},'Office & regular'),
-        h('a',{href:'/search.html?kind=online'},'Online & remote'),
-        h('a',{href:'/search.html?kind=casual'},'Casual & seasonal'),
-        h('a',{href:'/search.html?kind=internship'},'Internships'),
-        h('a',{href:'/local-work.html'},'Local & household'));
+        h('a',{'data-nh-i18n':'regular',href:'/search.html?kind=regular'},'Office & regular'),
+        h('a',{'data-nh-i18n':'online',href:'/search.html?kind=online'},'Online & remote'),
+        h('a',{'data-nh-i18n':'casual',href:'/search.html?kind=casual'},'Casual & seasonal'),
+        h('a',{'data-nh-i18n':'internship',href:'/search.html?kind=internship'},'Internships'),
+        h('a',{'data-nh-i18n':'local',href:'/local-work.html'},'Local & household'));
     const menuButton=h('button',{type:'button',class:'nh-menu-toggle','aria-label':'Open quick job search','aria-controls':'nh-main-menu','aria-expanded':'false',onclick:()=>{
       const open=nav.classList.toggle('is-open');
       menuButton.setAttribute('aria-expanded',String(open));
       menuButton.setAttribute('aria-label',open?'Close quick job search':'Open quick job search');
       menuButton.innerHTML=open?'<span aria-hidden="true">×</span>':'<span aria-hidden="true">☰</span><span class="nh-menu-word">Menu</span>';
-    }},h('span',{'aria-hidden':'true'},'☰'),h('span',{class:'nh-menu-word'},'Quick search'));
+    }},h('span',{'aria-hidden':'true'},'☰'),h('span',{class:'nh-menu-word','data-nh-i18n':'quickSearch'},'Quick search'));
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}));
-    const language=h('label',{class:'nh-language-control'},h('span',{},'Language'),makeLanguageSelect());
+    const language=h('label',{class:'nh-language-control'},h('span',{'data-nh-i18n':'language'},'Language'),makeLanguageSelect());
     header.append(h('div',{class:'wrap nh-header-inner'},brand,menuButton,nav,language));
   }
   applyLanguage(currentLanguage());
