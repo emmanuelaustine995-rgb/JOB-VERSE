@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "Directory of verified official employer career destinations and selected public recruitment feeds. Includes large employers, startups, SMEs, microfinance, fintech and specialist firms. A directory listing is not a guarantee of a current vacancy; always confirm role status, location, eligibility and deadline on the employer's own page. Never pay recruitment fees. Use official employer contacts only; verify recruitment instructions and never pay unverified intermediaries.",
+  "notice": "Employer directory includes official career destinations, verified public vacancy feeds and selected employer talent pools across countries. A listed employer is not a guarantee of a current vacancy. Check the original employer page for role status, location, eligibility and deadlines. Never pay recruitment fees.",
   "sectors": [
     [
       "agri",
@@ -1467,6 +1467,212 @@
       "description": "Official public employment service for local and international opportunities, internships, jobseeker registration and recruitment-agency verification.",
       "careerUrl": "https://neaims.go.ke/",
       "sourceType": "Official Government of Kenya employment portal"
+    },
+    {
+      "id": "fido-africa",
+      "name": "Fido",
+      "sector": "finance",
+      "scope": "Ghana, Uganda, South Africa, Zambia",
+      "description": "African fintech and digital lending employer. Official careers page lists roles in collections, customer support, operations, marketing and business systems; check each role's country and closing date.",
+      "careerUrl": "https://gh.fido.money/careers",
+      "sourceType": "Official multi-country careers portal"
+    },
+    {
+      "id": "advans-ghana",
+      "name": "Advans Ghana",
+      "sector": "finance",
+      "scope": "Ghana",
+      "description": "Microfinance bank recruiting across field banking, client relationships, recovery, branch operations and support functions. Official portal also accepts spontaneous applications.",
+      "careerUrl": "https://advansghana.com/jobs/",
+      "sourceType": "Official vacancy and spontaneous-application portal"
+    },
+    {
+      "id": "rapidlink-ghana",
+      "name": "RapidLink Microfinance",
+      "sector": "finance",
+      "scope": "Ghana",
+      "description": "Ghanaian financial inclusion institution with roles in deposit mobilisation, sales, customer relationships and branch operations. Check its official careers page for current opportunities.",
+      "careerUrl": "https://www.rapidlinkgh.com/rapidlink-careers",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "signex-ghana",
+      "name": "SignEX Capital Solutions",
+      "sector": "finance",
+      "scope": "Ghana",
+      "description": "Growing micro-credit institution with community loan officer, field agent, finance, administration and community coordination opportunities. Open applications are invited on its careers page.",
+      "careerUrl": "https://signexcapital.com/careers",
+      "applicationEmail": "info@signexgh.com",
+      "sourceType": "Official careers and open-application page"
+    },
+    {
+      "id": "debtrecovery-ng",
+      "name": "DebtRecovery.ng",
+      "sector": "finance",
+      "scope": "Nigeria",
+      "description": "Debt recovery specialist with field collections, tele-collections, legal, technology and analytics roles. Its official careers page publishes vacancies and accepts open applications.",
+      "careerUrl": "https://debtrecovery.ng/careers/",
+      "applicationEmail": "careers@debtrecovery.ng",
+      "sourceType": "Official careers and open-application page"
+    },
+    {
+      "id": "ibile-mfb",
+      "name": "IBILE Microfinance Bank",
+      "sector": "finance",
+      "scope": "Nigeria",
+      "description": "Microfinance bank recruiting graduate trainees and experienced candidates across branches, credit, customer service, operations and sales. The official careers page accepts CVs.",
+      "careerUrl": "https://ibilemfb.com/career/",
+      "applicationEmail": "careers@ibilemfb.com",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "shepherd-trust-mfb",
+      "name": "Shepherd Trust Microfinance Bank",
+      "sector": "finance",
+      "scope": "Nigeria",
+      "description": "Microfinance bank with career paths in credit and collections, recovery, customer service, risk, technology and branch operations.",
+      "careerUrl": "https://www.stmfb.com/careers",
+      "sourceType": "Official careers and vacancies page"
+    },
+    {
+      "id": "pact-mfb",
+      "name": "Pact Microfinance Bank",
+      "sector": "finance",
+      "scope": "Nigeria",
+      "description": "Digital-first microfinance bank with opportunities in content, direct sales, customer service, technology and financial operations.",
+      "careerUrl": "https://pactmfb.ng/careers/",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "cedar-mfb",
+      "name": "Cedar Microfinance Bank",
+      "sector": "finance",
+      "scope": "Nigeria",
+      "description": "Microfinance employer recruiting across lending, credit, operations, finance and customer-facing roles. Check the official page for current instructions.",
+      "careerUrl": "https://cedarmfbank.com.ng/careers/",
+      "applicationEmail": "jobs@cedarmfbank.com.ng",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "finca-uganda",
+      "name": "FINCA Uganda",
+      "sector": "finance",
+      "scope": "Uganda",
+      "description": "Microfinance bank with career opportunities in teller operations, credit, direct sales, relationship management, customer service and branch operations. Applications use its official recruitment portal.",
+      "careerUrl": "https://finca.ug/career/",
+      "sourceType": "Official careers and vacancies page"
+    },
+    {
+      "id": "ugafode",
+      "name": "UGAFODE Microfinance Limited",
+      "sector": "finance",
+      "scope": "Uganda",
+      "description": "Microfinance deposit-taking institution recruiting across relationship management, banking, sales, branch operations and financial inclusion.",
+      "careerUrl": "https://www.ugafode.co.ug/careers",
+      "applicationEmail": "recruitment@ugafode.co.ug",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "mackenzie-microfinance",
+      "name": "Mackenzie Microfinance",
+      "sector": "finance",
+      "scope": "Uganda",
+      "description": "Kampala-based microfinance employer with roles in credit and collections, accounting, sales, marketing, HR, operations and administration.",
+      "careerUrl": "https://mackenziemicrofinance.com/media/",
+      "sourceType": "Official company vacancies and media page"
+    },
+    {
+      "id": "acb-rwanda",
+      "name": "Amasezerano Community Banking (ACB)",
+      "sector": "finance",
+      "scope": "Rwanda",
+      "description": "Rwanda-licensed microfinance institution advertising cashier, business development, credit, loan recovery and branch roles through its official careers page.",
+      "careerUrl": "https://acb.rw/careers",
+      "sourceType": "Official careers and vacancy announcements"
+    },
+    {
+      "id": "brac-rwanda",
+      "name": "BRAC Rwanda Microfinance",
+      "sector": "finance",
+      "scope": "Rwanda",
+      "description": "Microfinance employer with a dedicated careers page for country opportunities. Check the official page regularly; vacancies may not always be open.",
+      "careerUrl": "https://brac.rw/career",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "elm-microfinance",
+      "name": "ELM Microfinance",
+      "sector": "finance",
+      "scope": "Tanzania",
+      "description": "Bank of Tanzania-licensed microfinance service provider. Its careers page invites CV enquiries for credit and loan officers, operations, finance, customer service, risk and recovery.",
+      "careerUrl": "https://www.elm.co.tz/careers",
+      "applicationEmail": "info@elm.co.tz",
+      "sourceType": "Official careers and CV-enquiry page"
+    },
+    {
+      "id": "mogo-tanzania",
+      "name": "Mogo Credit Tanzania",
+      "sector": "finance",
+      "scope": "Tanzania",
+      "description": "Asset-finance and microfinance employer with roles in collections, loan operations, recruitment, customer service, sales and field credit. Its official portal links to vacancies and CV submissions.",
+      "careerUrl": "https://www.mogo.co.tz/careers",
+      "applicationEmail": "marketing@mogo.co.tz",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "mfz-zambia",
+      "name": "Micro Finance Zambia Limited",
+      "sector": "finance",
+      "scope": "Zambia",
+      "description": "Microfinance employer with career opportunities in loan operations, SME business development, digital products, accounting, IT and branch services.",
+      "careerUrl": "https://www.mfz.co.zm/careers",
+      "sourceType": "Official careers and vacancies page"
+    },
+    {
+      "id": "dmc-south-africa",
+      "name": "DMC Debt Management",
+      "sector": "finance",
+      "scope": "South Africa",
+      "description": "Debt collection and credit management employer with a dedicated careers portal for collections, customer service, administration and operations roles.",
+      "careerUrl": "https://www.dmc.co.za/careers",
+      "sourceType": "Official careers portal"
+    },
+    {
+      "id": "revco-south-africa",
+      "name": "Revco",
+      "sector": "finance",
+      "scope": "South Africa",
+      "description": "Revenue management and debt recovery employer with recruitment opportunities in collection consulting, field services and public-sector revenue operations.",
+      "careerUrl": "https://revco.co.za/were-hiring/",
+      "sourceType": "Official recruitment page"
+    },
+    {
+      "id": "one-acre-fund",
+      "name": "One Acre Fund",
+      "sector": "ngo",
+      "scope": "Kenya, Ghana, Nigeria, Rwanda, Tanzania, Uganda, Zambia, Ethiopia, South Africa, Global Remote",
+      "description": "Agriculture and development organisation with country-filtered roles across field operations, agronomy, supply chain, data, finance, communications, technology and programme delivery.",
+      "careerUrl": "https://oneacrefund.org/careers/job-openings",
+      "sourceType": "Official multi-country vacancy portal"
+    },
+    {
+      "id": "salaam-microfinance",
+      "name": "Salaam Microfinance Bank",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Kenyan microfinance bank with recruitment enquiries and vacancies across banking, credit, branch operations, customer service and financial inclusion.",
+      "careerUrl": "https://www.salaammfbank.co.ke/careers/",
+      "applicationEmail": "info@salaammfbank.co.ke",
+      "sourceType": "Official careers page"
+    },
+    {
+      "id": "boresha-credit",
+      "name": "Boresha Auctioneers & Boresha Credit Services",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, debt collection and credit services employer. Its official career page describes support-staff recruitment and invites candidates to register interest for future vacancies.",
+      "careerUrl": "https://bcsl.co.ke/career/",
+      "sourceType": "Official career and talent-interest page"
     }
   ]
 }
