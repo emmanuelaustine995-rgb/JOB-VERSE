@@ -35,7 +35,7 @@ function refreshSearchOptions(){
 function refreshRegions(){
  const input=$('#region'), list=$('#regionOptions'), code=$('#country').value, options=(REGION_OPTIONS[code]||'').split('|').filter(Boolean);
  list.replaceChildren(...options.map(name=>h('option',{value:name})));
- input.disabled=!code;input.placeholder=code?(options.length?'Choose or type a region':'Type your state, province or region'):'Choose a country first';
+ input.disabled=!code;input.placeholder=code?(options.length?t('chooseOrTypeRegion'):t('typeStateProvinceRegion')):t('chooseCountryFirst');
  input.value=state.region||'';
 }
 
