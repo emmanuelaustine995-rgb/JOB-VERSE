@@ -171,21 +171,21 @@ async function loadPlatformDirectory(){
 }
 const platformKindKeys={'game-rewards':'casualSeasonal','remote-job-board':'onlineRemote','freelance-marketplace':'homeJobsCareers','job-board':'homeJobsCareers','ai-data':'industryTech','microtask':'onlineRemote','testing':'industryScience','transcription':'homeExplorePath','translation':'homeExplorePath','tutoring':'industryEducation','survey-panel':'globalSurveysTitle','research-panel':'globalSurveysTitle','local-gigs':'localHousehold','online-work':'onlineRemote'};
 function platformKindLabel(p){return t(platformKindKeys[p.kind]||'homeExplorePath',String(p.kind||'Other').replaceAll('-',' '));}
-function platformBadge(status){const labels={confirmed:'Country eligibility checked',limited:'Limited availability','needs-review':'Needs verification',unknown:'Eligibility unknown',closed:'Closed'};const cls=status==='confirmed'?'verified':status==='limited'?'limited':status==='closed'?'closed':'review';return h('span',{class:'nh-status-badge '+cls},labels[status]||'Needs verification');}
+function platformBadge(status){const keys={confirmed:'platformStatusConfirmed',limited:'platformStatusLimited','needs-review':'platformStatusReview',unknown:'platformStatusUnknown',closed:'platformStatusClosed'};const cls=status==='confirmed'?'verified':status==='limited'?'limited':status==='closed'?'closed':'review';return h('span',{class:'nh-status-badge '+cls},t(keys[status]||'platformStatusReview'));}
 function platformCard(p){
  const country=select.value,listed=country&&Array.isArray(p.countries)&&p.countries.includes(country);
- const eligibility=listed?'Listed for '+names.of(country)+' · check provider terms':country?'Eligibility not confirmed for '+names.of(country):'Country eligibility not confirmed';
+ const eligibility=listed?t('platformEligibilityListed').replace('{country}',names.of(country))+'':country?t('platformEligibilityUnknown').replace('{country}',names.of(country)):t('platformEligibilityNoCountry');
  return h('article',{class:'nh-link-card nh-platform-card','data-search':(p.name+' '+p.description+' '+p.kind).toLowerCase()},
   h('div',{class:'nh-platform-card-head'},h('a',{href:p.url,target:'_blank',rel:'noopener noreferrer'},p.name),platformBadge(p.availabilityStatus)),
   h('small',{},platformKindLabel(p)+' · '+eligibility),
-  h('small',{class:'nh-verification-source'},p.lastVerified?'Last checked: '+p.lastVerified:'No verification date recorded'),
-  h('button',{class:'nh-report-link',type:'button',onclick:()=>reportPlatform(p)},'Report a problem'));
+  h('small',{class:'nh-verification-source'},p.lastVerified?t('platformLastChecked')+': '+p.lastVerified:t('platformNoVerificationDate')),
+  h('button',{class:'nh-report-link',type:'button',onclick:()=>reportPlatform(p)},t('platformReportProblem')));
 }
 async function reportPlatform(p){
- const reason=prompt('What is wrong? Enter: broken-link, wrong-country-info, closed-service or other','broken-link');
+ const reason=prompt(t('platformReportReasonPrompt'),'broken-link');
  if(!reason)return;
- const details=prompt('Optional details (do not include personal information)','')||'';
- try{const r=await fetch('/api/platform-link-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platformId:p.id,reason,details})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Report failed');alert('Thank you. Your report has been sent for review.');}catch(e){alert(e.message);}
+ const details=prompt(t('platformReportDetailsPrompt'),'')||'';
+ try{const r=await fetch('/api/platform-link-reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platformId:p.id,reason,details})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Report failed');alert(t('platformReportThanks'));}catch(e){alert(t('platformReportFailed'));}
 }
 function platformCategory(p){
  if(p.category)return p.category;
@@ -212,15 +212,15 @@ function renderWorkLists(){
  draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='worker'&&p.availabilityStatus!=='closed'),'onlineWorkGrid','worker');
  draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='participant'&&p.availabilityStatus!=='closed'),'surveyWorkGrid','participant');
  const confirmed=country?PLATFORM_DIRECTORY.filter(p=>p.countries?.includes(country)&&p.availabilityStatus==='confirmed').length:0;
- $('#workEligibilityNote').textContent=country?'Selected country: '+flag(country)+' '+names.of(country)+'. '+confirmed+' platforms have explicit confirmed country records. Others are unverified or may be unavailable.':'Choose a country to filter platforms with confirmed country records. Unknown eligibility is never treated as worldwide.';
- $('#workResultsSummary').textContent=PLATFORM_DIRECTORY.length+' directory entries · '+PLATFORM_DIRECTORY.filter(p=>p.availabilityStatus==='confirmed').length+' with verified eligibility records';
+ $('#workEligibilityNote').textContent=country?t('platformCountryStatus').replace('{country}',flag(country)+' '+names.of(country)).replace('{count}',confirmed):t('platformChooseCountry');
+ $('#workResultsSummary').textContent=t('platformResultsCount').replace('{total}',PLATFORM_DIRECTORY.length).replace('{confirmed}',PLATFORM_DIRECTORY.filter(p=>p.availabilityStatus==='confirmed').length);
 }
 async function submitPlatformSuggestion(event){
  event.preventDefault();const form=event.currentTarget,button=$('#platformSubmitButton'),message=$('#platformSubmitMessage');
  const payload=Object.fromEntries(new FormData(form).entries());payload.countries=payload.countries?payload.countries.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean):[];
- button.disabled=true;message.textContent='Sending for review…';
- try{const r=await fetch('/api/platform-submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Submission failed');form.reset();message.textContent='Thank you. Your suggestion is queued for review and will not appear publicly until approved.';}
- catch(e){message.textContent=e.message;}finally{button.disabled=false;}
+ button.disabled=true;message.textContent=t('platformSendingReview');
+ try{const r=await fetch('/api/platform-submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Submission failed');form.reset();message.textContent=t('platformSuggestionQueued');}
+ catch(e){message.textContent=t('platformSuggestionFailed');}finally{button.disabled=false;}
 }
 $('#platformSuggestionForm').addEventListener('submit',submitPlatformSuggestion);
 select.addEventListener('change',()=>{showCountry(select.value);renderDirectory();renderWorkLists()});
