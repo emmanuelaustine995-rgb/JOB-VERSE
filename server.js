@@ -60,6 +60,7 @@ app.get('/sitemap.xml',(req,res)=>{
   const alternates=SUPPORTED_LANGUAGE_CODES.map(lang=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(origin+'/'+lang+(page==='/'?'/':page))}"/>`).join('');
   const fallback=`<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(origin+page)}"/>`;
   for(const lang of SUPPORTED_LANGUAGE_CODES)urls.push(`<url><loc>${escapeXml(origin+'/'+lang+(page==='/'?'/':page))}</loc>${alternates}${fallback}</url>`);
+  urls.push(`<url><loc>${escapeXml(origin+page)}</loc>${alternates}${fallback}</url>`);
  }
  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`);
 });
