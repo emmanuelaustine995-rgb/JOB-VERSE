@@ -1277,8 +1277,10 @@
       "sector": "collections",
       "scope": "Kenya & East Africa",
       "description": "Debt recovery, auctioneering, field operations, customer engagement and administration. Check the official page for current recruitment instructions.",
-      "careerUrl": "https://swiperecoveries.com/careers/",
-      "sourceType": "Official employer careers page — verify current openings and application instructions"
+      "careerUrl": "https://swiperecoveries.com/",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://swiperecoveries.com/",
+      "lastVerifiedAt": "2026-12-22"
     },
     {
       "id": "oya-microcredit",
@@ -2125,10 +2127,10 @@
       "name": "Mbuli Holdings",
       "sector": "collections",
       "scope": "Kenya",
-      "careerUrl": "https://www.mbuliholdings.co.ke/",
+      "careerUrl": "https://www.mbuliholdings.com/",
       "description": "Debt recovery, investigations, asset tracing and auctioneering support.",
-      "sourceType": "Official organisation website or regulator/industry directory; verify vacancies directly",
-      "sourceUrl": "https://www.the-star.co.ke/directory/auctioneers",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://www.mbuliholdings.com/",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations"
     },
@@ -2137,10 +2139,10 @@
       "name": "Elite Debt Management",
       "sector": "collections",
       "scope": "Kenya",
-      "careerUrl": "https://www.elitedebtmanagement.co.ke/",
+      "careerUrl": "https://www.eliteservices.co.ke/",
       "description": "Consumer and commercial debt collection and receivables management.",
-      "sourceType": "Official organisation website or regulator/industry directory; verify vacancies directly",
-      "sourceUrl": "https://www.the-star.co.ke/directory/auctioneers",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://www.eliteservices.co.ke/",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations"
     },
@@ -2161,10 +2163,10 @@
       "name": "Cyka Management Services",
       "sector": "collections",
       "scope": "Kenya",
-      "careerUrl": "https://www.cyka.co.ke/",
+      "careerUrl": "https://cyka.co.ke/debt-collection/",
       "description": "Debt collection, credit management and business support services.",
-      "sourceType": "Official organisation website or regulator/industry directory; verify vacancies directly",
-      "sourceUrl": "https://www.the-star.co.ke/directory/auctioneers",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://cyka.co.ke/debt-collection/",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations"
     },
@@ -2173,10 +2175,10 @@
       "name": "Gilchery Limited",
       "sector": "collections",
       "scope": "Kenya",
-      "careerUrl": "https://gilchery.com/",
+      "careerUrl": "http://www.gilchery.com/",
       "description": "Debt collection, credit management and recovery services with regional operations.",
-      "sourceType": "Official organisation website or regulator/industry directory; verify vacancies directly",
-      "sourceUrl": "https://www.the-star.co.ke/directory/auctioneers",
+      "sourceType": "Official company website",
+      "sourceUrl": "http://www.gilchery.com/",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations"
     },
@@ -2197,10 +2199,10 @@
       "name": "Sary Network International",
       "sector": "collections",
       "scope": "Kenya",
-      "careerUrl": "https://sarynetwork.com/",
+      "careerUrl": "https://www.sni.co.ke/",
       "description": "Debt collection, credit control, due diligence and investigations.",
-      "sourceType": "Official organisation website or regulator/industry directory; verify vacancies directly",
-      "sourceUrl": "https://www.the-star.co.ke/directory/auctioneers",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://www.sni.co.ke/",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations"
     },
@@ -4651,6 +4653,42 @@
       "lastVerifiedAt": "2026-12-22",
       "applicationNote": "Open the member directory to locate the institution's profile and contact details. Membership does not by itself prove a current vacancy or Bank of Uganda licence.",
       "directoryLinkType": "member"
+    },
+    {
+      "id": "continental-collectors-kenya",
+      "name": "Continental Collectors International",
+      "sector": "collections",
+      "scope": "Kenya, East Africa",
+      "careerUrl": "https://continentalcollectors.com/",
+      "description": "Commercial debt collection and receivables services for private companies, government, NGOs, SACCOs, banks, leasing companies, education, healthcare and retail.",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://continentalcollectors.com/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Check the official website for current recruitment or contact the organisation to ask whether it accepts CVs. A company listing is not an open vacancy."
+    },
+    {
+      "id": "nakara-kenya",
+      "name": "Nakara Kenya Limited",
+      "sector": "collections",
+      "scope": "Kenya",
+      "careerUrl": "https://nakarakenya.co.ke/",
+      "description": "Debt collection and recovery, receivables management, outsourced credit control, skip tracing and private investigations. The company lists coverage in Nairobi, Mombasa, Nakuru, Machakos, Kajiado and Kiambu.",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://nakarakenya.co.ke/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Check the official website for current recruitment or contact the organisation to ask whether it accepts CVs. A company listing is not an open vacancy."
+    },
+    {
+      "id": "finley-international",
+      "name": "Finley International Limited",
+      "sector": "collections",
+      "scope": "Kenya, East Africa",
+      "careerUrl": "https://finleyltd.com/",
+      "description": "Credit management and debt recovery provider serving financial institutions and businesses, with debt collection, contact-centre, debt scoring and skip-tracing services.",
+      "sourceType": "Official company website",
+      "sourceUrl": "https://finleyltd.com/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Check the official website for current recruitment or contact the organisation to ask whether it accepts CVs. A company listing is not an open vacancy."
     }
   ]
 }
