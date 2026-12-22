@@ -334,7 +334,7 @@ async function run(scroll) {
   }
 }
 
-window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){boardLinks();run();}});
+window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){refreshSearchOptions();refreshRegions();boardLinks();run();}});
 
 (async () => {
   try { meta = await api('/api/meta'); } catch { meta = { categories: {}, countries: {} }; }
