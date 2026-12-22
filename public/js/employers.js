@@ -5,7 +5,7 @@ let vacancyRecords=[],vacancyPage=1;
 let feedStatus=null,feedStatusState='loading';
 function refreshMarketCopy(){
  if(selectedSector){const label=sectorLabel(selectedSector,directory.sectors.find(x=>x[0]===selectedSector)?.[1]||'Other');$('#chosenSectorTitle').textContent=label+' — '+t('whereWorkPrompt');}
- refreshMarketCopy();
+ $('#careerMarketLabel').textContent=selectedMarket?t('showingMarket').replace('{market}',selectedMarket):t('showingGlobal');
 }
 function renderFeedStatus(){
  const status=$('#vacancyFeedStatus');
@@ -89,7 +89,7 @@ function setSector(key){
 function setMarket(country){
  selectedMarket=country||'';$('#marketStep').hidden=true;$('#careerResultsStep').hidden=false;
  $('#employerSector').value=selectedSector;$('#employerScope').value='';
- $('#careerMarketLabel').textContent=selectedMarket?t('showingMarket').replace('{market}',selectedMarket):t('showingGlobal');
+ refreshMarketCopy();
  employerPage=1;vacancyPage=1;render();renderVacancies();
  if(!vacancyRecords.length)loadEmployerVacancies();
  $('#careerResultsStep').scrollIntoView({behavior:'smooth',block:'start'});
