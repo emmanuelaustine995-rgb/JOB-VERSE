@@ -6970,6 +6970,58 @@ const NH_CAREER_TAG_WORDS={
 };
 for(const [code,words] of Object.entries(NH_CAREER_TAG_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_WATCHLIST_KICKER_WORDS={
+  "en": {
+    "employerWatchlistKicker": "Employer watchlist"
+  },
+  "sw": {
+    "employerWatchlistKicker": "Orodha ya waajiri unaowafuatilia"
+  },
+  "fr": {
+    "employerWatchlistKicker": "Liste de suivi des employeurs"
+  },
+  "de": {
+    "employerWatchlistKicker": "Arbeitgeber-Merkliste"
+  },
+  "es": {
+    "employerWatchlistKicker": "Lista de seguimiento de empleadores"
+  },
+  "pt": {
+    "employerWatchlistKicker": "Lista de acompanhamento de empregadores"
+  },
+  "ar": {
+    "employerWatchlistKicker": "قائمة متابعة أصحاب العمل"
+  },
+  "hi": {
+    "employerWatchlistKicker": "नियोक्ता वॉचलिस्ट"
+  },
+  "zh": {
+    "employerWatchlistKicker": "雇主关注列表"
+  },
+  "bn": {
+    "employerWatchlistKicker": "নিয়োগকর্তা ওয়াচলিস্ট"
+  },
+  "ur": {
+    "employerWatchlistKicker": "آجر کی واچ لسٹ"
+  },
+  "am": {
+    "employerWatchlistKicker": "የአሰሪ ክትትል ዝርዝር"
+  },
+  "ha": {
+    "employerWatchlistKicker": "Jerin masu ɗaukar aiki da ake sa ido a kansu"
+  },
+  "yo": {
+    "employerWatchlistKicker": "Àkójọ agbanisíṣẹ́ tí o ń tọ́pinpin"
+  },
+  "rw": {
+    "employerWatchlistKicker": "Urutonde rw’abakoresha ukurikirana"
+  },
+  "so": {
+    "employerWatchlistKicker": "Liiska loo-shaqeeyayaasha aad la socoto"
+  }
+};
+for(const [code,words] of Object.entries(NH_WATCHLIST_KICKER_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
