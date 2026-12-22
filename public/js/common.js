@@ -7242,6 +7242,74 @@ const NH_START_LEARNING_CTA_WORDS={
 };
 for(const [code,words] of Object.entries(NH_START_LEARNING_CTA_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_JOB_CATEGORY_WORDS={
+  "en": {
+    "industryAdmin": "Admin & support",
+    "industryOther": "Other"
+  },
+  "sw": {
+    "industryAdmin": "Utawala na usaidizi",
+    "industryOther": "Nyingine"
+  },
+  "fr": {
+    "industryAdmin": "Administration et soutien",
+    "industryOther": "Autre"
+  },
+  "de": {
+    "industryAdmin": "Verwaltung und Unterstützung",
+    "industryOther": "Sonstiges"
+  },
+  "es": {
+    "industryAdmin": "Administración y apoyo",
+    "industryOther": "Otros"
+  },
+  "pt": {
+    "industryAdmin": "Administração e apoio",
+    "industryOther": "Outro"
+  },
+  "ar": {
+    "industryAdmin": "الإدارة والدعم",
+    "industryOther": "أخرى"
+  },
+  "hi": {
+    "industryAdmin": "प्रशासन और सहायता",
+    "industryOther": "अन्य"
+  },
+  "zh": {
+    "industryAdmin": "行政与支持",
+    "industryOther": "其他"
+  },
+  "bn": {
+    "industryAdmin": "প্রশাসন ও সহায়তা",
+    "industryOther": "অন্যান্য"
+  },
+  "ur": {
+    "industryAdmin": "انتظامیہ اور معاونت",
+    "industryOther": "دیگر"
+  },
+  "am": {
+    "industryAdmin": "አስተዳደርና ድጋፍ",
+    "industryOther": "ሌላ"
+  },
+  "ha": {
+    "industryAdmin": "Gudanarwa da tallafi",
+    "industryOther": "Sauran"
+  },
+  "yo": {
+    "industryAdmin": "Ìṣàkóso àti ìrànlọ́wọ́",
+    "industryOther": "Òmíràn"
+  },
+  "rw": {
+    "industryAdmin": "Ubuyobozi n’ubufasha",
+    "industryOther": "Ibindi"
+  },
+  "so": {
+    "industryAdmin": "Maamulka iyo taageerada",
+    "industryOther": "Kale"
+  }
+};
+for(const [code,words] of Object.entries(NH_JOB_CATEGORY_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
