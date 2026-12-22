@@ -1,0 +1,226 @@
+{
+  "updatedAt": "2026-12-22",
+  "notice": "These are live external registers and broad sector directories. They help users discover organisations beyond the hand-curated employer list. Listing a business is not an endorsement or confirmation of a current vacancy. Verify licensing and recruitment details at the original source.",
+  "directories": [
+    {
+      "id": "ke-mfb",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "Licensed microfinance banks",
+      "name": "CBK — Licensed Microfinance Banks",
+      "count": "14 licensed banks (CBK 2025 report)",
+      "url": "https://centralbank.go.ke/licensed_institution/licenced-microfinance-banks/",
+      "authority": "Central Bank of Kenya",
+      "description": "Official register of deposit-taking microfinance banks. This is the regulated MFB category, not the entire wider microfinance ecosystem."
+    },
+    {
+      "id": "ke-dcp",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "Digital lenders and credit",
+      "name": "CBK — Licensed Digital Credit Providers",
+      "count": "Hundreds of licensed providers; live register",
+      "url": "https://centralbank.go.ke/licensed_institution/digital-credit-providers/",
+      "authority": "Central Bank of Kenya",
+      "description": "Search licensed digital credit providers, many of which are small fintech and lending businesses with roles in collections, customer support, compliance, credit, sales and technology."
+    },
+    {
+      "id": "ke-saccos",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "SACCOs and cooperatives",
+      "name": "SASRA — Licensed and Authorised SACCOs",
+      "count": "National register, updated annually",
+      "url": "https://www.sasra.go.ke/licensed-dt-saccos/",
+      "authority": "Sacco Societies Regulatory Authority",
+      "description": "Licensed deposit-taking SACCOs. Search the current year register and check authorisation status."
+    },
+    {
+      "id": "ke-recruit",
+      "country": "Kenya",
+      "sector": "business",
+      "category": "Recruitment agencies",
+      "name": "NEA — Verify Licensed Recruitment Agencies",
+      "count": "Live licence verification",
+      "url": "https://diaspora.go.ke/verify",
+      "authority": "National Employment Authority",
+      "description": "Check private recruitment agencies by name or NEA registration number, including valid, expired or suspended status."
+    },
+    {
+      "id": "ke-auction",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "Auctioneers",
+      "name": "Auctioneer directory — The Star",
+      "count": "Regional auctioneer listings",
+      "url": "https://www.the-star.co.ke/directory/auctioneers",
+      "authority": "Business directory; verify with Auctioneers Licensing Board",
+      "description": "Discover auctioneers, repossessors, bailiffs, court brokers and asset-recovery firms. Always independently verify current licence status."
+    },
+    {
+      "id": "ke-debt",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "Debt collection",
+      "name": "Kenya debt recovery and collections directory",
+      "count": "Company directory and official company sites",
+      "url": "https://www.yellowpageskenya.com/",
+      "authority": "Business directory; verify each firm",
+      "description": "Search for debt collection, receivables management, tracing, call-centre and field recovery firms. Confirm the legal entity and any required permissions before applying."
+    },
+    {
+      "id": "gh-mfi",
+      "country": "Ghana",
+      "sector": "finance",
+      "category": "Microfinance institutions",
+      "name": "Bank of Ghana — Microfinance Institutions",
+      "count": "Regulatory institution list",
+      "url": "https://www.bog.gov.gh/supervision-regulation/ofisd/list-of-ofis/microfinance-institutions/",
+      "authority": "Bank of Ghana",
+      "description": "Official register of microfinance institutions and their published contact details."
+    },
+    {
+      "id": "ng-mfi",
+      "country": "Nigeria",
+      "sector": "finance",
+      "category": "Microfinance banks",
+      "name": "NDIC — Insured Microfinance Banks",
+      "count": "Extensive national directory",
+      "url": "https://ndic.gov.ng/insured-banks?type=microfinance",
+      "authority": "Nigeria Deposit Insurance Corporation",
+      "description": "Search insured microfinance banks by name and check institution type."
+    },
+    {
+      "id": "ug-mfi",
+      "country": "Uganda",
+      "sector": "finance",
+      "category": "Microfinance institutions",
+      "name": "UMRA — Regulated Institutions",
+      "count": "National regulatory directory",
+      "url": "https://umra.go.ug/",
+      "authority": "Uganda Microfinance Regulatory Authority",
+      "description": "Use the regulator's official site to find licensed microfinance deposit-taking institutions, credit institutions and money lenders."
+    },
+    {
+      "id": "rw-finance",
+      "country": "Rwanda",
+      "sector": "finance",
+      "category": "Lenders and debt collection",
+      "name": "BNR — Financial institutions and non-deposit-taking providers",
+      "count": "National register and annual reporting",
+      "url": "https://www.bnr.rw/",
+      "authority": "National Bank of Rwanda",
+      "description": "Find regulated microfinance, lending and debt-collection providers. BNR's 2024 reporting records 110 lending companies and 22 debt collection agencies under supervision."
+    },
+    {
+      "id": "tz-mfi",
+      "country": "Tanzania",
+      "sector": "finance",
+      "category": "Microfinance service providers",
+      "name": "Bank of Tanzania — Supervised Institutions",
+      "count": "Thousands of Tier 2 providers reported",
+      "url": "https://www.bot.go.tz/BankSupervision/Institutions",
+      "authority": "Bank of Tanzania",
+      "description": "Official institution listings include microfinance banks; consult current BOT publications and registers for Tier 2 microfinance service providers."
+    },
+    {
+      "id": "zm-finance",
+      "country": "Zambia",
+      "sector": "finance",
+      "category": "Microfinance institutions",
+      "name": "Bank of Zambia — Registered Financial Institutions",
+      "count": "213 registered financial institutions shown in live register",
+      "url": "https://www.boz.zm/financial-stability/registered-financial-institutions",
+      "authority": "Bank of Zambia",
+      "description": "Search registered financial institutions and filter by microfinance institution category."
+    },
+    {
+      "id": "za-debt",
+      "country": "South Africa",
+      "sector": "finance",
+      "category": "Debt collectors",
+      "name": "Council for Debt Collectors — Active Register",
+      "count": "Live searchable register",
+      "url": "https://www.cfdc.org.za/active-register/",
+      "authority": "Council for Debt Collectors",
+      "description": "Search registered debt collectors by company name, registration number or postal code. The Council states only registered debt collectors may collect outstanding debts."
+    },
+    {
+      "id": "et-mfi",
+      "country": "Ethiopia",
+      "sector": "finance",
+      "category": "Microfinance institutions",
+      "name": "National Bank of Ethiopia — Microfinance Institutions",
+      "count": "National licensed institution register",
+      "url": "https://nbe.gov.et/",
+      "authority": "National Bank of Ethiopia",
+      "description": "Use the regulator's official institution directory and notices to identify licensed microfinance providers."
+    },
+    {
+      "id": "global-jobs",
+      "country": "Global",
+      "sector": "business",
+      "category": "Startups and SMEs",
+      "name": "Startup and SME employer discovery",
+      "count": "Country-specific employer discovery",
+      "url": "https://www.linkedin.com/jobs/",
+      "authority": "LinkedIn Jobs",
+      "description": "Search smaller employers by country, city, industry and role; use company pages to verify the employer and application destination."
+    },
+    {
+      "id": "ke-jobs-sme",
+      "country": "Kenya",
+      "sector": "engineering",
+      "category": "Manufacturing, industry and SMEs",
+      "name": "Kenya Association of Manufacturers — Members",
+      "count": "Member directory",
+      "url": "https://kam.co.ke/",
+      "authority": "Kenya Association of Manufacturers",
+      "description": "Discover manufacturers, processors, packaging, chemicals, engineering and industrial SMEs, then visit their official sites for recruitment."
+    },
+    {
+      "id": "ke-agri",
+      "country": "Kenya",
+      "sector": "agri",
+      "category": "Agriculture and agribusiness",
+      "name": "Kenya Agricultural and Livestock Research Organization",
+      "count": "National research and agriculture network",
+      "url": "https://www.kalro.org/",
+      "authority": "KALRO",
+      "description": "Agriculture research, extension, field trials, labs, seed, livestock and programme opportunities."
+    },
+    {
+      "id": "ke-hospitality",
+      "country": "Kenya",
+      "sector": "hospitality",
+      "category": "Hotels, restaurants and tourism",
+      "name": "Kenya Association of Hotelkeepers and Caterers",
+      "count": "Industry member network",
+      "url": "https://kahc.co.ke/",
+      "authority": "Kenya Association of Hotelkeepers and Caterers",
+      "description": "Discover hotels, lodges, restaurants and hospitality operators across Kenya."
+    },
+    {
+      "id": "ke-ngo",
+      "country": "Kenya",
+      "sector": "ngo",
+      "category": "NGOs and civil society",
+      "name": "NGO Coordination Board — Kenya",
+      "count": "Registered NGO sector",
+      "url": "https://ngobureau.go.ke/",
+      "authority": "NGO Coordination Board",
+      "description": "Find registered organisations and follow their official websites for programme, field, finance, administration and project vacancies."
+    },
+    {
+      "id": "ke-tech",
+      "country": "Kenya",
+      "sector": "tech",
+      "category": "Technology and startups",
+      "name": "Kenya ICT Action Network / tech ecosystem",
+      "count": "Sector discovery",
+      "url": "https://www.kenet.or.ke/",
+      "authority": "Kenya Education Network",
+      "description": "Technology, digital services, research and ICT ecosystem discovery; verify each employer's own career channel."
+    }
+  ]
+}
