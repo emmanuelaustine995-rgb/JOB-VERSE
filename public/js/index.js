@@ -37,7 +37,7 @@ function drawIndustries(){
  const grid=$('#industryGrid');if(!grid)return;
  grid.replaceChildren(...INDUSTRIES.map(([key,icon,title,desc])=>{const category=({business:'',creative:'creative',energy:'',science:'',public:'',manufacturing:'',security:''})[key]??key;const query=({business:'business',energy:'energy',science:'science',public:'government',manufacturing:'manufacturing',security:'security'})[key]||'';return h('a',{class:'nh-industry-card',href:searchUrl({category:category||null,query})},h('span',{class:'nh-industry-icon'},icon),h('h3',{},t(INDUSTRY_TRANSLATIONS[key]||title)),h('p',{},t('browseIndustry')),h('b',{},t('exploreIndustry')+' →'));}));
 }
-function fillSelect(select,items,first){if(!select)return;for(const [key,label] of Object.entries(items||{}))select.append(h('option',{value:key},label));}
+function fillSelect(select,items,first){if(!select)return;let displayNames=null;if(['industryCountry','alertCountry'].includes(select.id)){try{displayNames=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'});}catch{}}for(const [key,label] of Object.entries(items||{})){const translated=select.id==='alertCategory'?t(INDUSTRY_TRANSLATIONS[key]||'',label):(displayNames&&/^[A-Z]{2}$/.test(key)?(displayNames.of(key)||label):label);select.append(h('option',{value:key},translated));}}
 function startBrowserAlert(category,country){
  const status=$('#alertStatus');if(!('Notification'in window)){status.textContent=t('watchNoNotifications');return;}
  Notification.requestPermission().then(permission=>{
