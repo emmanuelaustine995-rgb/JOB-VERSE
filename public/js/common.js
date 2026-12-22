@@ -934,6 +934,218 @@ const NH_LOCAL_CARD_WORDS={
 };
 for(const [code,words] of Object.entries(NH_LOCAL_CARD_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_OPPORTUNITY_PAGE_WORDS={
+  "en": {
+    "courseIntro": "Find free online learning from universities, international organisations and training providers. Search by subject or provider.",
+    "scholarshipIntro": "Explore official scholarship and study-funding portals. Check each provider’s current deadlines and eligibility before applying.",
+    "courseDisclosure": "Course content may be free while certificates, exams or academic credit cost extra. Check the provider’s pricing before enrolling.",
+    "scholarshipDisclosure": "Eligibility depends on citizenship, destination, study level, subject and experience. Confirm the current rules with the official provider.",
+    "courseNoteTitle": "Know what is free",
+    "scholarshipNoteTitle": "Check eligibility before applying",
+    "everySubject": "Every subject",
+    "everyDestination": "Every destination",
+    "featuredLearning": "Featured learning providers",
+    "courseSearchLabel": "Search a skill, course or provider",
+    "scholarshipSearchLabel": "Search scholarships, field or provider"
+  },
+  "sw": {
+    "courseIntro": "Pata mafunzo ya mtandaoni bila malipo kutoka vyuo vikuu, mashirika ya kimataifa na watoa mafunzo. Tafuta kwa somo au mtoa huduma.",
+    "scholarshipIntro": "Chunguza tovuti rasmi za ufadhili wa masomo. Hakikisha tarehe za mwisho na masharti ya sasa kabla ya kutuma ombi.",
+    "courseDisclosure": "Maudhui ya kozi yanaweza kuwa bure lakini vyeti, mitihani au alama za kitaaluma zikahitaji malipo. Angalia bei kabla ya kujiandikisha.",
+    "scholarshipDisclosure": "Masharti hutegemea uraia, nchi, kiwango cha masomo, somo na uzoefu. Thibitisha kanuni za sasa kwa mtoa huduma rasmi.",
+    "courseNoteTitle": "Jua kilicho bure",
+    "scholarshipNoteTitle": "Thibitisha masharti kabla ya kutuma ombi",
+    "everySubject": "Masomo yote",
+    "everyDestination": "Maeneo yote",
+    "featuredLearning": "Watoa mafunzo waliopendekezwa",
+    "courseSearchLabel": "Tafuta ujuzi, kozi au mtoa huduma",
+    "scholarshipSearchLabel": "Tafuta ufadhili, eneo la masomo au mtoa huduma"
+  },
+  "fr": {
+    "courseIntro": "Trouvez des cours en ligne gratuits proposés par des universités, organisations internationales et organismes de formation.",
+    "scholarshipIntro": "Consultez les portails officiels de bourses et de financement des études. Vérifiez les dates limites et les critères avant de postuler.",
+    "courseDisclosure": "Les cours peuvent être gratuits, tandis que les certificats, examens ou crédits universitaires sont payants. Vérifiez les tarifs.",
+    "scholarshipDisclosure": "Les critères dépendent de la nationalité, du pays, du niveau, du domaine et de l’expérience. Confirmez les règles auprès de l’organisme officiel.",
+    "courseNoteTitle": "Vérifiez ce qui est gratuit",
+    "scholarshipNoteTitle": "Vérifiez votre admissibilité",
+    "everySubject": "Toutes les matières",
+    "everyDestination": "Toutes les destinations",
+    "featuredLearning": "Organismes de formation à découvrir",
+    "courseSearchLabel": "Rechercher une compétence, un cours ou un organisme",
+    "scholarshipSearchLabel": "Rechercher une bourse, un domaine ou un organisme"
+  },
+  "de": {
+    "courseIntro": "Finden Sie kostenlose Onlinekurse von Universitäten, internationalen Organisationen und Bildungsanbietern.",
+    "scholarshipIntro": "Entdecken Sie offizielle Stipendien- und Studienfinanzierungsportale. Prüfen Sie Fristen und Voraussetzungen vor der Bewerbung.",
+    "courseDisclosure": "Kursinhalte können kostenlos sein, während Zertifikate, Prüfungen oder Studienleistungen kostenpflichtig sind. Prüfen Sie die Preise.",
+    "scholarshipDisclosure": "Die Voraussetzungen hängen von Staatsangehörigkeit, Zielland, Studienniveau, Fach und Erfahrung ab. Prüfen Sie die offiziellen Regeln.",
+    "courseNoteTitle": "Was ist kostenlos?",
+    "scholarshipNoteTitle": "Voraussetzungen prüfen",
+    "everySubject": "Alle Fachgebiete",
+    "everyDestination": "Alle Ziele",
+    "featuredLearning": "Ausgewählte Lernanbieter",
+    "courseSearchLabel": "Fähigkeit, Kurs oder Anbieter suchen",
+    "scholarshipSearchLabel": "Stipendium, Fach oder Anbieter suchen"
+  },
+  "es": {
+    "courseIntro": "Encuentra cursos gratuitos en línea de universidades, organizaciones internacionales y centros de formación.",
+    "scholarshipIntro": "Consulta portales oficiales de becas y financiación de estudios. Comprueba los plazos y requisitos vigentes antes de solicitar.",
+    "courseDisclosure": "El contenido puede ser gratuito, pero los certificados, exámenes o créditos académicos pueden tener coste. Consulta los precios.",
+    "scholarshipDisclosure": "Los requisitos dependen de la nacionalidad, destino, nivel, materia y experiencia. Confirma las normas con la entidad oficial.",
+    "courseNoteTitle": "Comprueba qué es gratuito",
+    "scholarshipNoteTitle": "Comprueba los requisitos",
+    "everySubject": "Todas las materias",
+    "everyDestination": "Todos los destinos",
+    "featuredLearning": "Proveedores de formación destacados",
+    "courseSearchLabel": "Buscar una habilidad, curso o proveedor",
+    "scholarshipSearchLabel": "Buscar becas, área o proveedor"
+  },
+  "pt": {
+    "courseIntro": "Encontre cursos online gratuitos de universidades, organizações internacionais e entidades de formação.",
+    "scholarshipIntro": "Explore portais oficiais de bolsas e financiamento de estudos. Confirme prazos e requisitos atuais antes de se candidatar.",
+    "courseDisclosure": "O conteúdo pode ser gratuito, mas certificados, exames ou créditos académicos podem ter custos. Consulte os preços.",
+    "scholarshipDisclosure": "Os requisitos dependem da nacionalidade, destino, nível de estudo, área e experiência. Confirme as regras junto da entidade oficial.",
+    "courseNoteTitle": "Confirme o que é gratuito",
+    "scholarshipNoteTitle": "Verifique os requisitos",
+    "everySubject": "Todas as áreas",
+    "everyDestination": "Todos os destinos",
+    "featuredLearning": "Entidades de formação em destaque",
+    "courseSearchLabel": "Pesquisar competência, curso ou entidade",
+    "scholarshipSearchLabel": "Pesquisar bolsas, área ou entidade"
+  },
+  "ar": {
+    "courseIntro": "اكتشف دورات مجانية عبر الإنترنت من الجامعات والمنظمات الدولية ومقدمي التدريب.",
+    "scholarshipIntro": "استكشف البوابات الرسمية للمنح وتمويل الدراسة. تحقق من المواعيد النهائية والشروط الحالية قبل التقديم.",
+    "courseDisclosure": "قد يكون محتوى الدورة مجانيًا بينما تتطلب الشهادات أو الاختبارات أو الساعات الأكاديمية رسومًا. تحقق من الأسعار.",
+    "scholarshipDisclosure": "تعتمد الشروط على الجنسية والوجهة والمرحلة الدراسية والتخصص والخبرة. تحقق من القواعد لدى الجهة الرسمية.",
+    "courseNoteTitle": "تحقق مما هو مجاني",
+    "scholarshipNoteTitle": "تحقق من شروط الأهلية",
+    "everySubject": "كل المواد",
+    "everyDestination": "كل الوجهات",
+    "featuredLearning": "جهات تعليمية مميزة",
+    "courseSearchLabel": "ابحث عن مهارة أو دورة أو جهة",
+    "scholarshipSearchLabel": "ابحث عن منحة أو تخصص أو جهة"
+  },
+  "hi": {
+    "courseIntro": "विश्वविद्यालयों, अंतरराष्ट्रीय संगठनों और प्रशिक्षण संस्थानों के मुफ़्त ऑनलाइन पाठ्यक्रम खोजें।",
+    "scholarshipIntro": "आधिकारिक छात्रवृत्ति और अध्ययन-वित्त पोषण पोर्टल देखें। आवेदन से पहले समय-सीमा और पात्रता जाँचें।",
+    "courseDisclosure": "पाठ्यक्रम सामग्री मुफ़्त हो सकती है, लेकिन प्रमाणपत्र, परीक्षा या शैक्षणिक क्रेडिट के लिए शुल्क लग सकता है।",
+    "scholarshipDisclosure": "पात्रता नागरिकता, देश, अध्ययन स्तर, विषय और अनुभव पर निर्भर करती है। आधिकारिक संस्था से नियमों की पुष्टि करें।",
+    "courseNoteTitle": "क्या मुफ़्त है, जाँचें",
+    "scholarshipNoteTitle": "आवेदन से पहले पात्रता जाँचें",
+    "everySubject": "सभी विषय",
+    "everyDestination": "सभी गंतव्य",
+    "featuredLearning": "प्रमुख शिक्षण प्रदाता",
+    "courseSearchLabel": "कौशल, पाठ्यक्रम या प्रदाता खोजें",
+    "scholarshipSearchLabel": "छात्रवृत्ति, विषय या प्रदाता खोजें"
+  },
+  "zh": {
+    "courseIntro": "查找大学、国际组织和培训机构提供的免费在线课程。可按学科或机构搜索。",
+    "scholarshipIntro": "浏览官方奖学金和留学资助门户。申请前请核实最新截止日期和资格条件。",
+    "courseDisclosure": "课程内容可能免费，但证书、考试或学分可能收费。报名之前请查看提供方的价格。",
+    "scholarshipDisclosure": "资格取决于国籍、目的地、学习阶段、专业和经验。请向官方机构确认最新规定。",
+    "courseNoteTitle": "确认免费范围",
+    "scholarshipNoteTitle": "申请前确认资格",
+    "everySubject": "所有学科",
+    "everyDestination": "所有目的地",
+    "featuredLearning": "精选学习机构",
+    "courseSearchLabel": "搜索技能、课程或机构",
+    "scholarshipSearchLabel": "搜索奖学金、领域或机构"
+  },
+  "bn": {
+    "courseIntro": "বিশ্ববিদ্যালয়, আন্তর্জাতিক সংস্থা ও প্রশিক্ষণ প্রতিষ্ঠানের বিনামূল্যের অনলাইন কোর্স খুঁজুন।",
+    "scholarshipIntro": "বৃত্তি ও শিক্ষার অর্থায়নের সরকারি পোর্টাল দেখুন। আবেদনের আগে সময়সীমা ও যোগ্যতা যাচাই করুন।",
+    "courseDisclosure": "কোর্সের বিষয়বস্তু বিনামূল্যে হলেও সনদ, পরীক্ষা বা একাডেমিক ক্রেডিটের জন্য খরচ হতে পারে।",
+    "scholarshipDisclosure": "যোগ্যতা নাগরিকত্ব, গন্তব্য, শিক্ষার স্তর, বিষয় ও অভিজ্ঞতার ওপর নির্ভর করে। সরকারি প্রতিষ্ঠানে নিয়ম নিশ্চিত করুন।",
+    "courseNoteTitle": "কোনটি বিনামূল্যে দেখুন",
+    "scholarshipNoteTitle": "আবেদনের আগে যোগ্যতা যাচাই করুন",
+    "everySubject": "সব বিষয়",
+    "everyDestination": "সব গন্তব্য",
+    "featuredLearning": "নির্বাচিত শিক্ষাপ্রতিষ্ঠান",
+    "courseSearchLabel": "দক্ষতা, কোর্স বা প্রতিষ্ঠান খুঁজুন",
+    "scholarshipSearchLabel": "বৃত্তি, বিষয় বা প্রতিষ্ঠান খুঁজুন"
+  },
+  "ur": {
+    "courseIntro": "جامعات، بین الاقوامی اداروں اور تربیتی مراکز کے مفت آن لائن کورسز تلاش کریں۔",
+    "scholarshipIntro": "وظائف اور تعلیمی مالی معاونت کے سرکاری پورٹل دیکھیں۔ درخواست سے پہلے آخری تاریخ اور اہلیت کی تصدیق کریں۔",
+    "courseDisclosure": "کورس کا مواد مفت ہو سکتا ہے، مگر سرٹیفکیٹ، امتحان یا تعلیمی کریڈٹ کی فیس ہو سکتی ہے۔",
+    "scholarshipDisclosure": "اہلیت شہریت، منزل، تعلیمی سطح، مضمون اور تجربے پر منحصر ہے۔ سرکاری ادارے سے قواعد کی تصدیق کریں۔",
+    "courseNoteTitle": "مفت ہونے کی تصدیق کریں",
+    "scholarshipNoteTitle": "درخواست سے پہلے اہلیت دیکھیں",
+    "everySubject": "تمام مضامین",
+    "everyDestination": "تمام منزلیں",
+    "featuredLearning": "نمایاں تعلیمی ادارے",
+    "courseSearchLabel": "مہارت، کورس یا ادارہ تلاش کریں",
+    "scholarshipSearchLabel": "وظیفہ، شعبہ یا ادارہ تلاش کریں"
+  },
+  "am": {
+    "courseIntro": "ከዩኒቨርሲቲዎች፣ ከዓለም አቀፍ ድርጅቶችና ከስልጠና አቅራቢዎች ነፃ የመስመር ላይ ኮርሶችን ያግኙ።",
+    "scholarshipIntro": "የስኮላርሺፕና የትምህርት ድጋፍ ኦፊሴላዊ መግቢያዎችን ይመልከቱ። ከማመልከትዎ በፊት ቀኖችንና መስፈርቶችን ያረጋግጡ።",
+    "courseDisclosure": "የኮርስ ይዘት ነፃ ሊሆን ይችላል፣ ሰርቲፊኬት፣ ፈተና ወይም የትምህርት ክሬዲት ግን ክፍያ ሊኖረው ይችላል።",
+    "scholarshipDisclosure": "ብቁነት በዜግነት፣ በመዳረሻ፣ በትምህርት ደረጃ፣ በዘርፍና በልምድ ይወሰናል።",
+    "courseNoteTitle": "ነፃ የሆነውን ያረጋግጡ",
+    "scholarshipNoteTitle": "ከማመልከትዎ በፊት ብቁነትን ያረጋግጡ",
+    "everySubject": "ሁሉም ትምህርቶች",
+    "everyDestination": "ሁሉም መዳረሻዎች",
+    "featuredLearning": "ተመራጭ የትምህርት አቅራቢዎች",
+    "courseSearchLabel": "ክህሎት፣ ኮርስ ወይም አቅራቢ ይፈልጉ",
+    "scholarshipSearchLabel": "ስኮላርሺፕ፣ ዘርፍ ወይም አቅራቢ ይፈልጉ"
+  },
+  "ha": {
+    "courseIntro": "Nemo darussan yanar gizo kyauta daga jami’o’i, ƙungiyoyin duniya da masu horarwa.",
+    "scholarshipIntro": "Duba shafukan hukuma na tallafin karatu. Tabbatar da ranar ƙarshe da sharudda kafin nema.",
+    "courseDisclosure": "Darasin na iya zama kyauta amma takardar shaida, jarabawa ko ƙimar karatu na iya da kuɗi.",
+    "scholarshipDisclosure": "Cancanta ta danganta da ƙasa, wurin karatu, mataki, fanni da ƙwarewa. Tabbatar da ƙa’idoji daga hukuma.",
+    "courseNoteTitle": "Tabbatar da abin da yake kyauta",
+    "scholarshipNoteTitle": "Duba cancanta kafin nema",
+    "everySubject": "Duk fannoni",
+    "everyDestination": "Duk wurare",
+    "featuredLearning": "Fitattun masu koyarwa",
+    "courseSearchLabel": "Nemo ƙwarewa, darasi ko mai bayarwa",
+    "scholarshipSearchLabel": "Nemo tallafi, fanni ko mai bayarwa"
+  },
+  "yo": {
+    "courseIntro": "Wá àwọn ẹ̀kọ́ lórí ayélujára ọ̀fẹ́ láti ọ̀dọ̀ àwọn yunifásítì, àjọ àgbáyé àti ilé-ẹ̀kọ́ iṣẹ́.",
+    "scholarshipIntro": "Ṣàyẹ̀wò àwọn ojúlé ìjọba fún ìrànlọ́wọ́ ẹ̀kọ́. Jẹ́rìí ọjọ́ ìparí àti àdéhùn kí o tó béèrè.",
+    "courseDisclosure": "Àkóónú ẹ̀kọ́ lè jẹ́ ọ̀fẹ́, ṣùgbọ́n ìwé-ẹ̀rí, ìdánwò tàbí kírẹ́dítì ẹ̀kọ́ lè ní owó.",
+    "scholarshipDisclosure": "Àwọn àdéhùn dá lórí orílẹ̀-èdè, ibi ẹ̀kọ́, ìpele, ẹ̀ka àti ìrírí. Jẹ́rìí àwọn òfin lọ́dọ̀ àjọ òfin.",
+    "courseNoteTitle": "Mọ ohun tí ó jẹ́ ọ̀fẹ́",
+    "scholarshipNoteTitle": "Jẹ́rìí pé o péye kí o tó béèrè",
+    "everySubject": "Gbogbo ẹ̀ka",
+    "everyDestination": "Gbogbo ibi",
+    "featuredLearning": "Àwọn olùkọ́ tó ṣe pàtàkì",
+    "courseSearchLabel": "Wá ọgbọ́n, ẹ̀kọ́ tàbí olùpèsè",
+    "scholarshipSearchLabel": "Wá ìrànlọ́wọ́, ẹ̀ka tàbí olùpèsè"
+  },
+  "rw": {
+    "courseIntro": "Shakisha amasomo yo kuri interineti y’ubuntu atangwa na kaminuza, imiryango mpuzamahanga n’ibigo by’amahugurwa.",
+    "scholarshipIntro": "Reba imbuga zemewe zitanga buruse n’inkunga y’amasomo. Emeza igihe ntarengwa n’ibisabwa mbere yo gusaba.",
+    "courseDisclosure": "Amasomo ashobora kuba ubuntu ariko impamyabumenyi, ibizamini cyangwa amanota y’amasomo bikishyurwa.",
+    "scholarshipDisclosure": "Ibisabwa biterwa n’ubwenegihugu, igihugu, urwego rw’amasomo, ishami n’uburambe. Emeza amategeko ku rwego rwemewe.",
+    "courseNoteTitle": "Menya ibiri ubuntu",
+    "scholarshipNoteTitle": "Emeza ibisabwa mbere yo gusaba",
+    "everySubject": "Amasomo yose",
+    "everyDestination": "Ibihugu byose",
+    "featuredLearning": "Abatanga amasomo batoranyijwe",
+    "courseSearchLabel": "Shakisha ubumenyi, isomo cyangwa utanga amahugurwa",
+    "scholarshipSearchLabel": "Shakisha buruse, ishami cyangwa utanga inkunga"
+  },
+  "so": {
+    "courseIntro": "Raadi koorsooyin internet oo bilaash ah oo ay bixiyaan jaamacado, hay’ado caalami ah iyo xarumo tababar.",
+    "scholarshipIntro": "Eeg bogagga rasmiga ah ee deeqaha waxbarasho. Hubi waqtiga kama dambaysta ah iyo shuruudaha ka hor codsiga.",
+    "courseDisclosure": "Casharradu waxay noqon karaan bilaash, balse shahaadooyinka, imtixaannada ama dhibcaha waxbarasho lacag bay yeelan karaan.",
+    "scholarshipDisclosure": "U-qalmitaanku wuxuu ku xiran yahay jinsiyadda, dalka, heerka waxbarasho, maaddada iyo waayo-aragnimada. Ka xaqiiji hay’adda rasmiga ah.",
+    "courseNoteTitle": "Ogow waxa bilaashka ah",
+    "scholarshipNoteTitle": "Hubi u-qalmitaanka ka hor codsiga",
+    "everySubject": "Dhammaan maaddooyinka",
+    "everyDestination": "Dhammaan meelaha",
+    "featuredLearning": "Goobaha waxbarasho ee la xushay",
+    "courseSearchLabel": "Raadi xirfad, koorso ama bixiye",
+    "scholarshipSearchLabel": "Raadi deeq, maaddo ama bixiye"
+  }
+};
+for(const [code,words] of Object.entries(NH_OPPORTUNITY_PAGE_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
