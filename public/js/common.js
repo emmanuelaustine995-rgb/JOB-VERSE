@@ -5754,6 +5754,154 @@ const NH_EMPLOYER_FILTER_WORDS={
 };
 for(const [code,words] of Object.entries(NH_EMPLOYER_FILTER_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_EMPLOYER_ACTION_WORDS={
+  "en": {
+    "whereWorkPrompt": "Where would you like to work?",
+    "showingMarket": "Showing {market} and relevant wider-market employers",
+    "showingGlobal": "Showing global opportunities",
+    "memberDirectory": "View member directory",
+    "regulatorRegister": "View regulator register",
+    "emailRecruitment": "Email recruitment",
+    "findMatchingJobs": "Find matching jobs"
+  },
+  "sw": {
+    "whereWorkPrompt": "Ungependa kufanya kazi wapi?",
+    "showingMarket": "Inaonyesha {market} na waajiri wengine wanaohusiana",
+    "showingGlobal": "Inaonyesha fursa za kimataifa",
+    "memberDirectory": "Tazama saraka ya wanachama",
+    "regulatorRegister": "Tazama sajili ya mdhibiti",
+    "emailRecruitment": "Tuma barua pepe kwa idara ya ajira",
+    "findMatchingJobs": "Tafuta kazi zinazolingana"
+  },
+  "fr": {
+    "whereWorkPrompt": "Où souhaitez-vous travailler ?",
+    "showingMarket": "Affichage de {market} et des employeurs pertinents d’autres marchés",
+    "showingGlobal": "Affichage des opportunités mondiales",
+    "memberDirectory": "Voir le répertoire des membres",
+    "regulatorRegister": "Voir le registre du régulateur",
+    "emailRecruitment": "Écrire au service recrutement",
+    "findMatchingJobs": "Trouver des offres correspondantes"
+  },
+  "de": {
+    "whereWorkPrompt": "Wo möchten Sie arbeiten?",
+    "showingMarket": "{market} und passende Arbeitgeber in weiteren Märkten werden angezeigt",
+    "showingGlobal": "Globale Möglichkeiten werden angezeigt",
+    "memberDirectory": "Mitgliederverzeichnis ansehen",
+    "regulatorRegister": "Register der Aufsichtsbehörde ansehen",
+    "emailRecruitment": "Personalabteilung kontaktieren",
+    "findMatchingJobs": "Passende Stellen finden"
+  },
+  "es": {
+    "whereWorkPrompt": "¿Dónde quieres trabajar?",
+    "showingMarket": "Mostrando {market} y empleadores relevantes de otros mercados",
+    "showingGlobal": "Mostrando oportunidades globales",
+    "memberDirectory": "Ver directorio de miembros",
+    "regulatorRegister": "Ver registro del regulador",
+    "emailRecruitment": "Contactar con selección",
+    "findMatchingJobs": "Buscar empleos relacionados"
+  },
+  "pt": {
+    "whereWorkPrompt": "Onde pretende trabalhar?",
+    "showingMarket": "A mostrar {market} e empregadores relevantes de outros mercados",
+    "showingGlobal": "A mostrar oportunidades globais",
+    "memberDirectory": "Ver diretório de membros",
+    "regulatorRegister": "Ver registo do regulador",
+    "emailRecruitment": "Enviar e-mail ao recrutamento",
+    "findMatchingJobs": "Encontrar vagas relacionadas"
+  },
+  "ar": {
+    "whereWorkPrompt": "أين ترغب في العمل؟",
+    "showingMarket": "عرض {market} وأصحاب العمل المناسبين في الأسواق الأخرى",
+    "showingGlobal": "عرض الفرص العالمية",
+    "memberDirectory": "عرض دليل الأعضاء",
+    "regulatorRegister": "عرض سجل الجهة التنظيمية",
+    "emailRecruitment": "مراسلة قسم التوظيف",
+    "findMatchingJobs": "البحث عن وظائف مطابقة"
+  },
+  "hi": {
+    "whereWorkPrompt": "आप कहाँ काम करना चाहते हैं?",
+    "showingMarket": "{market} और संबंधित व्यापक बाज़ारों के नियोक्ता दिखाए जा रहे हैं",
+    "showingGlobal": "वैश्विक अवसर दिखाए जा रहे हैं",
+    "memberDirectory": "सदस्य निर्देशिका देखें",
+    "regulatorRegister": "नियामक रजिस्टर देखें",
+    "emailRecruitment": "भर्ती विभाग को ईमेल करें",
+    "findMatchingJobs": "मिलती-जुलती नौकरियाँ खोजें"
+  },
+  "zh": {
+    "whereWorkPrompt": "您希望在哪里工作？",
+    "showingMarket": "正在显示 {market} 及相关更广泛市场的雇主",
+    "showingGlobal": "正在显示全球机会",
+    "memberDirectory": "查看会员目录",
+    "regulatorRegister": "查看监管机构登记册",
+    "emailRecruitment": "联系招聘部门",
+    "findMatchingJobs": "查找匹配职位"
+  },
+  "bn": {
+    "whereWorkPrompt": "আপনি কোথায় কাজ করতে চান?",
+    "showingMarket": "{market} এবং সংশ্লিষ্ট বৃহত্তর বাজারের নিয়োগকর্তা দেখানো হচ্ছে",
+    "showingGlobal": "বৈশ্বিক সুযোগ দেখানো হচ্ছে",
+    "memberDirectory": "সদস্য ডিরেক্টরি দেখুন",
+    "regulatorRegister": "নিয়ন্ত্রক নিবন্ধন দেখুন",
+    "emailRecruitment": "নিয়োগ বিভাগে ইমেইল করুন",
+    "findMatchingJobs": "মিল আছে এমন চাকরি খুঁজুন"
+  },
+  "ur": {
+    "whereWorkPrompt": "آپ کہاں کام کرنا چاہتے ہیں؟",
+    "showingMarket": "{market} اور متعلقہ وسیع مارکیٹوں کے آجر دکھائے جا رہے ہیں",
+    "showingGlobal": "عالمی مواقع دکھائے جا رہے ہیں",
+    "memberDirectory": "اراکین کی ڈائریکٹری دیکھیں",
+    "regulatorRegister": "ریگولیٹر کا رجسٹر دیکھیں",
+    "emailRecruitment": "بھرتی کے شعبے کو ای میل کریں",
+    "findMatchingJobs": "مماثل ملازمتیں تلاش کریں"
+  },
+  "am": {
+    "whereWorkPrompt": "የት መሥራት ይፈልጋሉ?",
+    "showingMarket": "{market} እና ተዛማጅ ሰፊ ገበያ አሰሪዎችን በማሳየት ላይ",
+    "showingGlobal": "ዓለም አቀፍ እድሎችን በማሳየት ላይ",
+    "memberDirectory": "የአባላት ማውጫን ይመልከቱ",
+    "regulatorRegister": "የተቆጣጣሪ መዝገብን ይመልከቱ",
+    "emailRecruitment": "ለቅጥር ክፍል ኢሜይል ይላኩ",
+    "findMatchingJobs": "ተዛማጅ ሥራዎችን ያግኙ"
+  },
+  "ha": {
+    "whereWorkPrompt": "A ina kake son yin aiki?",
+    "showingMarket": "Ana nuna {market} da masu ɗaukar aiki na sauran kasuwanni masu dacewa",
+    "showingGlobal": "Ana nuna damarmaki na duniya",
+    "memberDirectory": "Duba jerin mambobi",
+    "regulatorRegister": "Duba rajistar mai kula",
+    "emailRecruitment": "Aika imel ga sashen daukar ma’aikata",
+    "findMatchingJobs": "Nemo ayyukan da suka dace"
+  },
+  "yo": {
+    "whereWorkPrompt": "Níbo ni o fẹ́ ṣiṣẹ́?",
+    "showingMarket": "A ń fi {market} àti àwọn agbanisíṣẹ́ tó bá mu ní àwọn ọjà míì hàn",
+    "showingGlobal": "A ń fi àǹfààní àgbáyé hàn",
+    "memberDirectory": "Wo àkójọ ọmọ ẹgbẹ́",
+    "regulatorRegister": "Wo àkọsílẹ̀ olùṣàkóso",
+    "emailRecruitment": "Fi ímeèlì ránṣẹ́ sí ẹ̀ka ìgbaniṣẹ́",
+    "findMatchingJobs": "Wá àwọn iṣẹ́ tó bá mu"
+  },
+  "rw": {
+    "whereWorkPrompt": "Urashaka gukorera he?",
+    "showingMarket": "Hagaragazwa {market} n’abakoresha bo mu yandi masoko ajyanye na byo",
+    "showingGlobal": "Hagaragazwa amahirwe mpuzamahanga",
+    "memberDirectory": "Reba urutonde rw’abanyamuryango",
+    "regulatorRegister": "Reba igitabo cy’urwego rugenzura",
+    "emailRecruitment": "Ohereza ubutumwa ku ishami rishinzwe abakozi",
+    "findMatchingJobs": "Shakisha akazi kajyanye n’ibyo ushaka"
+  },
+  "so": {
+    "whereWorkPrompt": "Xaggee ayaad rabtaa inaad ka shaqeyso?",
+    "showingMarket": "Waxaa la muujinayaa {market} iyo loo-shaqeeyayaasha suuqyada kale ee la xiriira",
+    "showingGlobal": "Waxaa la muujinayaa fursadaha caalamiga ah",
+    "memberDirectory": "Eeg tusmada xubnaha",
+    "regulatorRegister": "Eeg diiwaanka hay’adda nidaamisa",
+    "emailRecruitment": "Email u dir qaybta shaqaaleysiinta",
+    "findMatchingJobs": "Raadi shaqooyin ku habboon"
+  }
+};
+for(const [code,words] of Object.entries(NH_EMPLOYER_ACTION_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
