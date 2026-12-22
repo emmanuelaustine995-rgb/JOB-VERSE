@@ -343,3 +343,16 @@ button.nh-market-card{cursor:pointer}
 .nh-directory-link small{font-size:.76rem;color:var(--mute);margin-top:auto}
 .nh-directory-link .btn{margin-top:5px}
 @media(max-width:640px){.nh-directory-links{grid-template-columns:1fr}}
+
+
+/* Accessible platform issue report dialog */
+.nh-report-dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 36px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.nh-report-dialog::backdrop{background:rgba(12,20,30,.58);backdrop-filter:blur(4px)}
+.nh-report-dialog form{display:grid;gap:15px;padding:24px}
+.nh-report-dialog h2{margin:0;font:800 1.25rem/1.2 var(--display)}
+.nh-report-dialog label{display:grid;gap:7px;font-weight:700}
+.nh-report-dialog select,.nh-report-dialog textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.nh-report-dialog textarea{min-height:104px;resize:vertical}
+.nh-report-dialog #platformReportMessage{min-height:1.4em;margin:0;color:var(--green)}
+.nh-report-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:480px){.nh-report-dialog form{padding:18px}}
