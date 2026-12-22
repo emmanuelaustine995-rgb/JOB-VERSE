@@ -53,7 +53,7 @@ function render(){
   return card;
  }):[h('div',{class:'empty'},h('h3',{},'No employers match those filters'),h('p',{},'Try another industry, region or search term.'))]));
  const sourceList=directorySources.filter(x=>(!selectedSector||x.sector===selectedSector)&&(!selectedMarket||x.country==='Global'||x.country===selectedMarket));
- $('#employerDirectoryLinks').replaceChildren(...sourceList.map(x=>h('article',{class:'nh-directory-link'},h('span',{class:'nh-employer-sector'},x.country+' · '+x.category),h('h3',{},x.name),h('p',{},x.description),h('small',{},x.authority+' · '+x.count),h('a',{class:'btn small ghost',href:x.url,target:'_blank',rel:'noopener noreferrer'},'Open official directory ↗'))));
+ $('#employerDirectoryLinks').replaceChildren(...sourceList.map(x=>h('article',{class:'nh-directory-link'},h('span',{class:'nh-employer-sector'},x.country+' · '+x.category),h('h3',{},x.name),h('p',{},x.description),h('small',{},x.authority+' · '+x.count),h('a',{class:'btn small ghost',href:x.url,target:'_blank',rel:'noopener noreferrer'},'Open directory ↗'))));
  const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},'Previous'),h('span',{class:'status'},'Page '+employerPage+' of '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},'Next'));
 }
 function setSector(key){
