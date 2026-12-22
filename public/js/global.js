@@ -1,4 +1,4 @@
-import { $, h, renderChrome } from './common.js';
+import { $, h, renderChrome, t } from './common.js';
 renderChrome('global');
 const REGIONS=[
 {name:'Africa',emoji:'🌍',tone:'c-mint',summary:'National public service commissions, regional development banks and local recruitment.',links:[['African Development Bank Careers','https://www.afdb.org/en/about-us/careers'],['African Union Careers','https://careers.au.int/'],['Opportunity Hub — Africa-wide directory','https://opportunity.africanofilter.org/directory'],['UN Careers','https://careers.un.org/'],['BrighterMonday Africa','https://www.brightermonday.com/'],['MyJobMag Africa','https://www.myjobmag.com/']]},
@@ -47,7 +47,7 @@ const allSources=[...REGIONS.flatMap(r=>r.links.map(x=>({item:x,region:r.name}))
 [['Saylor Academy','https://www.saylor.org/'], 'Global']
 ].map(x=>Array.isArray(x[0])?{item:x[0],region:x[1]}:x);
 const DIRECTORY_PAGE_SIZE=18, directoryPages={featured:1,worker:1,participant:1};
-function renderPageControls(containerId,total,page,size,onPage){const pages=Math.max(1,Math.ceil(total/size)),box=document.getElementById(containerId);if(!box)return;box.replaceChildren();if(pages<=1)return;box.append(h('button',{class:'btn small ghost',disabled:page<=1,onclick:()=>onPage(page-1)},'Previous'),h('span',{class:'status'},'Page '+page+' of '+pages),h('button',{class:'btn small ghost',disabled:page>=pages,onclick:()=>onPage(page+1)},'Next'));}
+function renderPageControls(containerId,total,page,size,onPage){const pages=Math.max(1,Math.ceil(total/size)),box=document.getElementById(containerId);if(!box)return;box.replaceChildren();if(pages<=1)return;box.append(h('button',{class:'btn small ghost',disabled:page<=1,onclick:()=>onPage(page-1)},t('previous')),h('span',{class:'status'},t('page')+' '+page+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:page>=pages,onclick:()=>onPage(page+1)},t('next')));}
 function renderDirectory(){
  const q=queryInput.value.trim().toLowerCase(), type=typeFilter.value, region=regionFilter.value, country=select.value;
  let entries=allSources.filter(({item,region:r})=>(!q||(item.join(' ')+' '+r+' '+(typeNames[classify(item[0])]||'')).toLowerCase().includes(q))&&(type==='all'||classify(item[0])===type)&&(region==='all'||r===region));
@@ -221,7 +221,7 @@ async function submitPlatformSuggestion(event){
 }
 $('#platformSuggestionForm').addEventListener('submit',submitPlatformSuggestion);
 select.addEventListener('change',()=>{showCountry(select.value);renderDirectory();renderWorkLists()});
-queryInput.addEventListener('input',()=>{directoryPages.featured=1;renderDirectory();if(select.value)showCountry(select.value)});
+queryInput.addEventListener('input',()=>{directoryPages.featured=1;renderDirectory();renderDirectory();renderWorkLists();if(select.value)showCountry(select.value)});
 typeFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});regionFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});$('#workSearch').addEventListener('input',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()});
 ['workKindFilter','workEligibilityFilter','workCategoryFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()}));
 languageSelect?.addEventListener('change',()=>{localStorage.setItem('nh-language',languageSelect.value);if(select.value)showCountry(select.value)});
