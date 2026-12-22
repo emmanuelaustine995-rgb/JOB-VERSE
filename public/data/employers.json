@@ -69,6 +69,66 @@
     [
       "public",
       "Government & international organisations"
+    ],
+    [
+      "customer-care",
+      "Customer service, call centres & BPO"
+    ],
+    [
+      "insurance",
+      "Insurance, pensions & actuarial"
+    ],
+    [
+      "legal",
+      "Legal services, compliance & investigations"
+    ],
+    [
+      "property",
+      "Real estate, property & facilities"
+    ],
+    [
+      "security",
+      "Security, safety & protection"
+    ],
+    [
+      "trades",
+      "Skilled trades, repair & maintenance"
+    ],
+    [
+      "domestic",
+      "Domestic, care & personal services"
+    ],
+    [
+      "beauty",
+      "Beauty, wellness & personal care"
+    ],
+    [
+      "environment",
+      "Environment, conservation & climate"
+    ],
+    [
+      "research",
+      "Research, laboratory & science"
+    ],
+    [
+      "sports",
+      "Sports, fitness & recreation"
+    ],
+    [
+      "media",
+      "Media, communications & content"
+    ],
+    [
+      "automotive",
+      "Automotive, driving & vehicle services"
+    ],
+    [
+      "aviation",
+      "Aviation, maritime & travel"
+    ],
+    [
+      "cleaning",
+      "Cleaning, sanitation & waste services"
     ]
   ],
   "employers": [
