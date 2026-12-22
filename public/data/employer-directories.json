@@ -38,7 +38,7 @@
     {
       "id": "ke-recruit",
       "country": "Kenya",
-      "sector": "business",
+      "sector": "recruitment",
       "category": "Recruitment agencies",
       "name": "NEA — Verify Licensed Recruitment Agencies",
       "count": "Live licence verification",
@@ -49,7 +49,7 @@
     {
       "id": "ke-auction",
       "country": "Kenya",
-      "sector": "finance",
+      "sector": "auctioneering",
       "category": "Auctioneers",
       "name": "Auctioneer directory — The Star",
       "count": "Regional auctioneer listings",
@@ -60,7 +60,7 @@
     {
       "id": "ke-debt",
       "country": "Kenya",
-      "sector": "finance",
+      "sector": "collections",
       "category": "Debt collection",
       "name": "Kenya debt recovery and collections directory",
       "count": "Company directory and official company sites",
@@ -96,9 +96,9 @@
       "sector": "finance",
       "category": "Microfinance institutions",
       "name": "UMRA — Regulated Institutions",
-      "count": "National regulatory directory",
-      "url": "https://umra.go.ug/",
-      "authority": "Uganda Microfinance Regulatory Authority",
+      "count": "158 ordinary members; Tier 4 sector estimated above 2,000",
+      "url": "https://amfiu.org.ug/wp-content/uploads/2026/03/AMFIU_DIRECTORY_2025_Web_version-1.pdf",
+      "authority": "Association of Microfinance Institutions of Uganda",
       "description": "Use the regulator's official site to find licensed microfinance deposit-taking institutions, credit institutions and money lenders."
     },
     {
