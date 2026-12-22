@@ -3038,6 +3038,90 @@ const NH_HOME_SECTIONS_WORDS={
 };
 for(const [code,words] of Object.entries(NH_HOME_SECTIONS_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_HOME_LINK_WORDS={
+  "en": {
+    "homeExploreWorld": "Explore the world",
+    "advancedSearch": "Advanced job search",
+    "homeJobsCareers": "Jobs & careers"
+  },
+  "sw": {
+    "homeExploreWorld": "Chunguza dunia",
+    "advancedSearch": "Utafutaji wa kazi wa kina",
+    "homeJobsCareers": "Kazi na taaluma"
+  },
+  "fr": {
+    "homeExploreWorld": "Explorer le monde",
+    "advancedSearch": "Recherche d’emploi avancée",
+    "homeJobsCareers": "Emplois et carrières"
+  },
+  "de": {
+    "homeExploreWorld": "Die Welt entdecken",
+    "advancedSearch": "Erweiterte Jobsuche",
+    "homeJobsCareers": "Jobs und Karriere"
+  },
+  "es": {
+    "homeExploreWorld": "Explorar el mundo",
+    "advancedSearch": "Búsqueda avanzada de empleo",
+    "homeJobsCareers": "Empleo y carreras"
+  },
+  "pt": {
+    "homeExploreWorld": "Explorar o mundo",
+    "advancedSearch": "Pesquisa avançada de emprego",
+    "homeJobsCareers": "Empregos e carreiras"
+  },
+  "ar": {
+    "homeExploreWorld": "استكشف العالم",
+    "advancedSearch": "بحث متقدم عن الوظائف",
+    "homeJobsCareers": "الوظائف والمسارات المهنية"
+  },
+  "hi": {
+    "homeExploreWorld": "दुनिया देखें",
+    "advancedSearch": "उन्नत नौकरी खोज",
+    "homeJobsCareers": "नौकरियाँ और करियर"
+  },
+  "zh": {
+    "homeExploreWorld": "探索世界",
+    "advancedSearch": "高级职位搜索",
+    "homeJobsCareers": "工作与职业发展"
+  },
+  "bn": {
+    "homeExploreWorld": "বিশ্ব ঘুরে দেখুন",
+    "advancedSearch": "উন্নত চাকরি অনুসন্ধান",
+    "homeJobsCareers": "চাকরি ও ক্যারিয়ার"
+  },
+  "ur": {
+    "homeExploreWorld": "دنیا دیکھیں",
+    "advancedSearch": "اعلیٰ درجے کی ملازمت تلاش",
+    "homeJobsCareers": "ملازمتیں اور کیریئر"
+  },
+  "am": {
+    "homeExploreWorld": "ዓለምን ያስሱ",
+    "advancedSearch": "የላቀ የሥራ ፍለጋ",
+    "homeJobsCareers": "ሥራዎችና ሙያዎች"
+  },
+  "ha": {
+    "homeExploreWorld": "Bincika duniya",
+    "advancedSearch": "Cikakken binciken aiki",
+    "homeJobsCareers": "Ayyuka da sana’o’i"
+  },
+  "yo": {
+    "homeExploreWorld": "Ṣàwárí ayé",
+    "advancedSearch": "Ìwádìí iṣẹ́ tó jinlẹ̀",
+    "homeJobsCareers": "Iṣẹ́ àti iṣẹ́ amọ̀ja"
+  },
+  "rw": {
+    "homeExploreWorld": "Shakisha isi",
+    "advancedSearch": "Ishakisha ry’akazi rirambuye",
+    "homeJobsCareers": "Akazi n’imyuga"
+  },
+  "so": {
+    "homeExploreWorld": "Sahami adduunka",
+    "advancedSearch": "Raadinta shaqo ee faahfaahsan",
+    "homeJobsCareers": "Shaqooyin iyo xirfado"
+  }
+};
+for(const [code,words] of Object.entries(NH_HOME_LINK_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
