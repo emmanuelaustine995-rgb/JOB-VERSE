@@ -46,12 +46,16 @@ const allSources=[...REGIONS.flatMap(r=>r.links.map(x=>({item:x,region:r.name}))
 [['freeCodeCamp','https://www.freecodecamp.org/'], 'Global'],
 [['Saylor Academy','https://www.saylor.org/'], 'Global']
 ].map(x=>Array.isArray(x[0])?{item:x[0],region:x[1]}:x);
+const DIRECTORY_PAGE_SIZE=18, directoryPages={featured:1,worker:1,participant:1};
+function renderPageControls(containerId,total,page,size,onPage){const pages=Math.max(1,Math.ceil(total/size)),box=document.getElementById(containerId);if(!box)return;box.replaceChildren();if(pages<=1)return;box.append(h('button',{class:'btn small ghost',disabled:page<=1,onclick:()=>onPage(page-1)},'Previous'),h('span',{class:'status'},'Page '+page+' of '+pages),h('button',{class:'btn small ghost',disabled:page>=pages,onclick:()=>onPage(page+1)},'Next'));}
 function renderDirectory(){
  const q=queryInput.value.trim().toLowerCase(), type=typeFilter.value, region=regionFilter.value, country=select.value;
  let entries=allSources.filter(({item,region:r})=>(!q||(item.join(' ')+' '+r+' '+(typeNames[classify(item[0])]||'')).toLowerCase().includes(q))&&(type==='all'||classify(item[0])===type)&&(region==='all'||r===region));
  if(country){const countryName=names.of(country);entries=entries.map(({item,region:r})=>({item:[item[0],item[1]],region:r}));}
  $('#directoryCount').textContent=entries.length+' websites';
- $('#featuredGrid').replaceChildren(...(entries.length?entries.map(({item,region:r})=>linkCard(item,'Directory listing',r)): [h('div',{class:'nh-info-card'},'No matching websites. Try another search or filter.')]));
+ const pages=Math.max(1,Math.ceil(entries.length/DIRECTORY_PAGE_SIZE));directoryPages.featured=Math.min(directoryPages.featured,pages);const shown=entries.slice((directoryPages.featured-1)*DIRECTORY_PAGE_SIZE,directoryPages.featured*DIRECTORY_PAGE_SIZE);
+ $('#featuredGrid').replaceChildren(...(shown.length?shown.map(({item,region:r})=>linkCard(item,'Directory listing',r)): [h('div',{class:'nh-info-card'},'No matching websites. Try another search or filter.')]));
+ renderPageControls('featuredPager',entries.length,directoryPages.featured,DIRECTORY_PAGE_SIZE,p=>{directoryPages.featured=p;renderDirectory()});
 }
 function showRegion(r){regionFilter.value=r.name;renderDirectory();$('#countryTitle').textContent=r.name+' opportunity gateways';$('#countryLinks').replaceChildren(...r.links.map(x=>linkCard(x,'Regional or international source',r.name)))}
 $('#regionGrid').replaceChildren(...REGIONS.map(r=>h('article',{class:'nh-region '+r.tone},h('div',{class:'nh-region-title'},h('span',{},r.emoji),h('h3',{},r.name)),h('p',{},r.summary),h('div',{class:'nh-region-links'},r.links.slice(0,3).map(x=>h('a',{href:x[1],target:'_blank',rel:'noopener noreferrer'},x[0]+' ↗'))),h('button',{class:'nh-text-button',onclick:()=>showRegion(r)},'Explore region →'))));
@@ -147,15 +151,18 @@ function platformCategory(p){
 }
 function renderWorkLists(){
  const q=$('#workSearch').value.trim().toLowerCase(),country=select.value,kind=$('#workKindFilter').value,status=$('#workEligibilityFilter').value,category=$('#workCategoryFilter').value;
- const draw=(items,id)=>$('#'+id).replaceChildren(...items.filter(p=>{
+ const draw=(items,id,key)=>{const found=items.filter(p=>{
  const query=!q||(p.name+' '+p.description+' '+p.kind).toLowerCase().includes(q);
  const type=kind==='all'||p.kind===kind,cat=category==='all'||platformCategory(p)===category;
  const listed=!!country&&Array.isArray(p.countries)&&p.countries.includes(country);
  const state=status==='all'||(status==='confirmed'&&listed&&p.availabilityStatus==='confirmed')||(status==='limited'&&p.availabilityStatus==='limited')||(status==='unknown'&&!['confirmed','limited','closed'].includes(p.availabilityStatus))||(status==='closed'&&p.availabilityStatus==='closed');
  return query&&type&&cat&&state&&(status!=='confirmed'||!!country);
- }).map(platformCard));
- draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='worker'&&p.availabilityStatus!=='closed'),'onlineWorkGrid');
- draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='participant'&&p.availabilityStatus!=='closed'),'surveyWorkGrid');
+ });
+ const size=12,pages=Math.max(1,Math.ceil(found.length/size));directoryPages[key]=Math.min(directoryPages[key],pages);const shown=found.slice((directoryPages[key]-1)*size,directoryPages[key]*size);
+ $('#'+id).replaceChildren(...shown.map(platformCard));renderPageControls(key+'Pager',found.length,directoryPages[key],size,p=>{directoryPages[key]=p;renderWorkLists()});
+ };
+ draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='worker'&&p.availabilityStatus!=='closed'),'onlineWorkGrid','worker');
+ draw(PLATFORM_DIRECTORY.filter(p=>p.audience==='participant'&&p.availabilityStatus!=='closed'),'surveyWorkGrid','participant');
  const confirmed=country?PLATFORM_DIRECTORY.filter(p=>p.countries?.includes(country)&&p.availabilityStatus==='confirmed').length:0;
  $('#workEligibilityNote').textContent=country?'Selected country: '+flag(country)+' '+names.of(country)+'. '+confirmed+' platforms have explicit confirmed country records. Others are unverified or may be unavailable.':'Choose a country to filter platforms with confirmed country records. Unknown eligibility is never treated as worldwide.';
  $('#workResultsSummary').textContent=PLATFORM_DIRECTORY.length+' directory entries · '+PLATFORM_DIRECTORY.filter(p=>p.availabilityStatus==='confirmed').length+' with verified eligibility records';
@@ -169,9 +176,9 @@ async function submitPlatformSuggestion(event){
 }
 $('#platformSuggestionForm').addEventListener('submit',submitPlatformSuggestion);
 select.addEventListener('change',()=>{showCountry(select.value);renderDirectory();renderWorkLists()});
-queryInput.addEventListener('input',()=>{renderDirectory();if(select.value)showCountry(select.value)});
-typeFilter.addEventListener('change',renderDirectory);regionFilter.addEventListener('change',renderDirectory);$('#workSearch').addEventListener('input',renderWorkLists);
-['workKindFilter','workEligibilityFilter','workCategoryFilter'].forEach(id=>$('#'+id).addEventListener('change',renderWorkLists));
+queryInput.addEventListener('input',()=>{directoryPages.featured=1;renderDirectory();if(select.value)showCountry(select.value)});
+typeFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});regionFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});$('#workSearch').addEventListener('input',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()});
+['workKindFilter','workEligibilityFilter','workCategoryFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()}));
 languageSelect?.addEventListener('change',()=>{localStorage.setItem('nh-language',languageSelect.value);if(select.value)showCountry(select.value)});
 window.addEventListener('nh-language-change',e=>{if(languageSelect&&e.detail.language)languageSelect.value=e.detail.language;if(select.value)showCountry(select.value)});
 const savedLanguage=localStorage.getItem('nh-language');if(savedLanguage&&[...languageSelect.options].some(o=>o.value===savedLanguage))languageSelect.value=savedLanguage;
