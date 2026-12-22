@@ -2294,6 +2294,186 @@ const NH_HOME_PAGE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_HOME_PAGE_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_HOME_TONE_WORDS={
+  "en": {
+    "homeKicker": "WORK. LEARN. GROW.",
+    "homeHero": "Find work, build skills and explore opportunities.",
+    "homeIntro": "Explore job listings, local work, scholarships and courses from sources around the world.",
+    "smartFinder": "OPPORTUNITY SEARCH",
+    "nextChapter": "Start with what you need.",
+    "homeLiveDiscovery": "SEARCH OPPORTUNITIES",
+    "homeSmartIntro": "Search for jobs, learning and funding in one place.",
+    "homeLocalGlobal": "From nearby jobs to global opportunities",
+    "homeBuiltForEveryone": "Jobs, study and skills in one place."
+  },
+  "sw": {
+    "homeKicker": "FANYA KAZI. JIFUNZE. KUA.",
+    "homeHero": "Tafuta kazi, jenga ujuzi na chunguza fursa.",
+    "homeIntro": "Chunguza matangazo ya kazi, kazi za karibu, ufadhili wa masomo na kozi kutoka vyanzo duniani kote.",
+    "smartFinder": "TAFUTA FURSA",
+    "nextChapter": "Anza na unachohitaji.",
+    "homeLiveDiscovery": "CHUNGUZA FURSA",
+    "homeSmartIntro": "Tafuta kazi, masomo na ufadhili katika sehemu moja.",
+    "homeLocalGlobal": "Kutoka kazi za karibu hadi fursa za kimataifa",
+    "homeBuiltForEveryone": "Kazi, masomo na ujuzi sehemu moja."
+  },
+  "fr": {
+    "homeKicker": "TRAVAILLER. APPRENDRE. ÉVOLUER.",
+    "homeHero": "Trouvez un emploi, développez vos compétences et explorez les opportunités.",
+    "homeIntro": "Consultez des offres d’emploi, des emplois locaux, des bourses et des cours provenant de sources du monde entier.",
+    "smartFinder": "RECHERCHE D’OPPORTUNITÉS",
+    "nextChapter": "Commencez par ce dont vous avez besoin.",
+    "homeLiveDiscovery": "RECHERCHER DES OPPORTUNITÉS",
+    "homeSmartIntro": "Recherchez emplois, formations et financements au même endroit.",
+    "homeLocalGlobal": "Des emplois près de chez vous aux opportunités mondiales",
+    "homeBuiltForEveryone": "Emploi, études et compétences au même endroit."
+  },
+  "de": {
+    "homeKicker": "ARBEITEN. LERNEN. WACHSEN.",
+    "homeHero": "Finden Sie Arbeit, bauen Sie Fähigkeiten auf und entdecken Sie Möglichkeiten.",
+    "homeIntro": "Entdecken Sie Stellenangebote, lokale Arbeit, Stipendien und Kurse aus Quellen weltweit.",
+    "smartFinder": "MÖGLICHKEITEN SUCHEN",
+    "nextChapter": "Beginnen Sie mit Ihrem Bedarf.",
+    "homeLiveDiscovery": "MÖGLICHKEITEN SUCHEN",
+    "homeSmartIntro": "Suchen Sie Jobs, Lernangebote und Förderungen an einem Ort.",
+    "homeLocalGlobal": "Von Jobs in Ihrer Nähe bis zu weltweiten Möglichkeiten",
+    "homeBuiltForEveryone": "Arbeit, Studium und Fähigkeiten an einem Ort."
+  },
+  "es": {
+    "homeKicker": "TRABAJA. APRENDE. CRECE.",
+    "homeHero": "Encuentra trabajo, desarrolla habilidades y explora oportunidades.",
+    "homeIntro": "Consulta ofertas de empleo, trabajo local, becas y cursos de fuentes de todo el mundo.",
+    "smartFinder": "BUSCAR OPORTUNIDADES",
+    "nextChapter": "Empieza por lo que necesitas.",
+    "homeLiveDiscovery": "BUSCAR OPORTUNIDADES",
+    "homeSmartIntro": "Busca empleo, formación y financiación en un solo lugar.",
+    "homeLocalGlobal": "De los empleos cercanos a las oportunidades globales",
+    "homeBuiltForEveryone": "Empleo, estudios y habilidades en un solo lugar."
+  },
+  "pt": {
+    "homeKicker": "TRABALHE. APRENDA. CRESÇA.",
+    "homeHero": "Encontre trabalho, desenvolva competências e explore oportunidades.",
+    "homeIntro": "Consulte ofertas de emprego, trabalho local, bolsas e cursos de fontes de todo o mundo.",
+    "smartFinder": "PESQUISAR OPORTUNIDADES",
+    "nextChapter": "Comece pelo que procura.",
+    "homeLiveDiscovery": "PESQUISAR OPORTUNIDADES",
+    "homeSmartIntro": "Pesquise empregos, aprendizagem e financiamento num só lugar.",
+    "homeLocalGlobal": "De empregos próximos a oportunidades globais",
+    "homeBuiltForEveryone": "Emprego, estudos e competências num só lugar."
+  },
+  "ar": {
+    "homeKicker": "اعمل. تعلّم. تطوّر.",
+    "homeHero": "اعثر على عمل وطوّر مهاراتك واستكشف الفرص.",
+    "homeIntro": "استكشف الوظائف والأعمال المحلية والمنح والدورات من مصادر حول العالم.",
+    "smartFinder": "البحث عن الفرص",
+    "nextChapter": "ابدأ بما تحتاج إليه.",
+    "homeLiveDiscovery": "استكشف الفرص",
+    "homeSmartIntro": "ابحث عن الوظائف والتعلم والتمويل في مكان واحد.",
+    "homeLocalGlobal": "من الوظائف القريبة إلى الفرص العالمية",
+    "homeBuiltForEveryone": "العمل والدراسة والمهارات في مكان واحد."
+  },
+  "hi": {
+    "homeKicker": "काम करें। सीखें। आगे बढ़ें।",
+    "homeHero": "नौकरी खोजें, कौशल विकसित करें और अवसर देखें।",
+    "homeIntro": "दुनिया भर के स्रोतों से नौकरी, स्थानीय काम, छात्रवृत्ति और पाठ्यक्रम खोजें।",
+    "smartFinder": "अवसर खोजें",
+    "nextChapter": "अपनी ज़रूरत से शुरुआत करें।",
+    "homeLiveDiscovery": "अवसर खोजें",
+    "homeSmartIntro": "नौकरी, सीखने और वित्तीय सहायता एक जगह खोजें।",
+    "homeLocalGlobal": "पास की नौकरियों से वैश्विक अवसरों तक",
+    "homeBuiltForEveryone": "नौकरी, पढ़ाई और कौशल एक जगह।"
+  },
+  "zh": {
+    "homeKicker": "工作。学习。成长。",
+    "homeHero": "寻找工作、提升技能并探索机会。",
+    "homeIntro": "查找来自世界各地的职位、本地工作、奖学金和课程。",
+    "smartFinder": "机会搜索",
+    "nextChapter": "从您的实际需求开始。",
+    "homeLiveDiscovery": "搜索机会",
+    "homeSmartIntro": "在一个地方搜索工作、学习和资助信息。",
+    "homeLocalGlobal": "从附近工作到全球机会",
+    "homeBuiltForEveryone": "工作、学习和技能，一站获取。"
+  },
+  "bn": {
+    "homeKicker": "কাজ করুন। শিখুন। এগিয়ে যান।",
+    "homeHero": "চাকরি খুঁজুন, দক্ষতা বাড়ান এবং সুযোগ দেখুন।",
+    "homeIntro": "বিশ্বজুড়ে বিভিন্ন উৎস থেকে চাকরি, স্থানীয় কাজ, বৃত্তি ও কোর্স খুঁজুন।",
+    "smartFinder": "সুযোগ অনুসন্ধান",
+    "nextChapter": "আপনার প্রয়োজন দিয়ে শুরু করুন।",
+    "homeLiveDiscovery": "সুযোগ খুঁজুন",
+    "homeSmartIntro": "এক জায়গায় চাকরি, শেখা ও অর্থায়ন খুঁজুন।",
+    "homeLocalGlobal": "কাছের কাজ থেকে বৈশ্বিক সুযোগ",
+    "homeBuiltForEveryone": "চাকরি, পড়াশোনা ও দক্ষতা এক জায়গায়।"
+  },
+  "ur": {
+    "homeKicker": "کام کریں۔ سیکھیں۔ آگے بڑھیں۔",
+    "homeHero": "ملازمت تلاش کریں، مہارتیں بنائیں اور مواقع دیکھیں۔",
+    "homeIntro": "دنیا بھر کے ذرائع سے ملازمتیں، مقامی کام، وظائف اور کورسز تلاش کریں۔",
+    "smartFinder": "مواقع تلاش کریں",
+    "nextChapter": "اپنی ضرورت سے آغاز کریں۔",
+    "homeLiveDiscovery": "مواقع تلاش کریں",
+    "homeSmartIntro": "ملازمت، تعلیم اور مالی معاونت ایک جگہ تلاش کریں۔",
+    "homeLocalGlobal": "قریبی ملازمتوں سے عالمی مواقع تک",
+    "homeBuiltForEveryone": "ملازمت، تعلیم اور مہارتیں ایک جگہ۔"
+  },
+  "am": {
+    "homeKicker": "ሥራ። ተማር። እደግ።",
+    "homeHero": "ሥራ ያግኙ፣ ክህሎቶችን ያዳብሩ እና እድሎችን ያስሱ።",
+    "homeIntro": "ከዓለም ዙሪያ ምንጮች የሥራ ማስታወቂያዎችን፣ የአካባቢ ሥራዎችን፣ ስኮላርሺፖችንና ኮርሶችን ያግኙ።",
+    "smartFinder": "እድሎችን ፈልግ",
+    "nextChapter": "በሚፈልጉት ይጀምሩ።",
+    "homeLiveDiscovery": "እድሎችን ያስሱ",
+    "homeSmartIntro": "ሥራዎችን፣ ትምህርትንና የትምህርት ድጋፍን በአንድ ቦታ ይፈልጉ።",
+    "homeLocalGlobal": "ከአካባቢ ሥራ እስከ ዓለም አቀፍ እድሎች",
+    "homeBuiltForEveryone": "ሥራ፣ ትምህርትና ክህሎት በአንድ ቦታ።"
+  },
+  "ha": {
+    "homeKicker": "AIKI. KOYI. CI GABA.",
+    "homeHero": "Nemo aiki, gina ƙwarewa kuma bincika damarmaki.",
+    "homeIntro": "Nemo sanarwar ayyuka, aikin yankin, tallafin karatu da darussa daga tushe a duniya.",
+    "smartFinder": "BINCIKEN DAMARMAKI",
+    "nextChapter": "Fara da abin da kake buƙata.",
+    "homeLiveDiscovery": "BINCIKA DAMARMAKI",
+    "homeSmartIntro": "Nemo aiki, koyo da tallafi a wuri guda.",
+    "homeLocalGlobal": "Daga ayyukan kusa zuwa damarmaki na duniya",
+    "homeBuiltForEveryone": "Aiki, karatu da ƙwarewa a wuri guda."
+  },
+  "yo": {
+    "homeKicker": "ṢIṢẸ́. KỌ́ Ẹ̀KỌ́. DÀGBÀ.",
+    "homeHero": "Wá iṣẹ́, mú ọgbọ́n rẹ pọ̀ sí i, kí o sì ṣàwárí àǹfààní.",
+    "homeIntro": "Wá àwọn ìkéde iṣẹ́, iṣẹ́ agbègbè, ìrànlọ́wọ́ ẹ̀kọ́ àti ẹ̀kọ́ láti orísun káàkiri ayé.",
+    "smartFinder": "WÍWÁ ÀǸFÀÀNÍ",
+    "nextChapter": "Bẹ̀rẹ̀ pẹ̀lú ohun tí o nílò.",
+    "homeLiveDiscovery": "ṢÀWÁRÍ ÀǸFÀÀNÍ",
+    "homeSmartIntro": "Wá iṣẹ́, ẹ̀kọ́ àti ìrànlọ́wọ́ owó ní ibi kan.",
+    "homeLocalGlobal": "Láti iṣẹ́ nítòsí dé àǹfààní àgbáyé",
+    "homeBuiltForEveryone": "Iṣẹ́, ẹ̀kọ́ àti ọgbọ́n ní ibi kan."
+  },
+  "rw": {
+    "homeKicker": "KORA. IGA. KURA.",
+    "homeHero": "Shakisha akazi, wongere ubumenyi kandi urebe amahirwe.",
+    "homeIntro": "Shakisha amatangazo y’akazi, akazi ko hafi, buruse n’amasomo aturuka ku mbuga zo ku isi hose.",
+    "smartFinder": "SHAKISHA AMAHIRWE",
+    "nextChapter": "Tangira ku byo ukeneye.",
+    "homeLiveDiscovery": "SHAKISHA AMAHIRWE",
+    "homeSmartIntro": "Shakisha akazi, amasomo n’inkunga ahantu hamwe.",
+    "homeLocalGlobal": "Kuva ku kazi ko hafi kugeza ku mahirwe mpuzamahanga",
+    "homeBuiltForEveryone": "Akazi, kwiga n’ubumenyi ahantu hamwe."
+  },
+  "so": {
+    "homeKicker": "SHAQEE. BARO. KORO.",
+    "homeHero": "Raadi shaqo, kobci xirfadaha oo sahami fursadaha.",
+    "homeIntro": "Ka raadi shaqooyin, shaqo maxalli ah, deeqo waxbarasho iyo koorsooyin ilo ku kala yaal adduunka.",
+    "smartFinder": "RAADINTA FURSADAHA",
+    "nextChapter": "Ka bilow waxa aad u baahan tahay.",
+    "homeLiveDiscovery": "Sahami fursadaha",
+    "homeSmartIntro": "Hal meel ka raadi shaqo, waxbarasho iyo maalgelin.",
+    "homeLocalGlobal": "Shaqooyinka kuu dhow ilaa fursadaha caalamiga ah",
+    "homeBuiltForEveryone": "Shaqo, waxbarasho iyo xirfado hal meel."
+  }
+};
+for(const [code,words] of Object.entries(NH_HOME_TONE_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
