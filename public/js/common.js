@@ -157,16 +157,23 @@ export function renderChrome(active) {
     const brand = h('a', { class: 'brand', href: '/' });
     brand.innerHTML = MARK; // static, trusted markup
     brand.append('NextHorizon');
-    header.append(h('div', { class: 'wrap' }, brand,
-      h('nav', { class: 'nav', 'aria-label': 'Main' },
-        link('/search.html', 'Explore opportunities', 'search'),
-        link('/employers.html', 'Employers', 'employers'),
-        link('/global.html', 'Global directory', 'global'),
-        link('/scholarships.html', 'Scholarships', 'scholarships'),
-        link('/courses.html', 'Free courses', 'courses'),
-        link('/safety.html', 'Safety tips', 'safety'),
-        link('/post.html', 'Post a job', 'post', 'cta'),
-        h('label',{class:'nh-language-control'},h('span',{'data-nh-i18n':'language'},'Language'),makeLanguageSelect()))));
+    const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Main','id':'nh-main-menu'},
+        link('/search.html','Explore opportunities','search'),
+        link('/employers.html','Employers','employers'),
+        link('/global.html','Global directory','global'),
+        link('/scholarships.html','Scholarships','scholarships'),
+        link('/courses.html','Free courses','courses'),
+        link('/safety.html','Safety tips','safety'),
+        link('/post.html','Post a job','post','cta'),
+        h('label',{class:'nh-language-control'},h('span',{'data-nh-i18n':'language'},'Language'),makeLanguageSelect()));
+    const menuButton=h('button',{type:'button',class:'nh-menu-toggle','aria-label':'Open navigation menu','aria-controls':'nh-main-menu','aria-expanded':'false',onclick:()=>{
+      const open=nav.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded',String(open));
+      menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      menuButton.innerHTML=open?'<span aria-hidden="true">×</span>':'<span aria-hidden="true">☰</span><span class="nh-menu-word">Menu</span>';
+    }},h('span',{'aria-hidden':'true'},'☰'),h('span',{class:'nh-menu-word'},'Menu'));
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}));
+    header.append(h('div',{class:'wrap nh-header-inner'},brand,menuButton,nav));
   }
   applyLanguage(currentLanguage());
   const footer = $('#site-footer');
