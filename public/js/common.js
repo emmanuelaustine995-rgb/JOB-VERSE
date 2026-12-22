@@ -818,6 +818,122 @@ const NH_POST_CONTACT_WORDS={
 };
 for(const [code,words] of Object.entries(NH_POST_CONTACT_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_LOCAL_CARD_WORDS={
+  "en": {
+    "localEmployer": "Local employer",
+    "occupationLabel": "Occupation",
+    "locationUnspecified": "Location not specified",
+    "kindPartTime": "Part-time",
+    "anyArrangement": "Any arrangement"
+  },
+  "sw": {
+    "localEmployer": "Mwajiri wa eneo",
+    "occupationLabel": "Kazi",
+    "locationUnspecified": "Eneo halijabainishwa",
+    "kindPartTime": "Muda wa sehemu",
+    "anyArrangement": "Mpangilio wowote"
+  },
+  "fr": {
+    "localEmployer": "Employeur local",
+    "occupationLabel": "Métier",
+    "locationUnspecified": "Lieu non précisé",
+    "kindPartTime": "Temps partiel",
+    "anyArrangement": "Tout type de contrat"
+  },
+  "de": {
+    "localEmployer": "Lokaler Arbeitgeber",
+    "occupationLabel": "Beruf",
+    "locationUnspecified": "Ort nicht angegeben",
+    "kindPartTime": "Teilzeit",
+    "anyArrangement": "Alle Arbeitsformen"
+  },
+  "es": {
+    "localEmployer": "Empleador local",
+    "occupationLabel": "Ocupación",
+    "locationUnspecified": "Ubicación no indicada",
+    "kindPartTime": "Media jornada",
+    "anyArrangement": "Cualquier modalidad"
+  },
+  "pt": {
+    "localEmployer": "Empregador local",
+    "occupationLabel": "Ocupação",
+    "locationUnspecified": "Local não indicado",
+    "kindPartTime": "Tempo parcial",
+    "anyArrangement": "Qualquer modalidade"
+  },
+  "ar": {
+    "localEmployer": "صاحب عمل محلي",
+    "occupationLabel": "المهنة",
+    "locationUnspecified": "الموقع غير محدد",
+    "kindPartTime": "دوام جزئي",
+    "anyArrangement": "أي ترتيب عمل"
+  },
+  "hi": {
+    "localEmployer": "स्थानीय नियोक्ता",
+    "occupationLabel": "पेशा",
+    "locationUnspecified": "स्थान निर्दिष्ट नहीं",
+    "kindPartTime": "अंशकालिक",
+    "anyArrangement": "कोई भी व्यवस्था"
+  },
+  "zh": {
+    "localEmployer": "本地雇主",
+    "occupationLabel": "职业",
+    "locationUnspecified": "未注明地点",
+    "kindPartTime": "兼职",
+    "anyArrangement": "任何工作安排"
+  },
+  "bn": {
+    "localEmployer": "স্থানীয় নিয়োগকর্তা",
+    "occupationLabel": "পেশা",
+    "locationUnspecified": "স্থান উল্লেখ নেই",
+    "kindPartTime": "খণ্ডকালীন",
+    "anyArrangement": "যেকোনো ব্যবস্থা"
+  },
+  "ur": {
+    "localEmployer": "مقامی آجر",
+    "occupationLabel": "پیشہ",
+    "locationUnspecified": "مقام درج نہیں",
+    "kindPartTime": "جزوقتی",
+    "anyArrangement": "کوئی بھی انتظام"
+  },
+  "am": {
+    "localEmployer": "የአካባቢ ቀጣሪ",
+    "occupationLabel": "ሙያ",
+    "locationUnspecified": "ቦታ አልተገለጸም",
+    "kindPartTime": "የትርፍ ጊዜ",
+    "anyArrangement": "ማንኛውም የሥራ ዝግጅት"
+  },
+  "ha": {
+    "localEmployer": "Mai ɗaukar aiki na yankin",
+    "occupationLabel": "Sana’a",
+    "locationUnspecified": "Ba a bayyana wurin ba",
+    "kindPartTime": "Rabin lokaci",
+    "anyArrangement": "Kowane tsarin aiki"
+  },
+  "yo": {
+    "localEmployer": "Agbanisíṣẹ́ agbègbè",
+    "occupationLabel": "Iṣẹ́",
+    "locationUnspecified": "A kò sọ ibi iṣẹ́",
+    "kindPartTime": "Àkókò díẹ̀",
+    "anyArrangement": "Ètò iṣẹ́ èyíkéyìí"
+  },
+  "rw": {
+    "localEmployer": "Umukoresha wo hafi",
+    "occupationLabel": "Umwuga",
+    "locationUnspecified": "Aho akazi kari ntihagaragajwe",
+    "kindPartTime": "Igice cy’igihe",
+    "anyArrangement": "Uburyo ubwo ari bwo bwose"
+  },
+  "so": {
+    "localEmployer": "Loo-shaqeeye maxalli ah",
+    "occupationLabel": "Xirfad",
+    "locationUnspecified": "Goobta lama sheegin",
+    "kindPartTime": "Waqti-dhiman",
+    "anyArrangement": "Hab shaqo kasta"
+  }
+};
+for(const [code,words] of Object.entries(NH_LOCAL_CARD_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
