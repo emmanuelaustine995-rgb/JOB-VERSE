@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "Curated employer directory with official career destinations and selected public ATS feeds. A listed employer is not a guarantee of a current vacancy or universal eligibility; employers control hiring and application availability.",
+  "notice": "Directory of verified official employer career destinations and selected public recruitment feeds. Includes large employers, startups, SMEs, microfinance, fintech and specialist firms. A directory listing is not a guarantee of a current vacancy; always confirm role status, location, eligibility and deadline on the employer's own page. Never pay recruitment fees.",
   "sectors": [
     [
       "agri",
@@ -1229,6 +1229,188 @@
       "description": "National airline career opportunities in flight operations, engineering, cabin services, airport operations and corporate functions.",
       "careerUrl": "https://www.flysaa.com/en/about-us/leading-carrier/careers/lets-talk-about-talent",
       "sourceType": "Official employer careers page; recruitment site currently under redevelopment"
+    },
+    {
+      "id": "collection-africa",
+      "name": "Collection Africa",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Debt recovery and receivables management roles, including debt collectors, customer engagement, credit control and call-centre operations.",
+      "careerUrl": "https://collectionafrica.co.ke/careers",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "rms-kenya",
+      "name": "Receivable Management Services (RMS)",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Receivables management and debt collection careers. Its careers page invites CVs for debt collection agent roles.",
+      "careerUrl": "https://www.receivablesmanagement.co.ke/careers.html",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "jobs@receivablesmanagement.co.ke"
+    },
+    {
+      "id": "pace-debt",
+      "name": "Pace Debt Management",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Debt recovery, tele-collections, field collections, credit control and portfolio management roles.",
+      "careerUrl": "https://pacerecoveries.co.ke/careers",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "info@pacerecoveries.com"
+    },
+    {
+      "id": "swipe-recoveries",
+      "name": "Swipe Recoveries Experts",
+      "sector": "finance",
+      "scope": "Kenya & East Africa",
+      "description": "Debt recovery, auctioneering, field operations, customer engagement and administration. Check the official page for current recruitment instructions.",
+      "careerUrl": "https://swiperecoveries.com/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "umba-careers",
+      "name": "Umba",
+      "sector": "finance",
+      "scope": "Kenya & Africa",
+      "description": "Digital banking, asset finance, collections and recovery, deposits, payments, SME finance and technology roles.",
+      "careerUrl": "https://www.umba.com/kenya/careers",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "oya-microcredit",
+      "name": "Oya Microcredit",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microcredit careers across credit risk, branch management, portfolio recovery and loan operations. Check deadlines on the official page.",
+      "careerUrl": "https://oyamicrocredit.co.ke/careers.html",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "careers@oyamicrocredit.co.ke"
+    },
+    {
+      "id": "inuka-africa",
+      "name": "Inuka Africa",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microfinance and SME finance roles including loan officers, recovery officers and field operations; countrywide roles may be advertised.",
+      "careerUrl": "https://careers.inukaafrica.com/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "uni-microfinance",
+      "name": "U&I Microfinance",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microfinance roles in marketing, branch operations, customer service and financial inclusion. The careers page accepts CV enquiries.",
+      "careerUrl": "https://uni-microfinance.co.ke/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "info@uni-microfinance.co.ke"
+    },
+    {
+      "id": "jitegemea-credit",
+      "name": "Jitegemea Credit Scheme",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microfinance and credit careers; the official careers page invites CV submissions for future opportunities.",
+      "careerUrl": "https://www.jitegemea.co.ke/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "hr@jitegemea.co.ke"
+    },
+    {
+      "id": "moto-hope",
+      "name": "Moto Hope Capital",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Social enterprise and microfinance careers supporting entrepreneurs and smallholder farmers; the employer invites open applications.",
+      "careerUrl": "https://www.motohopecapital.com/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "jobs@motohopecapital.com"
+    },
+    {
+      "id": "marble-capital",
+      "name": "Marble Capital Solutions",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microfinance, logbook lending, relationship management, branch leadership, credit risk, sales and technology careers.",
+      "careerUrl": "https://marblecapital.co.ke/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "hr@marblecapital.co.ke"
+    },
+    {
+      "id": "ep-capital",
+      "name": "EP Capital",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Microfinance, investment advisory, financial services, customer acquisition, operations and risk. Official page invites CVs when no roles are listed.",
+      "careerUrl": "https://epcapital.co.ke/careers",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "careers@epcapital.co.ke"
+    },
+    {
+      "id": "musoni",
+      "name": "Musoni",
+      "sector": "finance",
+      "scope": "Kenya & Global",
+      "description": "Microfinance technology, digital financial services, system analysis, business development, operations and recovery roles.",
+      "careerUrl": "https://musoni.co.ke/current-opportunities/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "tugende",
+      "name": "Tugende",
+      "sector": "finance",
+      "scope": "Kenya & Uganda",
+      "description": "Asset finance and financial inclusion roles, including collections, recovery, account management, branch operations and technology.",
+      "careerUrl": "https://gotugende.com/join-us/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "oze-fintech",
+      "name": "Oze",
+      "sector": "finance",
+      "scope": "Ghana & South Africa",
+      "description": "SME fintech careers in lending, collections, growth, marketing, customer success and technology.",
+      "careerUrl": "https://getoze.com/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "kifiya",
+      "name": "Kifiya Financial Technology",
+      "sector": "tech",
+      "scope": "Ethiopia",
+      "description": "Fintech and AI-enabled financial services roles across operations, software, DevOps, data, product and business functions.",
+      "careerUrl": "https://kifiya.com/work-with-us/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "hr@kifiya.com"
+    },
+    {
+      "id": "apeniа",
+      "name": "Apenia",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Digital finance and AI-enabled banking roles in credit risk, AI/ML, product management and customer success.",
+      "careerUrl": "https://www.apenia.com/careers",
+      "sourceType": "Official employer careers page — verify current openings and application instructions"
+    },
+    {
+      "id": "reavapay",
+      "name": "ReavaPay",
+      "sector": "finance",
+      "scope": "Africa",
+      "description": "Payments and fintech careers. The company invites speculative applications when a listed role is not a match.",
+      "careerUrl": "https://reavapay.com/company/careers",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "careers@reavapay.com"
+    },
+    {
+      "id": "biztrack",
+      "name": "BizTrack",
+      "sector": "business",
+      "scope": "Kenya",
+      "description": "SME business software careers in engineering, sales, customer success and growth; speculative applications are invited.",
+      "careerUrl": "https://biztracksme.com/careers/",
+      "sourceType": "Official employer careers page — verify current openings and application instructions",
+      "applicationEmail": "careers@biztrack.co.ke"
     }
   ]
 }
