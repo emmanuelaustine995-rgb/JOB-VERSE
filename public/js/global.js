@@ -159,7 +159,7 @@ function showCountry(code){
  ['YouTube: job opportunities',yt((q?q+' ':'')+words+' recruitment '+country)],
  ['YouTube: scholarships and study',yt('scholarships study abroad '+country)]
  ].map(x=>linkCard(x,'Discovery search — verify the destination before applying',country));
- const intro=h('div',{class:'nh-info-card'},official.length?t('officialDirectory')+': '+t('globalIntro'):'No country-specific official employment portal has been confirmed in this directory yet. The links below are discovery searches, not verified government portals.');
+ const intro=h('div',{class:'nh-info-card'},official.length?t('officialCountrySourcesNote'):t('noOfficialCountryPortal'));
  $('#countryLinks').replaceChildren(intro,...destinationGuideCards(code),...officialCards,...discovery);
 }
 
