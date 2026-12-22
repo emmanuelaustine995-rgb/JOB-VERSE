@@ -2,11 +2,12 @@ import { $, h, api, renderChrome, t } from './common.js';
 renderChrome('employers');
 let directory={employers:[],sectors:[]};
 let vacancyRecords=[],vacancyPage=1;
-let feedStatus=null;
+let feedStatus=null,feedStatusState='loading';
 function renderFeedStatus(){
  const status=$('#vacancyFeedStatus');
  if(!status)return;
- if(!feedStatus){status.textContent=t('liveFeedUnavailable');return;}
+ if(feedStatusState==='loading'){status.textContent=t('checkingFeeds');return;}
+ if(feedStatusState==='error'||!feedStatus){status.textContent=t('liveFeedUnavailable');return;}
  const {count,ok,total,failed,stale}=feedStatus;
  status.textContent=count+' '+t('listedVacancies')+' · '+ok+'/'+total+' '+t('feedsRefreshed')+(failed?' · '+failed+' '+t('feedsUnavailable'):'')+(stale?' · '+t('snapshotStale'):'');
 }
@@ -32,16 +33,17 @@ const scopeOrder=['Kenya','East Africa','Africa','Kenya & Africa','Africa & Glob
 
 async function loadEmployerVacancies(){
  const box=$('#employerVacancies'),status=$('#vacancyFeedStatus');
+ feedStatusState='loading';renderFeedStatus();
  try{
   const data=await api('/api/employer-vacancies');
   const feeds=data.feeds||[],ok=feeds.filter(x=>x.ok).length,failed=feeds.length-ok;
-  feedStatus={count:(data.jobs||[]).length,ok,total:feeds.length,failed,stale:!!data.stale};renderFeedStatus();
+  feedStatus={count:(data.jobs||[]).length,ok,total:feeds.length,failed,stale:!!data.stale};feedStatusState='ready';renderFeedStatus();
   vacancyRecords=data.jobs||[];vacancyPage=1;
   const employers=[...new Set(vacancyRecords.map(j=>j.employer).filter(Boolean))].sort();
   const employerSelect=$('#vacancyEmployerFilter');employerSelect.replaceChildren(h('option',{value:''},t('allEmployers')),...employers.map(name=>h('option',{value:name},name)));
   renderVacancies();
   $('#vacancyFeedNote').textContent=t('officialVacancyNote');
- }catch(e){feedStatus=null;renderFeedStatus();box.replaceChildren(h('div',{class:'empty'},h('p',{},t('liveFeedRetry'))));}
+ }catch(e){feedStatus=null;feedStatusState='error';renderFeedStatus();box.replaceChildren(h('div',{class:'empty'},h('p',{},t('liveFeedRetry'))));}
 }
 
 const employerPageSize=12;let employerPage=1;
