@@ -221,6 +221,83 @@
       "url": "https://www.kenet.or.ke/",
       "authority": "Kenya Education Network",
       "description": "Technology, digital services, research and ICT ecosystem discovery; verify each employer's own career channel."
+    },
+    {
+      "id": "ke-manufacturers-viwanda",
+      "country": "Kenya",
+      "sector": "engineering",
+      "category": "Manufacturing SMEs",
+      "name": "Viwanda — Kenyan Manufacturers",
+      "count": "1,000 manufacturers across 49 industries",
+      "url": "https://viwanda.ke/manufacturers/",
+      "authority": "Industry directory; verify each company",
+      "description": "Discover small and medium manufacturers across food processing, plastics, textiles, construction materials, chemicals, furniture, packaging and other industrial sectors."
+    },
+    {
+      "id": "ke-nairobi-industry",
+      "country": "Kenya",
+      "sector": "agri",
+      "category": "Nairobi county industries",
+      "name": "Government — Nairobi County Directory of Industries",
+      "count": "County industry directory",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "authority": "State Department for Industrialization",
+      "description": "Official county industrial directory containing SME and industry listings with sub-county, address, contacts, website and product information."
+    },
+    {
+      "id": "ug-amfiu",
+      "country": "Uganda",
+      "sector": "finance",
+      "category": "Microfinance institutions and SACCOs",
+      "name": "AMFIU — Uganda Microfinance Directory 2025/2026",
+      "count": "158 ordinary members; Tier 4 sector estimated above 2,000",
+      "url": "https://amfiu.org.ug/wp-content/uploads/2026/03/AMFIU_DIRECTORY_2025_Web_version-1.pdf",
+      "authority": "Association of Microfinance Institutions of Uganda",
+      "description": "A broad member directory covering microfinance institutions, SACCOs, credit providers and community finance organisations. Membership is not the same as a Bank of Uganda licence; check the applicable regulator."
+    },
+    {
+      "id": "gh-microcredit",
+      "country": "Ghana",
+      "sector": "finance",
+      "category": "Microcredit and money lenders",
+      "name": "Bank of Ghana — Microcredit Institutions",
+      "count": "Official institution list",
+      "url": "https://www.bog.gov.gh/supervision-regulation/ofisd/list-of-ofis/micro-credit/",
+      "authority": "Bank of Ghana",
+      "description": "Regulator list of microcredit and money-lending institutions with published addresses, phone numbers, websites and email contacts where available."
+    },
+    {
+      "id": "rw-debt-lending",
+      "country": "Rwanda",
+      "sector": "collections",
+      "category": "Lending and debt collection institutions",
+      "name": "BNR — Non-deposit-taking financial service providers",
+      "count": "Annual report recorded 110 lending firms and 22 debt collection agencies",
+      "url": "https://www.bnr.rw/",
+      "authority": "National Bank of Rwanda",
+      "description": "Use National Bank of Rwanda publications and registers to discover lending companies, debt collection agencies and other non-deposit-taking financial service providers. Verify current licence and status."
+    },
+    {
+      "id": "za-credit-providers",
+      "country": "South Africa",
+      "sector": "finance",
+      "category": "Registered credit providers",
+      "name": "NCR — Registered Credit Providers",
+      "count": "Live searchable register",
+      "url": "https://www.ncr.org.za/register/registered_cp.php",
+      "authority": "National Credit Regulator",
+      "description": "Search registered credit providers by business name, registration number and town. Includes lenders and finance businesses that may recruit in credit, collections, compliance and customer operations."
+    },
+    {
+      "id": "ug-tier4",
+      "country": "Uganda",
+      "sector": "finance",
+      "category": "Microfinance and money lenders",
+      "name": "UMRA — Uganda Microfinance Regulatory Authority",
+      "count": "Regulatory register",
+      "url": "https://umra.go.ug/",
+      "authority": "Uganda Microfinance Regulatory Authority",
+      "description": "Find regulated Tier 4 microfinance institutions, non-deposit-taking lenders and SACCO-related providers; verify each entity's current authorisation."
     }
   ]
 }
