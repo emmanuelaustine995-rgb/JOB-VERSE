@@ -27,10 +27,10 @@ function classify(label){
  return 'private';
 }
 const typeNames={government:'Government & public service',private:'Private-sector jobs',casual:'Casual & seasonal work',international:'International & remote work',scholarship:'Scholarships & grants',courses:'Free courses & skills',research:'Research & development'};
-function linkCard([label,url],description='Established opportunity destination',region='Global'){
+function linkCard([label,url],description='',region='Global'){
  const type=classify(label);
  return h('a',{class:'nh-link-card',href:url,'data-search':(label+' '+description+' '+region+' '+typeNames[type]).toLowerCase(),'data-type':type,'data-region':region},
- h('span',{},label),h('small',{},typeNames[type]+' · '+region+' · Preview where supported ↗'));
+ h('span',{},label),h('small',{},typeNames[type]+' · '+region+' · Open destination ↗'));
 }
 const abroad=[['Canada Job Bank — foreign candidates','https://www.jobbank.gc.ca/findajob/foreign-candidates'],['Canada Job Bank — temporary foreign-worker jobs','https://www.jobbank.gc.ca/temporary-foreign-workers'],['Work in Luxembourg — international job board','https://workinluxembourg.com/get-started/job-search'],['Qatar — official working and visa guidance','https://hukoomi.gov.qa/en/articles/working-in-qatar'],['UAE — Dubai and all emirates: work and visa safety','https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud'],['USA — official seasonal job listings','https://seasonaljobs.dol.gov/'],['EURES — work and mobility in Europe','https://eures.europa.eu/jobseekers_en'],['Make it in Germany — official work portal','https://www.make-it-in-germany.com/en/working-in-germany/job-listings'],['Work in Denmark','https://www.workindenmark.dk/'],['Work in Finland','https://www.workinfinland.com/en/'],['Work in Estonia','https://workinestonia.com/'],['Work in Austria','https://www.migration.gv.at/en/'],['International Organization for Migration (IOM) — safe migration','https://www.iom.int/'],['Australia — official skilled migration','https://immi.homeaffairs.gov.au/visas/working-in-australia'],['ILO — decent work and employment services','https://www.ilo.org/topics-and-sectors/employment-services'],['UN Careers — global vacancies','https://careers.un.org/'],['WHO Careers — international health roles','https://www.who.int/careers'],['World Bank Group Careers','https://www.worldbank.org/en/about/careers']];
 const allSources=[...REGIONS.flatMap(r=>r.links.map(x=>({item:x,region:r.name}))),...abroad.map(x=>({item:x,region:'Global'})),
@@ -221,7 +221,7 @@ async function submitPlatformSuggestion(event){
 }
 $('#platformSuggestionForm').addEventListener('submit',submitPlatformSuggestion);
 select.addEventListener('change',()=>{showCountry(select.value);renderDirectory();renderWorkLists()});
-queryInput.addEventListener('input',()=>{directoryPages.featured=1;renderDirectory();renderDirectory();renderWorkLists();if(select.value)showCountry(select.value)});
+queryInput.addEventListener('input',()=>{directoryPages.featured=1;renderDirectory();renderWorkLists();if(select.value)showCountry(select.value)});
 typeFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});regionFilter.addEventListener('change',()=>{directoryPages.featured=1;renderDirectory()});$('#workSearch').addEventListener('input',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()});
 ['workKindFilter','workEligibilityFilter','workCategoryFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>{directoryPages.worker=1;directoryPages.participant=1;renderWorkLists()}));
 languageSelect?.addEventListener('change',()=>{localStorage.setItem('nh-language',languageSelect.value);if(select.value)showCountry(select.value)});
