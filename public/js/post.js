@@ -4,6 +4,14 @@ document.title = t('postFreeTitle') + ' | NextHorizon';
 
 const form = $('#form');
 let moderation = true;
+let categories = {};
+const CATEGORY_TRANSLATIONS={agri:'industryAgriculture',agriculture:'industryAgriculture',finance:'industryFinance',business:'industryBusiness',creative:'industryCreative',health:'industryHealth',education:'industryEducation',tech:'industryTech',technology:'industryTech',engineering:'industryEngineering',ngo:'industryNgo',sales:'industrySales',logistics:'industryLogistics',hospitality:'industryHospitality',legal:'industryLegal',energy:'industryEnergy',science:'industryScience',public:'industryPublic',government:'industryPublic',manufacturing:'industryManufacturing',security:'industrySecurity'};
+function refreshCategories(){
+ const select=$('#category'),previous=select.value,first=select.querySelector('option[value=""]')?.cloneNode(true)||h('option',{value:''},t('chooseOne'));
+ select.replaceChildren(first);
+ for(const [key,label] of Object.entries(categories))select.append(h('option',{value:key},t(CATEGORY_TRANSLATIONS[key]||'',label)));
+ select.value=previous;
+}
 function refreshContactHint() {
   const method = $('#contactMethod').value;
   const hints = {
@@ -22,14 +30,15 @@ function refreshCharacterCount() {
 
 api('/api/meta').then((m) => {
   moderation = m.moderation;
-  for (const [k, v] of Object.entries(m.categories)) $('#category').append(h('option', { value: k }, v));
+  categories = m.categories || {};
+  refreshCategories();
 }).catch(() => {});
 
 $('#contactMethod').addEventListener('change', (e) => {
   refreshContactHint();
 });
 $('#description').addEventListener('input', refreshCharacterCount);
-window.addEventListener('nh-language-change', () => { document.title = t('postFreeTitle') + ' | NextHorizon'; refreshContactHint(); refreshCharacterCount(); });
+window.addEventListener('nh-language-change', () => { document.title = t('postFreeTitle') + ' | NextHorizon'; refreshCategories(); refreshContactHint(); refreshCharacterCount(); });
 refreshContactHint();
 refreshCharacterCount();
 
@@ -61,7 +70,7 @@ form.addEventListener('submit', async (e) => {
       h('a', { class: 'btn', href: '/local-work.html', 'data-nh-i18n': 'browseLocal' }, t('browseLocal'))));
   } catch (err) {
     if (err.data?.errors) showErrors(err.data.errors);
-    $('#formErr').textContent = err.message;
+    $('#formErr').textContent = t('postError', err.message);
     btn.disabled = false;
   }
 });
