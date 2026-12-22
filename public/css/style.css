@@ -269,3 +269,25 @@ body{background:var(--bg);color:var(--ink)}.site-header{background:#ffffffdf;bor
  .nh-language-select{max-width:60%;min-width:150px}
 }
 @media(min-width:851px){.nh-menu-toggle{display:none}}
+
+
+/* Signature brand and fast-path opportunity cards */
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.045em}
+.brand-word{display:inline-flex;align-items:baseline;white-space:nowrap}
+.brand-x{display:inline-block;position:relative;margin:0 .005em;color:#718bc9;font-size:1.22em;font-weight:900;line-height:.8;transform:translateY(-.09em) scaleY(1.2);transform-origin:center;text-shadow:2px 3px 0 #dce4fa,0 7px 18px #718bc955}
+.brand-x:after{content:"";position:absolute;left:48%;top:-.25em;width:2px;height:1.48em;border-radius:9px;background:linear-gradient(#9db1e4,#718bc9);transform:rotate(5deg);opacity:.85}
+.nh-quickstart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;margin:22px 0 48px}
+.nh-quick-card{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-height:190px;padding:19px;border:1px solid #e4e8f1;border-radius:19px;color:#28334a;text-decoration:none;box-shadow:0 8px 22px #35456a0b;transition:transform .16s,box-shadow .16s}
+.nh-quick-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #35456a16}
+.nh-quick-card>span{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#ffffffb8;font-size:1.45rem}
+.nh-quick-card>div{flex:1}
+.nh-quick-card small{font-size:.65rem;letter-spacing:.13em;font-weight:850;opacity:.7}
+.nh-quick-card h2{font:800 1.35rem var(--display);letter-spacing:-.035em;margin:5px 0}
+.nh-quick-card p{font-size:.85rem;line-height:1.5;opacity:.78}
+.nh-quick-card>b{font-size:.84rem}
+.nh-quick-card.quick-jobs,.nh-quick-card.quick-online{grid-column:span 3}
+.quick-jobs{background:linear-gradient(135deg,#e9edfb,#f4f2ff)}
+.quick-online{background:linear-gradient(135deg,#e1f0ed,#edf7f6)}
+.quick-casual{background:#fbefe5}.quick-study{background:#eee9fb}.quick-learn{background:#e2f1e9}
+@media(max-width:760px){.nh-quickstart{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 35px}.nh-quick-card,.nh-quick-card.quick-jobs,.nh-quick-card.quick-online{grid-column:span 1;min-height:185px;padding:15px}.nh-quick-card.quick-jobs{grid-column:span 2}}
+@media(max-width:420px){.nh-quickstart{grid-template-columns:1fr}.nh-quick-card,.nh-quick-card.quick-jobs,.nh-quick-card.quick-online{grid-column:1;min-height:150px}.nh-quick-card.quick-jobs{grid-column:1}}
