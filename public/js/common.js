@@ -34,11 +34,11 @@ export function timeAgo(iso) {
   const t = Date.parse(iso);
   if (!t) return '';
   const d = Math.floor((Date.now() - t) / 864e5);
-  if (d <= 0) return 'Today';
-  if (d === 1) return 'Yesterday';
-  if (d < 30) return `${d} days ago`;
+  if (d <= 0) return t('today');
+  if (d === 1) return t('yesterday');
+  if (d < 30) return `${d} ${t('daysAgo')}`;
   const m = Math.floor(d / 30);
-  return m === 1 ? '1 month ago' : `${m} months ago`;
+  return m === 1 ? t('monthAgo') : `${m} ${t('monthsAgo')}`;
 }
 
 export function safeHref(u) {
@@ -330,6 +330,27 @@ rw:{safetyPayDetail:'Umukoresha nyawe ntasaba amafaranga y’ikiganiro, imyenda 
 so:{safetyPayDetail:'Loo-shaqeeye dhab ah lacag kama qaado wareysiga, lebiska, tababarka, fiisaha ama diiwaangelinta. Haddii lacag lagaa dalbado marka hore, ka tag.',safetyVerifyDetail:'Raadi magaca shirkadda. Hubi boggeeda rasmiga ah, cinwaanka xafiiska iyo faallooyinka. Ka digtoonow iimayllo bilaash ah oo iska dhigaya shirkado waaweyn.',safetyOfferDetail:'Mushahar badan oo shaqo fudud ah, wareysi la’aan ama farriimo leh “maanta bilow” waa calaamado khiyaano.',safetyMeetDetail:'Shaqo ku meel gaar ah oo guri qof kale ah, saaxiib u sheeg meesha aad aadayso iyo qofka aad la kulmayso. Mushaharka ku heshiiya ka hor bilowga.',safetyDocsDetail:'La wadaag aqoonsiga ama xogta bangiga/M-Pesa kaddib marka heshiis dhab ah la xaqiijiyo. Waligaa ha bixin PIN ama furaha sirta ah.',safetyReportDetail:'Haddii shaqo ku taal NextHorizon ay u muuqato khiyaano, noo sheeg si aan uga saarno. Shaqooyinka bogagga kale uga warran bogaggaas.',safetySourcesTitle:'Meesha shaqooyinku ka yimaadaan.',safetySourcesDetail:'NextHorizon wuxuu muujiyaa shaqooyin ka yimaada bogagga shaqooyinka iyo kuwa loo-shaqeeyayaashu si toos ah u soo geliyaan. Waxaan ku xireynaa xayeysiiska asalka ah. Dhammaan ma xaqiijin karno, sidaas darteed raac talooyinkan mar kasta.'}
 };
 for(const [code,words] of Object.entries(NH_SAFETY_DETAIL))Object.assign(NH_UI[code],words);
+
+const NH_TIME_WORDS={
+en:{today:'Today',yesterday:'Yesterday',daysAgo:'days ago',monthAgo:'1 month ago',monthsAgo:'months ago'},
+sw:{today:'Leo',yesterday:'Jana',daysAgo:'siku zilizopita',monthAgo:'mwezi 1 uliopita',monthsAgo:'miezi iliyopita'},
+fr:{today:'Aujourd’hui',yesterday:'Hier',daysAgo:'jours auparavant',monthAgo:'Il y a 1 mois',monthsAgo:'mois auparavant'},
+de:{today:'Heute',yesterday:'Gestern',daysAgo:'Tage zuvor',monthAgo:'vor 1 Monat',monthsAgo:'Monate zuvor'},
+es:{today:'Hoy',yesterday:'Ayer',daysAgo:'días atrás',monthAgo:'hace 1 mes',monthsAgo:'meses atrás'},
+pt:{today:'Hoje',yesterday:'Ontem',daysAgo:'dias atrás',monthAgo:'há 1 mês',monthsAgo:'meses atrás'},
+ar:{today:'اليوم',yesterday:'أمس',daysAgo:'أيام مضت',monthAgo:'قبل شهر واحد',monthsAgo:'أشهر مضت'},
+hi:{today:'आज',yesterday:'कल',daysAgo:'दिन पहले',monthAgo:'1 महीने पहले',monthsAgo:'महीने पहले'},
+zh:{today:'今天',yesterday:'昨天',daysAgo:'天前',monthAgo:'1个月前',monthsAgo:'个月前'},
+bn:{today:'আজ',yesterday:'গতকাল',daysAgo:'দিন আগে',monthAgo:'১ মাস আগে',monthsAgo:'মাস আগে'},
+ur:{today:'آج',yesterday:'کل',daysAgo:'دن پہلے',monthAgo:'1 ماہ پہلے',monthsAgo:'ماہ پہلے'},
+am:{today:'ዛሬ',yesterday:'ትናንት',daysAgo:'ቀናት በፊት',monthAgo:'ከ1 ወር በፊት',monthsAgo:'ወራት በፊት'},
+ha:{today:'Yau',yesterday:'Jiya',daysAgo:'kwanaki da suka wuce',monthAgo:'wata 1 da ya wuce',monthsAgo:'watanni da suka wuce'},
+yo:{today:'Lónìí',yesterday:'Àná',daysAgo:'ọjọ́ sẹ́yìn',monthAgo:'oṣù 1 sẹ́yìn',monthsAgo:'oṣù sẹ́yìn'},
+rw:{today:'Uyu munsi',yesterday:'Ejo',daysAgo:'iminsi ishize',monthAgo:'ukwezi 1 gushize',monthsAgo:'amezi ashize'},
+so:{today:'Maanta',yesterday:'Shalay',daysAgo:'maalmood ka hor',monthAgo:'1 bilood ka hor',monthsAgo:'bilood ka hor'}
+};
+for(const [code,words] of Object.entries(NH_TIME_WORDS))Object.assign(NH_UI[code],words);
+
 
 
 
