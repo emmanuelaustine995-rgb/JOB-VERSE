@@ -2100,7 +2100,7 @@ for(const [code,words] of Object.entries(NH_EMPLOYER_FEED_COUNT_WORDS))Object.as
 
 const NH_HOME_PAGE_WORDS={
   "en": {
-    "homeKicker": "YOUR WORLD. YOUR NEXT STEP.",
+    "homeKicker": "JOBS · LEARNING · FUNDING",
     "homeIntro": "Find work, fund your studies and build new skills — from your neighbourhood to anywhere in the world.",
     "homeLiveDiscovery": "LIVE DISCOVERY",
     "homeSmartIntro": "One search brings together work, learning and opportunities from around the world.",
@@ -2112,7 +2112,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Explore all opportunities"
   },
   "sw": {
-    "homeKicker": "DUNIA YAKO. HATUA YAKO INAYOFUATA.",
+    "homeKicker": "KAZI · MAFUNZO · UFADHILI",
     "homeIntro": "Tafuta kazi, pata ufadhili wa masomo na jenga ujuzi mpya — kutoka mtaani kwako hadi popote duniani.",
     "homeLiveDiscovery": "FURSA MPYA",
     "homeSmartIntro": "Utafutaji mmoja unakusanya kazi, masomo na fursa kutoka kote duniani.",
@@ -2124,7 +2124,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Chunguza fursa zote"
   },
   "fr": {
-    "homeKicker": "VOTRE MONDE. VOTRE PROCHAINE ÉTAPE.",
+    "homeKicker": "EMPLOI · FORMATION · FINANCEMENT",
     "homeIntro": "Trouvez un emploi, financez vos études et développez vos compétences, de votre quartier au reste du monde.",
     "homeLiveDiscovery": "NOUVELLES OPPORTUNITÉS",
     "homeSmartIntro": "Une recherche rassemble emplois, formations et opportunités du monde entier.",
@@ -2136,7 +2136,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Explorer toutes les opportunités"
   },
   "de": {
-    "homeKicker": "IHRE WELT. IHR NÄCHSTER SCHRITT.",
+    "homeKicker": "JOBS · LERNEN · FÖRDERUNG",
     "homeIntro": "Finden Sie Arbeit, finanzieren Sie Ihr Studium und entwickeln Sie neue Fähigkeiten – von Ihrer Nachbarschaft bis weltweit.",
     "homeLiveDiscovery": "AKTUELLE ENTDECKUNGEN",
     "homeSmartIntro": "Eine Suche bündelt Arbeit, Lernen und Möglichkeiten aus aller Welt.",
@@ -2148,7 +2148,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Alle Möglichkeiten entdecken"
   },
   "es": {
-    "homeKicker": "TU MUNDO. TU PRÓXIMO PASO.",
+    "homeKicker": "EMPLEO · FORMACIÓN · FINANCIACIÓN",
     "homeIntro": "Encuentra trabajo, financia tus estudios y desarrolla nuevas habilidades, desde tu barrio hasta cualquier lugar del mundo.",
     "homeLiveDiscovery": "NUEVAS OPORTUNIDADES",
     "homeSmartIntro": "Una búsqueda reúne empleo, aprendizaje y oportunidades de todo el mundo.",
@@ -2160,7 +2160,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Explorar todas las oportunidades"
   },
   "pt": {
-    "homeKicker": "O SEU MUNDO. O SEU PRÓXIMO PASSO.",
+    "homeKicker": "EMPREGO · APRENDIZAGEM · FINANCIAMENTO",
     "homeIntro": "Encontre trabalho, financie os seus estudos e desenvolva novas competências — do seu bairro a qualquer lugar do mundo.",
     "homeLiveDiscovery": "NOVAS OPORTUNIDADES",
     "homeSmartIntro": "Uma pesquisa reúne trabalho, aprendizagem e oportunidades de todo o mundo.",
@@ -2172,7 +2172,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Explorar todas as oportunidades"
   },
   "ar": {
-    "homeKicker": "عالمك. خطوتك التالية.",
+    "homeKicker": "وظائف · تعلم · تمويل",
     "homeIntro": "اعثر على عمل ومصادر لتمويل دراستك وطوّر مهارات جديدة، من منطقتك إلى أي مكان في العالم.",
     "homeLiveDiscovery": "فرص جديدة",
     "homeSmartIntro": "يجمع بحث واحد الوظائف والتعلم والفرص من جميع أنحاء العالم.",
@@ -2184,7 +2184,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "استكشف جميع الفرص"
   },
   "hi": {
-    "homeKicker": "आपकी दुनिया। आपका अगला कदम।",
+    "homeKicker": "नौकरी · सीखना · वित्तपोषण",
     "homeIntro": "अपने इलाके से लेकर दुनिया में कहीं भी नौकरी खोजें, पढ़ाई के लिए सहायता पाएँ और नए कौशल विकसित करें।",
     "homeLiveDiscovery": "नए अवसर",
     "homeSmartIntro": "एक खोज दुनिया भर की नौकरियों, सीखने और अवसरों को एक जगह लाती है।",
@@ -2196,7 +2196,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "सभी अवसर देखें"
   },
   "zh": {
-    "homeKicker": "你的世界。你的下一步。",
+    "homeKicker": "工作 · 学习 · 资助",
     "homeIntro": "寻找工作、获得学习资助并培养新技能，从社区附近到世界各地。",
     "homeLiveDiscovery": "最新机会",
     "homeSmartIntro": "一次搜索即可汇集来自世界各地的工作、学习和发展机会。",
@@ -2208,7 +2208,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "探索全部机会"
   },
   "bn": {
-    "homeKicker": "আপনার বিশ্ব। আপনার পরবর্তী পদক্ষেপ।",
+    "homeKicker": "চাকরি · শেখা · অর্থায়ন",
     "homeIntro": "আপনার এলাকা থেকে বিশ্বের যেকোনো স্থানে কাজ খুঁজুন, পড়াশোনার অর্থায়ন পান এবং নতুন দক্ষতা গড়ুন।",
     "homeLiveDiscovery": "নতুন সুযোগ",
     "homeSmartIntro": "একটি অনুসন্ধানে সারা বিশ্বের কাজ, শেখা ও সুযোগ একত্রে পাওয়া যায়।",
@@ -2220,7 +2220,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "সব সুযোগ দেখুন"
   },
   "ur": {
-    "homeKicker": "آپ کی دنیا۔ آپ کا اگلا قدم۔",
+    "homeKicker": "ملازمت · سیکھنا · مالی معاونت",
     "homeIntro": "اپنے محلے سے دنیا کے کسی بھی حصے تک ملازمت تلاش کریں، تعلیم کے لیے مالی مدد حاصل کریں اور نئی مہارتیں سیکھیں۔",
     "homeLiveDiscovery": "نئے مواقع",
     "homeSmartIntro": "ایک تلاش دنیا بھر کی ملازمتوں، تعلیم اور مواقع کو یکجا کرتی ہے۔",
@@ -2232,7 +2232,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "تمام مواقع دیکھیں"
   },
   "am": {
-    "homeKicker": "ዓለምዎ። ቀጣዩ እርምጃዎ።",
+    "homeKicker": "ሥራ · ትምህርት · ድጋፍ",
     "homeIntro": "ከአካባቢዎ እስከ ዓለም ድረስ ሥራ ያግኙ፣ የትምህርት ድጋፍ ይፈልጉ እና አዲስ ክህሎቶችን ያዳብሩ።",
     "homeLiveDiscovery": "አዳዲስ እድሎች",
     "homeSmartIntro": "አንድ ፍለጋ ከዓለም ዙሪያ ሥራዎችን፣ ትምህርትንና እድሎችን ያገናኛል።",
@@ -2244,7 +2244,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "ሁሉንም እድሎች ያስሱ"
   },
   "ha": {
-    "homeKicker": "DUNIYARKA. MATANKA GABA.",
+    "homeKicker": "AIKI · KOYO · TALLAFI",
     "homeIntro": "Nemo aiki, tallafa wa karatunka da gina sabbin ƙwarewa — daga unguwarka zuwa ko’ina a duniya.",
     "homeLiveDiscovery": "SABABIN DAMARMAKI",
     "homeSmartIntro": "Bincike guda yana haɗa ayyuka, koyo da damarmaki daga ko’ina a duniya.",
@@ -2256,7 +2256,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Bincika duk damarmaki"
   },
   "yo": {
-    "homeKicker": "AYÉ RẸ. ÌGBÉSẸ̀ TÍ O KÀN.",
+    "homeKicker": "IṢẸ́ · Ẹ̀KỌ́ · ÌRÀNLỌ́WỌ́",
     "homeIntro": "Wá iṣẹ́, rí ìrànlọ́wọ́ fún ẹ̀kọ́ rẹ, kí o sì kọ́ ọgbọ́n tuntun — láti àdúgbò rẹ dé ibikíbi káàkiri ayé.",
     "homeLiveDiscovery": "ÀǸFÀÀNÍ TUNTUN",
     "homeSmartIntro": "Ìwádìí kan so iṣẹ́, ẹ̀kọ́ àti àǹfààní káàkiri ayé pọ̀.",
@@ -2268,7 +2268,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Ṣàwárí gbogbo àǹfààní"
   },
   "rw": {
-    "homeKicker": "ISI YANYU. INTAMBWE IKURIKIRA.",
+    "homeKicker": "AKAZI · KWIGA · INKUNGA",
     "homeIntro": "Shakisha akazi, ubone inkunga y’amasomo kandi wunguke ubumenyi bushya — uhereye aho utuye kugeza ku isi hose.",
     "homeLiveDiscovery": "AMAHIRWE MASHYA",
     "homeSmartIntro": "Ishakisha rimwe rihuza akazi, kwiga n’amahirwe aturutse ku isi hose.",
@@ -2280,7 +2280,7 @@ const NH_HOME_PAGE_WORDS={
     "homeExploreAll": "Shakisha amahirwe yose"
   },
   "so": {
-    "homeKicker": "ADDUUNKAAGA. TALLAABADAADA XIGTA.",
+    "homeKicker": "SHAQO · WAXBARASHO · MAALGELIN",
     "homeIntro": "Raadi shaqo, hel maalgelin waxbarasho oo dhis xirfado cusub — laga bilaabo xaafaddaada ilaa meel kasta oo adduunka ah.",
     "homeLiveDiscovery": "FURSADO CUSUB",
     "homeSmartIntro": "Hal raadis ayaa isku keena shaqo, waxbarasho iyo fursado ka kala yimaada adduunka.",
@@ -7189,6 +7189,58 @@ const NH_SCHOLARSHIP_REGION_WORDS={
   }
 };
 for(const [code,words] of Object.entries(NH_SCHOLARSHIP_REGION_WORDS))Object.assign(NH_UI[code],words);
+
+const NH_START_LEARNING_CTA_WORDS={
+  "en": {
+    "startLearningCta": "Start learning"
+  },
+  "sw": {
+    "startLearningCta": "Anza kujifunza"
+  },
+  "fr": {
+    "startLearningCta": "Commencer à apprendre"
+  },
+  "de": {
+    "startLearningCta": "Jetzt lernen"
+  },
+  "es": {
+    "startLearningCta": "Empezar a aprender"
+  },
+  "pt": {
+    "startLearningCta": "Começar a aprender"
+  },
+  "ar": {
+    "startLearningCta": "ابدأ التعلم"
+  },
+  "hi": {
+    "startLearningCta": "सीखना शुरू करें"
+  },
+  "zh": {
+    "startLearningCta": "开始学习"
+  },
+  "bn": {
+    "startLearningCta": "শেখা শুরু করুন"
+  },
+  "ur": {
+    "startLearningCta": "سیکھنا شروع کریں"
+  },
+  "am": {
+    "startLearningCta": "መማር ይጀምሩ"
+  },
+  "ha": {
+    "startLearningCta": "Fara koyo"
+  },
+  "yo": {
+    "startLearningCta": "Bẹ̀rẹ̀ sí kọ́ ẹ̀kọ́"
+  },
+  "rw": {
+    "startLearningCta": "Tangira kwiga"
+  },
+  "so": {
+    "startLearningCta": "Bilow waxbarashada"
+  }
+};
+for(const [code,words] of Object.entries(NH_START_LEARNING_CTA_WORDS))Object.assign(NH_UI[code],words);
 
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
