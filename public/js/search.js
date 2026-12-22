@@ -310,7 +310,7 @@ async function run(scroll) {
     $('#count').textContent = `${data.total} ${data.total === 1 ? 'job' : 'jobs'}${state.q ? ` for “${state.q}”` : ''}${where ? ` in ${where}` : ''}`;
     const failed = data.providers.filter((s) => !s.ok).length;
     const used = data.providers.filter((s) => s.ok && !s.skipped).length;
-    $('#status').textContent = `${used} ${searchCopy('status')}${failed ? `, ${failed} did not respond` : ''}`;
+    $('#status').textContent = `${used} ${searchCopy('status')}${failed ? ` · ${failed} ${t('feedsUnavailable')}` : ''}`;
     $('#results').replaceChildren(...(data.jobs.length ? data.jobs.map((j) => jobCard(j, meta)) : [
       h('div', { class: 'empty' }, h('h3', {}, searchCopy('more')),
         h('p', {}, searchCopy('empty')),
@@ -319,8 +319,8 @@ async function run(scroll) {
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {
     if (id !== reqId) return;
-    $('#count').textContent = 'Search paused';
-    $('#results').replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'We could not load jobs'), h('p', {}, e.message)));
+    $('#count').textContent = t('jobLoadError');
+    $('#results').replaceChildren(h('div', { class: 'empty' }, h('h3', {}, t('jobLoadError')), h('p', {}, t('tryConnection'))));
   }
 }
 
