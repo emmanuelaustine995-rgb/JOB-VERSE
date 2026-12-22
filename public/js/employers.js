@@ -42,7 +42,7 @@ async function loadEmployerVacancies(){
   const employers=[...new Set(vacancyRecords.map(j=>j.employer).filter(Boolean))].sort();
   const employerSelect=$('#vacancyEmployerFilter');employerSelect.replaceChildren(h('option',{value:''},t('allEmployers')),...employers.map(name=>h('option',{value:name},name)));
   renderVacancies();
-  $('#vacancyFeedNote').textContent=t('officialVacancyNote');
+  $('#vacancyFeedNote').textContent=t('vacancyFeedNote');
  }catch(e){feedStatus=null;feedStatusState='error';renderFeedStatus();box.replaceChildren(h('div',{class:'empty'},h('p',{},t('liveFeedRetry'))));}
 }
 
