@@ -1394,6 +1394,58 @@ const NH_GLOBAL_PAGE_WORDS={
 };
 for(const [code,words] of Object.entries(NH_GLOBAL_PAGE_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_OPTIONAL_WORDS={
+  "en": {
+    "optional": "optional"
+  },
+  "sw": {
+    "optional": "hiari"
+  },
+  "fr": {
+    "optional": "facultatif"
+  },
+  "de": {
+    "optional": "optional"
+  },
+  "es": {
+    "optional": "opcional"
+  },
+  "pt": {
+    "optional": "opcional"
+  },
+  "ar": {
+    "optional": "اختياري"
+  },
+  "hi": {
+    "optional": "वैकल्पिक"
+  },
+  "zh": {
+    "optional": "选填"
+  },
+  "bn": {
+    "optional": "ঐচ্ছিক"
+  },
+  "ur": {
+    "optional": "اختیاری"
+  },
+  "am": {
+    "optional": "አማራጭ"
+  },
+  "ha": {
+    "optional": "na zaɓi"
+  },
+  "yo": {
+    "optional": "àṣàyàn"
+  },
+  "rw": {
+    "optional": "si ngombwa"
+  },
+  "so": {
+    "optional": "ikhtiyaari"
+  }
+};
+for(const [code,words] of Object.entries(NH_OPTIONAL_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
