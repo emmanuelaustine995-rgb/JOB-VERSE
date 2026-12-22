@@ -56,6 +56,12 @@ export async function search({ q = '', location = '', country = '', kind = '', c
         jobs = await cached(`q:${p.key}:${JSON.stringify([q, location, country])}`, 15 * 60e3,
           () => p.fetchQuery({ q, location, country, cname }));
       }
+      // Apply the same work-type boundary to every provider, including
+      // search-based APIs. Some providers return remote roles for country queries.
+      jobs = jobs.filter((job) => {
+        if (kind) return kind === 'regular' ? job.kind !== 'online' && job.kind !== 'casual' : job.kind === kind;
+        return job.kind !== 'online';
+      });
       status.push({ key: p.key, name: p.name, ok: true, count: jobs.length });
       all.push(...jobs);
     } catch (e) {
