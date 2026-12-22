@@ -312,7 +312,8 @@ function translateElement(el){
  const key=el.getAttribute('data-nh-i18n');
  if(key&&dict[key]){
   const text=dict[key],direct=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
-  if(direct)direct.textContent=text;
+  if(key==='footer')el.textContent=text;
+  else if(direct)direct.textContent=text;
   else if(!el.children.length)el.textContent=text;
   else el.setAttribute('aria-label',text);
  }
