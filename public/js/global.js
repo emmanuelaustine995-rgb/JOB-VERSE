@@ -32,7 +32,7 @@ function linkCard([label,url],description='Established opportunity destination',
  return h('a',{class:'nh-link-card',href:url,'data-search':(label+' '+description+' '+region+' '+typeNames[type]).toLowerCase(),'data-type':type,'data-region':region},
  h('span',{},label),h('small',{},typeNames[type]+' · '+region+' · Preview where supported ↗'));
 }
-const abroad=[['EURES — work and mobility in Europe','https://eures.europa.eu/jobseekers_en'],['Make it in Germany — official work portal','https://www.make-it-in-germany.com/en/working-in-germany/job-listings'],['Work in Denmark','https://www.workindenmark.dk/'],['Work in Finland','https://www.workinfinland.com/en/'],['Work in Estonia','https://workinestonia.com/'],['Work in Austria','https://www.migration.gv.at/en/'],['International Organization for Migration (IOM) — safe migration','https://www.iom.int/'],['Canada Job Bank — foreign candidates','https://www.jobbank.gc.ca/findajob/foreign-candidates'],['Australia — official skilled migration','https://immi.homeaffairs.gov.au/visas/working-in-australia'],['ILO — decent work and employment services','https://www.ilo.org/topics-and-sectors/employment-services'],['UN Careers — global vacancies','https://careers.un.org/'],['WHO Careers — international health roles','https://www.who.int/careers'],['World Bank Group Careers','https://www.worldbank.org/en/about/careers']];
+const abroad=[['Canada Job Bank — foreign candidates','https://www.jobbank.gc.ca/findajob/foreign-candidates'],['Canada Job Bank — temporary foreign-worker jobs','https://www.jobbank.gc.ca/temporary-foreign-workers'],['Work in Luxembourg — international job board','https://workinluxembourg.com/get-started/job-search'],['Qatar — official working and visa guidance','https://hukoomi.gov.qa/en/articles/working-in-qatar'],['UAE — Dubai and all emirates: work and visa safety','https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud'],['USA — official seasonal job listings','https://seasonaljobs.dol.gov/'],['EURES — work and mobility in Europe','https://eures.europa.eu/jobseekers_en'],['Make it in Germany — official work portal','https://www.make-it-in-germany.com/en/working-in-germany/job-listings'],['Work in Denmark','https://www.workindenmark.dk/'],['Work in Finland','https://www.workinfinland.com/en/'],['Work in Estonia','https://workinestonia.com/'],['Work in Austria','https://www.migration.gv.at/en/'],['International Organization for Migration (IOM) — safe migration','https://www.iom.int/'],['Australia — official skilled migration','https://immi.homeaffairs.gov.au/visas/working-in-australia'],['ILO — decent work and employment services','https://www.ilo.org/topics-and-sectors/employment-services'],['UN Careers — global vacancies','https://careers.un.org/'],['WHO Careers — international health roles','https://www.who.int/careers'],['World Bank Group Careers','https://www.worldbank.org/en/about/careers']];
 const allSources=[...REGIONS.flatMap(r=>r.links.map(x=>({item:x,region:r.name}))),...abroad.map(x=>({item:x,region:'Global'})),
 [['Erasmus Mundus Joint Masters','https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters'], 'Global'],
 [['Chevening Scholarships','https://www.chevening.org/'], 'Global'],
@@ -95,6 +95,51 @@ const OFFICIAL_COUNTRY_PORTALS={
  IN:[['National Career Service — Ministry of Labour and Employment','https://www.ncs.gov.in/','National employment service']],
  MX:[['Servicio Nacional de Empleo','https://www.empleo.gob.mx/','National employment service'],['México Te Emplea','https://mexicoteemplea.gob.mx/','Official labour migration and employment portal']]
 };
+// Curated overseas pathways: distinguish live job boards from official immigration rules.
+const DESTINATION_GUIDES={
+ CA:{
+  title:'Canada — foreign-candidate and temporary-worker pathways',
+  note:'Apply only to postings that explicitly accept international candidates or temporary foreign workers. A job listing is not a work permit; confirm your eligibility with IRCC before travelling.',
+  jobs:[['Job Bank — jobs for foreign candidates','https://www.jobbank.gc.ca/findajob/foreign-candidates'],['Job Bank — temporary foreign worker jobs','https://www.jobbank.gc.ca/temporary-foreign-workers'],['Job Bank — international-candidate search instructions','https://www.jobbank.gc.ca/support/question?qaid=31&tid=10']],
+  permits:[['IRCC — work in Canada and work permits','https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html'],['Government of Canada — temporary foreign-worker rights','https://www.canada.ca/en/employment-social-development/services/foreign-workers/protected-rights.html']],
+  roles:'Farm and harvest work, food processing, hospitality, housekeeping, caregiving, construction, transport and warehouse roles. Availability, employer sponsorship and eligibility vary by posting.'
+ },
+ LU:{
+  title:'Luxembourg — international recruitment',
+  note:'The Work in Luxembourg job board focuses on shortage occupations and skilled international talent. For most non-EU/EEA/Swiss hires, the employer must complete the required ADEM process before the worker applies for authorisation to stay and work.',
+  jobs:[['Work in Luxembourg — international job board','https://workinluxembourg.com/get-started/job-search'],['ADEM — public employment service','https://adem.public.lu/en.html'],['EURES — jobs across Europe','https://eures.europa.eu/']],
+  permits:[['ADEM — hiring a third-country national','https://adem.public.lu/en/employeurs/recruter/recruter-international/Embauche-ressortissant-pays-tiers.html'],['Guichet.lu — immigration and work authorisation','https://guichet.public.lu/en/citoyens/immigration.html']],
+  roles:'Hospitality, cleaning, logistics, construction and service roles may appear on general boards, but overseas sponsorship is not guaranteed. The featured international portal concentrates on shortage occupations.'
+ },
+ QA:{
+  title:'Qatar — employer-sponsored overseas recruitment',
+  note:'For most people recruited from abroad, a genuine employer and the correct work-entry and residence process are essential. Confirm the written contract, employer identity and visa through official channels before travelling.',
+  jobs:[['Bayt — Qatar jobs','https://www.bayt.com/en/qatar/jobs/'],['GulfTalent — Qatar jobs','https://www.gulftalent.com/qatar/jobs'],['Naukrigulf — Qatar jobs','https://www.naukrigulf.com/jobs-in-qatar'],['Qatar Living — jobs','https://www.qatarliving.com/jobs']],
+  permits:[['Hukoomi — working in Qatar','https://hukoomi.gov.qa/en/articles/working-in-qatar'],['Qatar Ministry of Interior — work visa on company sponsorship','https://portal.moi.gov.qa/'],['Hukoomi — work approvals and permits','https://hukoomi.gov.qa/en/services/apply-for-issuing-work-approvals']],
+  roles:'Facilities and cleaning, hospitality, catering, security, construction, warehouse, driving, maintenance, retail and domestic work. Each vacancy must state the actual role, salary, hours, accommodation/food arrangements and recruitment terms.'
+ },
+ AE:{
+  title:'United Arab Emirates — Dubai, Abu Dhabi and other emirates',
+  note:'Dubai is part of the UAE. Before travelling, obtain and verify the official MOHRE job offer and the correct employment entry permit. A tourist or visit visa does not authorise work.',
+  jobs:[['Bayt — UAE jobs','https://www.bayt.com/en/uae/jobs/'],['GulfTalent — UAE jobs','https://www.gulftalent.com/uae/jobs'],['Naukrigulf — UAE jobs','https://www.naukrigulf.com/jobs-in-uae'],['Dubai Careers — Dubai government jobs','https://dubaicareers.ae/']],
+  permits:[['UAE Government — avoid labour and visa fraud','https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud'],['MOHRE — recruit a worker from overseas and required documents','https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022'],['MOHRE — worker rights and job-offer verification','https://mohre.gov.ae/en/guidance-and-awareness-portal-new/employee-companies/dear-worker-know-your-rights']],
+  roles:'Hotel and restaurant work, housekeeping, cleaning, facilities, retail, delivery, warehouse, security, construction, airport services and customer service. Check whether the employer provides accommodation, transport, meals, insurance and the stated salary.'
+ },
+ US:{
+  title:'United States — seasonal and temporary foreign-worker routes',
+  note:'The main official seasonal routes are employer-led H-2A agricultural and H-2B temporary non-agricultural programmes. An employer must complete the required process; a public job listing alone does not grant a visa. Many ordinary US jobs are restricted to people already authorised to work.',
+  jobs:[['SeasonalJobs.gov — official H-2A and H-2B job listings','https://seasonaljobs.dol.gov/'],['USAJOBS — federal vacancies (check citizenship rules)','https://www.usajobs.gov/']],
+  permits:[['USCIS — H-2A temporary agricultural workers','https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2a-temporary-agricultural-workers'],['US Department of Labor — H-2B temporary non-agricultural workers','https://www.dol.gov/agencies/whd/immigration/h2b'],['USCIS — H-2B temporary non-agricultural workers','https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-temporary-non-agricultural-workers']],
+  roles:'H-2A: seasonal farm and agricultural work. H-2B: eligible temporary non-agricultural roles such as landscaping, hospitality, seafood processing and seasonal resort work. Check each job order and the current programme rules.'
+ }
+};
+function destinationGuideCards(code){
+ const g=DESTINATION_GUIDES[code];if(!g)return [];
+ const heading=h('div',{class:'nh-info-card'},h('b',{},g.title),h('p',{},g.note),h('p',{},h('b',{},'Common job areas: '),g.roles));
+ const jobCards=g.jobs.map(x=>linkCard(x,'Job-search gateway · third-party or official listing',names.of(code)));
+ const permitCards=g.permits.map(x=>linkCard(x,'Official government work-authorisation or worker-protection guidance',names.of(code)));
+ return [heading,h('h3',{},'Job-search gateways'),...jobCards,h('h3',{},'Work permits, eligibility & worker protection'),...permitCards];
+}
 function showCountry(code){
  if(!code){$('#countryTitle').textContent='Choose a country to begin';$('#countryLinks').replaceChildren(h('div',{class:'nh-info-card'},'Select a country to view verified official portals where available, plus clearly labelled discovery searches.'));return}
  const country=names.of(code), q=queryInput.value.trim(), lang=selectedLanguage(), words=LANGUAGE_TERMS[lang]||LANGUAGE_TERMS.en;
@@ -113,7 +158,7 @@ function showCountry(code){
  ['YouTube: scholarships and study',yt('scholarships study abroad '+country)]
  ].map(x=>linkCard(x,'Discovery search — verify the destination before applying',country));
  const intro=h('div',{class:'nh-info-card'},official.length?'Official sources are listed first. These are government agencies or government-backed public employment and recruitment services.':'No country-specific official employment portal has been confirmed in this directory yet. The links below are discovery searches, not verified government portals.');
- $('#countryLinks').replaceChildren(intro,...officialCards,...discovery);
+ $('#countryLinks').replaceChildren(intro,...destinationGuideCards(code),...officialCards,...discovery);
 }
 
 let PLATFORM_DIRECTORY=[];
