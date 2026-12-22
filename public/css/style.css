@@ -305,3 +305,28 @@ body{background:var(--bg);color:var(--ink)}.site-header{background:#ffffffdf;bor
 
 #filters .field:has(#region){grid-column:1/-1}
 #region{width:100%}
+
+
+/* Sector-first career discovery */
+.nh-career-step{margin:28px 0 46px}
+.nh-step-heading{max-width:760px;margin:0 0 22px}
+.nh-step-heading h2{font:800 clamp(1.7rem,4vw,2.55rem)/1.08 var(--display);letter-spacing:-.04em;margin:9px 0}
+.nh-step-heading p{color:var(--mute);max-width:650px}
+.nh-sector-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.nh-sector-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:172px;padding:19px;text-align:left;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);box-shadow:0 7px 18px #15291c0a;cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s}
+.nh-sector-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 12px 24px #15291c15}
+.nh-sector-number{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:var(--green)}
+.nh-sector-card b{font:800 1.16rem/1.2 var(--display)}
+.nh-sector-card small{color:var(--mute)}
+.nh-sector-card strong{margin-top:auto;color:var(--green);font-size:.85rem}
+.nh-market-choice{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:24px 0}
+.nh-market-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left;min-height:190px}
+button.nh-market-card{cursor:pointer}
+.nh-market-card b{font:800 1.35rem var(--display)}
+.nh-market-card span{color:var(--mute);line-height:1.5}
+.nh-market-card select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.nh-market-card .nh-button{margin-top:auto}
+.nh-career-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;color:var(--mute);font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:760px){.nh-sector-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nh-market-choice{grid-template-columns:1fr}.nh-sector-card{min-height:155px;padding:15px}}
+@media(max-width:420px){.nh-sector-cards{grid-template-columns:1fr}.nh-career-toolbar{align-items:flex-start;flex-direction:column}}
