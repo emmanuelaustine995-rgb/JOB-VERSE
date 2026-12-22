@@ -80,3 +80,9 @@ test('global directory issue reporting uses an accessible in-page dialog', () =>
   assert.match(globalScript, /function submitPlatformReport\(/);
   assert.doesNotMatch(globalScript, /\bprompt\(|\balert\(/);
 });
+
+test('homepage fallback copy stays specific and avoids unsupported directory counts', () => {
+  const homeHtml = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+  assert.match(homeHtml, /Find work, funding and skills in one place\./);
+  assert.doesNotMatch(homeHtml, /world of possibilities|your next chapter starts here|smart opportunity finder|195\+ country pathways|6 world regions/i);
+});
