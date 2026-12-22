@@ -7312,6 +7312,90 @@ const NH_JOB_CATEGORY_WORDS={
 };
 for(const [code,words] of Object.entries(NH_JOB_CATEGORY_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_LOADING_WORDS={
+  "en": {
+    "loadingJobs": "Loading jobs…",
+    "loadingCourses": "Loading courses…",
+    "loadingScholarships": "Loading scholarships…"
+  },
+  "sw": {
+    "loadingJobs": "Inapakia kazi…",
+    "loadingCourses": "Inapakia kozi…",
+    "loadingScholarships": "Inapakia ufadhili wa masomo…"
+  },
+  "fr": {
+    "loadingJobs": "Chargement des offres…",
+    "loadingCourses": "Chargement des cours…",
+    "loadingScholarships": "Chargement des bourses…"
+  },
+  "de": {
+    "loadingJobs": "Stellen werden geladen…",
+    "loadingCourses": "Kurse werden geladen…",
+    "loadingScholarships": "Stipendien werden geladen…"
+  },
+  "es": {
+    "loadingJobs": "Cargando empleos…",
+    "loadingCourses": "Cargando cursos…",
+    "loadingScholarships": "Cargando becas…"
+  },
+  "pt": {
+    "loadingJobs": "A carregar vagas…",
+    "loadingCourses": "A carregar cursos…",
+    "loadingScholarships": "A carregar bolsas…"
+  },
+  "ar": {
+    "loadingJobs": "جارٍ تحميل الوظائف…",
+    "loadingCourses": "جارٍ تحميل الدورات…",
+    "loadingScholarships": "جارٍ تحميل المنح…"
+  },
+  "hi": {
+    "loadingJobs": "नौकरियाँ लोड हो रही हैं…",
+    "loadingCourses": "पाठ्यक्रम लोड हो रहे हैं…",
+    "loadingScholarships": "छात्रवृत्तियाँ लोड हो रही हैं…"
+  },
+  "zh": {
+    "loadingJobs": "正在加载职位…",
+    "loadingCourses": "正在加载课程…",
+    "loadingScholarships": "正在加载奖学金…"
+  },
+  "bn": {
+    "loadingJobs": "চাকরি লোড হচ্ছে…",
+    "loadingCourses": "কোর্স লোড হচ্ছে…",
+    "loadingScholarships": "বৃত্তি লোড হচ্ছে…"
+  },
+  "ur": {
+    "loadingJobs": "ملازمتیں لوڈ ہو رہی ہیں…",
+    "loadingCourses": "کورسز لوڈ ہو رہے ہیں…",
+    "loadingScholarships": "وظائف لوڈ ہو رہے ہیں…"
+  },
+  "am": {
+    "loadingJobs": "የሥራ ቦታዎች በመጫን ላይ…",
+    "loadingCourses": "ኮርሶች በመጫን ላይ…",
+    "loadingScholarships": "ስኮላርሺፖች በመጫን ላይ…"
+  },
+  "ha": {
+    "loadingJobs": "Ana loda guraben aiki…",
+    "loadingCourses": "Ana loda darussa…",
+    "loadingScholarships": "Ana loda tallafin karatu…"
+  },
+  "yo": {
+    "loadingJobs": "A ń gbé àwọn iṣẹ́ wọlé…",
+    "loadingCourses": "A ń gbé àwọn kúròósì wọlé…",
+    "loadingScholarships": "A ń gbé àwọn ìrànlọ́wọ́ ẹ̀kọ́ wọlé…"
+  },
+  "rw": {
+    "loadingJobs": "Imyanya y’akazi irimo gufunguka…",
+    "loadingCourses": "Amasomo arimo gufunguka…",
+    "loadingScholarships": "Buruse zirimo gufunguka…"
+  },
+  "so": {
+    "loadingJobs": "Shaqooyinka waa la soo rarayaa…",
+    "loadingCourses": "Koorsooyinka waa la soo rarayaa…",
+    "loadingScholarships": "Deeqaha waxbarasho waa la soo rarayaa…"
+  }
+};
+for(const [code,words] of Object.entries(NH_LOADING_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
