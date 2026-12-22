@@ -26,6 +26,7 @@ app.use((req,res,next)=>{
  req.url=suffix+query;
  next();
 });
+app.use((req,res,next)=>{const page=req.path.replace(/^\/(en|sw|fr|de|es|pt|ar|hi|zh|bn|ur|am|ha|yo|rw|so)(?=\/|$)/,'');if(['/admin.html','/platform-admin.html'].includes(page))res.set('X-Robots-Tag','noindex, nofollow');next();});
 function limit(max,windowMs){const hits=new Map();return(req,res,next)=>{const now=Date.now(),rec=(hits.get(req.ip)||[]).filter(t=>now-t<windowMs);if(rec.length>=max)return res.status(429).json({error:'Too many requests. Please wait a moment and try again.'});rec.push(now);hits.set(req.ip,rec);if(hits.size>5000)hits.clear();next();};}
 const wrap=fn=>(req,res)=>Promise.resolve(fn(req,res)).catch(e=>{console.error(e);res.status(500).json({error:'Something went wrong on our side.'});});
 function admin(req,res,next){const token=process.env.ADMIN_TOKEN||'',given=String(req.get('x-admin-token')||''),a=Buffer.from(given),b=Buffer.from(token);if(!token||a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(401).json({error:'Wrong or missing admin token.'});next();}
@@ -64,7 +65,7 @@ app.get('/sitemap.xml',(req,res)=>{
 });
 app.get('/robots.txt',(req,res)=>{
  const origin=publicOrigin(req);
- res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /platform-admin.html\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`);
+ res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`);
 });
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found'}));
 app.use(express.static(path.join(__dirname,'public'),{maxAge:'1h',extensions:['html']}));
