@@ -190,7 +190,7 @@ async function run(scroll) {
     });
   }
   $('#region').value=state.region||'';
-  $('#region').addEventListener('change',(e)=>{state.region=e.target.value;state.page='';run();});
+  $('#region').addEventListener('input',(e)=>{state.region=e.target.value.trim();state.page='';clearTimeout(timer);timer=setTimeout(run,450);});
   $('#filters').addEventListener('submit', (e) => { e.preventDefault(); run(); });
   drawKinds();
   run();
