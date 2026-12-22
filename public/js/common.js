@@ -2646,6 +2646,58 @@ const NH_FOOTER_WORDS={
 };
 for(const [code,words] of Object.entries(NH_FOOTER_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_POST_TITLE_WORDS={
+  "en": {
+    "postFreeTitle": "Post a job for free"
+  },
+  "sw": {
+    "postFreeTitle": "Chapisha kazi bila malipo"
+  },
+  "fr": {
+    "postFreeTitle": "Publier une offre gratuitement"
+  },
+  "de": {
+    "postFreeTitle": "Kostenlos eine Stelle veröffentlichen"
+  },
+  "es": {
+    "postFreeTitle": "Publicar una oferta gratis"
+  },
+  "pt": {
+    "postFreeTitle": "Publicar uma vaga gratuitamente"
+  },
+  "ar": {
+    "postFreeTitle": "انشر وظيفة مجانًا"
+  },
+  "hi": {
+    "postFreeTitle": "निःशुल्क नौकरी पोस्ट करें"
+  },
+  "zh": {
+    "postFreeTitle": "免费发布职位"
+  },
+  "bn": {
+    "postFreeTitle": "বিনামূল্যে চাকরি পোস্ট করুন"
+  },
+  "ur": {
+    "postFreeTitle": "مفت ملازمت شائع کریں"
+  },
+  "am": {
+    "postFreeTitle": "ሥራን በነፃ ያስታውቁ"
+  },
+  "ha": {
+    "postFreeTitle": "Sanya aikin yi kyauta"
+  },
+  "yo": {
+    "postFreeTitle": "Fi iṣẹ́ síta lọ́fẹ̀ẹ́"
+  },
+  "rw": {
+    "postFreeTitle": "Tangaza akazi ku buntu"
+  },
+  "so": {
+    "postFreeTitle": "Shaqo bilaash ku soo bandhig"
+  }
+};
+for(const [code,words] of Object.entries(NH_POST_TITLE_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
