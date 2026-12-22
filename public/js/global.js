@@ -203,7 +203,7 @@ function platformCard(p){
   h('small',{class:'nh-verification-source'},p.lastVerified?t('platformLastChecked')+': '+p.lastVerified:t('platformNoVerificationDate')),
   h('button',{class:'nh-report-link',type:'button',onclick:()=>reportPlatform(p)},t('platformReportProblem')));
 }
-async let reportedPlatform=null;
+let reportedPlatform=null;
 function reportPlatform(p){
  reportedPlatform=p;
  const form=$('#platformReportForm'),dialog=$('#platformReportDialog');
