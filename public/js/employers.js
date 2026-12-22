@@ -12,6 +12,16 @@ function renderFeedStatus(){
  status.textContent=count+' '+t('listedVacancies')+' · '+ok+'/'+total+' '+t('feedsRefreshed')+(failed?' · '+failed+' '+t('feedsUnavailable'):'')+(stale?' · '+t('snapshotStale'):'');
 }
 let selectedSector='',selectedMarket='';
+const SECTOR_TRANSLATIONS={agri:'industryAgriculture',agriculture:'industryAgriculture',finance:'industryFinance',business:'industryBusiness',creative:'industryCreative',health:'industryHealth',education:'industryEducation',tech:'industryTech',technology:'industryTech',engineering:'industryEngineering',ngo:'industryNgo',sales:'industrySales',logistics:'industryLogistics',hospitality:'industryHospitality',legal:'industryLegal',energy:'industryEnergy',science:'industryScience',public:'industryPublic',government:'industryPublic',manufacturing:'industryManufacturing',security:'industrySecurity'};
+function sectorLabel(key,fallback='Other'){return t(SECTOR_TRANSLATIONS[key]||'',fallback);}
+function renderSectorCards(){
+ $('#sectorCards').replaceChildren(...directory.sectors.map(([key,label],i)=>h('button',{type:'button',class:'nh-sector-card',onclick:()=>setSector(key)},h('span',{class:'nh-sector-number'},String(i+1).padStart(2,'0')),h('b',{},sectorLabel(key,label)),h('small',{},directory.employers.filter(e=>e.sector===key).length+' '+t('employerCountLabel')),h('strong',{},t('homeExplorePath')+' →'))));
+}
+function refreshSectorLabels(){
+ const select=$('#employerSector');if(select)for(const option of select.options)option.textContent=option.value?sectorLabel(option.value,option.textContent):t('allIndustries');
+ renderSectorCards();
+}
+
 let directorySources=[];
 const AFRICAN_MARKETS=new Set('Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cameroon|Central African Republic|Chad|Comoros|Congo|Côte d’Ivoire|Democratic Republic of the Congo|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe'.split('|'));
 function renderVacancies(){
@@ -58,8 +68,8 @@ function render(){
  $('#employerResultCount').textContent=list.length+' '+(list.length===1?t('employerOne'):t('employerCount'));
  const pages=Math.max(1,Math.ceil(list.length/employerPageSize));employerPage=Math.min(employerPage,pages);const visible=list.slice((employerPage-1)*employerPageSize,employerPage*employerPageSize);
  $('#employerResults').replaceChildren(...(visible.length?visible.map(e=>{
-  const sectorName=directory.sectors.find(s=>s[0]===e.sector)?.[1]||'Other';
-  const card=h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-avatar'},e.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()),h('span',{class:'nh-employer-scope'},e.scope)),h('h3',{},e.name),h('span',{class:'nh-employer-sector'},sectorName),h('p',{},e.description),h('div',{class:'nh-employer-actions'},h('a',{class:'btn small',href:e.careerUrl,target:'_blank',rel:'noopener noreferrer'},(e.directoryLinkType==='member'?'View member directory ↗':e.directoryLinkType==='regulator'?'View regulator register ↗':t('officialCareerLink'))),...(e.applicationEmail?[h('a',{class:'btn small ghost',href:'mailto:'+e.applicationEmail+'?subject='+encodeURIComponent('Enquiry about career opportunities at '+e.name)+'&body='+encodeURIComponent('Dear Recruitment Team,\\n\\nI am interested in career opportunities at '+e.name+'. Please let me know whether you are accepting applications for current or upcoming vacancies and the correct application process.\\n\\nKind regards,\\n[Your full name]\\n[Your phone number]')},'Email recruitment ↗')]:[]),h('a',{class:'btn small ghost',href:'/search.html?q='+encodeURIComponent(e.name)},'Find matching jobs →')),...(e.applicationNote?[h('p',{class:'nh-employer-disclaimer'},e.applicationNote)]:[]),...(e.licenceNote?[h('p',{class:'nh-employer-disclaimer'},e.licenceNote)]:[]));
+  const sectorName=sectorLabel(e.sector,directory.sectors.find(s=>s[0]===e.sector)?.[1]||'Other');
+  const card=h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-avatar'},e.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()),h('span',{class:'nh-employer-scope'},e.scope)),h('h3',{},e.name),h('span',{class:'nh-employer-sector'},sectorName),h('p',{},e.description),h('div',{class:'nh-employer-actions'},h('a',{class:'btn small',href:e.careerUrl,target:'_blank',rel:'noopener noreferrer'},(e.directoryLinkType==='member'?t('memberDirectory')+' ↗':e.directoryLinkType==='regulator'?t('regulatorRegister')+' ↗':t('officialCareerLink'))),...(e.applicationEmail?[h('a',{class:'btn small ghost',href:'mailto:'+e.applicationEmail+'?subject='+encodeURIComponent('Enquiry about career opportunities at '+e.name)+'&body='+encodeURIComponent('Dear Recruitment Team,\\n\\nI am interested in career opportunities at '+e.name+'. Please let me know whether you are accepting applications for current or upcoming vacancies and the correct application process.\\n\\nKind regards,\\n[Your full name]\\n[Your phone number]')},t('emailRecruitment')+' ↗')]:[]),h('a',{class:'btn small ghost',href:'/search.html?q='+encodeURIComponent(e.name)},t('findMatchingJobs')+' →')),...(e.applicationNote?[h('p',{class:'nh-employer-disclaimer'},e.applicationNote)]:[]),...(e.licenceNote?[h('p',{class:'nh-employer-disclaimer'},e.licenceNote)]:[]));
   return card;
  }):[h('div',{class:'empty'},h('h3',{},t('employerNoMatch')),h('p',{},t('tryEmployerFilters')))]));
  const sourceList=directorySources.filter(x=>(!selectedSector||x.sector===selectedSector)&&(!selectedMarket||x.country==='Global'||x.country===selectedMarket));
@@ -67,15 +77,15 @@ function render(){
  const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},t('previous')),h('span',{class:'status'},t('page')+' '+employerPage+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},t('next')));
 }
 function setSector(key){
- selectedSector=key;const label=directory.sectors.find(x=>x[0]===key)?.[1]||'All sectors';
- $('#chosenSectorTitle').textContent=label+' — where would you like to work?';
+ selectedSector=key;const label=sectorLabel(key,directory.sectors.find(x=>x[0]===key)?.[1]||'All sectors');
+ $('#chosenSectorTitle').textContent=label+' — '+t('whereWorkPrompt');
  $('#sectorStep').hidden=true;$('#marketStep').hidden=false;$('#careerResultsStep').hidden=true;
  $('#marketStep').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function setMarket(country){
  selectedMarket=country||'';$('#marketStep').hidden=true;$('#careerResultsStep').hidden=false;
  $('#employerSector').value=selectedSector;$('#employerScope').value='';
- $('#careerMarketLabel').textContent=selectedMarket?'Showing '+selectedMarket+' and relevant wider-market employers':'Showing global opportunities';
+ $('#careerMarketLabel').textContent=selectedMarket?t('showingMarket').replace('{market}',selectedMarket):t('showingGlobal');
  employerPage=1;vacancyPage=1;render();renderVacancies();
  if(!vacancyRecords.length)loadEmployerVacancies();
  $('#careerResultsStep').scrollIntoView({behavior:'smooth',block:'start'});
@@ -88,9 +98,9 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   if(sourceRes.ok){const sourceData=await sourceRes.json();directorySources=sourceData.directories||[];}
   $('#employerTotal').textContent=directory.employers.length;$('#sectorTotal').textContent=directory.sectors.length;
   for(const [key,label] of directory.sectors){
-   $('#employerSector').append(h('option',{value:key},label));
+   $('#employerSector').append(h('option',{value:key},sectorLabel(key,label)));
   }
-  $('#sectorCards').replaceChildren(...directory.sectors.map(([key,label],i)=>h('button',{type:'button',class:'nh-sector-card',onclick:()=>setSector(key)},h('span',{class:'nh-sector-number'},String(i+1).padStart(2,'0')),h('b',{},label),h('small',{},directory.employers.filter(e=>e.sector===key).length+' employer destinations'),h('strong',{},'Explore sector →'))));
+  renderSectorCards();
   for(const name of COUNTRIES.split('|'))$('#careerCountry').append(h('option',{value:name},name));
   $('#globalMarket').addEventListener('click',()=>setMarket(''));
   $('#countryMarket').addEventListener('click',()=>{const country=$('#careerCountry').value;if(!country){$('#careerCountry').focus();return;}setMarket(country);});
@@ -103,7 +113,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   $('#sectorLinks').replaceChildren();
   $('#employerDisclaimer').textContent=directory.notice;
   render();
- }catch(e){$('#employerResultCount').textContent='Directory unavailable';$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},e.message)));}
+ }catch(e){$('#employerResultCount').textContent=t('platformDirectoryFailed');$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},t('platformDirectoryFailed'))));}
 })();
 ['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
 $('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
@@ -112,7 +122,7 @@ function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'nu
 async function checkWatch(initial=false){
  let watch;try{watch=JSON.parse(localStorage.getItem(WATCH_KEY)||'null')}catch{return}if(!watch||!('Notification'in window)||Notification.permission!=='granted')return;
  try{const p=new URLSearchParams({q:watch.name,pageSize:'20'}),data=await api('/api/search?'+p),jobs=data.jobs||[],ids=jobs.map(j=>j.id),known=new Set(watch.ids||[]);
- if(!initial)jobs.filter(j=>!known.has(j.id)).slice(0,3).forEach(j=>new Notification(t('newListing')+': '+watch.name,{body:j.title+' · '+(j.location||'Location not specified'),tag:j.id}));
+ if(!initial)jobs.filter(j=>!known.has(j.id)).slice(0,3).forEach(j=>new Notification(t('newListing')+': '+watch.name,{body:j.title+' · '+(j.location||t('locationUnspecified')),tag:j.id}));
  watch.ids=ids;localStorage.setItem(WATCH_KEY,JSON.stringify(watch));
  }catch{}
 }
