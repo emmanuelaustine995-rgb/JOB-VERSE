@@ -7022,6 +7022,122 @@ const NH_WATCHLIST_KICKER_WORDS={
 };
 for(const [code,words] of Object.entries(NH_WATCHLIST_KICKER_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_COURSE_PROVIDER_WORDS={
+  "en": {
+    "featuredLabel": "Featured",
+    "uniAthenaDesc": "Free short courses in professional skills",
+    "unescoOpenLearningDesc": "Education, science and culture",
+    "openLearnDesc": "Open University free courses",
+    "faoLearningDesc": "Agriculture and food systems"
+  },
+  "sw": {
+    "featuredLabel": "Zilizochaguliwa",
+    "uniAthenaDesc": "Kozi fupi za bure za ujuzi wa kitaalamu",
+    "unescoOpenLearningDesc": "Elimu, sayansi na utamaduni",
+    "openLearnDesc": "Kozi za bure za Open University",
+    "faoLearningDesc": "Kilimo na mifumo ya chakula"
+  },
+  "fr": {
+    "featuredLabel": "À la une",
+    "uniAthenaDesc": "Cours courts gratuits en compétences professionnelles",
+    "unescoOpenLearningDesc": "Éducation, science et culture",
+    "openLearnDesc": "Cours gratuits de l’Open University",
+    "faoLearningDesc": "Agriculture et systèmes alimentaires"
+  },
+  "de": {
+    "featuredLabel": "Empfohlen",
+    "uniAthenaDesc": "Kostenlose Kurzkurse zu beruflichen Kompetenzen",
+    "unescoOpenLearningDesc": "Bildung, Wissenschaft und Kultur",
+    "openLearnDesc": "Kostenlose Kurse der Open University",
+    "faoLearningDesc": "Landwirtschaft und Ernährungssysteme"
+  },
+  "es": {
+    "featuredLabel": "Destacado",
+    "uniAthenaDesc": "Cursos cortos gratuitos de competencias profesionales",
+    "unescoOpenLearningDesc": "Educación, ciencia y cultura",
+    "openLearnDesc": "Cursos gratuitos de Open University",
+    "faoLearningDesc": "Agricultura y sistemas alimentarios"
+  },
+  "pt": {
+    "featuredLabel": "Em destaque",
+    "uniAthenaDesc": "Cursos curtos gratuitos de competências profissionais",
+    "unescoOpenLearningDesc": "Educação, ciência e cultura",
+    "openLearnDesc": "Cursos gratuitos da Open University",
+    "faoLearningDesc": "Agricultura e sistemas alimentares"
+  },
+  "ar": {
+    "featuredLabel": "مميز",
+    "uniAthenaDesc": "دورات قصيرة مجانية في المهارات المهنية",
+    "unescoOpenLearningDesc": "التعليم والعلوم والثقافة",
+    "openLearnDesc": "دورات مجانية من الجامعة المفتوحة",
+    "faoLearningDesc": "الزراعة والنظم الغذائية"
+  },
+  "hi": {
+    "featuredLabel": "विशेष",
+    "uniAthenaDesc": "पेशेवर कौशल के लिए निःशुल्क लघु पाठ्यक्रम",
+    "unescoOpenLearningDesc": "शिक्षा, विज्ञान और संस्कृति",
+    "openLearnDesc": "ओपन यूनिवर्सिटी के निःशुल्क पाठ्यक्रम",
+    "faoLearningDesc": "कृषि और खाद्य प्रणालियाँ"
+  },
+  "zh": {
+    "featuredLabel": "精选",
+    "uniAthenaDesc": "免费的职业技能短期课程",
+    "unescoOpenLearningDesc": "教育、科学与文化",
+    "openLearnDesc": "开放大学免费课程",
+    "faoLearningDesc": "农业与粮食系统"
+  },
+  "bn": {
+    "featuredLabel": "বিশেষভাবে নির্বাচিত",
+    "uniAthenaDesc": "পেশাগত দক্ষতার বিনামূল্যের স্বল্পমেয়াদি কোর্স",
+    "unescoOpenLearningDesc": "শিক্ষা, বিজ্ঞান ও সংস্কৃতি",
+    "openLearnDesc": "ওপেন ইউনিভার্সিটির বিনামূল্যের কোর্স",
+    "faoLearningDesc": "কৃষি ও খাদ্যব্যবস্থা"
+  },
+  "ur": {
+    "featuredLabel": "نمایاں",
+    "uniAthenaDesc": "پیشہ ورانہ مہارتوں کے مفت مختصر کورسز",
+    "unescoOpenLearningDesc": "تعلیم، سائنس اور ثقافت",
+    "openLearnDesc": "اوپن یونیورسٹی کے مفت کورسز",
+    "faoLearningDesc": "زراعت اور غذائی نظام"
+  },
+  "am": {
+    "featuredLabel": "ተመራጭ",
+    "uniAthenaDesc": "በሙያዊ ክህሎቶች ላይ ነፃ አጭር ኮርሶች",
+    "unescoOpenLearningDesc": "ትምህርት፣ ሳይንስና ባህል",
+    "openLearnDesc": "የOpen University ነፃ ኮርሶች",
+    "faoLearningDesc": "ግብርናና የምግብ ስርዓቶች"
+  },
+  "ha": {
+    "featuredLabel": "Zaɓaɓɓu",
+    "uniAthenaDesc": "Darussan gajeru kyauta kan ƙwarewar sana’a",
+    "unescoOpenLearningDesc": "Ilimi, kimiyya da al’adu",
+    "openLearnDesc": "Darussan Open University kyauta",
+    "faoLearningDesc": "Noma da tsarin abinci"
+  },
+  "yo": {
+    "featuredLabel": "Àwọn tí a yàn",
+    "uniAthenaDesc": "Àwọn kúròósì kúkúrú ọ̀fẹ́ nípa ọgbọ́n iṣẹ́",
+    "unescoOpenLearningDesc": "Ẹ̀kọ́, sáyẹ́ǹsì àti àṣà",
+    "openLearnDesc": "Àwọn kúròósì ọ̀fẹ́ Open University",
+    "faoLearningDesc": "Iṣẹ́ àgbẹ̀ àti ètò oúnjẹ"
+  },
+  "rw": {
+    "featuredLabel": "Byatoranyijwe",
+    "uniAthenaDesc": "Amasomo magufi y’ubuntu ku bumenyi bw’umwuga",
+    "unescoOpenLearningDesc": "Uburezi, siyansi n’umuco",
+    "openLearnDesc": "Amasomo y’ubuntu ya Open University",
+    "faoLearningDesc": "Ubuhinzi n’imikorere y’ibiribwa"
+  },
+  "so": {
+    "featuredLabel": "La xushay",
+    "uniAthenaDesc": "Koorsooyin gaagaaban oo bilaash ah oo ku saabsan xirfadaha shaqada",
+    "unescoOpenLearningDesc": "Waxbarasho, saynis iyo dhaqan",
+    "openLearnDesc": "Koorsooyin bilaash ah oo Open University ah",
+    "faoLearningDesc": "Beeraha iyo nidaamyada cuntada"
+  }
+};
+for(const [code,words] of Object.entries(NH_COURSE_PROVIDER_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
