@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post a job for free | JobVerse</title>
-<meta name="description" content="Hiring for a casual, part-time, full-time or online job? Post it free and let people contact you directly.">
+<meta name="description" content="Hiring a cleaner, gardener, house help, cyber attendant, driver, shop assistant or professional? Households and small businesses can post local work here.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A6B47'/%3E%3Ccircle cx='16' cy='15' r='7' fill='%23F6C445'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/css/style.css">
 </head>
@@ -20,6 +20,10 @@
         <div class="field"><label for="company">Your name or business <span style="font-weight:400">(optional)</span></label><input id="company" name="company" maxlength="80"><span class="err" data-for="company"></span></div>
         <div class="field"><label for="location">Where is the work?</label><input id="location" name="location" maxlength="80" placeholder="Nairobi, Westlands, or Online"><span class="err" data-for="location"></span></div>
       </div>
+      <div class="field"><label for="occupation">Occupation / worker needed <span style="font-weight:400">(optional)</span></label><input id="occupation" name="occupation" maxlength="80" placeholder="Cleaner, gardener, cyber attendant, house help, driver"><span class="hint">Use common job titles so workers can find your post.</span></div>
+      <div class="two"><div class="field"><label for="country">Country</label><input id="country" name="country" maxlength="60" placeholder="Kenya"></div><div class="field"><label for="region">County / region</label><input id="region" name="region" maxlength="80" placeholder="Kajiado"></div></div>
+      <div class="two"><div class="field"><label for="town">Town / city</label><input id="town" name="town" maxlength="80" placeholder="Ongata Rongai"></div><div class="field"><label for="neighbourhood">Estate / neighbourhood</label><input id="neighbourhood" name="neighbourhood" maxlength="100" placeholder="Rimpa, Tuala, Maasai Lodge"></div></div>
+      <div class="field"><label for="employerType">Who is hiring?</label><select id="employerType" name="employerType"><option value="individual">Individual employer</option><option value="household">Household / family</option><option value="small-business">Small business / shop</option><option value="company">Company</option><option value="agency">Recruitment agency</option><option value="community">Community organisation</option></select></div>
       <div class="two">
         <div class="field"><label for="kind">Type of work</label><select id="kind" name="kind"><option value="">Choose one</option><option value="casual">Casual or one-off</option><option value="part-time">Part-time</option><option value="full-time">Full-time</option><option value="internship">Internship or attachment</option><option value="online">Online or remote</option></select><span class="err" data-for="kind"></span></div>
         <div class="field"><label for="category">Sector</label><select id="category" name="category"><option value="">Choose one</option></select><span class="err" data-for="category"></span></div>
