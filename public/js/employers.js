@@ -1,6 +1,16 @@
 import { $, h, api, renderChrome } from './common.js';
 renderChrome('employers');
 let directory={employers:[],sectors:[]};
+let vacancyRecords=[],vacancyPage=1;
+function renderVacancies(){
+ const q=$('#vacancyQuery').value.trim().toLowerCase(),employer=$('#vacancyEmployerFilter').value;
+ const found=vacancyRecords.filter(j=>(!employer||j.employer===employer)&&(!q||[j.title,j.employer,j.location,j.department,j.source].join(' ').toLowerCase().includes(q)));
+ const size=12,pages=Math.max(1,Math.ceil(found.length/size));vacancyPage=Math.min(vacancyPage,pages);
+ const visible=found.slice((vacancyPage-1)*size,vacancyPage*size);
+ const cards=visible.map(job=>{const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),...(job.snapshotRetained?[h('span',{class:'nh-status-badge limited'},'Previous listing retained — recheck employer site')]:[]),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));});
+ $('#employerVacancies').replaceChildren(...(cards.length?cards:[h('div',{class:'empty'},h('h3',{},'No vacancies match these filters'),h('p',{},'Try another search or select all employers. Employers may still advertise on their official websites.'))]));
+ const pager=$('#vacancyPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:vacancyPage===1,onclick:()=>{vacancyPage--;renderVacancies()}},'Previous'),h('span',{class:'status'},'Page '+vacancyPage+' of '+pages),h('button',{class:'btn small ghost',disabled:vacancyPage===pages,onclick:()=>{vacancyPage++;renderVacancies()}},'Next'));
+}
 const scopeOrder=['Kenya','East Africa','Africa','Kenya & Africa','Africa & Global','Global','Global & Remote'];
 
 async function loadEmployerVacancies(){
@@ -9,11 +19,10 @@ async function loadEmployerVacancies(){
   const data=await api('/api/employer-vacancies');
   const feeds=data.feeds||[],ok=feeds.filter(x=>x.ok).length,failed=feeds.length-ok;
   status.textContent=(data.jobs||[]).length+' listed vacancies · '+ok+'/'+feeds.length+' feeds refreshed'+(failed?' · '+failed+' temporarily unavailable':'')+(data.stale?' · snapshot stale':'');
-  const cards=(data.jobs||[]).map(job=>{
-   const deadline=job.closingDate?'Closes '+new Date(job.closingDate).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No closing date stated';
-   return h('article',{class:'nh-vacancy-card'},h('span',{class:'nh-employer-sector'},job.employer+' · '+job.location),h('h3',{},job.title),h('p',{},job.department||'Open position'),h('p',{class:'nh-vacancy-deadline'},deadline),h('p',{class:'nh-vacancy-source'},'Source: '+job.source+' · checked '+new Date(job.verifiedAt).toLocaleString()),...(job.snapshotRetained?[h('span',{class:'nh-status-badge limited'},'Previous listing retained — recheck employer site')]:[]),h('a',{class:'btn small',href:job.url,target:'_blank',rel:'noopener noreferrer'},'View vacancy & apply ↗'));
-  });
-  box.replaceChildren(...(cards.length?cards:[h('div',{class:'empty'},h('h3',{},failed?'Some employer feeds could not be reached':'No current vacancies returned'),h('p',{},failed?'Feed failures are not treated as proof that an employer is not hiring. Visit the official career pages below.':'The connected public feeds returned no listed openings at this check. Employers may advertise elsewhere; visit their official career pages.'))]));
+  vacancyRecords=data.jobs||[];vacancyPage=1;
+  const employers=[...new Set(vacancyRecords.map(j=>j.employer).filter(Boolean))].sort();
+  const employerSelect=$('#vacancyEmployerFilter');employerSelect.replaceChildren(h('option',{value:''},'All employers'),...employers.map(name=>h('option',{value:name},name)));
+  renderVacancies();
   $('#vacancyFeedNote').textContent=data.notice||'Vacancies are retrieved from public employer feeds.';
  }catch(e){status.textContent='Live feed temporarily unavailable';box.replaceChildren(h('div',{class:'empty'},h('p',{},'We could not retrieve the connected employer feed. Please try again later.')));}
 }
@@ -47,6 +56,7 @@ function setSector(key){$('#employerSector').value=key;render();document.querySe
  }catch(e){$('#employerResultCount').textContent='Directory unavailable';$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},e.message)));}
 })();
 ['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{employerPage=1;render()}));
+$('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
 const WATCH_KEY='nh-employer-watch';
 function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent='Watching '+w.name+' on this device. Keep this page open for periodic checks.';}}catch{}}
 async function checkWatch(initial=false){
