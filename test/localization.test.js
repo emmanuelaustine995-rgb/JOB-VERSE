@@ -108,7 +108,7 @@ test('generated translation dictionaries contain the same keys in all supported 
 });
 
 test('locale-specific routes and hreflang sitemap are available for search engines', () => {
-  const serverScript = fs.readFileSync(path.join(rootDir, 'server.js'), 'utf8');
+  const serverScript = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
   const commonScript = fs.readFileSync(path.join(publicDir, 'js', 'common.js'), 'utf8');
   assert.match(serverScript, /req\.url=suffix\+query/);
   assert.match(serverScript, /app\.get\('\/sitemap\.xml'/);
