@@ -26,11 +26,13 @@ function classify(label){
  if(/migration|work in|eures|iom|foreign candidate|remote|international|un careers|who careers/.test(s))return 'international';
  return 'private';
 }
-const typeNames={government:'Government & public service',private:'Private-sector jobs',casual:'Casual & seasonal work',international:'International & remote work',scholarship:'Scholarships & grants',courses:'Free courses & skills',research:'Research & development'};
+const typeNameKeys={government:'industryPublic',private:'homeJobsCareers',casual:'casualSeasonal',international:'globalInternationalTitle',scholarship:'scholarships',courses:'courses',research:'industryScience'};
+const regionSummaryKeys={'Africa':'regionAfricaSummary','Asia':'regionAsiaSummary','Europe':'regionEuropeSummary','North America':'regionAmericasSummary','South America':'regionAmericasSummary','Oceania':'regionOceaniaSummary'};
+function typeName(type){return t(typeNameKeys[type]||'homeExplorePath',type||'Opportunity');}
 function linkCard([label,url],description='',region='Global'){
  const type=classify(label);
- return h('a',{class:'nh-link-card',href:url,'data-search':(label+' '+description+' '+region+' '+typeNames[type]).toLowerCase(),'data-type':type,'data-region':region},
- h('span',{},label),h('small',{},typeNames[type]+' · '+region+' · Open destination ↗'));
+ return h('a',{class:'nh-link-card',href:url,'data-search':(label+' '+description+' '+region+' '+typeName(type)).toLowerCase(),'data-type':type,'data-region':region},
+ h('span',{},label),h('small',{},typeName(type)+' · '+region+' · '+t('openDestination')+' ↗'));
 }
 const abroad=[['Canada Job Bank — foreign candidates','https://www.jobbank.gc.ca/findajob/foreign-candidates'],['Canada Job Bank — temporary foreign-worker jobs','https://www.jobbank.gc.ca/temporary-foreign-workers'],['Work in Luxembourg — international job board','https://workinluxembourg.com/get-started/job-search'],['Qatar — official working and visa guidance','https://hukoomi.gov.qa/en/articles/working-in-qatar'],['UAE — Dubai and all emirates: work and visa safety','https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud'],['USA — official seasonal job listings','https://seasonaljobs.dol.gov/'],['EURES — work and mobility in Europe','https://eures.europa.eu/jobseekers_en'],['Make it in Germany — official work portal','https://www.make-it-in-germany.com/en/working-in-germany/job-listings'],['Work in Denmark','https://www.workindenmark.dk/'],['Work in Finland','https://www.workinfinland.com/en/'],['Work in Estonia','https://workinestonia.com/'],['Work in Austria','https://www.migration.gv.at/en/'],['International Organization for Migration (IOM) — safe migration','https://www.iom.int/'],['Australia — official skilled migration','https://immi.homeaffairs.gov.au/visas/working-in-australia'],['ILO — decent work and employment services','https://www.ilo.org/topics-and-sectors/employment-services'],['UN Careers — global vacancies','https://careers.un.org/'],['WHO Careers — international health roles','https://www.who.int/careers'],['World Bank Group Careers','https://www.worldbank.org/en/about/careers']];
 const allSources=[...REGIONS.flatMap(r=>r.links.map(x=>({item:x,region:r.name}))),...abroad.map(x=>({item:x,region:'Global'})),
@@ -54,11 +56,11 @@ function renderDirectory(){
  if(country){const countryName=names.of(country);entries=entries.map(({item,region:r})=>({item:[item[0],item[1]],region:r}));}
  $('#directoryCount').textContent=entries.length+' websites';
  const pages=Math.max(1,Math.ceil(entries.length/DIRECTORY_PAGE_SIZE));directoryPages.featured=Math.min(directoryPages.featured,pages);const shown=entries.slice((directoryPages.featured-1)*DIRECTORY_PAGE_SIZE,directoryPages.featured*DIRECTORY_PAGE_SIZE);
- $('#featuredGrid').replaceChildren(...(shown.length?shown.map(({item,region:r})=>linkCard(item,'Directory listing',r)): [h('div',{class:'nh-info-card'},'No matching websites. Try another search or filter.')]));
+ $('#featuredGrid').replaceChildren(...(shown.length?shown.map(({item,region:r})=>linkCard(item,'Directory listing',r)): [h('div',{class:'nh-info-card'},t('directoryNoResults'))]));
  renderPageControls('featuredPager',entries.length,directoryPages.featured,DIRECTORY_PAGE_SIZE,p=>{directoryPages.featured=p;renderDirectory()});
 }
-function showRegion(r){regionFilter.value=r.name;renderDirectory();$('#countryTitle').textContent=r.name+' opportunity gateways';$('#countryLinks').replaceChildren(...r.links.map(x=>linkCard(x,'Regional or international source',r.name)))}
-$('#regionGrid').replaceChildren(...REGIONS.map(r=>h('article',{class:'nh-region '+r.tone},h('div',{class:'nh-region-title'},h('span',{},r.emoji),h('h3',{},r.name)),h('p',{},r.summary),h('div',{class:'nh-region-links'},r.links.slice(0,3).map(x=>h('a',{href:x[1],target:'_blank',rel:'noopener noreferrer'},x[0]+' ↗'))),h('button',{class:'nh-text-button',onclick:()=>showRegion(r)},'Explore region →'))));
+function showRegion(r){regionFilter.value=r.name;renderDirectory();$('#countryTitle').textContent=r.name+' · '+t('officialDirectory');$('#countryLinks').replaceChildren(...r.links.map(x=>linkCard(x,'Regional or international source',r.name)))}
+$('#regionGrid').replaceChildren(...REGIONS.map(r=>h('article',{class:'nh-region '+r.tone},h('div',{class:'nh-region-title'},h('span',{},r.emoji),h('h3',{},r.name)),h('p',{},t(regionSummaryKeys[r.name]||'globalIntro',r.summary)),h('div',{class:'nh-region-links'},r.links.slice(0,3).map(x=>h('a',{href:x[1],target:'_blank',rel:'noopener noreferrer'},x[0]+' ↗'))),h('button',{class:'nh-text-button',onclick:()=>showRegion(r)},t('homeExplorePath')+' →'))));
 function google(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)}
 function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
 
@@ -138,12 +140,12 @@ function destinationGuideCards(code){
  const heading=h('div',{class:'nh-info-card'},h('b',{},g.title),h('p',{},g.note),h('p',{},h('b',{},'Common job areas: '),g.roles));
  const jobCards=g.jobs.map(x=>linkCard(x,'Job-search gateway · third-party or official listing',names.of(code)));
  const permitCards=g.permits.map(x=>linkCard(x,'Official government work-authorisation or worker-protection guidance',names.of(code)));
- return [heading,h('h3',{},'Job-search gateways'),...jobCards,h('h3',{},'Work permits, eligibility & worker protection'),...permitCards];
+ return [heading,h('h3',{},t('homeJobsCareers')),...jobCards,h('h3',{},t('officialDirectory')),...permitCards];
 }
 function showCountry(code){
- if(!code){$('#countryTitle').textContent='Choose a country to begin';$('#countryLinks').replaceChildren(h('div',{class:'nh-info-card'},'Select a country to view verified official portals where available, plus clearly labelled discovery searches.'));return}
+ if(!code){$('#countryTitle').textContent=t('chooseCountry');$('#countryLinks').replaceChildren(h('div',{class:'nh-info-card'},t('selectCountryPrompt')));return}
  const country=names.of(code), q=queryInput.value.trim(), lang=selectedLanguage(), words=LANGUAGE_TERMS[lang]||LANGUAGE_TERMS.en;
- $('#countryTitle').textContent=flag(code)+' '+country+' — official portals & discovery';
+ $('#countryTitle').textContent=flag(code)+' '+country+' — '+t('officialDirectory');
  const official=OFFICIAL_COUNTRY_PORTALS[code]||[];
  const officialCards=official.map(([label,url,kind])=>linkCard([label,url],'✓ Official public-sector or government-backed source · '+kind,country));
  const discovery=[
@@ -157,24 +159,25 @@ function showCountry(code){
  ['YouTube: job opportunities',yt((q?q+' ':'')+words+' recruitment '+country)],
  ['YouTube: scholarships and study',yt('scholarships study abroad '+country)]
  ].map(x=>linkCard(x,'Discovery search — verify the destination before applying',country));
- const intro=h('div',{class:'nh-info-card'},official.length?'Official sources are listed first. These are government agencies or government-backed public employment and recruitment services.':'No country-specific official employment portal has been confirmed in this directory yet. The links below are discovery searches, not verified government portals.');
+ const intro=h('div',{class:'nh-info-card'},official.length?t('officialDirectory')+': '+t('globalIntro'):'No country-specific official employment portal has been confirmed in this directory yet. The links below are discovery searches, not verified government portals.');
  $('#countryLinks').replaceChildren(intro,...destinationGuideCards(code),...officialCards,...discovery);
 }
 
 let PLATFORM_DIRECTORY=[];
 async function loadPlatformDirectory(){
  try{const r=await fetch('/api/platforms',{cache:'no-store'});if(!r.ok)throw new Error('Directory request failed');const d=await r.json();PLATFORM_DIRECTORY=Array.isArray(d.platforms)?d.platforms:[];}
- catch(e){console.error(e);PLATFORM_DIRECTORY=[];$('#workEligibilityNote').textContent='Directory could not load. Refresh later.';}
+ catch(e){console.error(e);PLATFORM_DIRECTORY=[];$('#workEligibilityNote').textContent=t('jobLoadError')+'. '+t('tryConnection');}
  renderWorkLists();
 }
-const platformKindLabels={'game-rewards':'Paid game testing & rewards','remote-job-board':'Remote job boards','freelance-marketplace':'Freelance marketplaces','job-board':'Job boards','ai-data':'AI & data tasks','microtask':'Microtasks','testing':'Testing & research','transcription':'Transcription','translation':'Translation','tutoring':'Tutoring & teaching','survey-panel':'Paid survey panels','research-panel':'Paid research panels','local-gigs':'Local gigs','online-work':'Other online work'};
+const platformKindKeys={'game-rewards':'casualSeasonal','remote-job-board':'onlineRemote','freelance-marketplace':'homeJobsCareers','job-board':'homeJobsCareers','ai-data':'industryTech','microtask':'onlineRemote','testing':'industryScience','transcription':'homeExplorePath','translation':'homeExplorePath','tutoring':'industryEducation','survey-panel':'globalSurveysTitle','research-panel':'globalSurveysTitle','local-gigs':'localHousehold','online-work':'onlineRemote'};
+function platformKindLabel(p){return t(platformKindKeys[p.kind]||'homeExplorePath',String(p.kind||'Other').replaceAll('-',' '));}
 function platformBadge(status){const labels={confirmed:'Country eligibility checked',limited:'Limited availability','needs-review':'Needs verification',unknown:'Eligibility unknown',closed:'Closed'};const cls=status==='confirmed'?'verified':status==='limited'?'limited':status==='closed'?'closed':'review';return h('span',{class:'nh-status-badge '+cls},labels[status]||'Needs verification');}
 function platformCard(p){
  const country=select.value,listed=country&&Array.isArray(p.countries)&&p.countries.includes(country);
  const eligibility=listed?'Listed for '+names.of(country)+' · check provider terms':country?'Eligibility not confirmed for '+names.of(country):'Country eligibility not confirmed';
  return h('article',{class:'nh-link-card nh-platform-card','data-search':(p.name+' '+p.description+' '+p.kind).toLowerCase()},
   h('div',{class:'nh-platform-card-head'},h('a',{href:p.url,target:'_blank',rel:'noopener noreferrer'},p.name),platformBadge(p.availabilityStatus)),
-  h('small',{},(platformKindLabels[p.kind]||String(p.kind||'Other').replaceAll('-',' '))+' · '+eligibility),
+  h('small',{},platformKindLabel(p)+' · '+eligibility),
   h('small',{class:'nh-verification-source'},p.lastVerified?'Last checked: '+p.lastVerified:'No verification date recorded'),
   h('button',{class:'nh-report-link',type:'button',onclick:()=>reportPlatform(p)},'Report a problem'));
 }
