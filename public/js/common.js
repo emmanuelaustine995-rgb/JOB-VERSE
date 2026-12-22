@@ -7480,6 +7480,186 @@ const NH_REGION_PLACEHOLDER_WORDS={
 };
 for(const [code,words] of Object.entries(NH_REGION_PLACEHOLDER_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_POST_VALIDATION_WORDS={
+  "en": {
+    "jobTitleTooShort": "Give the job a clear title (at least 4 characters).",
+    "addWorkLocation": "Add a town, neighbourhood or work location.",
+    "chooseWorkType": "Choose the type of work.",
+    "chooseSector": "Choose a sector.",
+    "jobDescriptionTooShort": "Describe the work in at least 30 characters.",
+    "validEmailRequired": "Enter a valid email address.",
+    "validPhoneRequired": "Enter a phone number with 7 to 15 digits.",
+    "httpsLinkRequired": "Enter a full link starting with https://",
+    "chooseApplyMethod": "Choose how people should apply."
+  },
+  "sw": {
+    "jobTitleTooShort": "Weka kichwa cha kazi kilicho wazi (angalau herufi 4).",
+    "addWorkLocation": "Ongeza mji, kitongoji au eneo la kazi.",
+    "chooseWorkType": "Chagua aina ya kazi.",
+    "chooseSector": "Chagua sekta.",
+    "jobDescriptionTooShort": "Eleza kazi kwa angalau herufi 30.",
+    "validEmailRequired": "Weka anwani sahihi ya barua pepe.",
+    "validPhoneRequired": "Weka nambari ya simu yenye tarakimu 7 hadi 15.",
+    "httpsLinkRequired": "Weka kiungo kamili kinachoanza na https://",
+    "chooseApplyMethod": "Chagua jinsi watu wanavyopaswa kutuma maombi."
+  },
+  "fr": {
+    "jobTitleTooShort": "Donnez un intitulé clair (au moins 4 caractères).",
+    "addWorkLocation": "Ajoutez une ville, un quartier ou un lieu de travail.",
+    "chooseWorkType": "Choisissez le type de travail.",
+    "chooseSector": "Choisissez un secteur.",
+    "jobDescriptionTooShort": "Décrivez le travail en au moins 30 caractères.",
+    "validEmailRequired": "Saisissez une adresse e-mail valide.",
+    "validPhoneRequired": "Saisissez un numéro de téléphone de 7 à 15 chiffres.",
+    "httpsLinkRequired": "Saisissez un lien complet commençant par https://",
+    "chooseApplyMethod": "Choisissez comment les candidats doivent postuler."
+  },
+  "de": {
+    "jobTitleTooShort": "Geben Sie einen klaren Stellentitel ein (mindestens 4 Zeichen).",
+    "addWorkLocation": "Geben Sie einen Ort, Stadtteil oder Arbeitsort an.",
+    "chooseWorkType": "Wählen Sie die Art der Arbeit.",
+    "chooseSector": "Wählen Sie eine Branche.",
+    "jobDescriptionTooShort": "Beschreiben Sie die Arbeit mit mindestens 30 Zeichen.",
+    "validEmailRequired": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "validPhoneRequired": "Geben Sie eine Telefonnummer mit 7 bis 15 Ziffern ein.",
+    "httpsLinkRequired": "Geben Sie einen vollständigen Link ein, der mit https:// beginnt.",
+    "chooseApplyMethod": "Wählen Sie aus, wie sich Interessierte bewerben sollen."
+  },
+  "es": {
+    "jobTitleTooShort": "Escribe un título claro (al menos 4 caracteres).",
+    "addWorkLocation": "Añade una ciudad, barrio o lugar de trabajo.",
+    "chooseWorkType": "Elige el tipo de trabajo.",
+    "chooseSector": "Elige un sector.",
+    "jobDescriptionTooShort": "Describe el trabajo con al menos 30 caracteres.",
+    "validEmailRequired": "Introduce una dirección de correo válida.",
+    "validPhoneRequired": "Introduce un teléfono de 7 a 15 dígitos.",
+    "httpsLinkRequired": "Introduce un enlace completo que empiece por https://",
+    "chooseApplyMethod": "Elige cómo deben solicitar el puesto las personas interesadas."
+  },
+  "pt": {
+    "jobTitleTooShort": "Escreva um título claro (pelo menos 4 caracteres).",
+    "addWorkLocation": "Indique uma cidade, bairro ou local de trabalho.",
+    "chooseWorkType": "Escolha o tipo de trabalho.",
+    "chooseSector": "Escolha um setor.",
+    "jobDescriptionTooShort": "Descreva o trabalho com pelo menos 30 caracteres.",
+    "validEmailRequired": "Introduza um endereço de e-mail válido.",
+    "validPhoneRequired": "Introduza um número de telefone com 7 a 15 dígitos.",
+    "httpsLinkRequired": "Introduza um link completo que comece por https://",
+    "chooseApplyMethod": "Escolha como as pessoas devem candidatar-se."
+  },
+  "ar": {
+    "jobTitleTooShort": "اكتب عنوانًا واضحًا للوظيفة (4 أحرف على الأقل).",
+    "addWorkLocation": "أضف مدينة أو حيًا أو موقع العمل.",
+    "chooseWorkType": "اختر نوع العمل.",
+    "chooseSector": "اختر قطاعًا.",
+    "jobDescriptionTooShort": "صف العمل في 30 حرفًا على الأقل.",
+    "validEmailRequired": "أدخل عنوان بريد إلكتروني صحيحًا.",
+    "validPhoneRequired": "أدخل رقم هاتف من 7 إلى 15 رقمًا.",
+    "httpsLinkRequired": "أدخل رابطًا كاملًا يبدأ بـ https://",
+    "chooseApplyMethod": "اختر طريقة التقديم للوظيفة."
+  },
+  "hi": {
+    "jobTitleTooShort": "स्पष्ट नौकरी शीर्षक दें (कम से कम 4 अक्षर)।",
+    "addWorkLocation": "शहर, मोहल्ला या कार्यस्थल जोड़ें।",
+    "chooseWorkType": "काम का प्रकार चुनें।",
+    "chooseSector": "उद्योग चुनें।",
+    "jobDescriptionTooShort": "काम का विवरण कम से कम 30 अक्षरों में लिखें।",
+    "validEmailRequired": "मान्य ईमेल पता दर्ज करें।",
+    "validPhoneRequired": "7 से 15 अंकों वाला फ़ोन नंबर दर्ज करें।",
+    "httpsLinkRequired": "https:// से शुरू होने वाला पूरा लिंक दर्ज करें।",
+    "chooseApplyMethod": "आवेदन करने का तरीका चुनें।"
+  },
+  "zh": {
+    "jobTitleTooShort": "请填写清晰的职位名称（至少 4 个字符）。",
+    "addWorkLocation": "请填写城镇、社区或工作地点。",
+    "chooseWorkType": "请选择工作类型。",
+    "chooseSector": "请选择行业。",
+    "jobDescriptionTooShort": "工作说明至少需要 30 个字符。",
+    "validEmailRequired": "请输入有效的电子邮件地址。",
+    "validPhoneRequired": "请输入 7 至 15 位数字的电话号码。",
+    "httpsLinkRequired": "请输入以 https:// 开头的完整链接。",
+    "chooseApplyMethod": "请选择求职者的申请方式。"
+  },
+  "bn": {
+    "jobTitleTooShort": "স্পষ্ট চাকরির শিরোনাম দিন (কমপক্ষে ৪টি অক্ষর)।",
+    "addWorkLocation": "শহর, পাড়া বা কাজের স্থান যোগ করুন।",
+    "chooseWorkType": "কাজের ধরন বেছে নিন।",
+    "chooseSector": "খাত বেছে নিন।",
+    "jobDescriptionTooShort": "কমপক্ষে ৩০ অক্ষরে কাজের বিবরণ লিখুন।",
+    "validEmailRequired": "সঠিক ইমেইল ঠিকানা লিখুন।",
+    "validPhoneRequired": "৭ থেকে ১৫ সংখ্যার ফোন নম্বর লিখুন।",
+    "httpsLinkRequired": "https:// দিয়ে শুরু হওয়া সম্পূর্ণ লিংক লিখুন।",
+    "chooseApplyMethod": "আবেদন করার পদ্ধতি বেছে নিন।"
+  },
+  "ur": {
+    "jobTitleTooShort": "واضح ملازمت کا عنوان دیں (کم از کم 4 حروف)۔",
+    "addWorkLocation": "شہر، محلہ یا کام کی جگہ شامل کریں۔",
+    "chooseWorkType": "کام کی قسم منتخب کریں۔",
+    "chooseSector": "شعبہ منتخب کریں۔",
+    "jobDescriptionTooShort": "کام کی تفصیل کم از کم 30 حروف میں لکھیں۔",
+    "validEmailRequired": "درست ای میل پتہ درج کریں۔",
+    "validPhoneRequired": "7 سے 15 ہندسوں کا فون نمبر درج کریں۔",
+    "httpsLinkRequired": "https:// سے شروع ہونے والا مکمل لنک درج کریں۔",
+    "chooseApplyMethod": "درخواست دینے کا طریقہ منتخب کریں۔"
+  },
+  "am": {
+    "jobTitleTooShort": "ግልጽ የሥራ ርዕስ ይጻፉ (ቢያንስ 4 ፊደላት)።",
+    "addWorkLocation": "ከተማ፣ ሰፈር ወይም የሥራ ቦታ ያክሉ።",
+    "chooseWorkType": "የሥራ አይነት ይምረጡ።",
+    "chooseSector": "ዘርፍ ይምረጡ።",
+    "jobDescriptionTooShort": "ሥራውን ቢያንስ በ30 ፊደላት ይግለጹ።",
+    "validEmailRequired": "ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+    "validPhoneRequired": "ከ7 እስከ 15 አሃዞች ያሉትን ስልክ ቁጥር ያስገቡ።",
+    "httpsLinkRequired": "በ https:// የሚጀምር ሙሉ አገናኝ ያስገቡ።",
+    "chooseApplyMethod": "ሰዎች እንዴት ማመልከት እንዳለባቸው ይምረጡ።"
+  },
+  "ha": {
+    "jobTitleTooShort": "Ba da take mai bayyana aikin sosai (aƙalla haruffa 4).",
+    "addWorkLocation": "Ƙara gari, unguwa ko wurin aiki.",
+    "chooseWorkType": "Zaɓi nau’in aikin.",
+    "chooseSector": "Zaɓi fanni.",
+    "jobDescriptionTooShort": "Bayyana aikin da aƙalla haruffa 30.",
+    "validEmailRequired": "Shigar da adireshin imel mai inganci.",
+    "validPhoneRequired": "Shigar da lambar waya mai lambobi 7 zuwa 15.",
+    "httpsLinkRequired": "Shigar da cikakkiyar hanya da ta fara da https://",
+    "chooseApplyMethod": "Zaɓi yadda mutane za su nemi aikin."
+  },
+  "yo": {
+    "jobTitleTooShort": "Fún iṣẹ́ náà ní orúkọ tó ṣe kedere (ó kéré tán lẹ́tà 4).",
+    "addWorkLocation": "Fi ìlú, àdúgbò tàbí ibi iṣẹ́ kún un.",
+    "chooseWorkType": "Yan irú iṣẹ́ náà.",
+    "chooseSector": "Yan ẹ̀ka iṣẹ́.",
+    "jobDescriptionTooShort": "Ṣàlàyé iṣẹ́ náà pẹ̀lú ó kéré tán lẹ́tà 30.",
+    "validEmailRequired": "Tẹ àdírẹ́sì ímeèlì tó tọ́ sí i.",
+    "validPhoneRequired": "Tẹ nọ́mbà fóònù tó ní nọ́mbà 7 sí 15 sí i.",
+    "httpsLinkRequired": "Tẹ ìjápọ̀ kíkún tó bẹ̀rẹ̀ pẹ̀lú https:// sí i.",
+    "chooseApplyMethod": "Yan bí àwọn ènìyàn ṣe lè fi ìbéèrè iṣẹ́ ránṣẹ́."
+  },
+  "rw": {
+    "jobTitleTooShort": "Andika umutwe w’akazi usobanutse (inyuguti nibura 4).",
+    "addWorkLocation": "Ongeraho umujyi, umudugudu cyangwa aho akazi gakorerwa.",
+    "chooseWorkType": "Hitamo ubwoko bw’akazi.",
+    "chooseSector": "Hitamo urwego.",
+    "jobDescriptionTooShort": "Sobanura akazi ukoresheje inyuguti nibura 30.",
+    "validEmailRequired": "Andika aderesi ya imeyili yemewe.",
+    "validPhoneRequired": "Andika nimero ya telefoni ifite imibare 7 kugeza kuri 15.",
+    "httpsLinkRequired": "Andika ihuza ryuzuye ritangirana na https://",
+    "chooseApplyMethod": "Hitamo uko abantu bagomba gusaba akazi."
+  },
+  "so": {
+    "jobTitleTooShort": "Sii cinwaan shaqo oo cad (ugu yaraan 4 xaraf).",
+    "addWorkLocation": "Ku dar magaalo, xaafad ama goob shaqo.",
+    "chooseWorkType": "Dooro nooca shaqada.",
+    "chooseSector": "Dooro qaybta.",
+    "jobDescriptionTooShort": "Sharax shaqada adigoo isticmaalaya ugu yaraan 30 xaraf.",
+    "validEmailRequired": "Geli cinwaan iimayl oo sax ah.",
+    "validPhoneRequired": "Geli lambar telefoon oo leh 7 ilaa 15 lambar.",
+    "httpsLinkRequired": "Geli xiriir buuxa oo ka bilaabma https://",
+    "chooseApplyMethod": "Dooro sida dadku u codsanayaan shaqada."
+  }
+};
+for(const [code,words] of Object.entries(NH_POST_VALIDATION_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
