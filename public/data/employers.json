@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "Directory of verified official employer career destinations and selected public recruitment feeds. Includes large employers, startups, SMEs, microfinance, fintech and specialist firms. A directory listing is not a guarantee of a current vacancy; always confirm role status, location, eligibility and deadline on the employer's own page. Never pay recruitment fees.",
+  "notice": "Directory of verified official employer career destinations and selected public recruitment feeds. Includes large employers, startups, SMEs, microfinance, fintech and specialist firms. A directory listing is not a guarantee of a current vacancy; always confirm role status, location, eligibility and deadline on the employer's own page. Never pay recruitment fees. Use official employer contacts only; verify recruitment instructions and never pay unverified intermediaries.",
   "sectors": [
     [
       "agri",
@@ -1384,7 +1384,7 @@
       "applicationEmail": "hr@kifiya.com"
     },
     {
-      "id": "apeniа",
+      "id": "apenia",
       "name": "Apenia",
       "sector": "finance",
       "scope": "Kenya",
@@ -1411,6 +1411,62 @@
       "careerUrl": "https://biztracksme.com/careers/",
       "sourceType": "Official employer careers page — verify current openings and application instructions",
       "applicationEmail": "careers@biztrack.co.ke"
+    },
+    {
+      "id": "cleverline-auctioneers",
+      "name": "Cleverline Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering and asset recovery careers. Its official careers page publishes vacancies and welcomes CV submissions from interested candidates.",
+      "careerUrl": "https://cleverlineauctioneers.co.ke/careers/",
+      "applicationEmail": "info@cleverlineauctioneers.co.ke",
+      "sourceType": "Official careers and vacancies page"
+    },
+    {
+      "id": "garth-day-year",
+      "name": "Garth Day Year Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, debt management, repossession, asset valuation, field collection, operations and support roles. The company publishes recruitment opportunities on its talent page.",
+      "careerUrl": "https://gdya.co.ke/talent/",
+      "applicationEmail": "recruitment@gdya.co.ke",
+      "sourceType": "Official talent and recruitment page"
+    },
+    {
+      "id": "phillips-auctioneers",
+      "name": "Phillips International Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, debt recovery, legal enforcement, asset disposal, field collection and debt management opportunities. Check official contacts for current vacancies.",
+      "careerUrl": "https://phillipsauctioneers.co.ke/contacts/",
+      "sourceType": "Official company contact page"
+    },
+    {
+      "id": "okuku-auctioneers",
+      "name": "Okuku Agencies Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Auctioneering, debt collection, repossession, process serving, investigations, branch operations and support roles. The firm notes that it hires additional support staff when needed.",
+      "careerUrl": "https://www.okukuauction.com/our-team/",
+      "sourceType": "Official company team and contact page"
+    },
+    {
+      "id": "jamdee-auctioneers",
+      "name": "Jamdee Enterprises Auctioneers",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Licensed auctioneering and related services. Use the official contact page to enquire about vacancies and attachments.",
+      "careerUrl": "https://jamdeeauctioneers.com/contact-us/",
+      "sourceType": "Official company contact page"
+    },
+    {
+      "id": "nea-kenya",
+      "name": "National Employment Authority (NEA)",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Official public employment service for local and international opportunities, internships, jobseeker registration and recruitment-agency verification.",
+      "careerUrl": "https://neaims.go.ke/",
+      "sourceType": "Official Government of Kenya employment portal"
     }
   ]
 }
