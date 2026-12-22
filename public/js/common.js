@@ -156,9 +156,11 @@ export function renderChrome(active) {
     header.className = 'site-header';
     const brand = h('a', { class: 'brand', href: '/' });
     brand.innerHTML = MARK; // static, trusted markup
-    brand.append('NextHorizon');
+    brand.append(h('span',{class:'brand-word'},'Ne',h('span',{class:'brand-x'},'X'),'tHorizon'));
     const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Main','id':'nh-main-menu'},
-        link('/search.html','Explore opportunities','search'),
+        link('/search.html','Find jobs','search'),
+        link('/global.html#online-work','Online jobs','online'),
+        link('/global.html#casual','Casual work','casual'),
         link('/employers.html','Employers','employers'),
         link('/global.html','Global directory','global'),
         link('/scholarships.html','Scholarships','scholarships'),
