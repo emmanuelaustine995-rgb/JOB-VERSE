@@ -251,6 +251,27 @@ so:{safetyTitle:'Badbaado ku joog marka aad shaqo raadinayso',safetyIntro:'Loo-s
 };
 for(const [code,words] of Object.entries(NH_SAFETY_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_POST_WORDS={
+en:{thanksJob:'Thanks, we have your job',jobLive:'Your job is live',pendingInfo:'We check every post to keep scams out. It usually goes live within a day.',liveInfo:'People can find it in search now.',browseLocal:'Browse local work',postError:'Could not submit your job. Please try again.'},
+sw:{thanksJob:'Asante, tumepokea tangazo lako',jobLive:'Tangazo lako limechapishwa',pendingInfo:'Tunakagua kila tangazo kuzuia utapeli. Kwa kawaida huchapishwa ndani ya siku moja.',liveInfo:'Watu wanaweza kulipata kwenye utafutaji sasa.',browseLocal:'Tazama kazi za karibu',postError:'Imeshindwa kutuma tangazo lako. Jaribu tena.'},
+fr:{thanksJob:'Merci, nous avons reçu votre offre',jobLive:'Votre offre est publiée',pendingInfo:'Nous vérifions chaque annonce pour éviter les arnaques. Elle est généralement publiée sous un jour.',liveInfo:'Les utilisateurs peuvent maintenant la trouver dans la recherche.',browseLocal:'Voir les emplois locaux',postError:'Impossible d’envoyer votre offre. Réessayez.'},
+de:{thanksJob:'Vielen Dank, wir haben Ihre Stelle erhalten',jobLive:'Ihre Stelle ist veröffentlicht',pendingInfo:'Wir prüfen jede Anzeige, um Betrug zu verhindern. Normalerweise wird sie innerhalb eines Tages veröffentlicht.',liveInfo:'Die Stelle ist jetzt über die Suche auffindbar.',browseLocal:'Lokale Arbeit ansehen',postError:'Ihre Stelle konnte nicht übermittelt werden. Bitte versuchen Sie es erneut.'},
+es:{thanksJob:'Gracias, hemos recibido tu oferta',jobLive:'Tu oferta está publicada',pendingInfo:'Revisamos cada anuncio para evitar estafas. Normalmente se publica en un día.',liveInfo:'Ahora se puede encontrar en la búsqueda.',browseLocal:'Ver trabajo local',postError:'No se pudo enviar tu oferta. Inténtalo de nuevo.'},
+pt:{thanksJob:'Obrigado, recebemos a sua oferta',jobLive:'A sua oferta está publicada',pendingInfo:'Analisamos cada anúncio para evitar fraudes. Normalmente é publicado em um dia.',liveInfo:'As pessoas já podem encontrá-la na pesquisa.',browseLocal:'Ver trabalho local',postError:'Não foi possível enviar a oferta. Tente novamente.'},
+ar:{thanksJob:'شكرًا، لقد استلمنا إعلانك',jobLive:'تم نشر وظيفتك',pendingInfo:'نراجع كل إعلان لمنع الاحتيال. عادةً ما يُنشر خلال يوم واحد.',liveInfo:'يمكن للباحثين العثور عليه الآن في البحث.',browseLocal:'تصفح الوظائف المحلية',postError:'تعذر إرسال إعلانك. حاول مرة أخرى.'},
+hi:{thanksJob:'धन्यवाद, हमें आपकी नौकरी मिल गई है',jobLive:'आपकी नौकरी प्रकाशित हो गई है',pendingInfo:'धोखाधड़ी रोकने के लिए हम हर पोस्ट की जाँच करते हैं। आमतौर पर यह एक दिन में प्रकाशित हो जाती है।',liveInfo:'लोग अब इसे खोज में देख सकते हैं।',browseLocal:'स्थानीय काम देखें',postError:'आपकी नौकरी जमा नहीं हो सकी। फिर कोशिश करें।'},
+zh:{thanksJob:'谢谢，我们已收到你的职位信息',jobLive:'你的职位已发布',pendingInfo:'我们会审核每条信息以防止诈骗，通常会在一天内发布。',liveInfo:'现在人们可以通过搜索找到该职位。',browseLocal:'浏览本地工作',postError:'无法提交职位信息，请重试。'},
+bn:{thanksJob:'ধন্যবাদ, আপনার চাকরির বিজ্ঞপ্তি আমরা পেয়েছি',jobLive:'আপনার চাকরি প্রকাশিত হয়েছে',pendingInfo:'প্রতারণা ঠেকাতে প্রতিটি পোস্ট যাচাই করা হয়। সাধারণত এক দিনের মধ্যে প্রকাশিত হয়।',liveInfo:'এখন অনুসন্ধানে এটি পাওয়া যাবে।',browseLocal:'স্থানীয় কাজ দেখুন',postError:'চাকরির বিজ্ঞপ্তি জমা দেওয়া যায়নি। আবার চেষ্টা করুন।'},
+ur:{thanksJob:'شکریہ، ہمیں آپ کی ملازمت موصول ہو گئی ہے',jobLive:'آپ کی ملازمت شائع ہو گئی ہے',pendingInfo:'دھوکہ دہی روکنے کے لیے ہر اشتہار کا جائزہ لیا جاتا ہے۔ عموماً ایک دن میں شائع ہو جاتا ہے۔',liveInfo:'لوگ اب اسے تلاش میں دیکھ سکتے ہیں۔',browseLocal:'مقامی کام دیکھیں',postError:'آپ کی ملازمت جمع نہیں ہو سکی۔ دوبارہ کوشش کریں۔'},
+am:{thanksJob:'እናመሰግናለን፣ የሥራ ማስታወቂያዎን ተቀብለናል',jobLive:'የሥራ ማስታወቂያዎ ታትሟል',pendingInfo:'ማጭበርበርን ለመከላከል እያንዳንዱን ማስታወቂያ እንመረምራለን። ብዙውን ጊዜ በአንድ ቀን ውስጥ ይታተማል።',liveInfo:'ሰዎች አሁን በፍለጋ ሊያገኙት ይችላሉ።',browseLocal:'የአካባቢ ሥራዎችን ይመልከቱ',postError:'የሥራ ማስታወቂያዎን ማስገባት አልተቻለም። እንደገና ይሞክሩ።'},
+ha:{thanksJob:'Na gode, mun karɓi sanarwar aikinka',jobLive:'An wallafa aikinka',pendingInfo:'Muna duba kowane sanarwa don hana zamba. Yawanci ana wallafa shi cikin kwana ɗaya.',liveInfo:'Mutane za su iya samunsa a bincike yanzu.',browseLocal:'Duba ayyukan gida',postError:'An kasa aika sanarwar aikinka. A sake gwadawa.'},
+yo:{thanksJob:'Ẹ ṣé, a ti gba ìkéde iṣẹ́ rẹ',jobLive:'A ti tẹ iṣẹ́ rẹ jáde',pendingInfo:'A máa ń ṣàyẹ̀wò gbogbo ìkéde láti dènà jìbìtì. Ó sábà máa ń jáde láàárín ọjọ́ kan.',liveInfo:'Àwọn ènìyàn lè rí i nínú ìwádìí báyìí.',browseLocal:'Wo iṣẹ́ agbègbè',postError:'A kò lè fi ìkéde iṣẹ́ rẹ ránṣẹ́. Gbìyànjú lẹ́ẹ̀kansi.'},
+rw:{thanksJob:'Murakoze, twakiriye itangazo ry’akazi',jobLive:'Akazi kawe kamaze gutangazwa',pendingInfo:'Dusuzuma buri tangazo kugira ngo twirinde uburiganya. Akenshi ritangazwa mu munsi umwe.',liveInfo:'Abantu bashobora kukabona mu bushakashatsi ubu.',browseLocal:'Reba akazi ko mu gace',postError:'Ntibyashobotse kohereza itangazo ryawe. Ongera ugerageze.'},
+so:{thanksJob:'Mahadsanid, waan helnay xayeysiiska shaqadaada',jobLive:'Shaqadaada waa la daabacay',pendingInfo:'Waxaan hubinnaa xayeysiis kasta si looga hortago khiyaano. Badanaa waxaa la daabacaa maalin gudaheed.',liveInfo:'Dadku hadda waxay ka heli karaan raadinta.',browseLocal:'Eeg shaqooyinka deegaanka',postError:'Lama gudbin karin shaqadaada. Mar kale isku day.'}
+};
+for(const [code,words] of Object.entries(NH_POST_WORDS))Object.assign(NH_UI[code],words);
+
+
 
 
 
