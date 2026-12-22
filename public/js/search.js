@@ -69,9 +69,9 @@ const COUNTRY_BOARDS = {
   ZM:[['Go Zambia Jobs','gozambiajobs.com'],['Careers24 Zambia','careers24.com']],
   ZA:[['Careers24 South Africa','careers24.com'],['PNet','pnet.co.za'],['CareerJunction','careerjunction.co.za']],
   ET:[['Ethiojobs','ethiojobs.net'],['GeezJobs','geezjobs.com']],
-  US:[['USAJOBS','usajobs.gov'],['CareerOneStop','careeronestop.org']],
+  US:[['USA seasonal jobs — Department of Labor','seasonaljobs.dol.gov'],['USAJOBS','usajobs.gov'],['CareerOneStop','careeronestop.org']],
   GB:[['Find a job — GOV.UK','findajob.dwp.gov.uk'],['Reed','reed.co.uk'],['Totaljobs','totaljobs.com']],
-  CA:[['Job Bank Canada','jobbank.gc.ca'],['Workopolis','workopolis.com']],
+  CA:[['Job Bank — foreign candidates','jobbank.gc.ca'],['Job Bank — temporary foreign workers','jobbank.gc.ca'],['Workopolis','workopolis.com']],
   AU:[['SEEK Australia','seek.com.au'],['Workforce Australia','workforceaustralia.gov.au']],
   DE:[['Arbeitsagentur','arbeitsagentur.de'],['StepStone Germany','stepstone.de']],
   FR:[['France Travail','francetravail.fr'],['APEC','apec.fr']],
@@ -99,7 +99,9 @@ const COUNTRY_BOARDS = {
   JP:[['Hello Work Japan','hellowork.mhlw.go.jp'],['Daijob','daijob.com']],
   KR:[['Work24 Korea','work24.go.kr']],
   SG:[['MyCareersFuture Singapore','mycareersfuture.gov.sg'],['JobStreet Singapore','jobstreet.com.sg']],
-  AE:[['Bayt','bayt.com'],['Naukrigulf','naukrigulf.com']],
+  AE:[['Bayt UAE','bayt.com'],['GulfTalent UAE','gulftalent.com'],['Naukrigulf UAE','naukrigulf.com']],
+  QA:[['Bayt Qatar','bayt.com'],['GulfTalent Qatar','gulftalent.com'],['Naukrigulf Qatar','naukrigulf.com'],['Qatar Living Jobs','qatarliving.com']],
+  LU:[['Work in Luxembourg','workinluxembourg.com'],['ADEM Luxembourg','adem.public.lu'],['EURES','eures.europa.eu']],
   SA:[['Jadarat Saudi','jadarat.sa'],['Bayt Saudi','bayt.com']],
   NL:[['Werk.nl','werk.nl'],['Nationale Vacaturebank','nationalevacaturebank.nl']],
   IE:[['Jobs.ie','jobs.ie'],['IrishJobs','irishjobs.ie']],
@@ -153,6 +155,28 @@ function boardLinks() {
     ['Humanitarian and development jobs', google('NGO humanitarian development jobs '+queryText)],
     ['Official employer career websites', google(queryText+' '+country+' official careers vacancies jobs')]
   ];
+  if(code==='CA')links.push(
+    ['Canada — foreign-candidate vacancies (official Job Bank)','https://www.jobbank.gc.ca/findajob/foreign-candidates'],
+    ['Canada — temporary foreign-worker vacancies (official Job Bank)','https://www.jobbank.gc.ca/temporary-foreign-workers'],
+    ['Canada — work permits (IRCC)','https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html']
+  );
+  if(code==='US')links.push(
+    ['USA — official H-2A/H-2B seasonal job listings','https://seasonaljobs.dol.gov/'],
+    ['USA — H-2A agricultural worker visa guidance','https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2a-temporary-agricultural-workers'],
+    ['USA — H-2B temporary non-agricultural worker guidance','https://www.dol.gov/agencies/whd/immigration/h2b']
+  );
+  if(code==='AE')links.push(
+    ['UAE — verify job offer and avoid visa fraud','https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud'],
+    ['UAE — MOHRE overseas work-permit requirements','https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022']
+  );
+  if(code==='QA')links.push(
+    ['Qatar — working and residence-permit guidance','https://hukoomi.gov.qa/en/articles/working-in-qatar'],
+    ['Qatar — official work-visa sponsorship information','https://portal.moi.gov.qa/']
+  );
+  if(code==='LU')links.push(
+    ['Luxembourg — international job board','https://workinluxembourg.com/get-started/job-search'],
+    ['Luxembourg — third-country worker recruitment rules','https://adem.public.lu/en/employeurs/recruter/recruter-international/Embauche-ressortissant-pays-tiers.html']
+  );
   for(const [name,domain] of (COUNTRY_BOARDS[code]||[])) links.push([name,site(domain)]);
   if(code==='KE')links.push(['Verify a recruitment agency — NEA official register','https://neaims.go.ke/EmploymentAgencyList.aspx']);
   for(const [name,domain] of [['ReliefWeb','reliefweb.int'],['UN Careers','careers.un.org'],['Impactpool','impactpool.org']]) links.push([name,site(domain)]);
