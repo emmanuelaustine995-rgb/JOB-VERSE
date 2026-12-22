@@ -5,6 +5,8 @@ services:
     plan: free
     region: frankfurt
     branch: main
+    domains:
+      - nexthorizon.name.ng
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
