@@ -12,7 +12,20 @@ import { listEmployerVacancies, listStoredEmployerVacancies } from './src/employ
 import * as platformDirectory from './src/platform-directory.js';
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app=express();app.set('trust proxy',1);app.disable('x-powered-by');app.use(express.json({limit:'30kb'}));
+const SUPPORTED_LANGUAGE_CODES=['en','sw','fr','de','es','pt','ar','hi','zh','bn','ur','am','ha','yo','rw','so'];
+const PUBLIC_SITEMAP_PAGES=['/','/search.html','/global.html','/employers.html','/local-work.html','/post.html','/safety.html','/courses.html','/scholarships.html'];
+function publicOrigin(req){try{if(process.env.PUBLIC_SITE_URL)return new URL(process.env.PUBLIC_SITE_URL).origin;}catch{}return `${req.protocol}://${req.get('host')}`;}
+function escapeXml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));}
+
 app.use((req,res,next)=>{res.set({'Content-Security-Policy':"default-src 'self'; frame-src https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});next();});
+app.use((req,res,next)=>{
+ const match=req.path.match(/^\/(en|sw|fr|de|es|pt|ar|hi|zh|bn|ur|am|ha|yo|rw|so)(?=\/|$)/);
+ if(!match)return next();
+ const suffix=req.path.slice(match[0].length)||'/';
+ const queryAt=req.url.indexOf('?'),query=queryAt>=0?req.url.slice(queryAt):'';
+ req.url=suffix+query;
+ next();
+});
 function limit(max,windowMs){const hits=new Map();return(req,res,next)=>{const now=Date.now(),rec=(hits.get(req.ip)||[]).filter(t=>now-t<windowMs);if(rec.length>=max)return res.status(429).json({error:'Too many requests. Please wait a moment and try again.'});rec.push(now);hits.set(req.ip,rec);if(hits.size>5000)hits.clear();next();};}
 const wrap=fn=>(req,res)=>Promise.resolve(fn(req,res)).catch(e=>{console.error(e);res.status(500).json({error:'Something went wrong on our side.'});});
 function admin(req,res,next){const token=process.env.ADMIN_TOKEN||'',given=String(req.get('x-admin-token')||''),a=Buffer.from(given),b=Buffer.from(token);if(!token||a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(401).json({error:'Wrong or missing admin token.'});next();}
@@ -40,6 +53,19 @@ app.get('/api/admin/analytics',admin,wrap(async(req,res)=>res.json(await platfor
 app.get('/api/admin/posts',admin,(req,res)=>res.json({posts:posts.listAll()}));
 app.post('/api/admin/posts/:id/approve',admin,(req,res)=>posts.approve(req.params.id)?res.json({ok:true}):res.status(404).json({error:'Not found'}));
 app.delete('/api/admin/posts/:id',admin,(req,res)=>posts.remove(req.params.id)?res.json({ok:true}):res.status(404).json({error:'Not found'}));
+app.get('/sitemap.xml',(req,res)=>{
+ const origin=publicOrigin(req),urls=[];
+ for(const page of PUBLIC_SITEMAP_PAGES){
+  const alternates=SUPPORTED_LANGUAGE_CODES.map(lang=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(origin+'/'+lang+(page==='/'?'/':page))}"/>`).join('');
+  const fallback=`<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(origin+page)}"/>`;
+  for(const lang of SUPPORTED_LANGUAGE_CODES)urls.push(`<url><loc>${escapeXml(origin+'/'+lang+(page==='/'?'/':page))}</loc>${alternates}${fallback}</url>`);
+ }
+ res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`);
+});
+app.get('/robots.txt',(req,res)=>{
+ const origin=publicOrigin(req);
+ res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /platform-admin.html\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`);
+});
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found'}));
 app.use(express.static(path.join(__dirname,'public'),{maxAge:'1h',extensions:['html']}));
 app.use((req,res)=>res.status(404).sendFile(path.join(__dirname,'public','404.html')));
