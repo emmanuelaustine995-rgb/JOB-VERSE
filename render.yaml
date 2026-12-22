@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: nexthorizon
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: MODERATION
+        value: "on"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: POST_EXPIRE_DAYS
+        value: "30"
+      - key: JOOBLE_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: DIRECTORY_API_URL
+        sync: false
+      - key: DIRECTORY_SERVICE_TOKEN
+        sync: false
