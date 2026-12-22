@@ -54,7 +54,7 @@ async function checkAlert(initial=false){
 }
 (async()=>{
  try{
-  const [meta,data]=await Promise.all([api('/api/meta'),api('/api/search?pageSize=8')]);
+  const [meta,data]=await Promise.all([api('/api/meta'),api('/api/search?kind=regular&pageSize=8')]);
   drawTiles(data.facets.kind);
   const latest=$('#latest');if(data.jobs.length)latest.replaceChildren(...data.jobs.map(j=>jobCard(j,meta)));else latest.replaceChildren(h('div',{class:'empty'},h('h3',{},'Explore opportunities across the web'),h('p',{},'Live employer feeds may be temporarily unavailable. Search public job boards and official employer career websites by country and sector instead.')));
   const cats=Object.entries(data.facets.category).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]);const shown=cats.length?cats:Object.keys(meta.categories).filter(k=>k!=='other').map(k=>[k,0]);const sectors=$('#sectors');if(sectors)sectors.replaceChildren(...shown.map(([k,n])=>h('a',{href:`/search.html?category=${k}`},meta.categories[k],n?h('span',{},n):null)));
