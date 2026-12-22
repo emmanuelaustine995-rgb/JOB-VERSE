@@ -3,6 +3,10 @@ renderChrome('employers');
 let directory={employers:[],sectors:[]};
 let vacancyRecords=[],vacancyPage=1;
 let feedStatus=null,feedStatusState='loading';
+function refreshMarketCopy(){
+ if(selectedSector){const label=sectorLabel(selectedSector,directory.sectors.find(x=>x[0]===selectedSector)?.[1]||'Other');$('#chosenSectorTitle').textContent=label+' — '+t('whereWorkPrompt');}
+ refreshMarketCopy();
+}
 function renderFeedStatus(){
  const status=$('#vacancyFeedStatus');
  if(!status)return;
