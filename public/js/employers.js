@@ -3,6 +3,7 @@ renderChrome('employers');
 let directory={employers:[],sectors:[]};
 let vacancyRecords=[],vacancyPage=1;
 let selectedSector='',selectedMarket='';
+const AFRICAN_MARKETS=new Set('Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cameroon|Central African Republic|Chad|Comoros|Congo|Côte d’Ivoire|Democratic Republic of the Congo|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe'.split('|'));
 function renderVacancies(){
  const q=$('#vacancyQuery').value.trim().toLowerCase(),employer=$('#vacancyEmployerFilter').value;
  const found=vacancyRecords.filter(j=>(!employer||j.employer===employer)&&(!q||[j.title,j.employer,j.location,j.department,j.source].join(' ').toLowerCase().includes(q)));
@@ -34,7 +35,7 @@ function render(){
  const market=selectedMarket.toLowerCase();
  const list=directory.employers.filter(e=>{
   const scopeText=(e.scope||'').toLowerCase();
-  const marketMatch=!selectedMarket||scopeText.includes(market)||scopeText.includes('global')||scopeText.includes('africa')||scopeText.includes('east africa');
+  const marketMatch=!selectedMarket||scopeText.includes(market)||scopeText.includes('global')||(AFRICAN_MARKETS.has(selectedMarket)&&(scopeText.includes('africa')||scopeText.includes('east africa')));
   return (!selectedSector||e.sector===selectedSector)&&(!sector||e.sector===sector)&&(!scope||e.scope===scope)&&marketMatch&&(!q||[e.name,e.description,e.scope,e.sectorLabel].join(' ').toLowerCase().includes(q));
  });
  $('#employerResultCount').textContent=list.length+' '+(list.length===1?'employer':'employers');
