@@ -6458,6 +6458,218 @@ const NH_GLOBAL_FORM_WORDS={
 };
 for(const [code,words] of Object.entries(NH_GLOBAL_FORM_WORDS))Object.assign(NH_UI[code],words);
 
+const NH_HOME_SECTION_COPY_WORDS={
+  "en": {
+    "homeAlertKicker": "Job alerts",
+    "homeAlertDesc": "Choose a sector and country. NextHorizon can notify you in this browser when matching jobs appear while the site is open.",
+    "homeAlertManageNote": "You can change or turn off this alert anytime on this device.",
+    "homeEmployerDirectoryDesc": "Discover employers, official recruitment pages and matching job searches.",
+    "homeCareerPortalsDesc": "Browse official career pages as well as job boards. Vacancies change; always confirm the closing date on the employer’s site.",
+    "homeCareerDisclaimer": "These are employer career portals, not a promise that each employer is currently hiring or accepts applicants from every country.",
+    "homeWorldDesc": "Explore regional employment networks, public-sector career portals, international organisations and country-specific job searches.",
+    "homeStudyFundingKicker": "Study funding",
+    "homeLearningDesc": "Learn technology, business, health, science and more.",
+    "homeHiringDesc": "Share a local, casual, part-time or full-time opportunity with the community.",
+    "homeSkillsKicker": "Skills for life"
+  },
+  "sw": {
+    "homeAlertKicker": "Arifa za kazi",
+    "homeAlertDesc": "Chagua sekta na nchi. NextHorizon inaweza kukutumia arifa kwenye kivinjari hiki nafasi za kazi zinazolingana zinapopatikana tovuti ikiwa wazi.",
+    "homeAlertManageNote": "Unaweza kubadilisha au kuzima arifa hii wakati wowote kwenye kifaa hiki.",
+    "homeEmployerDirectoryDesc": "Gundua waajiri, kurasa rasmi za uajiri na utafutaji wa kazi zinazolingana.",
+    "homeCareerPortalsDesc": "Chunguza kurasa rasmi za ajira pamoja na tovuti za kazi. Nafasi hubadilika; hakiki tarehe ya mwisho kwenye tovuti ya mwajiri.",
+    "homeCareerDisclaimer": "Hizi ni tovuti za ajira za waajiri; si ahadi kwamba kila mwajiri anaajiri sasa au anakubali waombaji kutoka kila nchi.",
+    "homeWorldDesc": "Chunguza mitandao ya ajira ya kikanda, kurasa za ajira za umma, mashirika ya kimataifa na utafutaji wa kazi kwa nchi.",
+    "homeStudyFundingKicker": "Ufadhili wa masomo",
+    "homeLearningDesc": "Jifunze teknolojia, biashara, afya, sayansi na mengineyo.",
+    "homeHiringDesc": "Shiriki nafasi ya kazi ya karibu, ya muda, ya muda mfupi au ya kudumu na jamii.",
+    "homeSkillsKicker": "Ujuzi wa maisha"
+  },
+  "fr": {
+    "homeAlertKicker": "Alertes emploi",
+    "homeAlertDesc": "Choisissez un secteur et un pays. NextHorizon peut envoyer une notification dans ce navigateur lorsque des offres correspondantes apparaissent, tant que le site reste ouvert.",
+    "homeAlertManageNote": "Vous pouvez modifier ou désactiver cette alerte à tout moment sur cet appareil.",
+    "homeEmployerDirectoryDesc": "Découvrez les employeurs, leurs pages officielles de recrutement et les recherches d’offres correspondantes.",
+    "homeCareerPortalsDesc": "Consultez les pages carrière officielles et les sites d’emploi. Les offres changent ; vérifiez toujours la date limite sur le site de l’employeur.",
+    "homeCareerDisclaimer": "Il s’agit de portails carrière d’employeurs, et non d’une garantie qu’ils recrutent actuellement ou acceptent des candidats de tous les pays.",
+    "homeWorldDesc": "Explorez les réseaux régionaux d’emploi, les portails publics, les organisations internationales et les recherches par pays.",
+    "homeStudyFundingKicker": "Financement des études",
+    "homeLearningDesc": "Apprenez la technologie, le commerce, la santé, les sciences et bien plus.",
+    "homeHiringDesc": "Partagez avec la communauté une offre locale, occasionnelle, à temps partiel ou à temps plein.",
+    "homeSkillsKicker": "Compétences pour la vie"
+  },
+  "de": {
+    "homeAlertKicker": "Jobbenachrichtigungen",
+    "homeAlertDesc": "Wählen Sie Branche und Land. NextHorizon kann Sie in diesem Browser über passende Stellen informieren, solange die Website geöffnet ist.",
+    "homeAlertManageNote": "Sie können diese Benachrichtigung jederzeit auf diesem Gerät ändern oder deaktivieren.",
+    "homeEmployerDirectoryDesc": "Entdecken Sie Arbeitgeber, offizielle Karriereseiten und passende Stellensuchen.",
+    "homeCareerPortalsDesc": "Durchsuchen Sie offizielle Karriereseiten und Jobbörsen. Stellen ändern sich; prüfen Sie die Bewerbungsfrist immer auf der Website des Arbeitgebers.",
+    "homeCareerDisclaimer": "Dies sind Arbeitgeber-Karriereseiten und keine Garantie, dass ein Arbeitgeber aktuell einstellt oder Bewerbungen aus jedem Land annimmt.",
+    "homeWorldDesc": "Entdecken Sie regionale Jobnetzwerke, öffentliche Karriereportale, internationale Organisationen und länderspezifische Stellensuchen.",
+    "homeStudyFundingKicker": "Studienförderung",
+    "homeLearningDesc": "Lernen Sie Technologie, Wirtschaft, Gesundheit, Naturwissenschaften und mehr.",
+    "homeHiringDesc": "Teilen Sie eine lokale, gelegentliche, Teilzeit- oder Vollzeitstelle mit der Community.",
+    "homeSkillsKicker": "Fähigkeiten fürs Leben"
+  },
+  "es": {
+    "homeAlertKicker": "Alertas de empleo",
+    "homeAlertDesc": "Elige un sector y un país. NextHorizon puede avisarte en este navegador cuando aparezcan empleos que coincidan, mientras el sitio esté abierto.",
+    "homeAlertManageNote": "Puedes cambiar o desactivar esta alerta en cualquier momento desde este dispositivo.",
+    "homeEmployerDirectoryDesc": "Descubre empleadores, páginas oficiales de contratación y búsquedas de empleos relacionados.",
+    "homeCareerPortalsDesc": "Consulta páginas oficiales de empleo y bolsas de trabajo. Las vacantes cambian; confirma siempre la fecha límite en el sitio del empleador.",
+    "homeCareerDisclaimer": "Son portales de empleo de empleadores, no una promesa de que estén contratando ahora o acepten candidatos de todos los países.",
+    "homeWorldDesc": "Explora redes regionales de empleo, portales públicos, organizaciones internacionales y búsquedas de trabajo por país.",
+    "homeStudyFundingKicker": "Financiación de estudios",
+    "homeLearningDesc": "Aprende tecnología, negocios, salud, ciencias y mucho más.",
+    "homeHiringDesc": "Comparte con la comunidad una oportunidad local, ocasional, a tiempo parcial o completo.",
+    "homeSkillsKicker": "Habilidades para la vida"
+  },
+  "pt": {
+    "homeAlertKicker": "Alertas de emprego",
+    "homeAlertDesc": "Escolha um setor e um país. A NextHorizon pode enviar notificações neste navegador quando surgirem vagas correspondentes, enquanto o site estiver aberto.",
+    "homeAlertManageNote": "Pode alterar ou desativar este alerta a qualquer momento neste dispositivo.",
+    "homeEmployerDirectoryDesc": "Descubra empregadores, páginas oficiais de recrutamento e pesquisas de vagas relacionadas.",
+    "homeCareerPortalsDesc": "Consulte páginas oficiais de carreira e sites de emprego. As vagas mudam; confirme sempre o prazo no site do empregador.",
+    "homeCareerDisclaimer": "São portais de carreira dos empregadores, não uma garantia de contratação atual ou de aceitação de candidatos de todos os países.",
+    "homeWorldDesc": "Explore redes regionais de emprego, portais públicos, organizações internacionais e pesquisas de emprego por país.",
+    "homeStudyFundingKicker": "Financiamento dos estudos",
+    "homeLearningDesc": "Aprenda tecnologia, negócios, saúde, ciência e muito mais.",
+    "homeHiringDesc": "Partilhe com a comunidade uma oportunidade local, ocasional, a tempo parcial ou inteiro.",
+    "homeSkillsKicker": "Competências para a vida"
+  },
+  "ar": {
+    "homeAlertKicker": "تنبيهات الوظائف",
+    "homeAlertDesc": "اختر قطاعًا وبلدًا. يمكن لـ NextHorizon إرسال إشعار في هذا المتصفح عند ظهور وظائف مطابقة ما دام الموقع مفتوحًا.",
+    "homeAlertManageNote": "يمكنك تغيير هذا التنبيه أو إيقافه في أي وقت على هذا الجهاز.",
+    "homeEmployerDirectoryDesc": "اكتشف أصحاب العمل وصفحات التوظيف الرسمية وعمليات البحث عن الوظائف المناسبة.",
+    "homeCareerPortalsDesc": "تصفح صفحات التوظيف الرسمية ومواقع الوظائف. تتغير الشواغر؛ تحقق دائمًا من الموعد النهائي على موقع صاحب العمل.",
+    "homeCareerDisclaimer": "هذه بوابات توظيف لأصحاب العمل، وليست ضمانًا بأنهم يوظفون حاليًا أو يقبلون طلبات من جميع البلدان.",
+    "homeWorldDesc": "استكشف شبكات التوظيف الإقليمية وبوابات القطاع العام والمنظمات الدولية وعمليات البحث حسب البلد.",
+    "homeStudyFundingKicker": "تمويل الدراسة",
+    "homeLearningDesc": "تعلم التكنولوجيا والأعمال والصحة والعلوم والمزيد.",
+    "homeHiringDesc": "شارك فرصة عمل محلية أو مؤقتة أو بدوام جزئي أو كامل مع المجتمع.",
+    "homeSkillsKicker": "مهارات للحياة"
+  },
+  "hi": {
+    "homeAlertKicker": "नौकरी अलर्ट",
+    "homeAlertDesc": "उद्योग और देश चुनें। साइट खुली रहने पर मिलती-जुलती नौकरियाँ आने पर NextHorizon इस ब्राउज़र में सूचना दे सकता है।",
+    "homeAlertManageNote": "आप इस डिवाइस पर कभी भी इस अलर्ट को बदल या बंद कर सकते हैं।",
+    "homeEmployerDirectoryDesc": "नियोक्ता, आधिकारिक भर्ती पेज और संबंधित नौकरी खोजें।",
+    "homeCareerPortalsDesc": "आधिकारिक करियर पेज और जॉब बोर्ड देखें। रिक्तियाँ बदलती रहती हैं; अंतिम तिथि हमेशा नियोक्ता की वेबसाइट पर जाँचें।",
+    "homeCareerDisclaimer": "ये नियोक्ताओं के करियर पोर्टल हैं; यह गारंटी नहीं कि वे अभी भर्ती कर रहे हैं या हर देश से आवेदन स्वीकार करते हैं।",
+    "homeWorldDesc": "क्षेत्रीय रोजगार नेटवर्क, सार्वजनिक क्षेत्र के पोर्टल, अंतरराष्ट्रीय संगठन और देश के अनुसार नौकरी खोजें।",
+    "homeStudyFundingKicker": "अध्ययन वित्तपोषण",
+    "homeLearningDesc": "प्रौद्योगिकी, व्यवसाय, स्वास्थ्य, विज्ञान और अन्य विषय सीखें।",
+    "homeHiringDesc": "स्थानीय, आकस्मिक, अंशकालिक या पूर्णकालिक अवसर समुदाय के साथ साझा करें।",
+    "homeSkillsKicker": "जीवन के लिए कौशल"
+  },
+  "zh": {
+    "homeAlertKicker": "职位提醒",
+    "homeAlertDesc": "选择行业和国家。网站保持打开时，NextHorizon 可以在此浏览器中提醒您符合条件的新职位。",
+    "homeAlertManageNote": "您可以随时在此设备上更改或关闭提醒。",
+    "homeEmployerDirectoryDesc": "查找雇主、官方招聘页面和相关职位搜索。",
+    "homeCareerPortalsDesc": "浏览官方招聘页面和招聘网站。职位信息会变化；请务必在雇主网站确认截止日期。",
+    "homeCareerDisclaimer": "这些是雇主招聘门户，并不保证雇主目前正在招聘或接受所有国家的申请者。",
+    "homeWorldDesc": "探索区域就业网络、公共部门招聘门户、国际组织和按国家搜索的职位。",
+    "homeStudyFundingKicker": "学习资助",
+    "homeLearningDesc": "学习技术、商业、健康、科学等内容。",
+    "homeHiringDesc": "与社区分享本地、临时、兼职或全职工作机会。",
+    "homeSkillsKicker": "终身技能"
+  },
+  "bn": {
+    "homeAlertKicker": "চাকরির সতর্কতা",
+    "homeAlertDesc": "একটি খাত ও দেশ বেছে নিন। সাইট খোলা থাকলে মিল থাকা চাকরি এলে NextHorizon এই ব্রাউজারে আপনাকে জানাতে পারে।",
+    "homeAlertManageNote": "এই ডিভাইস থেকে যেকোনো সময় সতর্কতা পরিবর্তন বা বন্ধ করতে পারেন।",
+    "homeEmployerDirectoryDesc": "নিয়োগকর্তা, অফিসিয়াল নিয়োগ পেজ ও সংশ্লিষ্ট চাকরির অনুসন্ধান খুঁজুন।",
+    "homeCareerPortalsDesc": "অফিসিয়াল ক্যারিয়ার পেজ ও চাকরির সাইট দেখুন। চাকরি বদলায়; নিয়োগকর্তার সাইটে শেষ তারিখ যাচাই করুন।",
+    "homeCareerDisclaimerDesc": "এগুলো নিয়োগকর্তার ক্যারিয়ার পোর্টাল; বর্তমানে নিয়োগ চলছে বা সব দেশ থেকে আবেদন গ্রহণ করা হবে—এমন নিশ্চয়তা নয়।",
+    "homeWorldDesc": "আঞ্চলিক কর্মসংস্থান নেটওয়ার্ক, সরকারি চাকরির পোর্টাল, আন্তর্জাতিক সংস্থা ও দেশভিত্তিক চাকরি খুঁজুন।",
+    "homeStudyFundingKicker": "পড়াশোনার অর্থায়ন",
+    "homeLearningDesc": "প্রযুক্তি, ব্যবসা, স্বাস্থ্য, বিজ্ঞান এবং আরও বিষয় শিখুন।",
+    "homeHiringDesc": "স্থানীয়, অস্থায়ী, খণ্ডকালীন বা পূর্ণকালীন কাজের সুযোগ কমিউনিটির সঙ্গে ভাগ করুন।",
+    "homeSkillsKicker": "জীবনের জন্য দক্ষতা"
+  },
+  "ur": {
+    "homeAlertKicker": "ملازمت کی اطلاعات",
+    "homeAlertDesc": "شعبہ اور ملک منتخب کریں۔ ویب سائٹ کھلی رہنے کے دوران مماثل ملازمت آنے پر NextHorizon اس براؤزر میں اطلاع دے سکتا ہے۔",
+    "homeAlertManageNote": "آپ اس آلے پر کسی بھی وقت اس اطلاع کو تبدیل یا بند کر سکتے ہیں۔",
+    "homeEmployerDirectoryDesc": "آجروں، سرکاری بھرتی صفحات اور متعلقہ ملازمتوں کی تلاش دریافت کریں۔",
+    "homeCareerPortalsDesc": "سرکاری کیریئر صفحات اور جاب بورڈ دیکھیں۔ آسامیاں بدلتی رہتی ہیں؛ آخری تاریخ آجر کی ویب سائٹ پر ضرور دیکھیں۔",
+    "homeCareerDisclaimer": "یہ آجروں کے کیریئر پورٹل ہیں، اس بات کی ضمانت نہیں کہ وہ اس وقت بھرتی کر رہے ہیں یا ہر ملک سے درخواستیں قبول کرتے ہیں۔",
+    "homeWorldDesc": "علاقائی روزگار نیٹ ورک، عوامی شعبے کے پورٹل، بین الاقوامی ادارے اور ملک کے لحاظ سے ملازمتیں تلاش کریں۔",
+    "homeStudyFundingKicker": "تعلیمی مالی معاونت",
+    "homeLearningDesc": "ٹیکنالوجی، کاروبار، صحت، سائنس اور مزید سیکھیں۔",
+    "homeHiringDesc": "مقامی، عارضی، جزوقتی یا کل وقتی موقع کمیونٹی کے ساتھ شیئر کریں۔",
+    "homeSkillsKicker": "زندگی بھر کی مہارتیں"
+  },
+  "am": {
+    "homeAlertKicker": "የሥራ ማሳወቂያዎች",
+    "homeAlertDesc": "ዘርፍና ሀገር ይምረጡ። ድረ-ገጹ ክፍት ሲሆን ተዛማጅ ሥራዎች ሲመጡ NextHorizon በዚህ አሳሽ ማሳወቂያ ሊልክ ይችላል።",
+    "homeAlertManageNote": "ይህን ማሳወቂያ በዚህ መሣሪያ ላይ በማንኛውም ጊዜ መቀየር ወይም ማጥፋት ይችላሉ።",
+    "homeEmployerDirectoryDesc": "አሰሪዎችን፣ ኦፊሴላዊ የቅጥር ገጾችንና ተዛማጅ የሥራ ፍለጋዎችን ያግኙ።",
+    "homeCareerPortalsDesc": "ኦፊሴላዊ የሥራ ገጾችንና የሥራ ማስታወቂያ ጣቢያዎችን ያስሱ። ክፍት ቦታዎች ይለያያሉ፤ የመጨረሻ ቀኑን በአሰሪው ጣቢያ ያረጋግጡ።",
+    "homeCareerDisclaimer": "እነዚህ የአሰሪ የሥራ ገጾች ናቸው፤ አሁን እየቀጠሩ እንደሆነ ወይም ከሁሉም ሀገራት አመልካቾችን እንደሚቀበሉ ዋስትና አይደሉም።",
+    "homeWorldDesc": "የክልል የሥራ አውታረ መረቦችን፣ የሕዝብ ዘርፍ የሥራ ገጾችን፣ ዓለም አቀፍ ድርጅቶችንና በሀገር የሚደረግ ፍለጋን ያስሱ።",
+    "homeStudyFundingKicker": "የትምህርት ድጋፍ",
+    "homeLearningDesc": "ቴክኖሎጂን፣ ንግድን፣ ጤናን፣ ሳይንስንና ሌሎችን ይማሩ።",
+    "homeHiringDesc": "የአካባቢ፣ ጊዜያዊ፣ የትርፍ ጊዜ ወይም የሙሉ ጊዜ የሥራ እድልን ከማህበረሰቡ ጋር ያጋሩ።",
+    "homeSkillsKicker": "የሕይወት ክህሎቶች"
+  },
+  "ha": {
+    "homeAlertKicker": "Faɗakarwar aiki",
+    "homeAlertDesc": "Zaɓi fanni da ƙasa. NextHorizon na iya sanar da kai a wannan burauzar idan ayyukan da suka dace sun bayyana yayin da shafin yake buɗe.",
+    "homeAlertManageNote": "Za ka iya canza ko kashe wannan faɗakarwa a kowane lokaci a wannan na’ura.",
+    "homeEmployerDirectoryDesc": "Gano masu ɗaukar aiki, shafukan daukar ma’aikata na hukuma da binciken ayyukan da suka dace.",
+    "homeCareerPortalsDesc": "Bincika shafukan sana’a na hukuma da allunan ayyuka. Guraben aiki suna canzawa; tabbatar da ranar ƙarshe a shafin mai ɗaukar aiki.",
+    "homeCareerDisclaimer": "Waɗannan shafukan sana’a ne na masu ɗaukar aiki, ba tabbacin cewa suna ɗaukar ma’aikata yanzu ko suna karɓar masu nema daga kowace ƙasa ba.",
+    "homeWorldDesc": "Bincika hanyoyin ayyukan yankuna, shafukan aikin gwamnati, ƙungiyoyin duniya da binciken aiki ta ƙasa.",
+    "homeStudyFundingKicker": "Tallafin karatu",
+    "homeLearningDesc": "Koyi fasaha, kasuwanci, lafiya, kimiyya da ƙari.",
+    "homeHiringDesc": "Raba damar aiki ta yankin, ta wucin gadi, rabin lokaci ko cikakken lokaci da al’umma.",
+    "homeSkillsKicker": "Ƙwarewar rayuwa"
+  },
+  "yo": {
+    "homeAlertKicker": "Ìkìlọ̀ iṣẹ́",
+    "homeAlertDesc": "Yan ẹ̀ka iṣẹ́ àti orílẹ̀-èdè. NextHorizon lè fi ìkìlọ̀ ránṣẹ́ sí ẹ̀rọ aṣàwákiri yìí nígbà tí iṣẹ́ tó bá mu bá farahàn, bí ojúlé bá ṣì ṣí.",
+    "homeAlertManageNote": "O lè yí ìkìlọ̀ yìí padà tàbí pa á nígbàkigbà lórí ẹ̀rọ yìí.",
+    "homeEmployerDirectoryDesc": "Ṣàwárí àwọn agbanisíṣẹ́, ojúlé ìgbaniṣẹ́ òfin àti ìwádìí iṣẹ́ tó bá mu.",
+    "homeCareerPortalsDesc": "Wo àwọn ojúlé iṣẹ́ òfin àti àwọn pẹpẹ ìpolówó iṣẹ́. Àwọn iṣẹ́ òfo ń yí padà; jẹ́rìí ọjọ́ ìparí lórí ojúlé agbanisíṣẹ́.",
+    "homeCareerDisclaimer": "Àwọn wọ̀nyí ni ojúlé iṣẹ́ agbanisíṣẹ́; kì í ṣe ìlérí pé wọ́n ń gba ènìyàn síṣẹ́ báyìí tàbí pé wọ́n ń gba ìbéèrè láti gbogbo orílẹ̀-èdè.",
+    "homeWorldDesc": "Ṣàwárí àwọn nẹ́tíwọ́ọ̀kì iṣẹ́ agbègbè, ojúlé iṣẹ́ ìjọba, àwọn àjọ àgbáyé àti ìwádìí iṣẹ́ ní orílẹ̀-èdè kọ̀ọ̀kan.",
+    "homeStudyFundingKicker": "Ìrànlọ́wọ́ owó ẹ̀kọ́",
+    "homeLearningDesc": "Kọ́ ìmọ̀ ẹ̀rọ, òwò, ìlera, sáyẹ́ǹsì àti sí i.",
+    "homeHiringDesc": "Pín àǹfààní iṣẹ́ agbègbè, iṣẹ́ ìgbà díẹ̀, àkókò díẹ̀ tàbí àkókò kíkún pẹ̀lú àwùjọ.",
+    "homeSkillsKicker": "Ọgbọ́n fún ìgbésí ayé"
+  },
+  "rw": {
+    "homeAlertKicker": "Imenyesha ry’akazi",
+    "homeAlertDesc": "Hitamo urwego n’igihugu. NextHorizon ishobora kukumenyesha muri iyi browser igihe habonetse akazi kajyanye n’ibyo wahisemo, urubuga rukiri rufunguye.",
+    "homeAlertManageNote": "Ushobora guhindura cyangwa kuzimya iri menyesha igihe icyo ari cyo cyose kuri iki gikoresho.",
+    "homeEmployerDirectoryDesc": "Menya abakoresha, imbuga zabo zemewe zo gushaka abakozi n’ishakisha ry’akazi kajyanye na byo.",
+    "homeCareerPortalsDesc": "Reba imbuga zemewe z’akazi n’izitangazaho akazi. Imyanya irahinduka; genzura igihe ntarengwa ku rubuga rw’umukoresha.",
+    "homeCareerDisclaimer": "Izi ni imbuga z’akazi z’abakoresha; ntibivuze ko buri mukoresha ari gushaka abakozi ubu cyangwa yemera abasaba baturutse mu bihugu byose.",
+    "homeWorldDesc": "Shakisha imiyoboro y’akazi yo mu turere, imbuga za leta, imiryango mpuzamahanga n’akazi gashakishwa hakurikijwe igihugu.",
+    "homeStudyFundingKicker": "Inkunga y’amasomo",
+    "homeLearningDesc": "Iga ikoranabuhanga, ubucuruzi, ubuzima, siyansi n’ibindi.",
+    "homeHiringDesc": "Sangiza umuryango amahirwe y’akazi yo hafi, k’igihe gito, k’igice cy’umunsi cyangwa k’umunsi wose.",
+    "homeSkillsKicker": "Ubumenyi bw’ubuzima"
+  },
+  "so": {
+    "homeAlertKicker": "Ogeysi shaqo",
+    "homeAlertDesc": "Dooro qayb iyo dal. NextHorizon wuxuu ku ogeysiin karaa browser-kan marka shaqooyin ku habboon soo baxaan inta boggu furan yahay.",
+    "homeAlertManageNote": "Waad beddeli kartaa ama damin kartaa ogeysiiskan wakhti kasta qalabkan.",
+    "homeEmployerDirectoryDesc": "Sahami loo-shaqeeyayaasha, bogagga rasmiga ah ee shaqaaleysiinta iyo raadinta shaqooyinka ku habboon.",
+    "homeCareerPortalsDesc": "Baadh bogagga shaqo ee rasmiga ah iyo guddiyada shaqooyinka. Shaqooyinku way is beddelaan; mar walba ka hubi taariikhda xiritaanka bogga loo-shaqeeyaha.",
+    "homeCareerDisclaimer": "Kuwani waa bogagga shaqo ee loo-shaqeeyayaasha, mana aha ballanqaad inay hadda shaqaaleysiinayaan ama ay aqbalayaan codsiyo ka imanaya dal kasta.",
+    "homeWorldDesc": "Sahami shabakadaha shaqada gobolka, bogagga shaqada dadweynaha, ururrada caalamiga ah iyo raadinta shaqo ee dal kasta.",
+    "homeStudyFundingKicker": "Maalgelinta waxbarashada",
+    "homeLearningDesc": "Baro tiknoolajiyad, ganacsi, caafimaad, saynis iyo waxyaabo kale.",
+    "homeHiringDesc": "La wadaag bulshada fursad shaqo maxalli ah, ku meel gaar ah, waqti-dhiman ama waqti-buuxa.",
+    "homeSkillsKicker": "Xirfadaha nolosha"
+  }
+};
+for(const [code,words] of Object.entries(NH_HOME_SECTION_COPY_WORDS))Object.assign(NH_UI[code],words);
+
 function currentLanguage(){return localStorage.getItem('nh-language')||'auto'}
 let activeLanguage='en';
 function languageDictionary(){return NH_UI[activeLanguage]||NH_UI.en}
