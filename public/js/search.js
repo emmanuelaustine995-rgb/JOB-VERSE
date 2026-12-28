@@ -309,7 +309,9 @@ async function run(scroll) {
   $('#results').replaceChildren(h('div', { class: 'skel' }), h('div', { class: 'skel' }), h('div', { class: 'skel' }));
   $('#pager').replaceChildren();
   const p = new URLSearchParams();
-  for (const k of fields) if (k !== 'location' && state[k]) p.set(k, state[k]);
+  // Keep pagination and work-type filters in every API request. Without these, the UI
+  // changed the page label but the server always returned page 1 (and mixed work types).
+  for (const k of [...fields, 'kind', 'page']) if (k !== 'location' && state[k]) p.set(k, state[k]);
   const chosenLocation=[state.region,state.location].filter(Boolean).join(', ');
   if(chosenLocation)p.set('location',chosenLocation);
   try {
