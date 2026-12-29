@@ -398,3 +398,15 @@ button.nh-market-card{cursor:pointer}
 .finder-placeholder{padding:15px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
 .finder-disclaimer{margin-top:15px}
 @media(max-width:650px){.study-finder-form,.finder-results{grid-template-columns:1fr}.study-finder-form .nh-button{grid-column:auto}}
+
+/* Private on-device scholarship checklist */
+.study-planner{margin:28px 0;padding:clamp(18px,3vw,28px);border:2px solid var(--edge);border-radius:16px;background:var(--card);box-shadow:5px 5px 0 var(--shadow)}
+.study-planner h2{font-size:clamp(1.5rem,3vw,2rem);margin:8px 0}
+.study-planner>div:first-child p{color:var(--mute);max-width:70ch}
+.planner-progress{margin:20px 0 12px;display:grid;gap:8px;font-size:.9rem;font-weight:700}
+.planner-track{height:9px;border-radius:99px;background:var(--panel);overflow:hidden}
+.planner-track span{display:block;width:0;height:100%;background:var(--green);transition:width .18s}
+.planner-list{display:grid;gap:10px}
+.planner-list label{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.planner-list input{width:18px;height:18px;margin-top:3px;accent-color:var(--green);flex:none}
+.study-planner>.study-reset{margin-top:12px}
