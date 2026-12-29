@@ -70,3 +70,18 @@ function renderMatches(e){
 }
 form.addEventListener('submit',renderMatches);
 form.addEventListener('reset',()=>{results.innerHTML='<p class="finder-placeholder">Your potential matches will appear here after you complete the finder.</p>';});
+
+const planner=$('#plannerList'),progressText=$('#plannerProgressText'),progressBar=$('#plannerProgressBar'),resetPlanner=$('#plannerReset');
+if(planner){
+  const boxes=[...planner.querySelectorAll('input[type="checkbox"]')],storageKey='nexthorizon-study-checklist-v1';
+  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');boxes.forEach(box=>{box.checked=saved[box.dataset.step]===true;});}catch{}
+  function updatePlanner(){
+    const done=boxes.filter(box=>box.checked).length;
+    progressText.textContent=done+' of '+boxes.length+' steps complete';
+    progressBar.style.width=(done/boxes.length*100)+'%';
+    try{const state={};boxes.forEach(box=>state[box.dataset.step]=box.checked);localStorage.setItem(storageKey,JSON.stringify(state));}catch{}
+  }
+  boxes.forEach(box=>box.addEventListener('change',updatePlanner));
+  resetPlanner.addEventListener('click',()=>{boxes.forEach(box=>box.checked=false);updatePlanner();});
+  updatePlanner();
+}
