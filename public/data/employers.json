@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22",
-  "notice": "Directory entries are employer and recruitment destinations, not confirmed vacancies. Official regulatory registers and sector directories are linked separately for broad, changing lists. Verify licences, employer identity, vacancy status, eligibility and deadlines on the source website. Never pay a recruiter to apply.",
+  "updatedAt": "2026-12-29",
+  "notice": "Directory entries are employer and recruitment destinations, not confirmed vacancies. Official regulatory registers and sector directories are linked separately for broad, changing lists. Verify licences, employer identity, vacancy status, eligibility and deadlines on the source website. Never pay a recruiter to apply. Public recruiter contact details are included only where published by the organisation; contacts are for enquiries and do not imply an active vacancy. Confirm the advert and never pay to apply.",
   "sectors": [
     [
       "agri",
@@ -4923,6 +4923,76 @@
       "sourceUrl": "https://www.mbokaman.com/",
       "lastVerifiedAt": "2026-12-22",
       "applicationNote": "Workers can list skills and location. Confirm customer identity, scope and payment terms."
+    },
+    {
+      "id": "summit-recruitment-kenya",
+      "name": "Summit Recruitment & Search Africa",
+      "sector": "recruitment",
+      "scope": "Kenya & Africa",
+      "description": "Recruitment and executive search across professional, skilled, semi-skilled and large-scale project roles, including hospitality, healthcare, engineering, manufacturing, drivers and sales.",
+      "careerUrl": "https://summitrecruitment-search.com/",
+      "sourceType": "Official recruiter website",
+      "sourceUrl": "https://summitrecruitment-search.com/contact/",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationEmail": "info@summitrecruitment-search.com",
+      "applicationPhone": "+254713461279",
+      "applicationNote": "Public Kenya office contact. Call or email to ask for current openings and the official application route; this is a recruiter, not a guarantee of a vacancy."
+    },
+    {
+      "id": "brites-management-kenya",
+      "name": "Brites Management Services",
+      "sector": "recruitment",
+      "scope": "Kenya",
+      "description": "Recruitment, headhunting, labour outsourcing and casual staffing across multiple industries.",
+      "careerUrl": "https://www.britesmanagement.com/contact-us/",
+      "sourceType": "Official recruiter contact page",
+      "sourceUrl": "https://www.britesmanagement.com/contact-us/",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationEmail": "info@britesmanagement.com",
+      "applicationPhone": "+254721869782",
+      "applicationNote": "Public contact for job and recruitment enquiries. Ask for current roles and do not pay an application fee."
+    },
+    {
+      "id": "qsourcing-kenya",
+      "name": "Q-Sourcing Servtec Kenya",
+      "sector": "recruitment",
+      "scope": "Kenya & East Africa",
+      "description": "Recruitment and workforce solutions for temporary, contract, permanent, entry-level and experienced roles across construction, manufacturing, retail, finance, hospitality, healthcare and technology.",
+      "careerUrl": "https://qsourcing.com/kenya/",
+      "sourceType": "Official recruiter country page",
+      "sourceUrl": "https://qsourcing.com/kenya/",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationEmail": "officekenya@qsourcing.com",
+      "applicationPhone": "+254777999379",
+      "applicationNote": "Published Kenya jobs and career-support contact. Confirm the specific vacancy and employer before sharing documents."
+    },
+    {
+      "id": "gap-recruitment-kenya",
+      "name": "GAP Recruitment Services",
+      "sector": "recruitment",
+      "scope": "Kenya",
+      "description": "Recruitment, permanent and contract staffing, executive search and employer-of-record support for Kenyan organisations.",
+      "careerUrl": "https://gaprecruitment.co.ke/contact.html",
+      "sourceType": "Official recruiter contact page",
+      "sourceUrl": "https://gaprecruitment.co.ke/contact.html",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationEmail": "inquiry@gaprecruitment.co.ke",
+      "applicationPhone": "+254785155512",
+      "applicationNote": "Public contact for recruitment enquiries. Use the official job portal for current openings."
+    },
+    {
+      "id": "staffrite-kenya",
+      "name": "Staffrite Human Resource Africa",
+      "sector": "recruitment",
+      "scope": "Kenya & Africa",
+      "description": "Recruitment, executive search, HR and payroll services; supports employers and candidates across professional and operational roles.",
+      "careerUrl": "https://staffrite.co.ke/contact-us",
+      "sourceType": "Official recruiter contact page",
+      "sourceUrl": "https://staffrite.co.ke/contact-us",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationEmail": "info@staffrite.co.ke",
+      "applicationPhone": "+254718546247",
+      "applicationNote": "Public office contact. Ask for verified current vacancies and the correct application instructions."
     }
   ]
 }
