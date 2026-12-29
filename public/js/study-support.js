@@ -65,7 +65,7 @@ function renderMatches(e){
     const note=document.createElement('p');note.textContent=item.note;
     const status=document.createElement('small');status.textContent='Potential match — verify citizenship and current intake';
     const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Check official requirements ↗';
-    article.append(meta,title,note,status,link);results.append(article);
+    article.append(meta,title,note,status,link,makeSaveButton(item.name,item.url,item.destination+' · '+item.level));results.append(article);
   }
 }
 form.addEventListener('submit',renderMatches);
