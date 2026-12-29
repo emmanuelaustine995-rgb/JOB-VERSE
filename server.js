@@ -20,7 +20,7 @@ function escapeXml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&
 
 app.use((req,res,next)=>{
  const hostname=String(req.hostname||'').toLowerCase();
- if(hostname.endsWith('.onrender.com')){
+ if(hostname.endsWith('.onrender.com') && !req.path.startsWith('/api/')){
   const destination=new URL(req.originalUrl||'/',CANONICAL_SITE_ORIGIN);
   return res.redirect(308,destination.toString());
  }
