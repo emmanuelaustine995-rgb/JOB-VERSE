@@ -19,7 +19,7 @@ const RULES = [
   ['tech', /(software|developer|devops|front-?end|back-?end|full.?stack|data (scientist|analyst|engineer)|machine learning|programmer|it support|sysadmin|cyber|qa engineer|web developer|mobile developer|cloud|\bai\b)/i],
   ['engineering', /(civil|mechanical|electrical|construction|surveyor|architect|plumber|electrician|technician|site engineer|welder|mason|carpenter|engineer)/i],
   ['health', /(nurse|doctor|clinical|pharmac|medical|health|dental|laboratory|midwife|caregiver|physio)/i],
-  ['finance', /(accountant|accounting|accounts payable|accounts receivable|finance|audit|bookkeep|banking|\\btax\\b|payroll|treasury|loan officer|credit officer|microfinance|insurance|actuary|investment|financial)/i],
+  ['finance', /(accountant|accounting|accounts payable|accounts receivable|finance|audit|bookkeep|banking|\btax\b|payroll|treasury|loan officer|credit officer|microfinance|insurance|actuary|investment|financial)/i],
   ['education', /(teacher|tutor|lecturer|school|education|trainer|instructor)/i],
   ['ngo', /(\bngo\b|humanitarian|programme officer|program officer|monitoring and evaluation|\bm&e\b|community development|unicef|undp|refugee)/i],
   ['hospitality', /(chef|\bcook\b|waiter|waitress|hotel|barista|bartender|housekeep|hospitality|tour guide|restaurant)/i],
