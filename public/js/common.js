@@ -7818,7 +7818,8 @@ export function renderChrome(active) {
     const brand = h('a', { class: 'brand', href: '/' });
     brand.innerHTML = MARK; // static, trusted markup
     brand.append(h('span',{class:'brand-word'},'Ne',h('span',{class:'brand-x'},'X'),'tHorizon'));
-    const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Quick job search','id':'nh-main-menu'},
+    const nav=h('nav',{class:'nav nh-nav-menu','aria-label':'Main navigation','id':'nh-main-menu'},
+        link('/','Home','home'),
         link('/search.html','All jobs','search'),
         h('a',{'data-nh-i18n':'regular',href:'/search.html?kind=regular'},'Office & regular'),
         h('a',{'data-nh-i18n':'online',href:'/search.html?kind=online'},'Online & remote'),
