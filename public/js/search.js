@@ -40,7 +40,7 @@ function refreshSearchOptions(){
  const localNames=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'}),englishNames=new Intl.DisplayNames(['en'],{type:'region'});
  const countryFirst=countrySelect.querySelector('option[value=""]')?.cloneNode(true),categoryFirst=categorySelect.querySelector('option[value=""]')?.cloneNode(true);
  if(countryFirst){countrySelect.replaceChildren(countryFirst);for(const [code,name] of Object.entries(meta.countries||{})){const local=localNames.of(code);countrySelect.append(h('option',{value:code},local&&local!==code?local:name||englishNames.of(code)||code));}countrySelect.value=selectedCountry;}
- const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',business:'industryBusiness',energy:'industryEnergy',collections:'industryCollections',auctioneering:'industryAuctioneering',manufacturing:'industryManufacturing',security:'industrySecurity',science:'industryScience',public:'industryPublic',other:'industryOther'};
+ const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',business:'industryBusiness',energy:'industryEnergy',collections:'industryCollections',auctioneering:'industryAuctioneering',domestic:'industryDomestic',cleaning:'industryCleaning',trades:'industryTrades',customerCare:'industryCustomerCare',manufacturing:'industryManufacturing',security:'industrySecurity',science:'industryScience',public:'industryPublic',other:'industryOther'};
  if(categoryFirst){categorySelect.replaceChildren(categoryFirst);for(const [code,name] of Object.entries(meta.categories||{}))categorySelect.append(h('option',{value:code},t(categoryKeys[code]||'industryOther',name)));categorySelect.value=selectedCategory;}
 }
 function refreshRegions(){
@@ -64,6 +64,10 @@ const CATEGORY_TERMS = {
   finance: 'bank microfinance insurance accounting fintech lending loans credit SACCO collections debt recovery',
   collections: 'debt collection debt recovery receivables credit control repossession field collector call centre',
   auctioneering: 'auctioneer auctioneering asset disposal repossession valuation process server',
+  domestic: 'domestic worker house help nanny babysitter gardener household assistant home carer',
+  cleaning: 'cleaner janitor sanitation laundry housekeeping facilities waste collection',
+  trades: 'mason carpenter welder painter plumber electrician mechanic artisan fundi technician',
+  customerCare: 'customer care customer service call centre contact centre help desk support agent',
   business: 'administration office operations business management',
   creative: 'arts media design photography writing film',
   health: 'nurse healthcare clinic pharmacy public health',
