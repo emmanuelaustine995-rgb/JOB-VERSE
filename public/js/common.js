@@ -7846,6 +7846,7 @@ export function renderChrome(active) {
       h('ul', {},
         h('li', {}, h('a', { href: '/search.html','data-nh-i18n':'find' }, t('find'))),
         h('li', {}, h('a', { href: '/post.html','data-nh-i18n':'post' }, t('post'))),
-        h('li', {}, h('a', { href: '/safety.html','data-nh-i18n':'safety' }, t('safety'))))));
+        h('li', {}, h('a', { href: '/safety.html','data-nh-i18n':'safety' }, t('safety'))),
+        h('li', {}, h('a', { href: '/study-support.html' }, 'Study support'))))));
   }
 }
