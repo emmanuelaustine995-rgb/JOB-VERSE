@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Student Dashboard | NextHorizon</title><meta name="description" content="Organise scholarship applications, study preparation and learning goals in your private NextHorizon student dashboard.">
+<link rel="stylesheet" href="/css/style.css"></head>
+<body data-page="student-dashboard"><div id="site-header"></div><main class="wrap">
+<section class="student-hero"><span class="nh-pill">YOUR LEARNING JOURNEY</span><h1>Welcome to your <em>Student Dashboard.</em></h1><p>Keep your scholarship applications, preparation checklist and learning goals organised in one place.</p><div class="student-actions"><a class="btn" href="/study-support.html">Explore scholarships & support →</a><a class="btn ghost" href="/courses.html">Discover free courses →</a></div></section>
+<section class="student-stats" aria-label="Your study progress">
+<article><span>🎓</span><strong id="studentSaved">0</strong><small>Saved scholarships</small></article>
+<article><span>📨</span><strong id="studentSubmitted">0</strong><small>Submitted / interviewing</small></article>
+<article><span>📋</span><strong id="studentChecklist">0/8</strong><small>Checklist completed</small></article>
+<article><span>📚</span><strong id="studentGoals">0</strong><small>Learning goals</small></article>
+</section>
+<section class="student-panel"><div class="student-panel-head"><div><span class="study-label">FUNDING JOURNEY</span><h2>Your scholarship applications</h2><p>Review status and personal deadlines. Edit full details in your tracker.</p></div><a href="/study-support.html#trackerTitle">Open application tracker →</a></div><div id="studentApplications" class="student-applications"></div></section>
+<section class="student-columns">
+<article class="student-panel"><span class="study-label">GET APPLICATION-READY</span><h2>Preparation progress</h2><p>Use the checklist to prepare documents and submit carefully.</p><div class="student-progress"><strong id="studentProgressText">0 of 8 complete</strong><div class="planner-track"><span id="studentProgressBar"></span></div></div><a class="btn small" href="/study-support.html#plannerTitle">Continue checklist →</a></article>
+<article class="student-panel"><span class="study-label">KEEP GROWING</span><h2>Learning goals</h2><p>Add a course or skill you want to complete. Mark it done when finished.</p><form id="learningGoalForm" class="learning-goal-form"><label for="learningGoalInput">Course or skill</label><input id="learningGoalInput" maxlength="120" required placeholder="e.g. Excel for business analysis"><button class="btn small" type="submit">Add goal +</button></form><div id="learningGoalList" class="learning-goal-list"></div><p class="tracker-privacy">Goals are saved only in this browser on this device.</p><a href="/courses.html">Browse learning providers →</a></article>
+</section>
+<section class="student-panel student-next"><div><span class="study-label">YOUR NEXT STEP</span><h2>Small steps build your next horizon.</h2><p>Check official scholarship requirements, keep your deadlines accurate and choose one skill to work on this week.</p></div><a class="btn" href="/study-support.html">Continue your study plan →</a></section>
+<aside class="op-note"><b>Your information stays on this device</b><p>This dashboard reads your locally saved scholarship tracker and checklist. It does not sync across devices or send your personal notes to NextHorizon. Do not store passwords, identity numbers, bank details or confidential documents here.</p></aside>
+</main><div id="site-footer"></div><script type="module" src="/js/student-dashboard.js"></script></body></html>
