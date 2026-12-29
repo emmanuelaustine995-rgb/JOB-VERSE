@@ -8,6 +8,7 @@ export const CATEGORIES = {
   legal: 'Legal', business: 'Business & Management', energy: 'Energy & Environment',
   manufacturing: 'Manufacturing & Production', security: 'Security & Safety',
   collections: 'Debt Collection & Credit Recovery', auctioneering: 'Auctioneering & Asset Disposal',
+  domestic: 'Domestic & Household Work', cleaning: 'Cleaning & Facilities', trades: 'Skilled Trades & Artisan Work', customerCare: 'Customer Service & Call Centres',
   science: 'Science & Research', public: 'Government & Public Service', other: 'Other',
 };
 
@@ -19,6 +20,10 @@ export const KINDS = {
 const RULES = [
   ['tech', /(software|developer|devops|front-?end|back-?end|full.?stack|data (scientist|analyst|engineer)|machine learning|programmer|it support|sysadmin|cyber|qa engineer|web developer|mobile developer|cloud|\bai\b)/i],
   ['collections', /(debt collect|debt recover|receivables|credit control|repossession|collection agent|field collector|skip trac|arrears management)/i],
+  ['cleaning', /(cleaner|cleaning|janitor|housekeeping attendant|sanitation worker|waste collector|laundry attendant)/i],
+  ['domestic', /(domestic worker|house help|household worker|nanny|babysitter|gardener|home carer|housekeeper)/i],
+  ['customerCare', /(customer service|customer care|call centre|call center|contact centre|contact center|help desk agent|customer support)/i],
+  ['trades', /(mason|carpenter|welder|painter|tiler|roofer|plasterer|artisan|fundi|mechanic|motor vehicle technician)/i],
   ['auctioneering', /(auctioneer|auctioneering|asset disposal|process server|auction clerk|valuation officer)/i],
   ['engineering', /(civil|mechanical|electrical|construction|surveyor|architect|plumber|electrician|technician|site engineer|welder|mason|carpenter|engineer)/i],
   ['health', /(nurse|doctor|clinical|pharmac|medical|health|dental|laboratory|midwife|caregiver|physio)/i],
