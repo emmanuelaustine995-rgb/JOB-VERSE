@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22",
-  "notice": "Directories include regulators, employer associations, recruitment platforms and sector job boards. They are discovery routes, not vacancy guarantees. Check posting date, employer identity, licence status and original application instructions. Never pay to apply for a job.",
+  "updatedAt": "2026-12-29",
+  "notice": "Directories include regulators, employer associations, recruitment platforms and sector job boards. They are discovery routes, not vacancy guarantees. Check posting date, employer identity, licence status and original application instructions. Never pay to apply for a job. Kenya coverage includes national vacancy systems, county boards, government notices, labour-market intelligence, formal employer directories and local/informal placement routes. A source link is a discovery route, not proof that a vacancy is currently open; verify original advert, employer, closing date and contact details.",
   "directories": [
     {
       "id": "ke-mfb",
@@ -857,6 +857,106 @@
       "count": "National occupation-demand research",
       "authority": "Directory / platform / research source; verify each listing",
       "description": "Research occupation groups such as domestic cleaners and helpers, office and hotel cleaners, drivers, messengers, kitchen helpers, freight handlers and shelf fillers. Reported demand is not a live vacancy list."
+    },
+    {
+      "id": "ke-all-neaims",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "National jobs, local employers and licensed recruiters",
+      "name": "National Employment Authority — NEAIMS live jobs and employer register",
+      "url": "https://neaims.go.ke/",
+      "authority": "National Employment Authority",
+      "description": "National public employment platform for local and foreign opportunities, local employers and verified private employment agencies. Use its live job search and employer tools; confirm each advert's closing date and application route."
+    },
+    {
+      "id": "ke-all-klmis-vacancies",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "County and occupation-level vacancy intelligence",
+      "name": "Kenya Labour Market Information System — Vacancy Intelligence",
+      "url": "https://www.labourmarket.go.ke/vacancies_intelligence/",
+      "authority": "State Department for Labour and Skills Development",
+      "description": "Explore vacancies by county, occupation, economic sector, employer, skill and employment type. This is labour-market intelligence; follow the original advert for applications."
+    },
+    {
+      "id": "ke-all-psc",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "National government and public service",
+      "name": "Public Service Commission — Jobs Portal",
+      "url": "https://www.psckjobs.go.ke/",
+      "authority": "Public Service Commission of Kenya",
+      "description": "Official application portal for national public service recruitment. Applications are free; verify each vacancy and deadline on the portal."
+    },
+    {
+      "id": "ke-all-gaa",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "Internal public and parastatal adverts",
+      "name": "Government Advertising Agency — Job Adverts",
+      "url": "https://gaa.go.ke/job-adverts/",
+      "authority": "Government Advertising Agency",
+      "description": "Central government advertising page with recruiting-agency names and attached vacancy notices, including ministries, state corporations, universities and public institutions."
+    },
+    {
+      "id": "ke-all-skills",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "Employer and career discovery",
+      "name": "Kenya Skills Hub — Find Talent and Employers",
+      "url": "https://posttraining.go.ke/find-talent",
+      "authority": "Ministry of Labour and Social Protection",
+      "description": "Government-curated routes to employer career pages, public institutions and employment services, including KEPHIS, KNEC, KCB, KenGen and Kenya Ports Authority."
+    },
+    {
+      "id": "ke-all-counties",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "County and local government adverts",
+      "name": "All 47 County Public Service Boards — vacancy portal guide",
+      "url": "https://jobinkenya.co.ke/career-advice/county-government-jobs-kenya/",
+      "authority": "County Public Service Boards; directory guide",
+      "description": "Use this index to reach county recruitment portals. County boards, county assemblies and departments may publish adverts separately; verify every vacancy on the relevant official county domain."
+    },
+    {
+      "id": "ke-all-workke",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "Multi-sector jobs including entry-level and local work",
+      "name": "Work.ke — Kenya jobs by county, occupation and employer",
+      "url": "https://work.ke/jobs",
+      "authority": "Vacancy catalogue; original adverts linked",
+      "description": "Browse roles across counties and sectors, including entry-level, agriculture, cleaning, cashier, kitchen, driver, warehouse, security, finance, healthcare, government and remote work. Check original source and employer identity before applying."
+    },
+    {
+      "id": "ke-all-my-gov",
+      "country": "Kenya",
+      "sector": "public",
+      "category": "Government notices and internal adverts",
+      "name": "MyGov — Government job notices",
+      "url": "https://www.mygov.go.ke/",
+      "authority": "Government of Kenya",
+      "description": "Weekly government notices and public-sector recruitment adverts. Check the named recruiting institution's official application channel."
+    },
+    {
+      "id": "ke-all-local-market",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "Informal, casual and neighbourhood work",
+      "name": "NEA County Employment Bureaus — local placement services",
+      "url": "https://www.labourmarket.go.ke/employment-services/",
+      "authority": "National Employment Authority and County Employment Bureaus",
+      "description": "In-person public employment services support jobseeker registration, local vacancy registration, placement, career guidance and employer connections across counties. Useful for opportunities not advertised on large job boards."
+    },
+    {
+      "id": "ke-all-fundi",
+      "country": "Kenya",
+      "sector": "trades",
+      "category": "Fundis, artisans and trade workers",
+      "name": "Fundis App — Skilled trades and local service work",
+      "url": "https://fundis.app/",
+      "authority": "Local workforce marketplace; verify provider terms",
+      "description": "Discover trade and service work such as carpentry, masonry, electrical, plumbing, painting, welding, driving, loading and repair. Confirm current onboarding, fees and job terms directly."
     }
   ]
 }
