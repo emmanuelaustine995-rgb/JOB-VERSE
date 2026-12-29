@@ -1037,6 +1037,116 @@
       "url": "https://pacerecoveries.co.ke/careers",
       "authority": "Pace Debt Management and other named employers",
       "description": "Direct employer career pages can expose internal adverts missed by general job boards. Examples include Pace Debt Management's debt collection agent advert and Receivable Management Services' debt collection careers notice; check the employer's current page for active status."
+    },
+    {
+      "id": "ke-kra-careers",
+      "country": "Kenya",
+      "sector": "public",
+      "category": "Tax, customs, ICT, finance, internships and attachment",
+      "name": "Kenya Revenue Authority — Careers and e-Recruitment",
+      "url": "https://www.kra.go.ke/careers",
+      "authority": "Kenya Revenue Authority",
+      "description": "Official KRA vacancy, internship and industrial attachment notices. Includes countrywide functions such as customs, tax, ICT, audit, customer care and administration. Check closing dates; expired notices remain historical only."
+    },
+    {
+      "id": "ke-kpa-careers",
+      "country": "Kenya",
+      "sector": "logistics",
+      "category": "Port, marine, logistics, clerical, ICT and attachment",
+      "name": "Kenya Ports Authority — Careers, Internship and Attachment",
+      "url": "https://www.kpa.co.ke/Careers",
+      "authority": "Kenya Ports Authority",
+      "description": "Official KPA careers page lists port disciplines and confirms attachment email KPA_Training@kpa.co.ke; job/internship enquiries use e-recruitment@kpa.co.ke. Applications depend on advertised vacancies."
+    },
+    {
+      "id": "ke-kpc-careers",
+      "country": "Kenya",
+      "sector": "energy",
+      "category": "Pipeline operations, engineering, ICT, internships and attachment",
+      "name": "Kenya Pipeline Company — Careers and Attachment",
+      "url": "https://www.kpc.co.ke/career/",
+      "authority": "Kenya Pipeline Company",
+      "description": "Official recruitment portal for advertised jobs, internships and industrial attachment. Covers engineering, operations, ICT, finance, supply chain and corporate roles."
+    },
+    {
+      "id": "ke-psc-portal",
+      "country": "Kenya",
+      "sector": "public",
+      "category": "Public service jobs and internships",
+      "name": "Public Service Commission — PSCIMS",
+      "url": "https://www.psckjobs.go.ke/",
+      "authority": "Public Service Commission of Kenya",
+      "description": "Official application system for national public service vacancies, internship opportunities, public universities and independent offices. Enquiries: contactcentre@publicservice.go.ke."
+    },
+    {
+      "id": "ke-tsc-careers",
+      "country": "Kenya",
+      "sector": "education",
+      "category": "Teachers, education staffing and announcements",
+      "name": "Teachers Service Commission — Careers and Notices",
+      "url": "https://www.tsc.go.ke/",
+      "authority": "Teachers Service Commission",
+      "description": "Official TSC announcements and recruitment information. Include teacher vacancies, staffing notices and related opportunities; verify current notices and apply only through the specified official channel."
+    },
+    {
+      "id": "ke-kenas-attachment",
+      "country": "Kenya",
+      "sector": "business",
+      "category": "Industrial attachment and quality assurance careers",
+      "name": "Kenya Accreditation Service — Work With Us",
+      "url": "https://kenas.go.ke/work-with-us/",
+      "authority": "Kenya Accreditation Service",
+      "description": "Official attachment and recruitment information. Attachment applications are directed to career@kenas.go.ke; the page states applicants should be current students or awaiting graduation and have an institutional introduction letter."
+    },
+    {
+      "id": "ke-retail-quickmart",
+      "country": "Kenya",
+      "sector": "sales",
+      "category": "Supermarkets, shop assistants, cashier, stock and retail trainee",
+      "name": "Quickmart — People and Careers",
+      "url": "https://corporate.quickmart.co.ke/people-careers/",
+      "authority": "Quickmart",
+      "description": "Official supermarket careers page for vacancies, management trainee intake and CV consideration for future roles. Check current instructions and never pay recruitment fees."
+    },
+    {
+      "id": "ke-auto-cargen",
+      "country": "Kenya",
+      "sector": "automotive",
+      "category": "Garage, mechanic, spare parts, warehouse and technical jobs",
+      "name": "Car & General — Careers Portal",
+      "url": "https://careers.cargen.com/",
+      "authority": "Car & General",
+      "description": "Official careers portal with branch locations including Nairobi, Kisumu, Kisii, Meru, Mombasa and Nakuru. Search automotive service, technician, spare parts, warehouse/stores and internship roles; confirm each vacancy deadline."
+    },
+    {
+      "id": "ke-agri-nhl",
+      "country": "Kenya",
+      "sector": "agri",
+      "category": "Agriculture, agritech, logistics and internships",
+      "name": "NHL Group — Careers and Internship Programme",
+      "url": "https://www.nhl.co.ke/careers/",
+      "authority": "Nakibolis Heirs Limited",
+      "description": "Company careers page for agribusiness, smart agriculture, logistics, technology, fintech and internship placements across Nairobi, Bungoma, Nakuru, Eldoret and Kisumu. Public internship contact: grow@nhl.co.ke; check intake status."
+    },
+    {
+      "id": "ke-agri-hellotractor",
+      "country": "Kenya",
+      "sector": "agri",
+      "category": "Agricultural mechanisation and field operations",
+      "name": "Hello Tractor — Careers",
+      "url": "https://hellotractor.com/careers",
+      "authority": "Hello Tractor",
+      "description": "Official career page for agricultural mechanisation and technology roles, including field hub and farmer operations opportunities. Kisumu/Ahero has appeared as a role location; verify live status."
+    },
+    {
+      "id": "ke-kisumu-ujima",
+      "country": "Kenya",
+      "sector": "ngo",
+      "category": "Kisumu and Nakuru internships and local work",
+      "name": "Ujima Foundation — Careers",
+      "url": "https://www.ujimafoundation.org/careers",
+      "authority": "Ujima Foundation",
+      "description": "Kisumu/Nakuru career and internship routes across ICT training, finance/admin, MEAL, social work, employability training and grounds maintenance. Confirm which roles are currently open."
     }
   ]
 }
