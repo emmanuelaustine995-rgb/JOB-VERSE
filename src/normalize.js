@@ -5,7 +5,9 @@ export const CATEGORIES = {
   finance: 'Finance & Accounting', education: 'Education', ngo: 'NGO & Development',
   hospitality: 'Hospitality & Tourism', creative: 'Creative & Media', sales: 'Sales & Marketing',
   logistics: 'Logistics & Drivers', admin: 'Admin & Support', agri: 'Agriculture',
-  legal: 'Legal', other: 'Other',
+  legal: 'Legal', business: 'Business & Management', energy: 'Energy & Environment',
+  manufacturing: 'Manufacturing & Production', security: 'Security & Safety',
+  science: 'Science & Research', public: 'Government & Public Service', other: 'Other',
 };
 
 export const KINDS = {
