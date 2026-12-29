@@ -99,7 +99,7 @@ function makeSaveButton(name,url,provider){
   button.addEventListener('click',()=>{
     if(tracked.some(x=>x.url===url))return;
     tracked.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),name,url,provider,status:'Researching',deadline:'',note:'',savedAt:new Date().toISOString()});
-    persistTracker();renderTracker();button.textContent='Saved to tracker ✓';button.disabled=true;
+    persistTracker();renderTracker();refreshSaveButtons();button.textContent='Saved to tracker ✓';button.disabled=true;
   });return button;
 }
 function refreshSaveButtons(){
