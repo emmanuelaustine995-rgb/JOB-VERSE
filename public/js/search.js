@@ -29,7 +29,7 @@ function refreshSearchOptions(){
  const localNames=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'}),englishNames=new Intl.DisplayNames(['en'],{type:'region'});
  const countryFirst=countrySelect.querySelector('option[value=""]')?.cloneNode(true),categoryFirst=categorySelect.querySelector('option[value=""]')?.cloneNode(true);
  if(countryFirst){countrySelect.replaceChildren(countryFirst);for(const [code,name] of Object.entries(meta.countries||{})){const local=localNames.of(code);countrySelect.append(h('option',{value:code},local&&local!==code?local:name||englishNames.of(code)||code));}countrySelect.value=selectedCountry;}
- const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',other:'industryOther'};
+ const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',business:'industryBusiness',energy:'industryEnergy',manufacturing:'industryManufacturing',security:'industrySecurity',science:'industryScience',public:'industryPublic',other:'industryOther'};
  if(categoryFirst){categorySelect.replaceChildren(categoryFirst);for(const [code,name] of Object.entries(meta.categories||{}))categorySelect.append(h('option',{value:code},t(categoryKeys[code]||'industryOther',name)));categorySelect.value=selectedCategory;}
 }
 function refreshRegions(){
@@ -44,7 +44,7 @@ else if (!location.search) $('#filtersBox').open = false;
 
 function syncUrl() {
   const p = new URLSearchParams();
-  for (const k of [...fields, 'region', 'kind', 'page']) if (state[k]) p.set(k, state[k]);
+  for (const k of [...fields, 'region', 'kind', 'page', 'pageSize']) if (state[k]) p.set(k, state[k]);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
@@ -252,6 +252,23 @@ function boardLinks() {
     ['Humanitarian and development jobs', google('NGO humanitarian development jobs '+queryText)],
     ['Official employer career websites', google(queryText+' '+country+' official careers vacancies jobs')]
   ];
+  if (code === 'KE') {
+    links.push(['Kenya Labour Market System — live vacancy intelligence', 'https://www.labourmarket.go.ke/vacancies_intelligence/']);
+    links.push(['National Employment Authority — jobs and registered recruiters', 'https://neaims.go.ke/']);
+    if (state.category === 'agri') links.push(['Farmers Trend — agriculture jobs', 'https://farmerstrend.co.ke/jobs/'], ['AGRA — agriculture opportunities', 'https://agra.org/opportunities/'], ['Cereal Growers Association — careers', 'https://cga.co.ke/careers/']);
+    if (state.category === 'finance') links.push(['Government Advertising Agency — finance and public-sector adverts', google('finance accountant banking microfinance jobs Kenya site:gaa.go.ke/job-adverts')], ['Microfinance and SACCO careers', google('microfinance SACCO careers vacancies Kenya official')]);
+    if (state.category === 'business') links.push(['Business, administration and management vacancies', google('business administration operations management jobs Kenya official careers')]);
+    if (state.kind === 'casual') links.push(['KLMIS — informal-sector work and skills', 'https://www.labourmarket.go.ke/informal-sector-skills/']);
+  }
+  if (code === 'GH') {
+    links.push(['Ghana Labour Market Information System — job vacancies', 'https://www.glmis.gov.gh/jobs/joblistings']);
+    if (state.category === 'agri') links.push(['AgroCenta — careers', 'https://agrocenta.com/careers.html'], ['Farmhouse Organic — careers', 'https://fhorganic.com/careers']);
+  }
+  if (code === 'NG') {
+    if (state.category === 'agri') links.push(['Jobberman Nigeria — farming and agriculture', 'https://www.jobberman.com/jobs/farming-agriculture']);
+    if (state.category === 'finance') links.push(['Jobberman Nigeria — banking, finance and insurance', 'https://www.jobberman.com/jobs/banking-finance-insurance']);
+    if (state.category === 'business') links.push(['Business development and administration vacancies', google('business management administration jobs Nigeria site:jobberman.com')]);
+  }
   if(code==='CA')links.push(
     ['Canada — foreign-candidate vacancies (official Job Bank)','https://www.jobbank.gc.ca/findajob/foreign-candidates'],
     ['Canada — temporary foreign-worker vacancies (official Job Bank)','https://www.jobbank.gc.ca/temporary-foreign-workers'],
@@ -296,10 +313,33 @@ function drawKinds(counts = {}) {
 
 function drawPager(data) {
   const go = (p) => { state.page = String(p); run(true); };
-  $('#pager').replaceChildren(
-    data.pages > 1 && data.page > 1 ? h('button', { class: 'btn ghost small', onclick: () => go(data.page - 1) }, 'Previous') : h('span'),
-    data.pages > 1 ? h('span', { class: 'status' }, `Page ${data.page} of ${data.pages}`) : h('span'),
-    data.pages > 1 && data.page < data.pages ? h('button', { class: 'btn ghost small', onclick: () => go(data.page + 1) }, 'Next') : h('span'));
+  const start = data.total ? (data.page - 1) * Number(state.pageSize || 20) + 1 : 0;
+  const end = Math.min(data.total, data.page * Number(state.pageSize || 20));
+  const summary = h('span', { class: 'nh-page-summary' }, data.total ? `Showing ${start}–${end} of ${data.total} opportunities` : 'No matching vacancies in connected feeds');
+  let first = Math.max(1, data.page - 2), last = Math.min(data.pages, first + 4);
+  first = Math.max(1, last - 4);
+  const controls = [
+    h('button', { class: 'btn ghost small', type: 'button', disabled: data.page <= 1, onclick: () => go(data.page - 1) }, '← Previous')
+  ];
+  for (let p = first; p <= last; p++) controls.push(h('button', {
+    class: 'btn small nh-page-number' + (p === data.page ? ' is-current' : ''),
+    type: 'button', disabled: p === data.page, 'aria-current': p === data.page ? 'page' : null,
+    'aria-label': `Page ${p}`, onclick: () => go(p)
+  }, String(p)));
+  controls.push(h('button', { class: 'btn ghost small', type: 'button', disabled: data.page >= data.pages, onclick: () => go(data.page + 1) }, 'Next →'));
+  for (const id of ['pagerTop', 'pager']) {
+    const target = $('#' + id);
+    if (target) target.replaceChildren(summary.cloneNode(true), h('div', { class: 'nh-page-controls' }, ...controls.map(node => node.cloneNode(true))));
+  }
+  // Rebind cloned controls because DOM cloning does not copy event listeners.
+  for (const id of ['pagerTop', 'pager']) {
+    const target = $('#' + id);
+    if (!target) continue;
+    target.querySelectorAll('button').forEach((button, index) => {
+      const page = index === 0 ? data.page - 1 : index === controls.length - 1 ? data.page + 1 : first + index - 1;
+      button.addEventListener('click', () => go(page));
+    });
+  }
 }
 
 async function run(scroll) {
@@ -311,7 +351,7 @@ async function run(scroll) {
   const p = new URLSearchParams();
   // Keep pagination and work-type filters in every API request. Without these, the UI
   // changed the page label but the server always returned page 1 (and mixed work types).
-  for (const k of [...fields, 'kind', 'page']) if (k !== 'location' && state[k]) p.set(k, state[k]);
+  for (const k of [...fields, 'kind', 'page', 'pageSize']) if (k !== 'location' && state[k]) p.set(k, state[k]);
   const chosenLocation=[state.region,state.location].filter(Boolean).join(', ');
   if(chosenLocation)p.set('location',chosenLocation);
   try {
@@ -328,7 +368,7 @@ async function run(scroll) {
         h('p', {}, searchCopy('empty')),
         h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn small', href: '/global.html' }, searchCopy('open'))))]));
     drawPager(data);
-    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (scroll) window.scrollTo({ top: Math.max(0, $('#results').getBoundingClientRect().top + window.scrollY - 110), behavior: 'smooth' });
   } catch (e) {
     if (id !== reqId) return;
     $('#count').textContent = t('jobLoadError');
@@ -343,6 +383,7 @@ window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){refreshSe
   refreshSearchOptions();
   for (const k of fields) $(`#${k}`).value = state[k] || '';
   refreshRegions();
+  const pageSize=$('#pageSize');if(pageSize){pageSize.value=state.pageSize||'20';state.pageSize=pageSize.value;pageSize.addEventListener('change',()=>{state.pageSize=pageSize.value;state.page='1';run(true);});}
   for (const k of fields) {
     $(`#${k}`).addEventListener('input', (e) => {
       state[k] = e.target.value.trim(); state.page = '';
