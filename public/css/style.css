@@ -376,3 +376,25 @@ button.nh-market-card{cursor:pointer}
 .study-safety{margin:30px 0}
 @media(max-width:850px){.study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-intro-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.study-grid,.study-intro-grid,.study-search{grid-template-columns:1fr}}
+
+/* Scholarship finder */
+.study-finder{margin:22px 0 38px;padding:clamp(18px,3vw,30px);border:2px solid var(--edge);border-radius:18px;background:var(--panel);box-shadow:6px 6px 0 var(--shadow)}
+.study-finder-head{max-width:720px;margin-bottom:22px}
+.study-finder-head h2{font-size:clamp(1.55rem,3vw,2.1rem);margin:8px 0}
+.study-finder-head p,.finder-disclaimer{color:var(--mute);font-size:.94rem}
+.study-finder-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.study-finder-form label{display:grid;gap:7px;font-weight:700;font-size:.92rem}
+.study-finder-form select{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.study-finder-form .nh-button{min-height:48px;grid-column:1}
+.study-reset{justify-self:start;border:0;background:transparent;color:var(--green);font:700 .92rem var(--body);cursor:pointer;padding:10px}
+.finder-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.finder-results>h3,.finder-placeholder{grid-column:1/-1}
+.finder-results>h3{font-size:1.2rem}
+.finder-result{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.finder-result h4{font:700 1.1rem var(--display)}
+.finder-result p{color:var(--mute);font-size:.92rem;flex:1}
+.finder-result small{font-weight:700;color:var(--mute)}
+.finder-result a{font-weight:700;text-decoration:none}
+.finder-placeholder{padding:15px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+.finder-disclaimer{margin-top:15px}
+@media(max-width:650px){.study-finder-form,.finder-results{grid-template-columns:1fr}.study-finder-form .nh-button{grid-column:auto}}
