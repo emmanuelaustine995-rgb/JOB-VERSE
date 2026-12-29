@@ -66,7 +66,11 @@ const CATEGORY_TERMS = {
   science: 'research laboratory field assistant science',
   public: 'government civil service public administration',
   manufacturing: 'factory production packaging quality control',
-  security: 'security guard safety protection'
+  security: 'security guard safety protection',
+  energy: 'renewable energy solar power oil gas environment climate',
+  manufacturing: 'factory production operator packaging quality control assembly',
+  science: 'research laboratory scientist field research data collection',
+  public: 'government civil service county public administration regulatory jobs'
 };
 
 const COUNTRY_BOARDS = {
