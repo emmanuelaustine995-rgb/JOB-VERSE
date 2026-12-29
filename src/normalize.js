@@ -7,6 +7,7 @@ export const CATEGORIES = {
   logistics: 'Logistics & Drivers', admin: 'Admin & Support', agri: 'Agriculture',
   legal: 'Legal', business: 'Business & Management', energy: 'Energy & Environment',
   manufacturing: 'Manufacturing & Production', security: 'Security & Safety',
+  collections: 'Debt Collection & Credit Recovery', auctioneering: 'Auctioneering & Asset Disposal',
   science: 'Science & Research', public: 'Government & Public Service', other: 'Other',
 };
 
@@ -17,6 +18,8 @@ export const KINDS = {
 
 const RULES = [
   ['tech', /(software|developer|devops|front-?end|back-?end|full.?stack|data (scientist|analyst|engineer)|machine learning|programmer|it support|sysadmin|cyber|qa engineer|web developer|mobile developer|cloud|\bai\b)/i],
+  ['collections', /(debt collect|debt recover|receivables|credit control|repossession|collection agent|field collector|skip trac|arrears management)/i],
+  ['auctioneering', /(auctioneer|auctioneering|asset disposal|process server|auction clerk|valuation officer)/i],
   ['engineering', /(civil|mechanical|electrical|construction|surveyor|architect|plumber|electrician|technician|site engineer|welder|mason|carpenter|engineer)/i],
   ['health', /(nurse|doctor|clinical|pharmac|medical|health|dental|laboratory|midwife|caregiver|physio)/i],
   ['finance', /(accountant|accounting|accounts payable|accounts receivable|finance|audit|bookkeep|banking|\btax\b|payroll|treasury|loan officer|credit officer|microfinance|insurance|actuary|investment|financial)/i],
