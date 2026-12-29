@@ -16,6 +16,22 @@ function contactAction(c) {
 let currentJob = null;
 let currentMeta = { categories: {} };
 
+// Employer feeds often provide full descriptions as HTML. Convert them to
+// readable plain text before inserting them into the page.
+function cleanDescription(value = '') {
+  const source = String(value ?? '');
+  if (!source) return '';
+  const doc = new DOMParser().parseFromString(source, 'text/html');
+  doc.querySelectorAll('script,style,noscript,iframe,object,svg').forEach((node) => node.remove());
+  const textContent = doc.body.textContent || '';
+  return textContent
+    .replace(/\\u00a0/g, ' ')
+    .replace(/[ \\t]+/g, ' ')
+    .replace(/ *\\n */g, '\\n')
+    .replace(/\\n{3,}/g, '\\n\\n')
+    .trim();
+}
+
 function renderDetail() {
   const j = currentJob;
   if (!j) return;
@@ -25,7 +41,7 @@ function renderDetail() {
   document.title = j.title + ' | NextHorizon';
   const rawLanguage=String(j.language||j.sourceLanguage||j.lang||'').trim().toLowerCase().split(/[-_]/)[0];
   const sourceLanguage=['en','sw','fr','de','es','pt','ar','hi','zh','bn','ur','am','ha','yo','rw','so'].includes(rawLanguage)?rawLanguage:null;
-  const originalDescription=j.fullDescription||j.summary;
+  const originalDescription=cleanDescription(j.fullDescription||j.summary);
   const categoryKeys={tech:'industryTech',engineering:'industryEngineering',health:'industryHealth',finance:'industryFinance',education:'industryEducation',ngo:'industryNgo',hospitality:'industryHospitality',creative:'industryCreative',sales:'industrySales',logistics:'industryLogistics',agri:'industryAgriculture',legal:'industryLegal',admin:'industryAdmin',other:'industryOther'};
   const community = !!j.contact;
   const action = community ? contactAction(j.contact) : { label: t('detailApply') + ' ' + (j.via || j.source), href: safeHref(j.url) };
