@@ -62,11 +62,6 @@ const CATEGORY_TERMS = {
   logistics: 'driver delivery warehouse transport',
   hospitality: 'hotel restaurant catering waiter housekeeping tourism',
   legal: 'legal paralegal compliance governance',
-  energy: 'renewable energy environment climate conservation',
-  science: 'research laboratory field assistant science',
-  public: 'government civil service public administration',
-  manufacturing: 'factory production packaging quality control',
-  security: 'security guard safety protection',
   energy: 'renewable energy solar power oil gas environment climate',
   manufacturing: 'factory production operator packaging quality control assembly',
   science: 'research laboratory scientist field research data collection',
@@ -317,32 +312,26 @@ function drawKinds(counts = {}) {
 
 function drawPager(data) {
   const go = (p) => { state.page = String(p); run(true); };
-  const start = data.total ? (data.page - 1) * Number(state.pageSize || 20) + 1 : 0;
-  const end = Math.min(data.total, data.page * Number(state.pageSize || 20));
-  const summary = h('span', { class: 'nh-page-summary' }, data.total ? `Showing ${start}–${end} of ${data.total} opportunities` : 'No matching vacancies in connected feeds');
+  const size = Number(state.pageSize || 20);
+  const start = data.total ? (data.page - 1) * size + 1 : 0;
+  const end = Math.min(data.total, data.page * size);
   let first = Math.max(1, data.page - 2), last = Math.min(data.pages, first + 4);
   first = Math.max(1, last - 4);
-  const controls = [
-    h('button', { class: 'btn ghost small', type: 'button', disabled: data.page <= 1, onclick: () => go(data.page - 1) }, '← Previous')
-  ];
-  for (let p = first; p <= last; p++) controls.push(h('button', {
-    class: 'btn small nh-page-number' + (p === data.page ? ' is-current' : ''),
-    type: 'button', disabled: p === data.page, 'aria-current': p === data.page ? 'page' : null,
-    'aria-label': `Page ${p}`, onclick: () => go(p)
-  }, String(p)));
-  controls.push(h('button', { class: 'btn ghost small', type: 'button', disabled: data.page >= data.pages, onclick: () => go(data.page + 1) }, 'Next →'));
-  for (const id of ['pagerTop', 'pager']) {
-    const target = $('#' + id);
-    if (target) target.replaceChildren(summary.cloneNode(true), h('div', { class: 'nh-page-controls' }, ...controls.map(node => node.cloneNode(true))));
-  }
-  // Rebind cloned controls because DOM cloning does not copy event listeners.
   for (const id of ['pagerTop', 'pager']) {
     const target = $('#' + id);
     if (!target) continue;
-    target.querySelectorAll('button').forEach((button, index) => {
-      const page = index === 0 ? data.page - 1 : index === controls.length - 1 ? data.page + 1 : first + index - 1;
-      button.addEventListener('click', () => go(page));
-    });
+    const summary = h('span', { class: 'nh-page-summary' },
+      data.total ? `Showing ${start}–${end} of ${data.total} opportunities` : 'No matching vacancies in connected feeds');
+    const controls = [
+      h('button', { class: 'btn ghost small', type: 'button', disabled: data.page <= 1, onclick: () => go(data.page - 1) }, '← Previous')
+    ];
+    for (let p = first; p <= last; p++) controls.push(h('button', {
+      class: 'btn small nh-page-number' + (p === data.page ? ' is-current' : ''),
+      type: 'button', disabled: p === data.page, 'aria-current': p === data.page ? 'page' : null,
+      'aria-label': `Page ${p}`, onclick: () => go(p)
+    }, String(p)));
+    controls.push(h('button', { class: 'btn ghost small', type: 'button', disabled: data.page >= data.pages, onclick: () => go(data.page + 1) }, 'Next →'));
+    target.replaceChildren(summary, h('div', { class: 'nh-page-controls' }, ...controls));
   }
 }
 
