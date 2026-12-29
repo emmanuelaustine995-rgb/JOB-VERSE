@@ -433,3 +433,29 @@ button.nh-market-card{cursor:pointer}
 .study-save-button:disabled{opacity:.7;cursor:default}
 .tracker-privacy{margin-top:16px}
 @media(max-width:650px){.tracker-list{grid-template-columns:1fr}.tracker-actions{width:100%}}
+
+/* NextHorizon student dashboard */
+.student-hero{margin:34px 0 22px;padding:clamp(24px,5vw,52px);border:2px solid var(--edge);border-radius:20px;background:linear-gradient(125deg,var(--panel),var(--card));box-shadow:7px 7px 0 var(--shadow)}
+.student-hero h1{font-size:clamp(2.2rem,6vw,4rem);max-width:760px;margin:12px 0}
+.student-hero h1 em{color:var(--green);font-style:normal}
+.student-hero p{max-width:680px;color:var(--mute);font-size:1.05rem}
+.student-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.student-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 28px}
+.student-stats article{display:grid;gap:5px;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.student-stats article>span{font-size:1.35rem}.student-stats strong{font:800 1.8rem var(--display)}.student-stats small{color:var(--mute)}
+.student-panel{padding:clamp(18px,3vw,26px);border:1px solid var(--line);border-radius:16px;background:var(--card);margin:18px 0}
+.student-panel h2{font-size:1.5rem;margin:8px 0}.student-panel>p,.student-panel-head p{color:var(--mute);margin:6px 0 16px}
+.student-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.student-applications{display:grid;gap:10px;margin-top:16px}
+.student-application{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:11px}
+.student-application>div{display:grid;gap:3px}.student-application small{color:var(--mute)}.student-application a{font-weight:700}
+.student-status{display:inline-flex;padding:5px 9px;border-radius:20px;background:var(--panel);font-size:.82rem;font-weight:700}
+.student-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.student-progress{margin:20px 0}.student-progress .planner-track{margin-top:8px}
+.learning-goal-form{display:grid;gap:7px;margin:16px 0}
+.learning-goal-list{display:grid;gap:8px;margin:14px 0}
+.learning-goal-row{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:9px}
+.learning-goal-row input{width:auto;min-width:18px}.learning-goal-row span{flex:1}.learning-goal-row .goal-done{text-decoration:line-through;color:var(--mute)}
+.learning-goal-row button{flex:0 0 auto}
+.student-next{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel)}
+@media(max-width:760px){.student-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.student-columns{grid-template-columns:1fr}.student-application{grid-template-columns:1fr auto}.student-application>small{grid-column:1}.student-application>a{grid-column:2;grid-row:1}}
