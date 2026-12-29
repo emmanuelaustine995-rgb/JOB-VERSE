@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-29",
-  "notice": "Directories include regulators, employer associations, recruitment platforms and sector job boards. They are discovery routes, not vacancy guarantees. Check posting date, employer identity, licence status and original application instructions. Never pay to apply for a job. Kenya coverage includes national vacancy systems, county boards, government notices, labour-market intelligence, formal employer directories and local/informal placement routes. A source link is a discovery route, not proof that a vacancy is currently open; verify original advert, employer, closing date and contact details.",
+  "notice": "Directories include regulators, employer associations, recruitment platforms and sector job boards. They are discovery routes, not vacancy guarantees. Check posting date, employer identity, licence status and original application instructions. Never pay to apply for a job. Kenya coverage includes national vacancy systems, county boards, government notices, labour-market intelligence, formal employer directories and local/informal placement routes. A source link is a discovery route, not proof that a vacancy is currently open; verify original advert, employer, closing date and contact details. Additional Kenya employer discovery includes EPRA solar contractor and technician registers, CBK lending institution registers, auctioneer firm search, public supplier lists containing smaller debt-recovery/auctioneering firms, direct employer careers pages and county placement services for informal and no-experience work. Discovery listings are not guaranteed active vacancies; validate licences, employer identity and closing dates.",
   "directories": [
     {
       "id": "ke-mfb",
@@ -957,6 +957,86 @@
       "url": "https://fundis.app/",
       "authority": "Local workforce marketplace; verify provider terms",
       "description": "Discover trade and service work such as carpentry, masonry, electrical, plumbing, painting, welding, driving, loading and repair. Confirm current onboarding, fees and job terms directly."
+    },
+    {
+      "id": "ke-epra-solar",
+      "country": "Kenya",
+      "sector": "energy",
+      "category": "Solar employers and licensed technicians",
+      "name": "EPRA — Solar PV Contractor/Vendor and Technician Registers",
+      "url": "https://www.epra.go.ke/renewable-energy/",
+      "authority": "Energy and Petroleum Regulatory Authority",
+      "description": "Official regulator route to solar PV contractor/vendor and technician registers. Discover small installers, solar vendors, manufacturers, technicians and larger EPC companies in all counties. Verify current licence status; the register is an employer directory, not a vacancy feed."
+    },
+    {
+      "id": "ke-cbk-lenders",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "Banks, microfinance, digital lenders and credit providers",
+      "name": "Central Bank of Kenya — Licensed Institutions Register",
+      "url": "https://centralbank.go.ke/licensed_institution/",
+      "authority": "Central Bank of Kenya",
+      "description": "Official register covering commercial banks, microfinance banks, digital credit providers, non-deposit-taking credit providers, credit reference bureaus and other regulated financial institutions. Use it to identify small and large lending employers and verify regulatory status."
+    },
+    {
+      "id": "ke-cbk-dcp-latest",
+      "country": "Kenya",
+      "sector": "finance",
+      "category": "Digital credit providers and lending employers",
+      "name": "CBK — Digital Credit Providers Directory (latest register)",
+      "url": "https://centralbank.go.ke/licensed_institution/digital-credit-providers/",
+      "authority": "Central Bank of Kenya",
+      "description": "Regulatory register of licensed digital lenders, including small fintech and credit businesses. Useful for discovering employers in credit analysis, loan operations, customer care, collections, compliance, technology, sales and field operations."
+    },
+    {
+      "id": "ke-auctioneer-directory",
+      "country": "Kenya",
+      "sector": "auctioneering",
+      "category": "Auctioneers, repossession and asset disposal",
+      "name": "TawPik — Search Registered Auctioneer Firms",
+      "url": "https://tawpik.co.ke/search?type=auctioneer",
+      "authority": "Auctioneer firm discovery directory",
+      "description": "Search auctioneering firms by name, firm or licence number. Treat this as a discovery tool and independently verify current licences before applying or sharing documents."
+    },
+    {
+      "id": "ke-wasreb-suppliers",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "Debt collection, auctioneering and supplier companies",
+      "name": "WASREB Qualified Suppliers — Debt Collection and Auctioneering Firms",
+      "url": "https://wasreb.go.ke/wp-content/uploads/2024/08/WASREB-list-of-qualified-suppliers-2024-2026.pdf",
+      "authority": "Water Services Regulatory Board",
+      "description": "Public procurement supplier list includes named debt collection and auctioneering firms with company registration details and published emails. Useful for identifying smaller firms that may not have standalone careers websites; supplier qualification period should be checked."
+    },
+    {
+      "id": "ke-epra-solar-vendors-register",
+      "country": "Kenya",
+      "sector": "energy",
+      "category": "Solar companies and technicians",
+      "name": "EPRA Solar PV Contractor/Vendor Register (published register)",
+      "url": "https://www.epra.go.ke/sites/default/files/2024-11/REGISTER%20OF%20ACTIVE%20SOLAR%20PV%20CONTRACTOR%20VENDOR.pdf",
+      "authority": "Energy and Petroleum Regulatory Authority",
+      "description": "Published contractor/vendor register lists company names, licence classes, technician names and public contact fields. This PDF is dated November 2024, so verify current licence status against EPRA's live portal before using it."
+    },
+    {
+      "id": "ke-no-skill-local-work",
+      "country": "Kenya",
+      "sector": "all",
+      "category": "No-experience, informal, casual and local work",
+      "name": "NEA County Employment Bureaus and local placement services",
+      "url": "https://www.labourmarket.go.ke/employment-services/",
+      "authority": "National Employment Authority",
+      "description": "Public employment services and county employment bureaus can connect jobseekers to local employers and work not posted on major websites. Relevant to cleaners, loaders, shop assistants, farm hands, domestic workers, casual labourers, drivers, helpers, guards, artisans and first-time jobseekers."
+    },
+    {
+      "id": "ke-direct-debt-careers",
+      "country": "Kenya",
+      "sector": "collections",
+      "category": "Direct company recruitment adverts",
+      "name": "Debt recovery employers — direct careers notices",
+      "url": "https://pacerecoveries.co.ke/careers",
+      "authority": "Pace Debt Management and other named employers",
+      "description": "Direct employer career pages can expose internal adverts missed by general job boards. Examples include Pace Debt Management's debt collection agent advert and Receivable Management Services' debt collection careers notice; check the employer's current page for active status."
     }
   ]
 }
