@@ -1,21 +1,19 @@
 # Keep the public website on Cloudflare Pages; wake the Render API only for API requests.
-# API requests remain on the same branded domain and are proxied to the existing backend.
 /api/* https://nexthorizon.onrender.com/api/:splat 200
-
-# Preserve the existing language-prefixed URLs while serving the same static pages.
- /en/* /:splat 200
- /sw/* /:splat 200
- /fr/* /:splat 200
- /de/* /:splat 200
- /es/* /:splat 200
- /pt/* /:splat 200
- /ar/* /:splat 200
- /hi/* /:splat 200
- /zh/* /:splat 200
- /bn/* /:splat 200
- /ur/* /:splat 200
- /am/* /:splat 200
- /ha/* /:splat 200
- /yo/* /:splat 200
- /rw/* /:splat 200
- /so/* /:splat 200
+# Preserve language-prefixed URLs while serving static pages.
+/en/* /:splat 200
+/sw/* /:splat 200
+/fr/* /:splat 200
+/de/* /:splat 200
+/es/* /:splat 200
+/pt/* /:splat 200
+/ar/* /:splat 200
+/hi/* /:splat 200
+/zh/* /:splat 200
+/bn/* /:splat 200
+/ur/* /:splat 200
+/am/* /:splat 200
+/ha/* /:splat 200
+/yo/* /:splat 200
+/rw/* /:splat 200
+/so/* /:splat 200
