@@ -26,8 +26,14 @@ const INDUSTRIES = [
  ['public','🏛️','Government & public service','Civil service, county and municipal roles, public agencies and policy.'],
  ['manufacturing','🏭','Manufacturing & quality','Production, factory operations, quality assurance and maintenance.'],
  ['security','🛡️','Security & protection','Safety, security operations, risk and emergency response.'],
+ ['collections','📞','Debt collection & credit recovery','Credit control, receivables, recovery agents, tracing and collections operations.'],
+ ['auctioneering','🔨','Auctioneering & asset disposal','Auctioneers, process servers, repossession, valuations and asset disposal.'],
+ ['domestic','🏠','Domestic & household work','House helps, nannies, babysitters, gardeners and household support roles.'],
+ ['cleaning','🧹','Cleaning & facilities','Cleaners, janitors, laundry, sanitation, waste services and facilities teams.'],
+ ['trades','🛠️','Skilled trades & artisan work','Fundis, welders, masons, carpenters, painters, mechanics and repair workers.'],
+ ['customerCare','🎧','Customer service & call centres','Customer care, contact centres, help desks, telesales and support operations.'],
 ];
-const INDUSTRY_TRANSLATIONS={agri:'industryAgriculture',finance:'industryFinance',business:'industryBusiness',creative:'industryCreative',health:'industryHealth',education:'industryEducation',tech:'industryTech',engineering:'industryEngineering',ngo:'industryNgo',sales:'industrySales',logistics:'industryLogistics',hospitality:'industryHospitality',legal:'industryLegal',energy:'industryEnergy',science:'industryScience',public:'industryPublic',manufacturing:'industryManufacturing',security:'industrySecurity'};
+const INDUSTRY_TRANSLATIONS={agri:'industryAgriculture',finance:'industryFinance',business:'industryBusiness',creative:'industryCreative',health:'industryHealth',education:'industryEducation',tech:'industryTech',engineering:'industryEngineering',ngo:'industryNgo',sales:'industrySales',logistics:'industryLogistics',hospitality:'industryHospitality',legal:'industryLegal',energy:'industryEnergy',science:'industryScience',public:'industryPublic',manufacturing:'industryManufacturing',security:'industrySecurity',collections:'industryCollections',auctioneering:'industryAuctioneering',domestic:'industryDomestic',cleaning:'industryCleaning',trades:'industryTrades',customerCare:'industryCustomerCare'};
 function drawTiles(counts = {}) {
  const box=$('#tiles'); if(!box)return;
  box.replaceChildren(...TILES.map(([kind,cls,titleKey,descKey])=>h('a',{class:`tile ${cls}`,href:`/search.html?kind=${kind}`},h('h3',{},t(titleKey)),h('p',{},t(descKey)),h('span',{class:'count'},counts[kind]>0?`${counts[kind]} ${t('jobsListed')}`:t('browseJobs')))));
