@@ -4,6 +4,17 @@ renderChrome('search');
 const state = Object.fromEntries(new URLSearchParams(location.search));
 let meta = null, reqId = 0, timer = null;
 const fields = ['q', 'location', 'country', 'category'];
+const QUALIFICATION_TERMS = {
+ 'no-formal':'no formal education no qualification labourer cleaner farm hand loader domestic worker helper general worker',
+ primary:'primary school basic education',
+ kcse:'KCSE secondary school high school leaver',
+ 'no-experience':'no experience entry level trainee junior assistant',
+ certificate:'certificate artisan trade test craft certificate technician',
+ diploma:'diploma higher diploma',
+ degree:'bachelor degree graduate',
+ masters:'masters postgraduate MSc MBA MA',
+ phd:'PhD doctorate doctoral researcher research fellow'
+};
 const REGION_OPTIONS = {
  KE:'Baringo|Bomet|Bungoma|Busia|Elgeyo-Marakwet|Embu|Garissa|Homa Bay|Isiolo|Kajiado|Kakamega|Kericho|Kiambu|Kilifi|Kirinyaga|Kisii|Kisumu|Kitui|Kwale|Laikipia|Lamu|Machakos|Makueni|Mandera|Marsabit|Meru|Migori|Mombasa|Murang’a|Nairobi City|Nakuru|Nandi|Narok|Nyamira|Nyandarua|Nyeri|Samburu|Siaya|Taita-Taveta|Tana River|Tharaka-Nithi|Trans Nzoia|Turkana|Uasin Gishu|Vihiga|Wajir|West Pokot',
  NG:'Abia|Adamawa|Akwa Ibom|Anambra|Bauchi|Bayelsa|Benue|Borno|Cross River|Delta|Ebonyi|Edo|Ekiti|Enugu|Federal Capital Territory (Abuja)|Gombe|Imo|Jigawa|Kaduna|Kano|Katsina|Kebbi|Kogi|Kwara|Lagos|Nasarawa|Niger|Ogun|Ondo|Osun|Oyo|Plateau|Rivers|Sokoto|Taraba|Yobe|Zamfara',
@@ -44,13 +55,15 @@ else if (!location.search) $('#filtersBox').open = false;
 
 function syncUrl() {
   const p = new URLSearchParams();
-  for (const k of [...fields, 'region', 'kind', 'page', 'pageSize']) if (state[k]) p.set(k, state[k]);
+  for (const k of [...fields, 'region', 'kind', 'page', 'pageSize', 'qualification']) if (state[k]) p.set(k, state[k]);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
 
 const CATEGORY_TERMS = {
   agri: 'farm worker harvest picker fruit picking livestock dairy greenhouse agronomy agricultural labour',
-  finance: 'bank microfinance insurance accounting fintech',
+  finance: 'bank microfinance insurance accounting fintech lending loans credit SACCO collections debt recovery',
+  collections: 'debt collection debt recovery receivables credit control repossession field collector call centre',
+  auctioneering: 'auctioneer auctioneering asset disposal repossession valuation process server',
   business: 'administration office operations business management',
   creative: 'arts media design photography writing film',
   health: 'nurse healthcare clinic pharmacy public health',
@@ -232,11 +245,12 @@ function boardLinks() {
   const country = [state.region,state.location].filter(Boolean).join(', ') || meta?.countries?.[state.country] || '';
   const code = state.country || '';
   const sectorTerms = state.q || CATEGORY_TERMS[state.category] || '';
+  const qualificationTerms = QUALIFICATION_TERMS[state.qualification] || '';
   const kindTerms = state.kind === 'casual'
     ? 'casual part-time temporary seasonal daily paid day labour harvest farm picking cleaning construction delivery hospitality'
     : state.kind === 'online' ? 'remote online work from home freelance'
     : state.kind === 'internship' ? 'internship attachment trainee graduate' : '';
-  const queryText = [sectorTerms, kindTerms, country].filter(Boolean).join(' ').trim() || 'jobs vacancies opportunities';
+  const queryText = [sectorTerms, kindTerms, qualificationTerms, country].filter(Boolean).join(' ').trim() || 'jobs vacancies opportunities';
   const google = terms => 'https://www.google.com/search?q=' + encodeURIComponent(terms);
   const site = domain => google(queryText + ' jobs site:' + domain.trim());
   const links = [
@@ -345,6 +359,7 @@ async function run(scroll) {
   // Keep pagination and work-type filters in every API request. Without these, the UI
   // changed the page label but the server always returned page 1 (and mixed work types).
   for (const k of [...fields, 'kind', 'page', 'pageSize']) if (k !== 'location' && state[k]) p.set(k, state[k]);
+  if (state.qualification) { p.set('qualification', state.qualification); p.set('q', [state.q || '', QUALIFICATION_TERMS[state.qualification] || ''].filter(Boolean).join(' ')); }
   const chosenLocation=[state.region,state.location].filter(Boolean).join(', ');
   if(chosenLocation)p.set('location',chosenLocation);
   try {
@@ -377,6 +392,8 @@ window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){refreshSe
   for (const k of fields) $(`#${k}`).value = state[k] || '';
   refreshRegions();
   const pageSize=$('#pageSize');if(pageSize){pageSize.value=state.pageSize||'20';state.pageSize=pageSize.value;pageSize.addEventListener('change',()=>{state.pageSize=pageSize.value;state.page='1';run(true);});}
+  $('#qualification').value=state.qualification||'';
+  $('#qualification').addEventListener('change',(e)=>{state.qualification=e.target.value;state.page='';run(true);});
   for (const k of fields) {
     $(`#${k}`).addEventListener('input', (e) => {
       state[k] = e.target.value.trim(); state.page = '';
