@@ -32,7 +32,7 @@ const RULES = [
   ['public', /(public service|civil service|government officer|county officer|public administration|public policy|regulatory officer|commission secretary)/i],
   ['sales', /(sales|marketing|business development|account manager|brand|\bseo\b|retail|cashier|merchandis)/i],
   ['logistics', /(driver|logistic|warehouse|supply chain|delivery|rider|courier|dispatch|fleet)/i],
-  ['agri', /(agri|farm|crop|livestock|horticult)/i],
+  ['agri', /(agri|agronom|farm|crop|livestock|horticult|agricultur)/i],
   ['legal', /(lawyer|legal|paralegal|advocate|compliance|attorney)/i],
   ['admin', /(assistant|secretary|receptionist|administrator|clerk|customer (service|support)|office)/i],
 ];
