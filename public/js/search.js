@@ -69,8 +69,8 @@ const CATEGORY_TERMS = {
 };
 
 const COUNTRY_BOARDS = {
-  KE:[['BrighterMonday Kenya','brightermonday.co.ke'],['Fuzu','fuzu.com'],['MyJobMag Kenya','myjobmag.co.ke'],['Career Point Kenya','careerpointkenya.co.ke'],['National Employment Authority jobs','neaims.go.ke'],['Public Service Commission Kenya','publicservice.go.ke']],
-  NG:[['Jobberman','jobberman.com'],['MyJobMag Nigeria','ng.myjobmag.com'],['Hot Nigerian Jobs','hotnigerianjobs.com']],
+  KE:[['VacancyKE — verified employer vacancies','vacancy.co.ke'],['BrighterMonday Kenya','brightermonday.co.ke'],['Fuzu','fuzu.com'],['MyJobMag Kenya','myjobmag.co.ke'],['Career Point Kenya','careerpointkenya.co.ke'],['National Employment Authority jobs','neaims.go.ke'],['Public Service Commission Kenya','publicservice.go.ke']],
+  NG:[['WorkNigeria — employer-linked vacancies','worknigeria.ng'],['Jobberman','jobberman.com'],['MyJobMag Nigeria','ng.myjobmag.com'],['Hot Nigerian Jobs','hotnigerianjobs.com']],
   GH:[['Jobberman Ghana','jobberman.com.gh'],['Jobs in Ghana','jobsinghana.com'],['MyJobMag Ghana','gh.myjobmag.com']],
   UG:[['Great Uganda Jobs','greatugandajobs.com'],['BrighterMonday Uganda','brightermonday.co.ug']],
   RW:[['Job in Rwanda','jobinrwanda.com'],['Great Rwanda Jobs','greatrwandajobs.com']],
@@ -168,12 +168,12 @@ const CASUAL_TASKS = {
   'Skills & services':['tailoring','clothes mending','shoe repair','phone repair','bicycle repair','hair braiding','barbering','manicure','makeup artist','tutoring','typing','translation','photography assistant']
 };
 const CASUAL_SITES = {
-  KE:[['Fuzu','fuzu.com'],['BrighterMonday','brightermonday.co.ke'],['MyJobMag','myjobmag.co.ke'],['Corporate Staffing','corporatestaffing.co.ke'],['Jiji','jiji.co.ke'],['Lynk','lynk.co.ke'],['Kaziway','kaziway.com'],['KaziLynk','kazilynk.com/for-workers']],
+  KE:[['VacancyKE','vacancy.co.ke'],['Fuzu','fuzu.com'],['BrighterMonday','brightermonday.co.ke'],['MyJobMag','myjobmag.co.ke'],['Corporate Staffing','corporatestaffing.co.ke'],['Jiji','jiji.co.ke'],['Lynk','lynk.co.ke'],['Kaziway','kaziway.com'],['KaziLynk','kazilynk.com/for-workers'],['Mavuno Organics seasonal and farm work','mavunoorganics.com/work-with-us']],
   UG:[['Jiji Uganda','jiji.ug'],['BrighterMonday Uganda','brightermonday.co.ug']],
   TZ:[['BrighterMonday Tanzania','brightermonday.co.tz'],['Zoom Tanzania','zoomtanzania.com']],
   RW:[['Job in Rwanda','jobinrwanda.com'],['Great Rwanda Jobs','greatrwandajobs.com']],
   ET:[['Ethiojobs','ethiojobs.net'],['GeezJobs','geezjobs.com']],
-  NG:[['Jiji Nigeria','jiji.ng'],['Jobberman','jobberman.com'],['MyJobMag Nigeria','ng.myjobmag.com']],
+  NG:[['WorkNigeria','worknigeria.ng'],['Jiji Nigeria','jiji.ng'],['Jobberman','jobberman.com'],['MyJobMag Nigeria','ng.myjobmag.com']],
   GH:[['Jiji Ghana','jiji.com.gh'],['Jobberman Ghana','jobberman.com.gh'],['MyJobMag Ghana','gh.myjobmag.com']],
   ZA:[['SweepSouth','sweepsouth.com'],['Gumtree','gumtree.co.za'],['Careers24','careers24.com']],
   EG:[['Wuzzuf','wuzzuf.net'],['Forasna','forasna.com']],
