@@ -71,7 +71,16 @@ const allSources=[...REGIONS.flatMap(r=>r.links.map(x=>({item:x,region:r.name}))
 [['Saylor Academy','https://www.saylor.org/'], 'Global']
 ].map(x=>Array.isArray(x[0])?{item:x[0],region:x[1]}:x);
 const DIRECTORY_PAGE_SIZE=18, directoryPages={featured:1,worker:1,participant:1};
-function renderPageControls(containerId,total,page,size,onPage){const pages=Math.max(1,Math.ceil(total/size)),box=document.getElementById(containerId);if(!box)return;box.replaceChildren();if(pages<=1)return;box.append(h('button',{class:'btn small ghost',disabled:page<=1,onclick:()=>onPage(page-1)},t('previous')),h('span',{class:'status'},t('page')+' '+page+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:page>=pages,onclick:()=>onPage(page+1)},t('next')));}
+function renderPageControls(containerId,total,page,size,onPage){
+ const pages=Math.max(1,Math.ceil(total/size)),box=document.getElementById(containerId);if(!box)return;box.replaceChildren();
+ const start=total?(page-1)*size+1:0,end=Math.min(total,page*size);
+ box.append(h('span',{class:'nh-page-summary'},total?`Showing ${start}–${end} of ${total} platforms`:'No matching platforms'));
+ let first=Math.max(1,page-2),last=Math.min(pages,first+4);first=Math.max(1,last-4);
+ const controls=[h('button',{class:'btn small ghost',disabled:page<=1,onclick:()=>onPage(page-1)},'← '+t('previous'))];
+ for(let p=first;p<=last;p++)controls.push(h('button',{class:'btn small nh-page-number'+(p===page?' is-current':''),disabled:p===page,'aria-current':p===page?'page':null,onclick:()=>onPage(p)},String(p)));
+ controls.push(h('button',{class:'btn small ghost',disabled:page>=pages,onclick:()=>onPage(page+1)},t('next')+' →'));
+ box.append(h('div',{class:'nh-page-controls'},...controls));
+}
 function renderDirectory(){
  const q=queryInput.value.trim().toLowerCase(), type=typeFilter.value, region=regionFilter.value, country=select.value;
  let entries=allSources.filter(({item,region:r})=>(!q||(item.join(' ')+' '+r+' '+(typeNames[classify(item[0])]||'')).toLowerCase().includes(q))&&(type==='all'||classify(item[0])===type)&&(region==='all'||r===region));
