@@ -410,3 +410,26 @@ button.nh-market-card{cursor:pointer}
 .planner-list label{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
 .planner-list input{width:18px;height:18px;margin-top:3px;accent-color:var(--green);flex:none}
 .study-planner>.study-reset{margin-top:12px}
+
+/* Personal scholarship application tracker */
+.study-tracker{margin:30px 0;padding:clamp(18px,3vw,28px);border:2px solid var(--edge);border-radius:18px;background:var(--panel);box-shadow:6px 6px 0 var(--shadow)}
+.tracker-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.tracker-heading h2{font-size:clamp(1.5rem,3vw,2rem);margin:8px 0}
+.tracker-heading p,.tracker-privacy{color:var(--mute);font-size:.93rem;max-width:72ch}
+.tracker-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tracker-actions .nh-button{padding:10px 14px}
+.tracker-summary{margin:18px 0;padding:12px 14px;border-radius:10px;background:var(--card);font-weight:800}
+.tracker-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tracker-item{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.tracker-item h3{font:700 1.12rem var(--display)}
+.tracker-item>small{color:var(--mute)}
+.tracker-item>a{font-weight:700;text-decoration:none}
+.tracker-item label{display:grid;gap:5px;font-size:.87rem;font-weight:700}
+.tracker-item select,.tracker-item input[type=date],.tracker-item textarea{width:100%;min-height:42px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.tracker-item textarea{resize:vertical}
+.tracker-item-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem}
+.tracker-overdue{color:#b42318;font-weight:800}.tracker-soon{color:#a15c00;font-weight:800}
+.study-save-button{align-self:flex-start;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);padding:9px 12px;font:700 .86rem var(--body);cursor:pointer}
+.study-save-button:disabled{opacity:.7;cursor:default}
+.tracker-privacy{margin-top:16px}
+@media(max-width:650px){.tracker-list{grid-template-columns:1fr}.tracker-actions{width:100%}}
