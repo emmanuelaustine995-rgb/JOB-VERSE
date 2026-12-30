@@ -396,7 +396,7 @@ async function run(scroll) {
     const employerCards = employerFallback.map(job => h('a', { class: 'job', href: job.url, target: '_blank', rel: 'noopener noreferrer' },
       h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Official employer vacancy'), h('span', { class: 'chip src' }, job.source || 'Employer career board')),
       h('div', { class: 'job-source-content' }, h('h3', {}, job.title), h('div', { class: 'meta' }, [job.employer, job.location].filter(Boolean).join(' · ')), job.summary ? h('div', { class: 'sum' }, job.summary) : null),
-      h('div', { class: 'foot' }, h('span', {}, 'Apply on employer website ↗'), h('span', {}, job.posted ? timeAgo(job.posted) : 'Current listing'))));
+      h('div', { class: 'foot' }, h('span', {}, 'Apply on employer website ↗'), h('span', {}, job.posted ? new Date(job.posted).toLocaleDateString() : 'Current listing'))));
     $('#results').replaceChildren(...(data.jobs.length ? data.jobs.map((j) => jobCard(j, meta)) : employerCards.length ? employerCards : [
       h('div', { class: 'empty' }, h('h3', {}, 'No matching live vacancy found yet'),
         h('p', {}, 'We checked connected job feeds and identified employer career boards. Try a broader job title, or explore the verified employer and job-board links below.'),
