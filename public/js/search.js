@@ -370,17 +370,38 @@ async function run(scroll) {
   try {
     const data = await api(`/api/search?${p}`);
     if (id !== reqId) return; // a newer search replaced this one
+    // When broad connected feeds have no matches, check verified public employer ATS boards
+    // before telling visitors that no opportunities were found.
+    let employerFallback = [];
+    if (!data.jobs.length && Number(data.total) === 0) {
+      try {
+        const directory = await api(`/api/employer-vacancies?country=${encodeURIComponent(state.country || '')}`);
+        const queryTerms = [state.q || '', CATEGORY_TERMS[state.category] || ''].join(' ').toLowerCase().split(/\\s+/).filter(Boolean);
+        employerFallback = (directory.jobs || []).filter(job => {
+          const hay = [job.title, job.employer, job.location, job.department, job.summary].join(' ').toLowerCase();
+          const matchesQuery = !state.q || state.q.toLowerCase().split(/\\s+/).filter(Boolean).every(term => hay.includes(term));
+          const matchesSector = !state.category || queryTerms.some(term => hay.includes(term));
+          const matchesKind = !state.kind || (state.kind === 'internship' ? /intern|attach|trainee|graduate/i.test(hay) : state.kind === 'online' ? job.remote : state.kind === 'casual' ? /casual|temporary|seasonal|contract/i.test(hay) : !job.remote);
+          return matchesQuery && matchesSector && matchesKind;
+        });
+      } catch { /* Keep the connected-feed result and its external discovery links. */ }
+    }
     drawKinds(data.facets.kind);
     const where = state.location || meta?.countries?.[state.country];
-    $('#count').textContent = `${data.total} ${data.total === 1 ? 'job' : 'jobs'}${state.q ? ` for “${state.q}”` : ''}${where ? ` in ${where}` : ''}`;
+    const shownTotal = data.total || employerFallback.length;
+    $('#count').textContent = `${shownTotal} ${shownTotal === 1 ? 'job' : 'jobs'}${state.q ? ` for “${state.q}”` : ''}${where ? ` in ${where}` : ''}${employerFallback.length ? ' · official employer boards included' : ''}`;
     const failed = data.providers.filter((s) => !s.ok).length;
     const used = data.providers.filter((s) => s.ok && !s.skipped).length;
     $('#status').textContent = `${used} ${searchCopy('status')}${failed ? ` · ${failed} ${t('feedsUnavailable')}` : ''}`;
-    $('#results').replaceChildren(...(data.jobs.length ? data.jobs.map((j) => jobCard(j, meta)) : [
-      h('div', { class: 'empty' }, h('h3', {}, searchCopy('more')),
-        h('p', {}, searchCopy('empty')),
-        h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn small', href: '/global.html' }, searchCopy('open'))))]));
-    drawPager(data);
+    const employerCards = employerFallback.map(job => h('a', { class: 'job', href: job.url, target: '_blank', rel: 'noopener noreferrer' },
+      h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Official employer vacancy'), h('span', { class: 'chip src' }, job.source || 'Employer career board')),
+      h('div', { class: 'job-source-content' }, h('h3', {}, job.title), h('div', { class: 'meta' }, [job.employer, job.location].filter(Boolean).join(' · ')), job.summary ? h('div', { class: 'sum' }, job.summary) : null),
+      h('div', { class: 'foot' }, h('span', {}, 'Apply on employer website ↗'), h('span', {}, job.posted ? timeAgo(job.posted) : 'Current listing'))));
+    $('#results').replaceChildren(...(data.jobs.length ? data.jobs.map((j) => jobCard(j, meta)) : employerCards.length ? employerCards : [
+      h('div', { class: 'empty' }, h('h3', {}, 'No matching live vacancy found yet'),
+        h('p', {}, 'We checked connected job feeds and identified employer career boards. Try a broader job title, or explore the verified employer and job-board links below.'),
+        h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn small', href: '/employers.html' }, 'Browse employers'), ' ', h('a', { class: 'btn small ghost', href: '/local-work.html' }, 'Explore local work')))]));
+    drawPager({ ...data, total: employerFallback.length || data.total, pages: Math.max(1, Math.ceil((employerFallback.length || data.total) / Number(state.pageSize || 20))) });
     if (scroll) window.scrollTo({ top: Math.max(0, $('#results').getBoundingClientRect().top + window.scrollY - 110), behavior: 'smooth' });
   } catch (e) {
     if (id !== reqId) return;
