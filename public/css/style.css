@@ -464,3 +464,15 @@ button.nh-market-card{cursor:pointer}
 .nh-results-tools{display:flex;justify-content:flex-end;margin:10px 0 4px}.nh-results-tools label{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mute)}.nh-results-tools select{min-width:76px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
 .nh-pager-top{margin:10px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);flex-wrap:wrap}.nh-page-summary{font-size:.84rem;font-weight:700;color:var(--ink)}.nh-page-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nh-page-controls button{min-width:38px;min-height:36px}.nh-page-number.is-current{background:var(--green);color:var(--green-ink);border-color:var(--green)}.nh-page-controls button:disabled{opacity:.45;cursor:not-allowed}.pager#pager{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);flex-wrap:wrap}
 @media(max-width:600px){.nh-results-tools{justify-content:flex-start}.nh-pager-top,.pager#pager{align-items:flex-start;gap:10px}.nh-page-controls{width:100%}.nh-page-controls button{flex:1}.nh-page-controls .nh-page-number{flex:0 0 38px}}
+
+
+/* Country-first opportunity search */
+body[data-page="search"] .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+body[data-page="search"] .nh-country-search{max-width:760px;width:100%;margin:0 auto 8px;padding:18px;border:1px solid var(--edge);border-radius:16px;background:var(--card);box-shadow:4px 4px 0 var(--shadow)}
+body[data-page="search"] .nh-country-search form{display:grid;grid-template-columns:1fr;gap:12px}
+body[data-page="search"] .nh-country-search .field{margin:0}
+body[data-page="search"] .nh-country-search #country{font-weight:700;min-height:48px}
+body[data-page="search"] .nh-country-search #q{min-height:48px}
+body[data-page="search"] .nh-country-search .filters{position:static;box-shadow:none;margin-top:2px;padding:12px;border-width:1px}
+body[data-page="search"] .nh-country-search .filters[open]{margin-bottom:0}
+@media(max-width:600px){body[data-page="search"] .nh-country-search{padding:13px}}
