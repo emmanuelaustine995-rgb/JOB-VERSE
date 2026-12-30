@@ -1,0 +1,479 @@
+{
+  "updatedAt": "2026-12-30",
+  "notice": "Course pathways suggest relevant employer destinations and roles; they are not vacancies or guarantees of acceptance. Always read the employer's current advert. Only emails explicitly published for candidate applications or speculative CVs are shown. Do not send confidential documents to generic contacts unless the employer instructs you to.",
+  "pathways": [
+    {
+      "id": "business-it",
+      "name": "Business Information Technology / Information Systems",
+      "terms": [
+        "business information technology",
+        "business it",
+        "information systems",
+        "mis",
+        "ict",
+        "it"
+      ],
+      "roles": [
+        "IT support",
+        "business analyst",
+        "systems support",
+        "data analyst",
+        "software support",
+        "digital operations",
+        "cybersecurity assistant",
+        "customer experience"
+      ],
+      "employers": [
+        "safaricom",
+        "airtel-kenya",
+        "jamii-telecom",
+        "mawingu",
+        "craft-silicon",
+        "kcb",
+        "ncba",
+        "kra",
+        "huduma",
+        "psc"
+      ],
+      "guidance": "Prepare a CV showing systems, databases, networking, Excel/Power BI, business process and project work. Apply through each advertised vacancy; seek attachment through the employer's published student/attachment process."
+    },
+    {
+      "id": "accounting-finance",
+      "name": "Accounting / Finance / Banking",
+      "terms": [
+        "accounting",
+        "finance",
+        "banking",
+        "accounts",
+        "audit"
+      ],
+      "roles": [
+        "accounts assistant",
+        "audit assistant",
+        "finance intern",
+        "credit officer",
+        "payroll assistant",
+        "tax assistant",
+        "reconciliation clerk"
+      ],
+      "employers": [
+        "kcb",
+        "ncba",
+        "kra",
+        "kplc",
+        "kpa",
+        "devki",
+        "bamburi",
+        "sarova"
+      ],
+      "guidance": "Highlight Excel, bookkeeping, accounting systems, tax knowledge and professional-body progress where relevant. Search for finance, audit, accounts, credit and attachment adverts."
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture / Agribusiness / Agricultural Economics",
+      "terms": [
+        "agriculture",
+        "agribusiness",
+        "agronomy",
+        "horticulture",
+        "crop",
+        "livestock",
+        "agricultural economics"
+      ],
+      "roles": [
+        "farm assistant",
+        "field officer",
+        "agricultural trainee",
+        "agronomy assistant",
+        "greenhouse worker",
+        "quality assistant",
+        "extension assistant"
+      ],
+      "employers": [
+        "kakuzi",
+        "mona-flowers",
+        "eastern-produce",
+        "kalro",
+        "kenya-seed"
+      ],
+      "guidance": "Include practical farm, greenhouse, crop, livestock, soil, field data and extension experience. Look beyond Nairobi to estates, farms, factories and county extension programmes."
+    },
+    {
+      "id": "education",
+      "name": "Education / Teaching / Training",
+      "terms": [
+        "education",
+        "teaching",
+        "teacher",
+        "training",
+        "early childhood",
+        "education arts"
+      ],
+      "roles": [
+        "teacher",
+        "tutor",
+        "teaching assistant",
+        "trainer",
+        "research assistant",
+        "education programme assistant"
+      ],
+      "employers": [
+        "tna",
+        "psc",
+        "ku",
+        "jkuat",
+        "tukenya",
+        "kutrrh"
+      ],
+      "guidance": "Check TSC requirements and registration for teaching posts. Universities and training institutions publish their own academic and non-academic adverts."
+    },
+    {
+      "id": "nursing-health",
+      "name": "Nursing / Clinical Medicine / Public Health",
+      "terms": [
+        "nursing",
+        "nurse",
+        "clinical medicine",
+        "public health",
+        "health records",
+        "pharmacy",
+        "medical laboratory"
+      ],
+      "roles": [
+        "nurse",
+        "clinical officer",
+        "health records assistant",
+        "medical laboratory technologist",
+        "public health assistant",
+        "pharmacy assistant"
+      ],
+      "employers": [
+        "knh",
+        "kutrrh",
+        "mtrh",
+        "mp-shah",
+        "nairobi-hospital",
+        "mvh"
+      ],
+      "guidance": "Regulated clinical roles require the relevant Kenyan professional registration and valid practising licence. Also check health records, procurement, ICT, finance, cleaning and non-clinical hospital roles."
+    },
+    {
+      "id": "engineering",
+      "name": "Electrical / Mechanical / Civil Engineering",
+      "terms": [
+        "engineering",
+        "electrical engineering",
+        "mechanical engineering",
+        "civil engineering",
+        "mechatronics"
+      ],
+      "roles": [
+        "graduate engineer",
+        "technician",
+        "maintenance assistant",
+        "plant operator",
+        "site assistant",
+        "engineering attachment"
+      ],
+      "employers": [
+        "kplc",
+        "kpc",
+        "kengen",
+        "ketraco",
+        "kpa",
+        "devki",
+        "bamburi"
+      ],
+      "guidance": "State your engineering discipline, practical tools, safety training, projects and any EBK or other professional registration status required by the advert."
+    },
+    {
+      "id": "supply-chain",
+      "name": "Procurement / Supply Chain / Logistics",
+      "terms": [
+        "procurement",
+        "supply chain",
+        "logistics",
+        "stores",
+        "inventory",
+        "warehouse"
+      ],
+      "roles": [
+        "procurement assistant",
+        "stores clerk",
+        "inventory assistant",
+        "warehouse assistant",
+        "logistics officer",
+        "fleet assistant"
+      ],
+      "employers": [
+        "kpa",
+        "kpc",
+        "kplc",
+        "kcb",
+        "ncba",
+        "devki",
+        "bamburi",
+        "sarova",
+        "mvh"
+      ],
+      "guidance": "Highlight stock control, ERP systems, tender documentation, vendor management, fleet and inventory skills. Entry routes include stores, dispatch and warehouse assistant roles."
+    },
+    {
+      "id": "data-statistics",
+      "name": "Data Analysis / Statistics / Mathematics",
+      "terms": [
+        "data analysis",
+        "data analytics",
+        "statistics",
+        "mathematics",
+        "biostatistics",
+        "data science"
+      ],
+      "roles": [
+        "data analyst",
+        "MIS assistant",
+        "research data assistant",
+        "monitoring and evaluation assistant",
+        "business intelligence intern"
+      ],
+      "employers": [
+        "safaricom",
+        "craft-silicon",
+        "kcb",
+        "ncba",
+        "kra",
+        "kalro",
+        "ku",
+        "jkuat"
+      ],
+      "guidance": "Show Excel, SQL, Power BI, Python or R projects, dashboards and a portfolio. Search for MIS, research, monitoring and evaluation, reporting and operations analyst roles."
+    },
+    {
+      "id": "security",
+      "name": "Security / Criminology / Criminal Justice",
+      "terms": [
+        "security",
+        "criminology",
+        "criminal justice",
+        "forensic",
+        "policing"
+      ],
+      "roles": [
+        "security officer",
+        "control room operator",
+        "loss prevention assistant",
+        "forensic support",
+        "safety assistant"
+      ],
+      "employers": [
+        "kdf",
+        "nps",
+        "dci",
+        "kws",
+        "ntsa",
+        "huduma"
+      ],
+      "guidance": "Distinguish uniformed recruitment from civilian employment. Police and KDF entry has formal eligibility and official recruitment windows; do not pay agents."
+    },
+    {
+      "id": "law",
+      "name": "Law / Legal Studies / Governance",
+      "terms": [
+        "law",
+        "legal",
+        "criminology law",
+        "governance",
+        "paralegal"
+      ],
+      "roles": [
+        "legal assistant",
+        "paralegal",
+        "compliance assistant",
+        "claims assistant",
+        "records officer"
+      ],
+      "employers": [
+        "kra",
+        "psc",
+        "kpa",
+        "kplc",
+        "kpc",
+        "kcb",
+        "ncba",
+        "nps"
+      ],
+      "guidance": "For advocate roles, follow LSK and admission requirements. Also search legal clerk, compliance, contracts, claims and governance roles."
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitality / Tourism / Hotel Management",
+      "terms": [
+        "hospitality",
+        "tourism",
+        "hotel management",
+        "food beverage",
+        "culinary"
+      ],
+      "roles": [
+        "front office assistant",
+        "waiter",
+        "housekeeper",
+        "kitchen assistant",
+        "chef",
+        "events assistant"
+      ],
+      "employers": [
+        "sarova",
+        "kpa"
+      ],
+      "guidance": "Include practical placement, customer service, food safety, housekeeping, front office or kitchen experience. Hotels recruit operational and casual staff as well as management roles."
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan / TVET / Technical Trades",
+      "terms": [
+        "artisan",
+        "tvET",
+        "electrical installation",
+        "welding",
+        "plumbing",
+        "carpentry",
+        "masonry",
+        "mechanic",
+        "refrigeration"
+      ],
+      "roles": [
+        "electrician",
+        "welder",
+        "plumber",
+        "carpenter",
+        "mason",
+        "mechanic",
+        "machine operator",
+        "maintenance assistant"
+      ],
+      "employers": [
+        "devki",
+        "bamburi",
+        "kplc",
+        "kpc",
+        "kpa",
+        "kengen",
+        "ketraco"
+      ],
+      "guidance": "Include trade-test level, NITA/TVET certification, practical logbook, tools and safety certificates. Also search workshops, garages, contractors and factories in your county."
+    },
+    {
+      "id": "media",
+      "name": "Journalism / Communication / Film / Media",
+      "terms": [
+        "journalism",
+        "communication",
+        "media",
+        "film",
+        "video",
+        "public relations",
+        "digital marketing"
+      ],
+      "roles": [
+        "communications assistant",
+        "content creator",
+        "social media assistant",
+        "video editor",
+        "public relations assistant"
+      ],
+      "employers": [
+        "safaricom",
+        "airtel-kenya",
+        "kcb",
+        "ncba",
+        "psc",
+        "ku"
+      ],
+      "guidance": "Provide a portfolio of writing, video, design, campaigns or published work. Search communications, content, marketing and customer experience roles."
+    },
+    {
+      "id": "environment",
+      "name": "Environmental Science / Wildlife / Forestry",
+      "terms": [
+        "environmental science",
+        "environment",
+        "wildlife",
+        "forestry",
+        "conservation",
+        "climate"
+      ],
+      "roles": [
+        "environment officer",
+        "field assistant",
+        "conservation assistant",
+        "research assistant",
+        "sustainability assistant"
+      ],
+      "employers": [
+        "kws",
+        "kalro",
+        "kakuzi",
+        "kengen",
+        "ketraco",
+        "bamburi"
+      ],
+      "guidance": "Highlight field sampling, GIS, EIA exposure, conservation, community engagement and report writing."
+    },
+    {
+      "id": "automotive-driving",
+      "name": "Driving / Automotive / Transport",
+      "terms": [
+        "driving",
+        "driver",
+        "automotive",
+        "motor vehicle",
+        "mechanic",
+        "transport"
+      ],
+      "roles": [
+        "driver",
+        "fleet assistant",
+        "mechanic",
+        "vehicle inspector",
+        "dispatch rider",
+        "warehouse driver"
+      ],
+      "employers": [
+        "ntsa",
+        "kpa",
+        "kpc",
+        "kplc",
+        "devki",
+        "sarova"
+      ],
+      "guidance": "List the correct driving licence class, PSV badge where applicable, defensive driving and vehicle maintenance experience. Check the employer's specific licence and experience requirements."
+    },
+    {
+      "id": "social-work",
+      "name": "Social Work / Community Development / NGO",
+      "terms": [
+        "social work",
+        "community development",
+        "development studies",
+        "sociology",
+        "project management"
+      ],
+      "roles": [
+        "community mobiliser",
+        "field officer",
+        "programme assistant",
+        "case worker",
+        "monitoring assistant"
+      ],
+      "employers": [
+        "psc",
+        "nea",
+        "kalro",
+        "kws",
+        "ku"
+      ],
+      "guidance": "Show fieldwork, community facilitation, safeguarding, data collection, reporting and language skills. Add verified NGOs and county programmes as the directory expands."
+    }
+  ]
+}
