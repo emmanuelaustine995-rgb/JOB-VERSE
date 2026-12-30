@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-30",
-  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling.",
+  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting.",
   "officialRegisters": [
     {
       "name": "TVETA Register — 2,139 licensed TVET institutions",
@@ -22,6 +22,34 @@
       "type": "Research & laboratories",
       "url": "https://www.nacosti.go.ke/registered-research-institutions-in-kenya/",
       "note": "Published institutional contact list includes research organisations and institutional emails."
+    },
+    {
+      "name": "State Department for Industry — Nairobi County Directory of Industries (June 2025)",
+      "count": "Official mapped industry listings",
+      "type": "Manufacturers, workshops and industrial SMEs",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "note": "A government directory compiled with Kenya Industrial Estates and KNBS. It includes business names, sub-county, physical location, telephone/email where collected and products made. Some entries have missing or imperfect contact details; verify before approaching."
+    },
+    {
+      "name": "Kenya Trade Portal — County suppliers and support-service providers",
+      "count": "Nationwide county business listings",
+      "type": "Suppliers, manufacturers, agribusiness and services",
+      "url": "https://www.kenyatradeportal.go.ke/counties/suppliers",
+      "note": "Search suppliers by county, product category, association, website and business name. Useful for discovering SMEs and smaller firms beyond major employers."
+    },
+    {
+      "name": "Kenya National Chamber of Commerce and Industry (KNCCI)",
+      "count": "County chambers in all 47 counties",
+      "type": "Micro, small, medium and large businesses",
+      "url": "https://www.kenyachamber.or.ke/",
+      "note": "Ask the relevant county chamber for local member businesses that may host students in accounts, ICT, sales, procurement, logistics, administration, marketing and technical roles."
+    },
+    {
+      "name": "Kenya Association of Manufacturers (KAM)",
+      "count": "More than 1,300 members",
+      "type": "Manufacturing and value-add industries",
+      "url": "https://kam.co.ke/",
+      "note": "KAM's February 2026 sectors report describes more than 1,300 members across 14 sectors and 53 sub-sectors. Ask KAM for member-directory access and attachment-host introductions."
     }
   ],
   "places": [
@@ -631,6 +659,348 @@
       "phone": "",
       "contactNote": "Ask the HR office whether student attachment placements are available in operations, credit, IT or finance.",
       "source": "Official company opportunities page"
+    },
+    {
+      "name": "Mammaho Slaughter House",
+      "county": "Nairobi",
+      "field": "Food handling, meat processing, animal health, veterinary support, procurement, stores, accounts and administration",
+      "type": "Small business / food processing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "phone": "+254 722 819898",
+      "contactNote": "Listed in the 2025 State Department for Industry Nairobi directory at Kiamaiko, Mathare. No email or website was listed. Call first to ask for the owner/manager and whether a supervised, safe placement is possible. This is not a confirmed attachment vacancy.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Sakuu Slaughter House",
+      "county": "Nairobi",
+      "field": "Food safety, meat processing, animal health, veterinary support, stores and business administration",
+      "type": "Small business / food processing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "contactNote": "Listed in the 2025 State Department for Industry directory at Kiamaiko, Mathare. No public telephone, email or website was supplied in the directory. Ask through the local business office/association; do not assume a placement is available.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Tawakal Slaughter House",
+      "county": "Nairobi",
+      "field": "Food safety, meat processing, animal health, veterinary support, stores and administration",
+      "type": "Small business / food processing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "phone": "+254 723 123456",
+      "contactNote": "Listed at Kiamako/Kiamaiko in the 2025 State Department for Industry directory. No email or website was listed. Verify the number and request the manager before visiting; placements must meet workplace safety and supervision requirements.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Shukuru A Slaughter House",
+      "county": "Nairobi",
+      "field": "Food handling, meat processing, animal health, quality control, procurement and administration",
+      "type": "Small business / food processing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "phone": "+254 721 345567",
+      "contactNote": "Listed in Huruma, Mathare, in the 2025 State Department for Industry directory. No email or website was listed. Contact first to confirm current operations and whether supervised placements are accepted.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Burqa Slaughter House",
+      "county": "Nairobi",
+      "field": "Food safety, meat processing, animal health, quality assurance and business administration",
+      "type": "Small business / food processing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "phone": "+254 722 702215",
+      "contactNote": "Listed in Huruma, Mathare, in the 2025 State Department for Industry directory. No email or website was listed. Verify contact and safety arrangements before seeking placement.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Quality Meat Packers Limited",
+      "county": "Nairobi",
+      "field": "Food science, meat processing, quality assurance, veterinary support, cold-chain logistics, procurement and finance",
+      "type": "Food manufacturing / processing",
+      "url": "https://qmpkenya.com/",
+      "email": "info@qmpkenya.com",
+      "phone": "+254 700 610044",
+      "contactNote": "The State Department for Industry directory lists the business at Chokaa, Kangundo Road, Njiru. Contact the company and request HR or the production/quality manager; attachment is not confirmed.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Neema Livestock and Slaughteri",
+      "county": "Nairobi",
+      "field": "Animal health, meat inspection, food safety, procurement, stores and administration",
+      "type": "Small business / food processing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "phone": "+254 757 934548",
+      "contactNote": "Listed in Lucky Summer, Kasarani, in the 2025 State Department for Industry directory. The source email/website text appears malformed; use the listed phone only after verifying it.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Kenchic Limited",
+      "county": "Nairobi",
+      "field": "Animal science, poultry production, veterinary, food science, processing, quality assurance, supply chain and business IT",
+      "type": "Agribusiness / food processing",
+      "url": "https://www.kenchic.com/",
+      "email": "pcservice@kenchic.com",
+      "phone": "+254 722 202165",
+      "contactNote": "The 2025 Nairobi industry directory lists its Enterprise Road office and these contacts. Ask for HR/technical training; the contact email may not be the attachment desk.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Farmers Choice Limited",
+      "county": "Nairobi",
+      "field": "Food technology, meat processing, veterinary, quality assurance, engineering, cold-chain logistics, accounting and procurement",
+      "type": "Food manufacturing / processing",
+      "url": "https://www.choicemeats.co.ke/",
+      "email": "sales@choicemeats.co.ke",
+      "phone": "+254 20 2013008",
+      "contactNote": "Listed in the 2025 Nairobi industry directory at Kahawa West/Kasarani. The email is a published sales contact, not confirmed as an HR application address. Request the HR or training office.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Global Tilapia Kenya Limited",
+      "county": "Nairobi",
+      "field": "Fisheries, aquaculture, food science, fish processing, quality control, cold chain and logistics",
+      "type": "Agro-processing / fisheries",
+      "url": "https://www.globaltilapia.com/",
+      "email": "globaltiliakenya@gmail.com",
+      "phone": "+254 768 552993",
+      "contactNote": "Listed in Embakasi/Njiru in the 2025 Nairobi industry directory. Ask the company whether production, quality or administration teams can supervise a student.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "East African Sea Food Limited",
+      "county": "Nairobi",
+      "field": "Fisheries, food science, laboratory, quality assurance, cold-chain logistics, export documentation and supply chain",
+      "type": "Agro-processing / fisheries",
+      "url": "https://www.alfaseafoodsafrica.com/",
+      "email": "easf.nairobi@ke.alphafrica.com",
+      "phone": "+254 736 560001",
+      "contactNote": "Listed in the 2025 Nairobi industry directory. Confirm the current office contact and ask for HR or quality/operations placement procedures.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Ceer Processing Limited",
+      "county": "Nairobi",
+      "field": "Food science, fish processing, quality assurance, laboratory, cold chain, logistics and procurement",
+      "type": "Agro-processing / fisheries",
+      "url": "https://www.ceer.co.ke/",
+      "email": "info@ceer.co.ke",
+      "phone": "+254 704 499209",
+      "contactNote": "Listed on Kiangombe Road, Lang'ata, in the 2025 Nairobi industry directory. Ask whether supervised industrial attachment is available.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Premier Food Industries Limited (Peptang)",
+      "county": "Nairobi",
+      "field": "Food science, food technology, microbiology, quality assurance, production, engineering, marketing and supply chain",
+      "type": "Food manufacturing",
+      "url": "https://www.peptang.com/",
+      "email": "info@peptang.com",
+      "phone": "+254 722 440461",
+      "contactNote": "Listed in Baba Dogo, Kasarani, in the 2025 Nairobi industry directory. Confirm the current HR contact and any safety/PPE requirements.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Kevian Kenya Limited",
+      "county": "Nairobi",
+      "field": "Food science, chemistry, microbiology, quality assurance, production, engineering, marketing and logistics",
+      "type": "Food manufacturing",
+      "url": "https://www.keviankenya.com/",
+      "email": "info@keviankenya.com",
+      "phone": "+254 722 398802",
+      "contactNote": "Listed off Ngong Road, Dagoretti, in the 2025 Nairobi industry directory. Ask for HR or the quality/production manager; no open placement is implied.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Gitumba Stone Limited",
+      "county": "Nairobi",
+      "field": "Civil engineering, geology, construction materials, occupational safety, procurement and accounts",
+      "type": "Quarrying / construction materials",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "email": "dnabwora@gitumbastone.co.ke",
+      "contactNote": "Listed at Mwiki, Kasarani. The directory's telephone entry appears incomplete/ambiguous, so no phone is shown. Contact by email and ask for the site manager; any site placement requires proper PPE and safety induction.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "R.H. Devani Mineral Company",
+      "county": "Nairobi",
+      "field": "Chemical process operations, industrial production, laboratory, quality control, engineering, procurement and accounts",
+      "type": "Industrial minerals / manufacturing",
+      "url": "https://www.rhdevani.co.ke/",
+      "email": "info@rhdevani.co.ke",
+      "phone": "+254 20 2627447",
+      "contactNote": "Listed at Mukuru Kwa Reuben, Embakasi, in the 2025 Nairobi industry directory. Verify the current contact and request a supervised department placement.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Moeller Controls",
+      "county": "Nairobi",
+      "field": "Electrical engineering, electronics, automation, instrumentation, repair, ICT and technical sales",
+      "type": "Electrical / electronics manufacturing",
+      "url": "http://www.moellergtoupkena.com",
+      "email": "moellercontrolsLimited@gmail.com",
+      "phone": "+254 722 795837",
+      "contactNote": "Listed in Baba Dogo, Kasarani, in the 2025 Nairobi industry directory. Website spelling in the source may contain an error; verify before relying on it. Ask for the technical manager.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Reliable Fabricators",
+      "county": "Nairobi",
+      "field": "Electrical engineering, fabrication, welding, mechanical engineering, production, quality control and occupational safety",
+      "type": "Engineering / fabrication",
+      "url": "https://www.rflkenya.com/",
+      "email": "relfbLimited@gmail.com",
+      "phone": "+254 112 842203",
+      "contactNote": "Listed on Road C off Enterprise Road, Starehe, in the 2025 Nairobi industry directory. Ask the workshop manager about supervised placements and required PPE.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Mutsimoto Motor Limited",
+      "county": "Nairobi",
+      "field": "Automotive engineering, motor vehicle technology, mechanical engineering, stores, sales and logistics",
+      "type": "Automotive / parts manufacturing",
+      "url": "https://www.mutsimoto.com/",
+      "email": "info@mutsimoto.com",
+      "phone": "+254 733 534344",
+      "contactNote": "Listed on Dar es Salaam Road off Enterprise Road, Starehe, in the 2025 Nairobi industry directory. Ask for the workshop/technical training or HR contact.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Megh Cushion Industries Limited",
+      "county": "Nairobi",
+      "field": "Automotive engineering, upholstery, manufacturing, industrial design, quality control and procurement",
+      "type": "Automotive components manufacturing",
+      "url": "https://www.mci.co.ke/",
+      "email": "info@mci.co.ke",
+      "phone": "+254 722 511486",
+      "contactNote": "Listed on Road B off Enterprise Road, Starehe, in the 2025 Nairobi industry directory. Ask the production manager about attachment opportunities.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Mecol Limited",
+      "county": "Nairobi",
+      "field": "Mechanical engineering, carpentry, welding, furniture design, production, inventory and sales",
+      "type": "Furniture / manufacturing",
+      "url": "https://www.mecol.co.ke/",
+      "email": "sales@mecol.co.ke",
+      "phone": "+254 20 6531371",
+      "contactNote": "Listed on Commercial Street, Starehe, in the 2025 Nairobi industry directory. Contact sales and request routing to HR or the factory manager.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Ish Plast Limited",
+      "county": "Nairobi",
+      "field": "Polymer technology, plastics processing, mechanical engineering, production, quality assurance and maintenance",
+      "type": "Plastics / manufacturing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "phone": "+254 735 271333",
+      "contactNote": "Listed on Runyenjes Road, Makadara. No email or website was supplied in the official directory. Call first and ask for the factory manager; verify current operation and placement conditions.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Woodvilla Interior Limited",
+      "county": "Nairobi",
+      "field": "Carpentry, joinery, interior design, architecture, construction, project management and business administration",
+      "type": "Furniture / joinery",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "email": "woodvillainteriorlimited@gmail.com",
+      "phone": "+254 735 288211",
+      "contactNote": "Listed on Kitui Road, Starehe, in the 2025 Nairobi industry directory. No website was supplied. Ask for the workshop manager and confirm supervision and safety.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Canton Decorators and Suppliers Limited",
+      "county": "Nairobi",
+      "field": "Interior design, construction finishes, procurement, sales, project management and business administration",
+      "type": "Interior fit-out / supplies",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "email": "cantondecorators@gmail.com",
+      "phone": "+254 732 893062",
+      "contactNote": "Listed at Factory Street, Industrial Area, in the 2025 Nairobi industry directory. No website was supplied. Ask for the office manager or project supervisor.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Rose Wood Furniture Manufacturer Limited",
+      "county": "Nairobi",
+      "field": "Carpentry, furniture production, joinery, interior design, industrial design, procurement and sales",
+      "type": "Furniture / manufacturing",
+      "url": "https://www.rosewood.co.ke/",
+      "email": "info@rosewood.co.ke",
+      "phone": "+254 722 205134",
+      "contactNote": "Listed in East Gate, Lang'ata, in the 2025 Nairobi industry directory. Contact the business and request the factory or HR manager.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "United Aryan (EPZ) Limited",
+      "county": "Nairobi",
+      "field": "Fashion design, garment technology, textile production, industrial engineering, quality control, supply chain and export documentation",
+      "type": "Textiles / apparel manufacturing",
+      "url": "https://www.unitedaryan.net/",
+      "email": "admin@unitedaryan.net",
+      "phone": "+254 734 666001",
+      "contactNote": "Listed in Baba Ndogo, Kasarani, in the 2025 Nairobi industry directory. Ask for HR or production training contact.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Blackstar Tent Makers",
+      "county": "Nairobi",
+      "field": "Textile technology, tailoring, fashion, industrial sewing, procurement, sales and business administration",
+      "type": "Textiles / small manufacturing",
+      "url": "https://www.blackstartentmakers.com/",
+      "email": "blackstartentmakers@gmail.com",
+      "phone": "+254 741 736571",
+      "contactNote": "Listed in Makongeni, Makadara, in the 2025 Nairobi industry directory. Confirm current operations and ask for the workshop supervisor.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Chalange Industries Limited",
+      "county": "Nairobi",
+      "field": "Textile production, garment technology, industrial sewing, quality control, procurement and sales",
+      "type": "Textiles / manufacturing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "email": "chalange@bidii.com",
+      "phone": "+254 721 609614",
+      "contactNote": "Listed on Road C, Starehe, in the 2025 Nairobi industry directory. No reliable website URL was supplied. Ask for the production manager.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Buruk Generals Trading",
+      "county": "Nairobi",
+      "field": "Textile technology, woven-bag production, packaging, industrial sewing, procurement and quality control",
+      "type": "Textiles / packaging manufacturing",
+      "url": "https://www.buruknonwoven.co.ke/",
+      "email": "buruknonwoven@gmail.com",
+      "phone": "+254 700 483832",
+      "contactNote": "Listed on ICD Road off Mombasa Road, Lang'ata, in the 2025 Nairobi industry directory. Contact the office and ask about a supervised factory placement.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Broshirts",
+      "county": "Nairobi",
+      "field": "Fashion design, garment technology, tailoring, production planning, quality control and export operations",
+      "type": "Textiles / apparel manufacturing",
+      "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
+      "email": "info@broshirts.com",
+      "phone": "+254 722 512412",
+      "contactNote": "Listed in Industrial Area, Starehe, in the 2025 Nairobi industry directory. No website was listed. Ask for the factory manager or HR contact.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "Monwalk Investment Limited",
+      "county": "Nairobi",
+      "field": "Textile production, industrial sewing, manufacturing, quality control, procurement and sales",
+      "type": "Textiles / manufacturing",
+      "url": "https://www.specialisedtowel.com/",
+      "email": "info@stm.co.ke",
+      "phone": "+254 713 439373",
+      "contactNote": "Listed at Likitaung Road, Starehe, in the 2025 Nairobi industry directory. Ask for the production supervisor.",
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+    },
+    {
+      "name": "M & L Leather Company Limited",
+      "county": "Nairobi",
+      "field": "Leather technology, fashion, footwear, product design, sales, procurement and business administration",
+      "type": "Leather / small manufacturing",
+      "url": "https://www.kenyatradeportal.go.ke/counties/suppliers",
+      "phone": "+254 724 099716",
+      "contactNote": "Listed in the Kenya Trade Portal supplier database at Njiru, off Kangundo Road. No website or email was supplied in the listing. Ask the business for its current manager contact.",
+      "source": "Kenya Trade Portal supplier directory"
     }
   ],
   "categories": [
