@@ -13,7 +13,7 @@ function card(p){
  if(p.portal&&p.portal!==p.url)actions.push(h('a',{class:'btn small ghost',href:p.portal,target:'_blank',rel:'noopener noreferrer'},'Attachment portal ↗'));
  if(p.email)actions.push(h('a',{class:'btn small ghost',href:'mailto:'+p.email+'?subject='+encodeURIComponent('Industrial attachment enquiry — '+p.name)},'Email '+p.email));
  if(p.phone)actions.push(h('a',{class:'btn small ghost',href:'tel:'+p.phone.replace(/[^+0-9]/g,'')},'Call '+p.phone));
- return h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-sector'},p.county+' · '+p.type)),h('h3',{},p.name),h('p',{},p.field),h('p',{class:'nh-employer-disclaimer'},p.contactNote),h('div',{class:'nh-employer-actions'},...actions),h('small',{class:'nh-muted'},'Source: '+p.source));
+ return h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-sector'},p.county+' · '+p.type)),h('h3',{},p.name),h('p',{},p.field),p.location?h('p',{class:'nh-muted'},'Location: '+p.location):null,h('p',{class:'nh-employer-disclaimer'},p.contactNote),h('div',{class:'nh-employer-actions'},...actions),h('small',{class:'nh-muted'},'Source: '+p.source));
 }
 function render(){
  const q=query.value.trim().toLowerCase(),c=county.value,t=type.value;
