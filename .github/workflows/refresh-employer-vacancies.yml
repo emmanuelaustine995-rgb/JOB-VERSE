@@ -31,10 +31,17 @@ jobs:
         env:
           DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
           DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           if [ -z "$DIRECTORY_API_URL" ] || [ -z "$DIRECTORY_SERVICE_TOKEN" ]; then
             echo "::error::Vacancy refresh cannot run. Configure DIRECTORY_API_URL (Actions variable) and DIRECTORY_SERVICE_TOKEN (Actions secret). This workflow must not report a successful refresh when it was skipped."
             exit 1
+          fi
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "cloudflare_configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cloudflare_configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cloudflare migration step will be skipped; employer feed refresh will still run against the existing D1 API."
           fi
 
       - name: Install dependencies
@@ -49,7 +56,7 @@ jobs:
           node --check scripts/refresh-employer-vacancies.js
 
       - name: Apply D1 migrations when Cloudflare credentials are available
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: steps.credentials.outputs.cloudflare_configured == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --yes wrangler@4 d1 migrations apply next-horizon-directory --remote
