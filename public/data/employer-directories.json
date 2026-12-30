@@ -1535,8 +1535,7 @@
       "url": "https://zambiachamber.org/",
       "authority": "Zambia Chamber of Commerce and Industry",
       "description": "Contact ZACCI for provincial chambers, SME members, manufacturers, traders, service firms and sector-specific employer introductions.",
-      "phone": "+260 211 253 007",
-      "email": "secretariat@zacci.co.zm"
+      "phone": "+260 211 253 007"
     },
     {
       "id": "za-sacci-network",
@@ -1548,8 +1547,7 @@
       "url": "https://sacci.org.za/contact/",
       "authority": "South African Chamber of Commerce and Industry",
       "description": "Contact SACCI for chamber networks, business membership, trade and sector contacts across South Africa.",
-      "phone": "+27 11 446 3800",
-      "email": "advisor@sacci.org.za"
+      "phone": "+27 11 446 3800"
     },
     {
       "id": "et-eccsa-network",
@@ -1602,6 +1600,84 @@
       "description": "Member network for producers, exporters, processors, agro-input suppliers, service providers and smallholder farmer groups. Ask for regional and value-chain employer contacts.",
       "phone": "+255 27 254 4568",
       "email": "catherine.kiwelu@taha.or.tz"
+    },
+    {
+      "id": "gh-agi-manufacturing",
+      "country": "Ghana",
+      "sector": "manufacturing",
+      "category": "Manufacturing and industrial employers",
+      "name": "Association of Ghana Industries — Member Network",
+      "count": "1,200+ member companies reported by AGI",
+      "url": "https://www.agighana.org/",
+      "authority": "Association of Ghana Industries",
+      "description": "Member network includes small, medium and large manufacturers and service industries in agro-processing, pharmaceuticals, electronics, electrical, telecommunications, ICT, utilities, transport and construction. Contact AGI for member-company introductions.",
+      "phone": "+233 302 779023",
+      "email": "agi@agighana.org"
+    },
+    {
+      "id": "gh-chamber-mines",
+      "country": "Ghana",
+      "sector": "mining",
+      "category": "Mining, minerals and extractive industries",
+      "name": "Ghana Chamber of Mines — Member Companies",
+      "count": "Industry association representing mineral exploration, production and processing companies",
+      "url": "https://ghanachamberofmines.org/",
+      "authority": "Ghana Chamber of Mines",
+      "description": "Use the Chamber to discover mining and mineral-sector companies and ask for member contacts, contractor networks, internships and recruitment routes.",
+      "phone": "+233 302 760652; +233 302 761392",
+      "email": "chamber@ghanachamberofmines.org"
+    },
+    {
+      "id": "gh-building-contractors",
+      "country": "Ghana",
+      "sector": "construction",
+      "category": "Building and civil engineering contractors",
+      "name": "Association of Building and Civil Engineering Contractors of Ghana",
+      "count": "National contractor association",
+      "url": "https://buildingcontractorsgh.com/",
+      "authority": "Association of Building and Civil Engineering Contractors of Ghana",
+      "description": "Network for construction, civil engineering, infrastructure and building contractors. Ask for member firms and regional contractor contacts.",
+      "phone": "+233 302 700322; +233 508 704785",
+      "email": ""
+    },
+    {
+      "id": "gh-youth-entrepreneurs",
+      "country": "Ghana",
+      "sector": "business",
+      "category": "SMEs, startups and youth-owned businesses",
+      "name": "Ghana Chamber of Young Entrepreneurs",
+      "count": "National youth entrepreneur network",
+      "url": "https://app.gcyegh.org/contact",
+      "authority": "Ghana Chamber of Young Entrepreneurs",
+      "description": "Business-owner network for SMEs, startups, trade, services and enterprise development. Ask about member companies and local business opportunities.",
+      "phone": "+233 30 291 8276",
+      "email": "info@gcyegh.org"
+    },
+    {
+      "id": "gh-savings-loans",
+      "country": "Ghana",
+      "sector": "finance",
+      "category": "Savings, loans and financial services",
+      "name": "Ghana Savings and Loans Association",
+      "count": "Financial-sector association contact",
+      "url": "https://ghasalc.org/",
+      "authority": "Ghana Savings and Loans Association",
+      "description": "Industry contact for savings and loans institutions. Ask for member institutions and recruitment contacts; public association contact is not a vacancy.",
+      "phone": "+233 24 675 4292",
+      "email": "info@ghasalc.org"
+    },
+    {
+      "id": "gh-communications-authority",
+      "country": "Ghana",
+      "sector": "information",
+      "category": "Telecommunications, broadcasting and digital communications",
+      "name": "National Communications Authority — Ghana",
+      "count": "Official communications-sector regulator",
+      "url": "https://nca.org.gh/",
+      "authority": "National Communications Authority Ghana",
+      "description": "Regulator and sector information source for telecommunications, broadcasting, internet and digital communications operators. Use its licensee and sector information to identify regulated employers.",
+      "phone": "+233 302 776621",
+      "email": "info@nca.org.gh"
     }
   ]
 }
