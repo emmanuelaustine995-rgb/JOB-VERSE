@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30",
-  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions.",
+  "updatedAt": "30 December 2026",
+  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements.",
   "officialRegisters": [
     {
       "name": "TVETA Register — 2,139 licensed TVET institutions",
@@ -78,6 +78,20 @@
       "type": "County government departments and public services",
       "url": "https://attachment.uasingishu.go.ke/",
       "note": "Official county portal for attachment applications, department selection and tracking. Its displayed intake status can change; check the portal before applying. County contact shown: info@uasingishu.go.ke, 053 2016000."
+    },
+    {
+      "name": "Kenya National Health Facility Registry (KNHFR)",
+      "count": "Facilities across all 47 counties",
+      "type": "Public, private and faith-based health facilities",
+      "url": "https://nhfr.dha.go.ke/facilities",
+      "note": "Official Digital Health Agency registry with facility search by name, county, ownership, level and services. It is a discovery directory for potential clinical, laboratory, records, ICT, biomedical and administration hosts—not a list of confirmed attachment providers. Verify each facility's suitability and supervisor."
+    },
+    {
+      "name": "Kenya Labour Market Information System — Industrial Attachment Guide",
+      "count": "National guidance",
+      "type": "Attachment process and host categories",
+      "url": "https://www.labourmarket.go.ke/attachment/",
+      "note": "Confirms that national and county ministries, private organisations and companies can offer industrial attachment; directs students to NITA for the official procedure."
     }
   ],
   "places": [
@@ -1375,6 +1389,48 @@
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among the county's dairy plants. No direct HR contact is published on the county page; request the current plant or cooperative manager contact through the county trade/cooperative office.",
       "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Makueni County Government — Internship, Volunteerism & Attachment (IVA)",
+      "county": "Makueni",
+      "field": "ICT, finance, agriculture, health, education, engineering, environment, public administration, procurement, community development and county services",
+      "type": "County government attachment portal",
+      "url": "https://ivas.makueni.go.ke/views/",
+      "portal": "https://ivas.makueni.go.ke/views/landing_attachment_open_slots",
+      "email": "attachment@makueni.go.ke",
+      "contactNote": "Official county IVA platform for student industrial attachment, graduate internships, volunteerism and mentorship. The live attachment open-slots page currently says there are no opportunities for the current intake period. Register and monitor the portal; do not treat this as an open vacancy.",
+      "source": "Makueni County Government IVA portal"
+    },
+    {
+      "name": "Kirinyaga County Government — Student Attachment Programme",
+      "county": "Kirinyaga",
+      "field": "ICT, networking, cabling, IT helpdesk, network support, office administration, data entry and analysis; ask county departments about other relevant courses",
+      "type": "County government attachment portal",
+      "url": "https://kirinyaga.go.ke/attachment-opportunities/",
+      "contactNote": "Official county page confirms student attachment placements for university, college and technical-institution students, on a first-come basis. The page names the ICT department and describes technical skills exposure. Contact the county through its official website for current intake instructions.",
+      "source": "Kirinyaga County Government attachment opportunities page"
+    },
+    {
+      "name": "Bomet County Government — Attachment & Internship Applications",
+      "county": "Bomet",
+      "field": "County departments including ICT, finance, agriculture, health, education, engineering, environment, public administration and other listed departments",
+      "type": "County government attachment portal",
+      "url": "https://bomet.go.ke/attachment-and-internship-application",
+      "portal": "https://bomet.go.ke/e-service/attachment-internship",
+      "contactNote": "Official county application form asks for programme type, student details, institution, course, department, dates, CV and cover letter. Confirm the form is accepting applications before submitting; the existence of the form is not proof of an open intake.",
+      "source": "Bomet County Government attachment and internship application page"
+    },
+    {
+      "name": "Uasin Gishu County Government — Attachment Application Portal",
+      "county": "Uasin Gishu",
+      "field": "Finance, health services, ICT and e-government, youth and sports, housing, lands, cooperatives, trade, industry, tourism, roads, transport, public works, county legal services and city services",
+      "type": "County government attachment portal",
+      "url": "https://attachment.uasingishu.go.ke/",
+      "portal": "https://attachment.uasingishu.go.ke/apply",
+      "email": "info@uasingishu.go.ke",
+      "phone": "+254 53 2016000",
+      "contactNote": "Official county portal manages attachment applications, department selection, review and joining letters. The live page currently reports applications closed; check for the next quarter window before preparing an application.",
+      "source": "Uasin Gishu County Government attachment portal"
     }
   ],
   "categories": [
