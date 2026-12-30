@@ -484,3 +484,40 @@ body[data-page="courses"] .nh-country-search input{width:100%;min-height:48px}
 body[data-page="courses"] #courseResults{display:grid;gap:22px}
 body[data-page="courses"] #courseResults .nh-section{margin:0}
 body[data-page="courses"] #courseResults .nh-employer-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+
+/* Usability refinement: clear hierarchy, touch targets and explicit search action */
+.nh-search-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.nh-clear-search{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font:600 .92rem var(--body);padding:12px 16px;cursor:pointer}
+.nh-clear-search:hover{border-color:var(--green);color:var(--ink)}
+.nh-country-search{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 6px 22px #35456a0a}
+.nh-country-search #filters{display:grid;gap:2px}
+.nh-country-search .field{margin-bottom:14px}
+.nh-country-search input,.nh-country-search select{min-height:48px}
+.nh-country-search details.filters{margin-top:4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:none}
+.nh-country-search details.filters summary{display:block;font-size:.96rem;color:var(--ink)}
+.nh-country-search details.filters[open] summary{margin-bottom:8px}
+.nh-pager-top{margin:12px 0 18px}
+.nh-page-controls button{min-width:42px;min-height:42px}
+@media(max-width:650px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .nh-hero{grid-template-columns:1fr;gap:22px;padding:38px 0 28px;min-height:0}
+ .nh-copy h1{font-size:clamp(2.35rem,11vw,3.4rem);margin:14px 0}
+ .nh-search{grid-template-columns:1fr;padding:9px;margin-top:20px}
+ .nh-search input,.nh-search select{min-height:48px;border:1px solid var(--line);border-radius:10px}
+ .nh-search .nh-button{width:100%;min-height:48px}
+ .nh-smart-card{margin-top:0}
+ .nh-categories{grid-template-columns:1fr}
+ .nh-category{min-height:0}
+ .nh-heading{align-items:flex-start}
+ .nh-country-search{padding:14px}
+ .nh-search-actions{display:grid;grid-template-columns:1fr 1fr}
+ .nh-search-actions .nh-button,.nh-clear-search{min-height:46px}
+ .result-head{align-items:flex-start}
+ .nh-results-tools label{display:flex;align-items:center;gap:8px}
+ .nh-results-tools select{width:auto;min-width:92px}
+ .nh-pager-top{overflow-x:auto}
+}
+@media(min-width:651px){
+ .nh-search-actions .nh-button{min-width:210px}
+}
