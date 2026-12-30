@@ -1,6 +1,13 @@
 name: Refresh NextHorizon Employer Vacancies
 
 on:
+  push:
+    paths:
+      - '.github/workflows/refresh-employer-vacancies.yml'
+      - 'src/employer-vacancies.js'
+      - 'scripts/refresh-employer-vacancies.js'
+      - 'workers/directory-api.js'
+      - 'migrations/**'
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
