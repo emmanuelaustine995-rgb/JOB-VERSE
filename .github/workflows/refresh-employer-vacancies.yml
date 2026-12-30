@@ -21,25 +21,19 @@ jobs:
           node-version: 22
 
       - name: Check refresh credentials
-        id: credentials
         env:
           DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
           DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          if [ -z "$DIRECTORY_API_URL" ] || [ -z "$DIRECTORY_SERVICE_TOKEN" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Scheduled refresh skipped. Configure DIRECTORY_API_URL, DIRECTORY_SERVICE_TOKEN and CLOUDFLARE_API_TOKEN in repository Actions settings."
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
+          if [ -z "$DIRECTORY_API_URL" ] || [ -z "$DIRECTORY_SERVICE_TOKEN" ]; then
+            echo "::error::Vacancy refresh cannot run. Configure DIRECTORY_API_URL (Actions variable) and DIRECTORY_SERVICE_TOKEN (Actions secret). This workflow must not report a successful refresh when it was skipped."
+            exit 1
           fi
 
       - name: Install dependencies
-        if: steps.credentials.outputs.configured == 'true'
         run: npm install
 
       - name: Run tests and syntax checks
-        if: steps.credentials.outputs.configured == 'true'
         run: |
           npm test
           node --check server.js
@@ -47,14 +41,13 @@ jobs:
           node --check workers/directory-api.js
           node --check scripts/refresh-employer-vacancies.js
 
-      - name: Apply D1 migrations
-        if: steps.credentials.outputs.configured == 'true'
+      - name: Apply D1 migrations when Cloudflare credentials are available
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --yes wrangler@4 d1 migrations apply next-horizon-directory --remote
 
       - name: Refresh public employer feeds and store the snapshot
-        if: steps.credentials.outputs.configured == 'true'
         env:
           DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
           DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
