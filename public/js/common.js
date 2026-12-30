@@ -3893,7 +3893,7 @@ for(const [code,words] of Object.entries(NH_HOME_CATEGORY_DESC_WORDS))Object.ass
 
 const NH_EMPLOYER_UI_WORDS={
   "en": {
-    "employerCountLabel": "employer destinations",
+    "employerCountLabel": "employer and sector contacts",
     "industryGroupsLabel": "industry groups",
     "globalCountrySearchLabel": "global and country search",
     "chooseWhereToWork": "Choose where you want to work",
@@ -3902,7 +3902,7 @@ const NH_EMPLOYER_UI_WORDS={
     "countryFocusDesc": "Select a country to focus your search.",
     "exploreCountry": "Explore this country",
     "changeMarket": "Change country / global",
-    "moreEmployersKicker": "More employers · official registers",
+    "moreEmployersKicker": "More employers and sector gateways · official registers",
     "widerDirectoriesTitle": "Explore wider employer directories",
     "smallerProviders": "Discover smaller firms and regulated providers",
     "liveFeedsKicker": "Live employer feeds",
