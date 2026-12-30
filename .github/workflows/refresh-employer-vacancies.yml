@@ -28,6 +28,7 @@ jobs:
           node-version: 22
 
       - name: Check refresh credentials
+        id: credentials
         env:
           DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
           DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
