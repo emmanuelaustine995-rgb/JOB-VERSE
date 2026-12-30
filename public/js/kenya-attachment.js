@@ -9,7 +9,7 @@ const guidance=[
 {name:'TVET Ministry — verify a training institution',url:'https://tvet.go.ke/frequently-asked-questionsfaqs',desc:'Check TVETA registration, licensing status and approved courses before relying on a TVET institution listing.'}
 ];
 function card(p){
- const actions=[h('a',{class:'btn small',href:p.url,target:'_blank',rel:'noopener noreferrer'},'Official website / information ↗')];
+ const actions=[h('a',{class:'btn small',href:p.url,target:'_blank',rel:'noopener noreferrer'},/industrialization\\.go\\.ke|kenyatradeportal\\.go\\.ke/.test(p.url)?'Source directory listing ↗':'Official website / information ↗')];
  if(p.portal&&p.portal!==p.url)actions.push(h('a',{class:'btn small ghost',href:p.portal,target:'_blank',rel:'noopener noreferrer'},'Attachment portal ↗'));
  if(p.email)actions.push(h('a',{class:'btn small ghost',href:'mailto:'+p.email+'?subject='+encodeURIComponent('Industrial attachment enquiry — '+p.name)},'Email '+p.email));
  if(p.phone)actions.push(h('a',{class:'btn small ghost',href:'tel:'+p.phone.replace(/[^+0-9]/g,'')},'Call '+p.phone));
