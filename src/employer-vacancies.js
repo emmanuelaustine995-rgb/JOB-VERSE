@@ -202,7 +202,7 @@ async function fetchFeed(feed) {
  }
  return raw.map(x=>normalise(feed,x)).filter(Boolean);
 }
-const KENYA_LOCATION_TERMS = /\\b(?:kenya|nairobi|mombasa|kisumu|nakuru|eldoret|thika|machakos|nyeri|meru|kakamega|kisii|garissa|kitale|malindi|naivasha|nanyuki|kericho|embu|bungoma|busia|kilifi|voi|lodwar|wajir|mandera|lamu|isiolo|migori|homabay|siaya|muranga|kiambu|kajiado|narok|laikipia|kwale|kirinyaga|nyandarua|bomet|transnzoia|uasin gishu|nandi|baringo|west pokot|samburu|marsabit|tharaka nithi|makueni|kitui|tana river|turkana)\\b/i;
+const KENYA_LOCATION_TERMS = /\b(?:kenya|nairobi|mombasa|kisumu|nakuru|eldoret|thika|machakos|nyeri|meru|kakamega|kisii|garissa|kitale|malindi|naivasha|nanyuki|kericho|embu|bungoma|busia|kilifi|voi|lodwar|wajir|mandera|lamu|isiolo|migori|homabay|siaya|muranga|kiambu|kajiado|narok|laikipia|kwale|kirinyaga|nyandarua|bomet|transnzoia|uasin gishu|nandi|baringo|west pokot|samburu|marsabit|tharaka nithi|makueni|kitui|tana river|turkana)\b/i;
 
 function feedMayServeCountry(feed, country) {
  if (!country) return true;
