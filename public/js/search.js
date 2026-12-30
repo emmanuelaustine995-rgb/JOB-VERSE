@@ -410,6 +410,15 @@ window.addEventListener('nh-language-change',()=>{drawKinds();if(meta){refreshSe
   $('#region').value=state.region||'';
   $('#region').addEventListener('input',(e)=>{state.region=e.target.value.trim();state.page='';clearTimeout(timer);timer=setTimeout(run,450);});
   $('#filters').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  $('#filters').addEventListener('reset', (e) => {
+    e.preventDefault();
+    for (const key of ['q','location','category','region','qualification','kind','page']) state[key] = '';
+    state.country = 'KE'; state.pageSize = '20';
+    for (const key of ['q','location','category','qualification']) { const el=$('#'+key); if(el) el.value=''; }
+    $('#country').value='KE'; $('#region').value=''; $('#region').disabled=false;
+    $('#pageSize').value='20'; $('#filtersBox').open=false;
+    run(true);
+  });
   drawKinds();
   run();
 })();
