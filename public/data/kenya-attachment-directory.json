@@ -1,6 +1,6 @@
 {
   "updatedAt": "30 December 2026",
-  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements. A current KPC attachment intake is listed for January–April 2027 with a 30 April 2027 deadline; check the portal for discipline-specific eligibility and live slots. Nyandarua's December 2026 advert is a graduate internship, not industrial attachment, and is labelled separately to avoid confusing students. Nakuru and Mombasa entries are policy-based host leads, not confirmed current openings.",
+  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements. A current KPC attachment intake is listed for January–April 2027 with a 30 April 2027 deadline; check the portal for discipline-specific eligibility and live slots. Nyandarua's December 2026 advert is a graduate internship, not industrial attachment, and is labelled separately to avoid confusing students. Nakuru and Mombasa entries are policy-based host leads, not confirmed current openings. Intake status is checked against employer portals: KEMRI's applicant manual dated 25 November 2026 lists January–March 2027 as ACTIVE, but applicants must recheck the live portal. KRA's January–March 2027 attachment deadline (14 December 2026) and Kenya Power's deadline (27 November 2026) have passed and are clearly labelled closed. Kenya Skills Hub is an employer discovery directory, not a vacancy guarantee.",
   "officialRegisters": [
     {
       "name": "TVETA Register — 2,139 licensed TVET institutions",
@@ -113,6 +113,20 @@
       "type": "County government attachment policy",
       "url": "https://www.mombasa.go.ke/",
       "note": "The 2024 HR manual describes county support for student industrial attachment for up to three months. Ask HR for current intake instructions; policy does not confirm open slots."
+    },
+    {
+      "name": "KEMRI Attachment Manager — Applicant Portal",
+      "count": "Intake-based vacancies",
+      "type": "Research and health-science attachment",
+      "url": "https://attachments.kemri.go.ke/",
+      "note": "Official applicant portal. Its manual dated 25 November 2026 lists the January–March 2027 Q3 intake as ACTIVE. Check the live portal for current status, specific vacancies and closing dates."
+    },
+    {
+      "name": "Kenya Skills Hub — Find Industrial Attachments",
+      "count": "National employer discovery links",
+      "type": "Government attachment directory",
+      "url": "https://www.posttraining.go.ke/find-industrial-attachments",
+      "note": "Government-hosted directory links students to NITA, KEMRI, KAA, KRA, KPC, KenGen, UNESCO, KICD and Kenya Power. It is a discovery resource, not a live vacancy list."
     }
   ],
   "places": [
@@ -1489,6 +1503,43 @@
       "url": "https://www.nyandarua.go.ke/wp-content/uploads/2026/12/Interns-Indent.pdf",
       "contactNote": "A December 2026 county internship advert gives an application deadline of 13 January 2027 at 5:00 p.m. This is a graduate internship advert, not a student industrial-attachment placement. Check the advert's positions, qualifications and submission instructions before applying.",
       "source": "Nyandarua County Government Public Service Board internship advert"
+    },
+    {
+      "name": "Kenya Medical Research Institute (KEMRI) — January–March 2027 attachment intake",
+      "county": "Nairobi; Kisumu; other KEMRI centres — verify available station",
+      "field": "Biomedical sciences, laboratory science, public health, epidemiology, ICT, data management, records, procurement, finance, administration and other advertised disciplines",
+      "type": "Industrial attachment application portal",
+      "url": "https://attachments.kemri.go.ke/",
+      "portal": "https://attachments.kemri.go.ke/",
+      "contactNote": "KEMRI's official applicant manual lists a Q3 January 2027 intake as ACTIVE in the intake table dated 25 November 2026, with the period 1 January–31 March 2027. Apply only where the live portal still marks an intake ACTIVE; vacancies and closing dates may change. The portal manual says inactive intakes are reference-only.",
+      "source": "KEMRI Attachment Manager applicant manual and portal"
+    },
+    {
+      "name": "Kenya Revenue Authority (KRA) — January–March 2027 industrial attachment",
+      "county": "Nationwide; allocation by KRA advert",
+      "field": "Finance, accounting, economics, statistics, data analytics, supply chain, HR, marketing, communications, ICT, records, library science, business management, engineering, logistics, law, chemistry and other advertised disciplines",
+      "type": "Closed industrial attachment advert — reference only",
+      "url": "https://www.kra.go.ke/careers",
+      "contactNote": "KRA's official careers page lists the January–March 2027 industrial attachment advert (reference KRAATT 01-2027) with a closing date of 14 December 2026. That deadline has passed; this record is retained for future intake tracking and must not be presented as currently open.",
+      "source": "Kenya Revenue Authority official careers page"
+    },
+    {
+      "name": "Kenya Power (KPLC) — January–March 2027 industrial attachment",
+      "county": "Nationwide; locations in employer advert",
+      "field": "Degree and diploma technical/non-technical disciplines; craft certificate in electrical power, mechanical/automotive, building/civil engineering and plumbing. ICT courses explicitly excluded from this intake.",
+      "type": "Closed industrial attachment advert — reference only",
+      "url": "https://www.kplc.co.ke/careers/",
+      "contactNote": "KPLC's official advert gives a deadline of 27 November 2026, which has passed. It explicitly says there were no ICT-related vacancies for this intake. Retained as a closed reference, not an open opportunity.",
+      "source": "Kenya Power official careers page and January–March 2027 advert"
+    },
+    {
+      "name": "Kenya Skills Hub — Find Industrial Attachments",
+      "county": "Nationwide",
+      "field": "Multi-disciplinary; links to NITA, KEMRI, KAA, KRA, KPC, KenGen, UNESCO, KICD and Kenya Power attachment information",
+      "type": "National opportunity discovery directory",
+      "url": "https://www.posttraining.go.ke/find-industrial-attachments",
+      "contactNote": "Government-hosted discovery page lists organisations that offer attachment and links to their respective sites. It is a directory, not a live vacancy feed; check each employer's official portal for intake status.",
+      "source": "Kenya Skills Hub / Government of Kenya"
     }
   ],
   "categories": [
