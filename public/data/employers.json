@@ -454,12 +454,15 @@
     {
       "id": "car-general",
       "name": "Car & General",
-      "sector": "engineering",
-      "scope": "East Africa",
-      "description": "Automotive, industrial equipment, engineering, sales, service and graduate roles.",
+      "sector": "automotive",
+      "scope": "East Africa, Kenya",
+      "description": "Automotive dealerships, garages, mechanics, technicians, spare parts, warehouse, drivers, sales, service advisers and branch support roles across Kenya.",
       "careerUrl": "https://careers.cargen.com/",
-      "sourceType": "Official employer careers page",
-      "industry": "Civil engineering, roads and bridges"
+      "sourceType": "Official employer careers portal",
+      "industry": "Civil engineering, roads and bridges",
+      "sourceUrl": "https://careers.cargen.com/",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationNote": "Check branch-specific openings in Nairobi, Kisumu, Kisii, Meru, Mombasa and Nakuru. Current portal includes warehouse/stores intern recruitment; verify deadline before applying."
     },
     {
       "id": "penda",
@@ -1751,10 +1754,15 @@
       "name": "Okuku Agencies Auctioneers",
       "sector": "auctioneering",
       "scope": "Kenya",
-      "description": "Auctioneering, debt collection, repossession, process serving, investigations, branch operations and support roles. The firm notes that it hires additional support staff when needed.",
+      "description": "Class B auctioneering, process serving, repossession, investigation, deliveries and support services. The company says it also hires support staff on a commission basis when required.",
       "careerUrl": "https://www.okukuauction.com/our-team/",
       "sourceType": "Official company team and contact page",
-      "industry": "Auctioneering, repossession and asset disposal"
+      "industry": "Auctioneering, repossession and asset disposal",
+      "sourceUrl": "https://www.okukuauction.com/our-team/",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationPhone": "+254722801057",
+      "applicationEmail": "info@okukuauction.com",
+      "applicationNote": "Public office contact. Ask about licensed auctioneer, process server, repossession and commission-based support opportunities."
     },
     {
       "id": "jamdee-auctioneers",
@@ -2532,12 +2540,14 @@
       "sector": "collections",
       "scope": "Kenya",
       "careerUrl": "https://cyka.co.ke/debt-collection/",
-      "description": "Debt collection, credit management and business support services.",
+      "description": "Debt collection, debt management and credit-information services. Potential roles include debt collectors, field officers, call-centre staff, data clerks and credit support.",
       "sourceType": "Official company website",
-      "sourceUrl": "https://cyka.co.ke/debt-collection/",
+      "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Cyka+Management+Services+Kenya",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations",
-      "industry": "Debt collection, credit control and recovery"
+      "industry": "Debt collection, credit control and recovery",
+      "applicationPhone": "+25420311548",
+      "applicationNote": "Public business phone; enquire about current roles and recruitment channel."
     },
     {
       "id": "gilchery",
@@ -2545,12 +2555,15 @@
       "sector": "collections",
       "scope": "Kenya",
       "careerUrl": "http://www.gilchery.com/",
-      "description": "Debt collection, credit management and recovery services with regional operations.",
+      "description": "Debt collection, credit management, consumer recovery and portfolio support. Potential roles include debt collectors, field agents, customer service, credit control and operations.",
       "sourceType": "Official company website",
-      "sourceUrl": "http://www.gilchery.com/",
+      "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Gilchery+Limited+Kenya",
       "lastVerifiedAt": "2026-12-22",
       "directoryStatus": "Organisation identity and service category found in public business listings; confirm registration and current operations",
-      "industry": "Debt collection, credit control and recovery"
+      "industry": "Debt collection, credit control and recovery",
+      "applicationPhone": "+254707666333",
+      "applicationEmail": "debtpayments@gilchery.com",
+      "applicationNote": "Publicly listed contact; verify the HR contact separately before sending a CV."
     },
     {
       "id": "westminster-recovery",
@@ -3544,13 +3557,16 @@
     {
       "id": "continental-collectors",
       "name": "Continental Collectors International",
-      "sector": "finance",
+      "sector": "collections",
       "scope": "Kenya, East Africa",
       "description": "Debt recovery and receivables management firm serving banks, SACCOs, government, NGOs, retailers, healthcare and commercial clients. Use its contact page to enquire about collections, tracing, call-centre and field roles.",
       "careerUrl": "https://continentalcollectors.com/",
       "applicationEmail": "info@continentalcollectors.com",
       "sourceType": "Official company website",
-      "industry": "Banking and commercial finance"
+      "industry": "Banking and commercial finance",
+      "sourceUrl": "https://continentalcollectors.com/",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationNote": "Check the official website for current recruitment or contact the organisation to ask whether it accepts CVs. A company listing is not an open vacancy."
     },
     {
       "id": "calm-recoveries",
@@ -3680,11 +3696,14 @@
       "name": "Nakibolis Heirs Limited (NHL Group)",
       "sector": "agri",
       "scope": "Kenya",
-      "description": "Kenyan SME group active in agribusiness, cold chain, logistics, fintech, real estate and impact investing. Publishes roles and accepts CVs for future opportunities and internships.",
+      "description": "Agribusiness, smart agriculture, cold chain, logistics, fintech, technology, real estate, investment, marketing and finance roles; internship programme lists Nairobi, Bungoma, Nakuru, Eldoret and Kisumu.",
       "careerUrl": "https://www.nhl.co.ke/careers/",
       "applicationEmail": "grow@nhl.co.ke",
-      "sourceType": "Official SME careers page",
-      "industry": "Agriculture — crop and plantation farming"
+      "sourceType": "Official company careers page",
+      "industry": "Agriculture — crop and plantation farming",
+      "sourceUrl": "https://www.nhl.co.ke/careers/",
+      "lastVerifiedAt": "2026-12-29",
+      "applicationNote": "Company page describes a 3–6 month paid internship with quarterly intake cycles. Check current role and intake status before sending documents."
     },
     {
       "id": "gh-cashcow-money-lending-limited",
@@ -5241,19 +5260,6 @@
       "industry": "Banking and commercial finance"
     },
     {
-      "id": "continental-collectors-kenya",
-      "name": "Continental Collectors International",
-      "sector": "collections",
-      "scope": "Kenya, East Africa",
-      "careerUrl": "https://continentalcollectors.com/",
-      "description": "Commercial debt collection and receivables services for private companies, government, NGOs, SACCOs, banks, leasing companies, education, healthcare and retail.",
-      "sourceType": "Official company website",
-      "sourceUrl": "https://continentalcollectors.com/",
-      "lastVerifiedAt": "2026-12-22",
-      "applicationNote": "Check the official website for current recruitment or contact the organisation to ask whether it accepts CVs. A company listing is not an open vacancy.",
-      "industry": "Debt collection, credit control and recovery"
-    },
-    {
       "id": "nakara-kenya",
       "name": "Nakara Kenya Limited",
       "sector": "collections",
@@ -5584,7 +5590,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254795857846",
       "applicationNote": "Public business phone; contact to request official recruitment information.",
-      "industry": "Electricity generation, transmission and distribution"
+      "industry": "Electricity generation, transmission and distribution",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Bills+On+Solar+EA+Limited+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "hubble-power-engineering",
@@ -5597,7 +5606,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254758956801",
       "applicationNote": "Public business phone; ask for the official recruitment contact.",
-      "industry": "Electricity generation, transmission and distribution"
+      "industry": "Electricity generation, transmission and distribution",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Hubble+Power+Engineering+Contractors+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "plexus-energy-kenya",
@@ -5638,7 +5650,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254729077313",
       "applicationNote": "Public Nairobi business phone; ask for official recruitment information.",
-      "industry": "Electricity generation, transmission and distribution"
+      "industry": "Electricity generation, transmission and distribution",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Felicity+Solar+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "collection-africa-kenya",
@@ -5666,20 +5681,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254745945038",
       "applicationNote": "Public business phone; ask for the correct HR contact and current vacancies.",
-      "industry": "Debt collection, credit control and recovery"
-    },
-    {
-      "id": "cyka-management-services",
-      "name": "Cyka Management Services",
-      "sector": "collections",
-      "scope": "Kenya",
-      "description": "Debt collection, debt management and credit-information services. Potential roles include debt collectors, field officers, call-centre staff, data clerks and credit support.",
-      "sourceType": "Public business listing",
-      "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Cyka+Management+Services+Kenya",
-      "lastVerifiedAt": "2026-12-29",
-      "applicationPhone": "+25420311548",
-      "applicationNote": "Public business phone; enquire about current roles and recruitment channel.",
-      "industry": "Debt collection, credit control and recovery"
+      "industry": "Debt collection, credit control and recovery",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Lehigh+Business+Solutions+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "swipe-recoveries-kenya",
@@ -5692,7 +5697,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254208164071",
       "applicationNote": "Public business phone; enquire about recruitment contact and current openings.",
-      "industry": "Debt collection, credit control and recovery"
+      "industry": "Debt collection, credit control and recovery",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Swipe+Recoveries+Experts+Limited+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "nimble-group-kenya",
@@ -5705,21 +5713,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254711083000",
       "applicationNote": "Public business phone; request the official careers channel.",
-      "industry": "Debt collection, credit control and recovery"
-    },
-    {
-      "id": "gilchery-limited",
-      "name": "Gilchery Limited",
-      "sector": "collections",
-      "scope": "Kenya",
-      "description": "Debt collection, credit management, consumer recovery and portfolio support. Potential roles include debt collectors, field agents, customer service, credit control and operations.",
-      "sourceType": "Public business listing",
-      "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Gilchery+Limited+Kenya",
-      "lastVerifiedAt": "2026-12-29",
-      "applicationPhone": "+254707666333",
-      "applicationEmail": "debtpayments@gilchery.com",
-      "applicationNote": "Publicly listed contact; verify the HR contact separately before sending a CV.",
-      "industry": "Debt collection, credit control and recovery"
+      "industry": "Debt collection, credit control and recovery",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Nimble+Group+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "sary-network-international",
@@ -5732,7 +5729,10 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationPhone": "+254720856052",
       "applicationNote": "Public business phone; request current recruitment details.",
-      "industry": "Debt collection, credit control and recovery"
+      "industry": "Debt collection, credit control and recovery",
+      "careerUrl": "https://www.google.com/maps/search/?api=1&query=Sary+Network+International+Kenya",
+      "directoryLinkType": "directory",
+      "contactNote": "Public business listing, not an official careers page. Verify the organisation and ask for the HR/recruitment contact."
     },
     {
       "id": "pace-debt-management",
@@ -5776,21 +5776,6 @@
       "applicationEmail": "info@saniextra.co.ke",
       "applicationNote": "Company careers page reported no current vacancies when checked. Contact only to ask about future recruitment.",
       "industry": "Debt collection, credit control and recovery"
-    },
-    {
-      "id": "okuku-agencies-auctioneers",
-      "name": "Okuku Agencies Auctioneers",
-      "sector": "auctioneering",
-      "scope": "Kenya",
-      "description": "Class B auctioneering, process serving, repossession, investigation, deliveries and support services. The company says it also hires support staff on a commission basis when required.",
-      "careerUrl": "https://www.okukuauction.com/our-team/",
-      "sourceType": "Company website",
-      "sourceUrl": "https://www.okukuauction.com/our-team/",
-      "lastVerifiedAt": "2026-12-29",
-      "applicationPhone": "+254722801057",
-      "applicationEmail": "info@okukuauction.com",
-      "applicationNote": "Public office contact. Ask about licensed auctioneer, process server, repossession and commission-based support opportunities.",
-      "industry": "Auctioneering, repossession and asset disposal"
     },
     {
       "id": "solar-company-register",
@@ -5933,33 +5918,6 @@
       "lastVerifiedAt": "2026-12-29",
       "applicationNote": "Quickmart invites CV submissions for future opportunities and publishes current vacancies and trainee intakes on its careers page. Use only the contact route shown on the official page.",
       "industry": "Retail, supermarkets and e-commerce"
-    },
-    {
-      "id": "car-general-careers",
-      "name": "Car & General",
-      "sector": "automotive",
-      "scope": "Kenya",
-      "description": "Automotive dealerships, garages, mechanics, technicians, spare parts, warehouse, drivers, sales, service advisers and branch support roles across Kenya.",
-      "careerUrl": "https://careers.cargen.com/",
-      "sourceType": "Official employer careers portal",
-      "sourceUrl": "https://careers.cargen.com/",
-      "lastVerifiedAt": "2026-12-29",
-      "applicationNote": "Check branch-specific openings in Nairobi, Kisumu, Kisii, Meru, Mombasa and Nakuru. Current portal includes warehouse/stores intern recruitment; verify deadline before applying.",
-      "industry": "Motor vehicle sales, garages and repair"
-    },
-    {
-      "id": "nhl-group",
-      "name": "Nakibolis Heirs Limited (NHL Group)",
-      "sector": "agri",
-      "scope": "Kenya",
-      "description": "Agribusiness, smart agriculture, cold chain, logistics, fintech, technology, real estate, investment, marketing and finance roles; internship programme lists Nairobi, Bungoma, Nakuru, Eldoret and Kisumu.",
-      "careerUrl": "https://www.nhl.co.ke/careers/",
-      "sourceType": "Official company careers page",
-      "sourceUrl": "https://www.nhl.co.ke/careers/",
-      "lastVerifiedAt": "2026-12-29",
-      "applicationEmail": "grow@nhl.co.ke",
-      "applicationNote": "Company page describes a 3–6 month paid internship with quarterly intake cycles. Check current role and intake status before sending documents.",
-      "industry": "Agriculture — crop and plantation farming"
     },
     {
       "id": "hello-tractor",
