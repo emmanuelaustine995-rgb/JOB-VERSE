@@ -2,6 +2,8 @@ import { $, h, api, jobCard, renderChrome, KIND, t } from './common.js';
 renderChrome('search');
 
 const state = Object.fromEntries(new URLSearchParams(location.search));
+// Kenya is the default home market; visitors can choose any supported country.
+if (!state.country) state.country = 'KE';
 let meta = null, reqId = 0, timer = null;
 const fields = ['q', 'location', 'country', 'category'];
 const QUALIFICATION_TERMS = {
@@ -50,8 +52,7 @@ function refreshRegions(){
  input.value=state.region||'';
 }
 
-if (matchMedia('(min-width:861px)').matches) $('#filtersBox').open = true;
-else if (!location.search) $('#filtersBox').open = false;
+$('#filtersBox').open = false;
 
 function syncUrl() {
   const p = new URLSearchParams();
