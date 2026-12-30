@@ -72,11 +72,11 @@ async function loadEmployerVacancies(){
 
 const employerPageSize=12;let employerPage=1;
 function render(){
- const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,industry=$('#employerIndustry').value,scope=$('#employerScope').value;
+ const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,industry=$('#employerIndustry').value,contactFilter=$('#employerContactFilter').value,scope=$('#employerScope').value;
  const market=selectedMarket.toLowerCase();
  const list=directory.employers.filter(e=>{
   const marketMatch=!selectedMarket||countryScopeMatches(e.scope,selectedMarket);
-  return (!selectedSector||e.sector===selectedSector)&&(!sector||e.sector===sector)&&(!industry||e.industry===industry)&&(!scope||e.scope===scope)&&marketMatch&&(!q||[e.name,e.description,e.scope,e.sectorLabel,e.industry,e.county].join(' ').toLowerCase().includes(q));
+  const hasPublicContact=Boolean(e.publicEmail||e.publicPhone||e.applicationEmail||e.applicationPhone);return (!selectedSector||e.sector===selectedSector)&&(!sector||e.sector===sector)&&(!industry||e.industry===industry)&&(!contactFilter||(contactFilter==='published'?hasPublicContact:!hasPublicContact))&&(!scope||e.scope===scope)&&marketMatch&&(!q||[e.name,e.description,e.scope,e.sectorLabel,e.industry,e.county].join(' ').toLowerCase().includes(q));
  });
  $('#employerResultCount').textContent=list.length+' '+(list.length===1?t('employerOne'):t('employerCount'));
  const pages=Math.max(1,Math.ceil(list.length/employerPageSize));employerPage=Math.min(employerPage,pages);const visible=list.slice((employerPage-1)*employerPageSize,employerPage*employerPageSize);
@@ -129,7 +129,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   render();
  }catch(e){$('#employerResultCount').textContent=t('platformDirectoryFailed');$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},t('platformDirectoryFailed'))));}
 })();
-['employerQuery','employerSector','employerIndustry','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
+['employerQuery','employerSector','employerIndustry','employerContactFilter','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
 $('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
 const WATCH_KEY='nh-employer-watch';
 function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent=t('watchActive').replace('{name}',w.name)+' '+t('watchKeepOpen');}else $('#watchStatus').textContent=t('browserPermissionRequired');}catch{$('#watchStatus').textContent=t('browserPermissionRequired');}}
