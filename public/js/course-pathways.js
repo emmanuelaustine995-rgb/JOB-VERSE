@@ -1,5 +1,6 @@
 import { $, h, renderChrome } from './common.js';
 renderChrome('courses');
+document.title='Find employers by your course | NextHorizon';
 
 const results=$('#courseResults');
 let pathways=[],employers=[];
