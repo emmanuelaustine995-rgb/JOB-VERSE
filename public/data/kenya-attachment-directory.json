@@ -1,6 +1,6 @@
 {
   "updatedAt": "30 December 2026",
-  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements. A current KPC attachment intake is listed for January–April 2027 with a 30 April 2027 deadline; check the portal for discipline-specific eligibility and live slots. Nyandarua's December 2026 advert is a graduate internship, not industrial attachment, and is labelled separately to avoid confusing students. Nakuru and Mombasa entries are policy-based host leads, not confirmed current openings. Intake status is checked against employer portals: KEMRI's applicant manual dated 25 November 2026 lists January–March 2027 as ACTIVE, but applicants must recheck the live portal. KRA's January–March 2027 attachment deadline (14 December 2026) and Kenya Power's deadline (27 November 2026) have passed and are clearly labelled closed. Kenya Skills Hub is an employer discovery directory, not a vacancy guarantee.",
+  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements. A current KPC attachment intake is listed for January–April 2027 with a 30 April 2027 deadline; check the portal for discipline-specific eligibility and live slots. Nyandarua's December 2026 advert is a graduate internship, not industrial attachment, and is labelled separately to avoid confusing students. Nakuru and Mombasa entries are policy-based host leads, not confirmed current openings. Intake status is checked against employer portals: KEMRI's applicant manual dated 25 November 2026 lists January–March 2027 as ACTIVE, but applicants must recheck the live portal. KRA's January–March 2027 attachment deadline (14 December 2026) and Kenya Power's deadline (27 November 2026) have passed and are clearly labelled closed. Kenya Skills Hub is an employer discovery directory, not a vacancy guarantee. KBC's January–April 2027 advert is retained as closed because its 25 November 2026 deadline has passed. KenGen's live attachment vacancy portal currently displays zero vacancies. REREC's official careers page currently displays zero active vacancies; its public contacts are supplied only for enquiry. Ndanai Sub-County Hospital's county training page currently displays attachment as open, but students must confirm course fit and supervision directly with the hospital.",
   "officialRegisters": [
     {
       "name": "TVETA Register — 2,139 licensed TVET institutions",
@@ -1540,6 +1540,47 @@
       "url": "https://www.posttraining.go.ke/find-industrial-attachments",
       "contactNote": "Government-hosted discovery page lists organisations that offer attachment and links to their respective sites. It is a directory, not a live vacancy feed; check each employer's official portal for intake status.",
       "source": "Kenya Skills Hub / Government of Kenya"
+    },
+    {
+      "name": "Kenya Broadcasting Corporation (KBC) — January–April 2027 attachment intake",
+      "county": "Nairobi; Kisumu; Mombasa; Nyeri",
+      "field": "Broadcasting, journalism, media studies, photography, videography, film production, animation, ICT and other departments according to course relevance",
+      "type": "Closed industrial attachment advert — reference only",
+      "url": "https://www.kbc.co.ke/jobs/industrial-attachment-advertisement-2/",
+      "portal": "https://forms.gle/neV8TsiJaCoqBMHm8",
+      "contactNote": "KBC advertised a three-month intake from 6 January to 5 April 2027. Its application deadline was 25 November 2026 and has passed. Eligibility was limited to continuing students: 3rd/4th-year undergraduates and 2nd-year diploma students, with an institutional recommendation, ID/passport, attachment-unit registration evidence, transcript and student ID. Retained for future intake tracking only.",
+      "source": "Kenya Broadcasting Corporation official attachment advertisement"
+    },
+    {
+      "name": "KenGen — Student Attachment Opportunities",
+      "county": "Nairobi; nationwide generation stations (check individual intake)",
+      "field": "Engineering, electrical, mechanical, ICT, finance, business, environment and other disciplines when advertised; check the vacancy matrix",
+      "type": "Attachment portal — no active vacancies displayed",
+      "url": "https://career.kengen.co.ke/jobs?type=Attachments",
+      "contactNote": "Official KenGen attachment portal currently displays zero vacancies. Keep this as a monitoring link; do not treat it as an open placement. Government Skills Hub also lists KenGen as an attachment provider.",
+      "source": "KenGen careers portal; Kenya Skills Hub"
+    },
+    {
+      "name": "Rural Electrification and Renewable Energy Corporation (REREC)",
+      "county": "Nairobi; nationwide project areas",
+      "field": "Renewable energy, electrical engineering, ICT, finance, procurement, supply chain, project management, environment and administration — ask whether student attachment is accepted",
+      "type": "Public corporation enquiry — no active vacancies displayed",
+      "url": "https://rerec.co.ke/career/",
+      "email": "info@rerec.co.ke",
+      "phone": "0709193000/3600",
+      "contactNote": "REREC's official careers page currently reports zero active vacancies. Its official contact page publishes the phone and email above. Contact the corporation to ask whether it accepts industrial attachment requests; this is not a confirmed attachment opening.",
+      "source": "REREC official careers and contact pages"
+    },
+    {
+      "name": "Ndanai Sub-County Hospital — Training Opportunities",
+      "county": "Bomet",
+      "field": "Clinical and health-related courses; ICT, records, health information management and administration only if the hospital confirms a suitable supervised department",
+      "type": "Hospital training and attachment enquiry",
+      "url": "https://apps.bomet.go.ke/training",
+      "email": "ndanai.sch@bomet.go.ke",
+      "phone": "0706116979",
+      "contactNote": "The county hospital training page currently displays Internship, Clinical Rotation and Attachment as open. The page shows contact details. Confirm the relevant discipline, supervision, eligibility and actual available slot with the hospital before applying; the displayed status may change.",
+      "source": "Bomet County Government Ndanai Sub-County Hospital training page"
     }
   ],
   "categories": [
