@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find employers by your course | NextHorizon</title>
+<meta name="description" content="Discover Kenyan employers, career routes and published application contacts related to your course or qualification.">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="courses">
+<div id="site-header"></div>
+<main class="wrap">
+ <section class="page-title"><h1>Find employers by your course</h1><p>Choose what you studied. NextHorizon will suggest related Kenyan employers, job titles and official recruitment routes.</p></section>
+ <section class="nh-country-search">
+  <label for="courseQuery">Your course, qualification or skill</label>
+  <input id="courseQuery" type="search" placeholder="e.g. Business IT, agriculture, accounting, nursing, data analysis">
+  <p class="status">You can search by course name or a related skill. These are employer pathways, not confirmed vacancies.</p>
+ </section>
+ <div id="courseResults" class="nh-employer-grid" aria-live="polite"></div>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="/js/course-pathways.js"></script>
+</body></html>
