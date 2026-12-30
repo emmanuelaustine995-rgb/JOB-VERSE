@@ -72,17 +72,17 @@ async function loadEmployerVacancies(){
 
 const employerPageSize=12;let employerPage=1;
 function render(){
- const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,scope=$('#employerScope').value;
+ const q=$('#employerQuery').value.trim().toLowerCase(),sector=$('#employerSector').value,industry=$('#employerIndustry').value,scope=$('#employerScope').value;
  const market=selectedMarket.toLowerCase();
  const list=directory.employers.filter(e=>{
   const marketMatch=!selectedMarket||countryScopeMatches(e.scope,selectedMarket);
-  return (!selectedSector||e.sector===selectedSector)&&(!sector||e.sector===sector)&&(!scope||e.scope===scope)&&marketMatch&&(!q||[e.name,e.description,e.scope,e.sectorLabel].join(' ').toLowerCase().includes(q));
+  return (!selectedSector||e.sector===selectedSector)&&(!sector||e.sector===sector)&&(!industry||e.industry===industry)&&(!scope||e.scope===scope)&&marketMatch&&(!q||[e.name,e.description,e.scope,e.sectorLabel,e.industry,e.county].join(' ').toLowerCase().includes(q));
  });
  $('#employerResultCount').textContent=list.length+' '+(list.length===1?t('employerOne'):t('employerCount'));
  const pages=Math.max(1,Math.ceil(list.length/employerPageSize));employerPage=Math.min(employerPage,pages);const visible=list.slice((employerPage-1)*employerPageSize,employerPage*employerPageSize);
  $('#employerResults').replaceChildren(...(visible.length?visible.map(e=>{
   const sectorName=sectorLabel(e.sector,directory.sectors.find(s=>s[0]===e.sector)?.[1]||'Other');
-  const card=h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-avatar'},e.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()),h('span',{class:'nh-employer-scope'},e.scope)),h('h3',{},e.name),h('span',{class:'nh-employer-sector'},sectorName),h('p',{},e.description),h('div',{class:'nh-employer-actions'},h('a',{class:'btn small',href:e.careerUrl,target:'_blank',rel:'noopener noreferrer'},(e.directoryLinkType==='member'?t('memberDirectory')+' ↗':e.directoryLinkType==='regulator'?t('regulatorRegister')+' ↗':t('officialCareerLink'))),...(e.applicationEmail?[h('a',{class:'btn small ghost',href:'mailto:'+e.applicationEmail+'?subject='+encodeURIComponent('Enquiry about career opportunities at '+e.name)+'&body='+encodeURIComponent('Dear Recruitment Team,\\n\\nI am interested in career opportunities at '+e.name+'. Please let me know whether you are accepting applications for current or upcoming vacancies and the correct application process.\\n\\nKind regards,\\n[Your full name]\\n[Your phone number]')},t('emailRecruitment')+' ↗')]:[]),...(e.applicationPhone?[h('a',{class:'btn small ghost',href:'tel:'+String(e.applicationPhone).replace(/[^+0-9]/g,'')},'Call '+e.applicationPhone)]:[]),h('a',{class:'btn small ghost',href:'/search.html?q='+encodeURIComponent(e.name)},t('findMatchingJobs')+' →')),...(e.applicationNote?[h('p',{class:'nh-employer-disclaimer'},e.applicationNote)]:[]),...(e.licenceNote?[h('p',{class:'nh-employer-disclaimer'},e.licenceNote)]:[]));
+  const card=h('article',{class:'nh-employer-card'},h('div',{class:'nh-employer-card-top'},h('span',{class:'nh-employer-avatar'},e.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()),h('span',{class:'nh-employer-scope'},e.scope)),h('h3',{},e.name),h('span',{class:'nh-employer-sector'},sectorName),...(e.industry?[h('span',{class:'nh-employer-sector nh-employer-industry'},e.industry)]:[]),h('p',{},e.description),h('div',{class:'nh-employer-actions'},h('a',{class:'btn small',href:e.careerUrl,target:'_blank',rel:'noopener noreferrer'},(e.directoryLinkType==='member'?t('memberDirectory')+' ↗':e.directoryLinkType==='regulator'?t('regulatorRegister')+' ↗':e.directoryLinkType==='directory'?'Open employer / contact source ↗':t('officialCareerLink'))),...(e.applicationEmail?[h('a',{class:'btn small ghost',href:'mailto:'+e.applicationEmail+'?subject='+encodeURIComponent('Enquiry about career opportunities at '+e.name)+'&body='+encodeURIComponent('Dear Recruitment Team,\\n\\nI am interested in career opportunities at '+e.name+'. Please let me know whether you are accepting applications for current or upcoming vacancies and the correct application process.\\n\\nKind regards,\\n[Your full name]\\n[Your phone number]')},t('emailRecruitment')+' ↗')]:[]),...(e.applicationPhone?[h('a',{class:'btn small ghost',href:'tel:'+String(e.applicationPhone).split(/[;,]/)[0].replace(/[^+0-9]/g,'')},'Call '+e.applicationPhone)]:[]),...(e.publicEmail?[h('a',{class:'btn small ghost',href:'mailto:'+String(e.publicEmail).split(/[;,]/)[0].trim()+'?subject='+encodeURIComponent('Enquiry about work or attachment at '+e.name)},'Public email — ask HR ↗')]:[]),...(e.publicPhone?[h('a',{class:'btn small ghost',href:'tel:'+String(e.publicPhone).split(/[;,]/)[0].replace(/[^+0-9]/g,'')},'Public phone '+e.publicPhone)]:[]),h('a',{class:'btn small ghost',href:'/search.html?q='+encodeURIComponent(e.name)},t('findMatchingJobs')+' →')),...(e.applicationNote?[h('p',{class:'nh-employer-disclaimer'},e.applicationNote)]:[]),...(e.licenceNote?[h('p',{class:'nh-employer-disclaimer'},e.licenceNote)]:[]),...(e.contactNote?[h('p',{class:'nh-employer-disclaimer'},e.contactNote)]:[]),...(e.sourceUrl?[h('a',{class:'nh-employer-disclaimer',href:e.sourceUrl,target:'_blank',rel:'noopener noreferrer'},'Verify source: '+(e.source||'public register')+' ↗')]:[]));
   return card;
  }):[h('div',{class:'empty'},h('h3',{},t('employerNoMatch')),h('p',{},t('tryEmployerFilters')))]));
  const sourceList=directorySources.filter(x=>(!selectedSector||x.sector==='all'||x.sector===selectedSector)&&(!selectedMarket||countryScopeMatches(x.country,selectedMarket)));
@@ -90,7 +90,7 @@ function render(){
  const pager=$('#employerPager');pager.replaceChildren();if(pages>1)pager.append(h('button',{class:'btn small ghost',disabled:employerPage===1,onclick:()=>{employerPage--;render()}},t('previous')),h('span',{class:'status'},t('page')+' '+employerPage+' '+t('of')+' '+pages),h('button',{class:'btn small ghost',disabled:employerPage===pages,onclick:()=>{employerPage++;render()}},t('next')));
 }
 function setSector(key){
- selectedSector=key;const label=sectorLabel(key,directory.sectors.find(x=>x[0]===key)?.[1]||'All sectors');
+ selectedSector=key;$('#employerIndustry').value='';const label=sectorLabel(key,directory.sectors.find(x=>x[0]===key)?.[1]||'All sectors');
  $('#chosenSectorTitle').textContent=label+' — '+t('whereWorkPrompt');
  $('#sectorStep').hidden=true;$('#marketStep').hidden=false;$('#careerResultsStep').hidden=true;
  $('#marketStep').scrollIntoView({behavior:'smooth',block:'start'});
@@ -113,6 +113,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   for(const [key,label] of directory.sectors){
    $('#employerSector').append(h('option',{value:key},sectorLabel(key,label)));
   }
+  for(const name of (directory.industryAreas||[...new Set(directory.employers.map(e=>e.industry).filter(Boolean))]).sort((a,b)=>a.localeCompare(b)))$('#employerIndustry').append(h('option',{value:name},name));
   renderSectorCards();
   for(const name of COUNTRIES.split('|'))$('#careerCountry').append(h('option',{value:name},name));
   $('#globalMarket').addEventListener('click',()=>setMarket(''));
@@ -128,7 +129,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   render();
  }catch(e){$('#employerResultCount').textContent=t('platformDirectoryFailed');$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},t('platformDirectoryFailed'))));}
 })();
-['employerQuery','employerSector','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
+['employerQuery','employerSector','employerIndustry','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
 $('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
 const WATCH_KEY='nh-employer-watch';
 function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent=t('watchActive').replace('{name}',w.name)+' '+t('watchKeepOpen');}else $('#watchStatus').textContent=t('browserPermissionRequired');}catch{$('#watchStatus').textContent=t('browserPermissionRequired');}}
