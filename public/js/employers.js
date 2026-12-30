@@ -113,7 +113,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   for(const [key,label] of directory.sectors){
    $('#employerSector').append(h('option',{value:key},sectorLabel(key,label)));
   }
-  for(const name of (directory.industryAreas||[...new Set(directory.employers.map(e=>e.industry).filter(Boolean))]).sort((a,b)=>a.localeCompare(b)))$('#employerIndustry').append(h('option',{value:name},name));
+  for(const name of (directory.industryAreas||[...new Set(directory.employers.map(e=>e.industry).filter(Boolean))]).sort((a,b)=>a.localeCompare(b))){const count=directory.employers.filter(e=>e.industry===name).length;$('#employerIndustry').append(h('option',{value:name},count?name+' ('+count+')':name+' — sector directory'));}
   renderSectorCards();
   for(const name of COUNTRIES.split('|'))$('#careerCountry').append(h('option',{value:name},name));
   $('#globalMarket').addEventListener('click',()=>setMarket(''));
