@@ -109,7 +109,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   const [res,sourceRes]=await Promise.all([fetch('/data/employers.json'),fetch('/data/employer-directories.json')]);
   if(!res.ok)throw Error('Could not load employer directory');directory=await res.json();
   if(sourceRes.ok){const sourceData=await sourceRes.json();directorySources=sourceData.directories||[];}
-  $('#employerTotal').textContent=directory.employers.length;$('#sectorTotal').textContent=directory.sectors.length;
+  $('#employerTotal').textContent=directory.employers.length;$('#sectorTotal').textContent=directory.sectors.length;$('#industryTotal').textContent=(directory.industryAreas||[]).length;$('#contactTotal').textContent=directory.employers.filter(e=>e.publicEmail||e.publicPhone||e.applicationEmail||e.applicationPhone).length;
   for(const [key,label] of directory.sectors){
    $('#employerSector').append(h('option',{value:key},sectorLabel(key,label)));
   }
