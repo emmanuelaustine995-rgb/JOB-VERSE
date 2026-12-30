@@ -5695,6 +5695,123 @@
       "careerUrl": "https://mvhhealth.com/",
       "sourceType": "Official employer recruitment page",
       "applicationEmail": "careers@mvhhealth.com"
+    },
+    {
+      "id": "icea-lion",
+      "name": "ICEA LION Group",
+      "sector": "insurance",
+      "scope": "Kenya",
+      "description": "Insurance, pensions, asset management, actuarial, finance, analytics, data engineering, communications and business development roles.",
+      "careerUrl": "https://recruitment.icealion.co.ke/jobs/Careers",
+      "sourceType": "Official employer recruitment portal"
+    },
+    {
+      "id": "unilever-kenya",
+      "name": "Unilever Kenya",
+      "sector": "manufacturing",
+      "scope": "Kenya",
+      "description": "Consumer goods, manufacturing, supply chain, sales, marketing, finance, engineering, procurement and graduate careers in Kenya.",
+      "careerUrl": "https://careers.unilever.com/en/kenya",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "ketepa",
+      "name": "Kenya Tea Packers (KETEPA)",
+      "sector": "manufacturing",
+      "scope": "Kenya",
+      "description": "Tea blending, packaging and distribution; careers across production, ICT, quality, engineering, supply chain, sales and administration.",
+      "careerUrl": "https://ketepa.com/careers-2/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "okoa-float",
+      "name": "Okoa Float",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Digital financial services and lending; career routes may include debt collection, credit operations, customer service, risk and data. Verify the current employer advert and application email before use.",
+      "careerUrl": "https://okoafloat.com/",
+      "sourceType": "Official employer website"
+    },
+    {
+      "id": "absa-kenya",
+      "name": "Absa Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Commercial banking careers across relationship management, finance, risk, audit, compliance, operations, customer experience, data and technology.",
+      "careerUrl": "https://www.absabank.co.ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "stanbic-kenya",
+      "name": "Stanbic Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Banking careers across corporate and personal banking, finance, risk, compliance, technology, analytics and operations.",
+      "careerUrl": "https://www.stanbicbank.co.ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "equity-kenya",
+      "name": "Equity Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Banking, agency banking, credit, customer service, finance, audit, technology, data, operations and graduate roles.",
+      "careerUrl": "https://equitygroupholdings.com/ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "family-bank",
+      "name": "Family Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Retail and SME banking, credit, customer care, sales, finance, risk, audit, technology and branch operations.",
+      "careerUrl": "https://familybank.co.ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "boa-kenya",
+      "name": "Bank of Africa Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Commercial banking, trade finance, credit, relationship management, operations, risk, compliance and ICT career paths.",
+      "careerUrl": "https://boakenya.com/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "access-bank-kenya",
+      "name": "Access Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Commercial and corporate banking, operations, finance, compliance, risk, technology and customer service opportunities.",
+      "careerUrl": "https://kenya.accessbankplc.com/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "gtbank-kenya",
+      "name": "Guaranty Trust Bank Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Banking careers across operations, digital channels, customer service, finance, risk, compliance and technology.",
+      "careerUrl": "https://www.gtbank.co.ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "bank-of-baroda-kenya",
+      "name": "Bank of Baroda Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Banking, credit, customer service, operations, finance, compliance and branch support opportunities.",
+      "careerUrl": "https://www.bankofbaroda.ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
+    },
+    {
+      "id": "bank-of-india-kenya",
+      "name": "Bank of India Kenya",
+      "sector": "finance",
+      "scope": "Kenya",
+      "description": "Banking, finance, customer service, operations, compliance and branch support opportunities.",
+      "careerUrl": "https://boi.co.ke/",
+      "sourceType": "Official bank website; check careers and official adverts"
     }
   ]
 }
