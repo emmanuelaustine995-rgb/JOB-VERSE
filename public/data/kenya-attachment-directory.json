@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-30",
-  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting.",
+  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions.",
   "officialRegisters": [
     {
       "name": "TVETA Register — 2,139 licensed TVET institutions",
@@ -50,6 +50,34 @@
       "type": "Manufacturing and value-add industries",
       "url": "https://kam.co.ke/",
       "note": "KAM's February 2026 sectors report describes more than 1,300 members across 14 sectors and 53 sub-sectors. Ask KAM for member-directory access and attachment-host introductions."
+    },
+    {
+      "name": "Kenya National Health Facility Registry",
+      "count": "19,168 health facility units across 47 counties",
+      "type": "Hospitals, clinics, laboratories and health centres",
+      "url": "https://nhfr.dha.go.ke/",
+      "note": "The Digital Health Agency's official registry can be filtered by county, ownership, facility level and services. These are facilities to research as potential hosts, not confirmed student placement providers."
+    },
+    {
+      "name": "Kenya Labour Market Information System — Training Institutions by County",
+      "count": "All 47 counties",
+      "type": "Universities, TVET and training institutions",
+      "url": "https://www.labourmarket.go.ke/training-institutions/",
+      "note": "Official county-level master file of training institutions and programmes; contact info@labourmarket.go.ke if you need the current downloadable list."
+    },
+    {
+      "name": "Embu County E-TRIMS Public Business Directory",
+      "count": "County business register",
+      "type": "Local traders, workshops, cooperatives and SMEs",
+      "url": "https://etrims.embu.go.ke/directory",
+      "note": "Embu County's public business directory and trader registration platform. The county Trade House publishes 020 2005560 and etrims@eservices.embu.go.ke for directory support."
+    },
+    {
+      "name": "Uasin Gishu County Attachment Portal",
+      "count": "County-managed attachment applications",
+      "type": "County government departments and public services",
+      "url": "https://attachment.uasingishu.go.ke/",
+      "note": "Official county portal for attachment applications, department selection and tracking. Its displayed intake status can change; check the portal before applying. County contact shown: info@uasingishu.go.ke, 053 2016000."
     }
   ],
   "places": [
@@ -1001,6 +1029,226 @@
       "phone": "+254 724 099716",
       "contactNote": "Listed in the Kenya Trade Portal supplier database at Njiru, off Kangundo Road. No website or email was supplied in the listing. Ask the business for its current manager contact.",
       "source": "Kenya Trade Portal supplier directory"
+    },
+    {
+      "name": "Pwani Oil Products",
+      "county": "Mombasa",
+      "field": "Chemical engineering, industrial chemistry, food science, production, quality assurance, mechanical/electrical maintenance, procurement and supply chain",
+      "type": "Manufacturing / FMCG",
+      "url": "https://pwani.net/",
+      "phone": "+254 722 811896",
+      "contactNote": "Listed as a manufacturer on Wahunzi Street, Mombasa, in the Kenya Trade Portal. Published business contact; ask to be routed to HR or factory training. Attachment is not confirmed.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Siginon Group Limited",
+      "county": "Mombasa",
+      "field": "Logistics, supply chain, warehousing, clearing and forwarding, transport, finance, customer service, ICT and HR",
+      "type": "Logistics / transport",
+      "url": "https://www.siginon.com/",
+      "phone": "+254 722 205003",
+      "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Published business contact; request HR/operations training contact and confirm whether the placement is at a Mombasa facility.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Oceanfreight East Africa Limited",
+      "county": "Mombasa",
+      "field": "Shipping, maritime logistics, clearing and forwarding, supply chain, business administration, finance and customer service",
+      "type": "Shipping / logistics",
+      "url": "https://www.msc.com/",
+      "phone": "+254 709 064100",
+      "contactNote": "Listed at Moi Avenue, MSC Plaza, Mombasa, in the Kenya Trade Portal. Confirm the local employer and current office contact before applying.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Kuehne + Nagel Limited",
+      "county": "Mombasa",
+      "field": "Logistics, freight forwarding, supply chain, shipping, procurement, customer service, finance and ICT",
+      "type": "Logistics / freight forwarding",
+      "url": "https://home.kuehne-nagel.com/",
+      "phone": "+254 41 2492834",
+      "contactNote": "Listed in Mombasa in the Kenya Trade Portal. Ask the local branch to direct your request to HR or the relevant operations manager.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Global Tea & Commodities (K) Limited",
+      "county": "Mombasa",
+      "field": "Supply chain, tea trading, logistics, export documentation, quality assurance, accounting and business IT",
+      "type": "Tea trade / export logistics",
+      "url": "https://www.globaltea.co.ke/",
+      "phone": "+254 733 606144",
+      "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Public supplier contact; ask for HR/operations and confirm the attachment process.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "United (EA) Warehouses Limited",
+      "county": "Mombasa",
+      "field": "Warehousing, logistics, inventory control, supply chain, procurement, accounting, ICT and administration",
+      "type": "Warehousing / logistics",
+      "url": "https://www.unitedwarehouses.co.ke/",
+      "phone": "+254 722 919912",
+      "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Contact the business and request the warehouse operations manager or HR.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Mitchell Cotts Freight Kenya Limited",
+      "county": "Mombasa",
+      "field": "Shipping, logistics, clearing and forwarding, transport, supply chain, accounting, customer service and ICT",
+      "type": "Freight forwarding / logistics",
+      "url": "https://www.mitchellcotts.co.ke/",
+      "phone": "+254 722 831404",
+      "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Published business contact; ask to be directed to the Mombasa HR or operations office.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Akaba Investments Limited",
+      "county": "Mombasa",
+      "field": "Agribusiness, export trade, logistics, procurement, sales, accounting and business administration",
+      "type": "Trade / agribusiness",
+      "url": "https://www.akaba.co.ke/",
+      "phone": "+254 41 2227320",
+      "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Contact the company and ask whether it has a suitable department and supervisor for your course.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Empire Kenya (EPZ) Limited",
+      "county": "Mombasa",
+      "field": "Manufacturing, export processing, engineering, production, quality assurance, procurement and supply chain",
+      "type": "Export processing / manufacturing",
+      "url": "https://www.empirekenya.com/",
+      "phone": "+254 725 947136",
+      "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Ask for HR or the production manager and confirm current operations and attachment availability.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Equator Flowers Kenya Limited (Sian Agriflora)",
+      "county": "Uasin Gishu",
+      "field": "Horticulture, agriculture, floriculture, greenhouse production, quality assurance, logistics, export documentation and business",
+      "type": "Horticulture / floriculture",
+      "url": "https://www.sianroses.co.ke/",
+      "phone": "+254 722 202172",
+      "contactNote": "Listed in Eldoret/Uasin Gishu by the Kenya Trade Portal. Ask for the farm HR or production manager and the nearest suitable site.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Mzurrie Farm — Maji Mazuri Flowers",
+      "county": "Uasin Gishu",
+      "field": "Horticulture, floriculture, agriculture, greenhouse management, irrigation, quality control and export logistics",
+      "type": "Horticulture / floriculture",
+      "url": "https://www.mzurrieflowers.co.ke/",
+      "phone": "+254 20 203631",
+      "contactNote": "Listed in Eldoret by the Kenya Trade Portal. Verify the current number and ask for farm management/HR; placement is not confirmed.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Peche Foods Limited",
+      "county": "Kisumu",
+      "field": "Fisheries, fish processing, food science, quality assurance, laboratory, cold chain, logistics and export trade",
+      "type": "Fish processing / agribusiness",
+      "url": "https://kenyatradeportal.go.ke/content/peche-foods-ltd",
+      "email": "info@pechefoods.com",
+      "phone": "+254 20 888999",
+      "contactNote": "Listed at Airport Road, Kisumu, on the Kenya Trade Portal as a fish processor. The published telephone record contains malformed secondary entries; use the email first and verify the current contact.",
+      "source": "Kenya Trade Portal — county supplier directory"
+    },
+    {
+      "name": "Kapkoros Tea Factory",
+      "county": "Bomet",
+      "field": "Agriculture, tea processing, food science, mechanical/electrical engineering, quality assurance, logistics and accounting",
+      "type": "Tea factory / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government as a KTDA tea factory. No direct factory HR contact is published on the county page; ask the county trade office or KTDA to route an attachment request.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Tirgaga Tea Factory",
+      "county": "Bomet",
+      "field": "Agriculture, tea processing, food science, engineering, quality assurance, procurement and logistics",
+      "type": "Tea factory / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government as a KTDA tea factory. No direct HR contact is published on the county page; request the factory manager contact through KTDA or the county trade office.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Motigo Tea Factory",
+      "county": "Bomet",
+      "field": "Agriculture, tea processing, food science, mechanical/electrical engineering, quality control and supply chain",
+      "type": "Tea factory / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government as a KTDA tea factory. Direct attachment contact not published; approach through KTDA and confirm placement availability.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Mogogosiek Tea Factory",
+      "county": "Bomet",
+      "field": "Agriculture, tea processing, food science, engineering, quality assurance and logistics",
+      "type": "Tea factory / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government as a KTDA tea factory. Direct HR contact not published; ask the county trade office or KTDA for the correct route.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "GreenFields Tea Factory",
+      "county": "Bomet",
+      "field": "Agriculture, tea production, processing, food science, laboratory, engineering and export documentation",
+      "type": "Tea factory / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government among private tea factories. No direct contact is supplied on the county page; ask the county trade office for the factory's current HR contact.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Chebango Tea Factory EPZ",
+      "county": "Bomet",
+      "field": "Agriculture, tea processing, food science, quality control, engineering, logistics and export operations",
+      "type": "Tea factory / export processing",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government among private tea factories. Direct attachment contact not published; request a current HR/plant manager contact from the county trade office.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Lelaitich Sweet Potato Processing Plant",
+      "county": "Bomet",
+      "field": "Agriculture, food technology, food science, processing, packaging, quality assurance, supply chain and business administration",
+      "type": "Agro-processing / food manufacturing",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Bomet County Government identifies this as a sweet potato processing plant. No direct phone/email is published on the county page; ask the county trade/industry office to connect you to plant management.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Sot Dairy",
+      "county": "Bomet",
+      "field": "Dairy technology, animal science, food science, microbiology, quality assurance, processing and cold-chain logistics",
+      "type": "Dairy processing / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government among dairy plants. No direct HR contact published; ask county trade office or cooperative development office for the current contact.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Longisa Dairy",
+      "county": "Bomet",
+      "field": "Dairy technology, animal health, food science, quality control, production, logistics and accounting",
+      "type": "Dairy processing / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government among dairy plants. Direct contact not published on the county page; request the cooperative/plant manager contact through county trade offices.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Ndaraweta Dairy",
+      "county": "Bomet",
+      "field": "Dairy technology, animal science, food science, laboratory, quality assurance and supply chain",
+      "type": "Dairy processing / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government among dairy plants. Direct HR contact not published; ask the county trade or cooperative development office for routing.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+    },
+    {
+      "name": "Sigor Dairy",
+      "county": "Bomet",
+      "field": "Dairy technology, animal health, food science, microbiology, quality control and business operations",
+      "type": "Dairy processing / agribusiness",
+      "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
+      "contactNote": "Named by Bomet County Government among dairy plants. No direct application contact published; request current details from the county trade office.",
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
     }
   ],
   "categories": [
