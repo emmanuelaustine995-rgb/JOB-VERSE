@@ -7849,6 +7849,7 @@ export function renderChrome(active) {
         h('li', {}, h('a', { href: '/post.html','data-nh-i18n':'post' }, t('post'))),
         h('li', {}, h('a', { href: '/safety.html','data-nh-i18n':'safety' }, t('safety'))),
         h('li', {}, h('a', { href: '/study-support.html' }, 'Study support')),
-        h('li', {}, h('a', { href: '/student-dashboard.html' }, 'Student dashboard')))));
+        h('li', {}, h('a', { href: '/student-dashboard.html' }, 'Student dashboard')),
+        h('li', {}, h('a', { href: '/course-pathways.html' }, 'Find employers by course')))));
   }
 }
