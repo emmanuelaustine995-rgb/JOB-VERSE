@@ -1,6 +1,6 @@
 import { $, h, renderChrome } from './common.js';
 renderChrome('employers');
-const results=$('#attachmentResults'),query=$('#attachmentQuery'),county=$('#attachmentCounty'),type=$('#attachmentType');
+const results=$('#attachmentResults'),query=$('#attachmentQuery'),county=$('#attachmentCounty'),type=$('#attachmentType'),sector=$('#attachmentSector');
 let directory={places:[],officialRegisters:[],categories:[]};
 const guidance=[
 {name:'NITA — Industrial Attachment Programme',url:'https://nita.go.ke/our-services/industrial-attachment',desc:'NITA coordinates industrial attachment and links industry with universities and tertiary colleges.'},
@@ -17,8 +17,8 @@ function card(p){
 }
 function render(){
  const q=query.value.trim().toLowerCase(),c=county.value,t=type.value;
- const list=directory.places.filter(p=>(!c||p.county.toLowerCase().includes(c.toLowerCase())||/nationwide|multiple|regional|campuses/i.test(p.county))&&(!t||p.type===t)&&(!q||[p.name,p.county,p.field,p.type,p.contactNote].join(' ').toLowerCase().includes(q)));
- $('#attachmentCount').textContent=list.length+' matching destinations · '+directory.places.length+' researched host leads in this directory';
+ const list=directory.places.filter(p=>(!sector.value||(sector.value==='Other'?!((p.sectors||[]).length):(p.sectors||[]).includes(sector.value)))&&(!c||p.county.toLowerCase().includes(c.toLowerCase())||/nationwide|multiple|regional|campuses/i.test(p.county))&&(!t||p.type===t)&&(!q||[p.name,p.county,p.field,p.type,p.contactNote].join(' ').toLowerCase().includes(q)));
+ $('#attachmentCount').textContent=list.length+' matching destinations · '+directory.places.length+' researched records · '+directory.places.filter(p=>(p.sectors||[]).includes('Agriculture & Agribusiness')).length+' agriculture-related · '+directory.places.filter(p=>(p.sectors||[]).includes('Business & Commerce')).length+' business-related';
  results.replaceChildren(...(list.length?list.map(card):[h('div',{class:'empty'},h('h3',{},'No exact match'),h('p',{},'Try a broader course, county or institution type. You can also open the national registers above.'))]));
 }
 (async()=>{
@@ -34,4 +34,4 @@ function render(){
  render();
  }catch(error){results.textContent='The attachment directory is temporarily unavailable. Please refresh.';console.error(error);}
 })();
-query.addEventListener('input',render);county.addEventListener('change',render);type.addEventListener('change',render);
+query.addEventListener('input',render);county.addEventListener('change',render);type.addEventListener('change',render);sector.addEventListener('change',render);document.querySelectorAll('[data-sector-filter]').forEach(link=>link.addEventListener('click',()=>{sector.value=link.dataset.sectorFilter||'';render();}));
