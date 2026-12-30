@@ -155,6 +155,41 @@
       "type": "Laboratory, field, conservation and research placements",
       "url": "https://kipre.go.ke/services/research-affiliation-training",
       "note": "Official KIPRE information describes supervised research affiliation for students in laboratory, field and conservation placements. Applications and payments are processed through eCitizen; verify course fit, supervisor, dates and fees."
+    },
+    {
+      "name": "Agriculture & Agribusiness — Kenya extension actors directory (KeFAAS)",
+      "count": "National agricultural extension and advisory actors",
+      "type": "Agricultural sector directory",
+      "url": "https://www.kefaas.org/aeas-actors-list/",
+      "note": "Lists agriculture training institutions, NGOs, farmer organisations, extension providers and agribusiness actors with areas of specialisation and published contact details. Use it to identify potential agricultural attachment enquiries; listings are not confirmed placements."
+    },
+    {
+      "name": "Agriculture & Agribusiness — Ministry of Agriculture Strategic Plan 2023–2027",
+      "count": "National agencies and sector institutions",
+      "type": "Agriculture, livestock, research, mechanisation and value chains",
+      "url": "https://kilimo.go.ke/wp-content/uploads/2026/10/Final-Strategic-Plan-for-the-State-Department-for-Agriculture-2023-2027-1.pdf",
+      "note": "Official strategic plan identifies national agricultural agencies and functions including AFA, Tea Board, Agricultural Finance Corporation, Agricultural Development Corporation, Kenya Seed, KEPHIS, NCPB, KALRO, sugar companies and other agricultural institutions. Use it as a verified institution discovery map, not a live vacancy list."
+    },
+    {
+      "name": "Agriculture & Agribusiness — Egerton University Agro-Science Park",
+      "count": "Field attachment and internship services",
+      "type": "Agriculture, food processing, seed, fisheries and agribusiness",
+      "url": "https://vc.egerton.ac.ke/research-main/sections/agro-science-park",
+      "note": "Egerton's Agro-Science Park describes monthly field attachment and internship services, short courses and agribusiness support in seed, fish, honey, yoghurt and mushroom production. Contact agroscience.park@egerton.ac.ke to confirm current capacity and course eligibility."
+    },
+    {
+      "name": "Business & Finance — Central Bank of Kenya licensed microfinance banks",
+      "count": "14 licensed microfinance banks shown on the regulator's directory",
+      "type": "Banking, microfinance, finance and business operations",
+      "url": "https://centralbank.go.ke/licensed_institution/licenced-microfinance-banks/",
+      "note": "CBK's live directory lists licensed microfinance banks with published postal addresses, telephone numbers and emails. These are potential Business IT, finance, accounting, customer service, risk, operations and records attachment enquiries; licensing does not imply attachment vacancies."
+    },
+    {
+      "name": "Business & Commerce — Kenya Trade Portal support-service providers",
+      "count": "County-filterable business and professional-service listings",
+      "type": "Banking, consulting, trade, logistics, business services and SMEs",
+      "url": "https://kenyatradeportal.go.ke/buy-from-kenya/support_service_providers",
+      "note": "The Kenya Trade Portal lists support-service providers by business category and county, including banks and other professional service firms. Use county and business-category filters to identify local organisations; confirm each company's contact and attachment capacity."
     }
   ],
   "places": [
@@ -168,7 +203,10 @@
       "email": "studentsupport@nita.go.ke",
       "phone": "+254 20 2695586/9; +254 720 917897",
       "contactNote": "NITA's ITAP/student portal and attachment programme. Contact details are from the NITA student portal.",
-      "source": "NITA official website"
+      "source": "NITA official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya National Accreditation Service (KENAS)",
@@ -179,7 +217,10 @@
       "email": "career@kenas.go.ke",
       "phone": "",
       "contactNote": "KENAS states that diploma, higher diploma and degree students may apply with an institutional introduction letter; attachment is up to three months.",
-      "source": "KENAS work-with-us page"
+      "source": "KENAS work-with-us page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Medical Research Institute (KEMRI)",
@@ -190,7 +231,10 @@
       "portal": "https://attachments.kemri.go.ke/site/listing",
       "phone": "",
       "contactNote": "Use the KEMRI attachment portal for placements. The listed email is for integrity/fraud reporting, not applications; do not send attachment applications there.",
-      "source": "KEMRI careers and attachment portal"
+      "source": "KEMRI careers and attachment portal",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Forestry Research Institute (KEFRI)",
@@ -201,7 +245,11 @@
       "email": "info@kefri.org; director@kefri.org",
       "phone": "",
       "contactNote": "Institutional contacts published by NACOSTI. Ask to be directed to HR or the relevant research centre.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Marine and Fisheries Research Institute (KMFRI)",
@@ -212,7 +260,11 @@
       "email": "director@kmfri.go.ke",
       "phone": "",
       "contactNote": "Institutional email published by NACOSTI. Ask for the HR/attachment contact and station relevant to your course.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Industrial Research and Development Institute (KIRDI)",
@@ -223,7 +275,10 @@
       "email": "directorgeneral@kirdi.go.ke",
       "phone": "",
       "contactNote": "Institutional email published by NACOSTI. Request routing to the relevant department or HR.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Water Institute (KEWI)",
@@ -234,7 +289,10 @@
       "email": "info@kewi.or.ke",
       "phone": "",
       "contactNote": "Institutional email published by NACOSTI. Ask for the correct attachment contact.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "International Centre of Insect Physiology and Ecology (icipe)",
@@ -245,7 +303,11 @@
       "email": "icipe@icipe.org",
       "phone": "",
       "contactNote": "Institutional email published by NACOSTI. Confirm the current student placement process with HR.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "National Museums of Kenya",
@@ -256,7 +318,11 @@
       "email": "info@kenyamuseumsociety.org",
       "phone": "",
       "contactNote": "Email listed by NACOSTI for the institution; confirm the correct current HR/attachment contact before sending documents.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "British Institute in Eastern Africa",
@@ -267,7 +333,8 @@
       "email": "office@biea.ac.uk",
       "phone": "",
       "contactNote": "Institutional email published by NACOSTI. Ask whether student placements are available.",
-      "source": "NACOSTI registered research institutions"
+      "source": "NACOSTI registered research institutions",
+      "sectors": []
     },
     {
       "name": "The Judiciary of Kenya",
@@ -278,7 +345,10 @@
       "email": "training@court.go.ke",
       "phone": "",
       "contactNote": "The Judiciary publishes its internship/attachment process and requirements. Confirm the current intake and whether your course is eligible.",
-      "source": "Judiciary careers page"
+      "source": "Judiciary careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Government of Makueni County — IVA",
@@ -290,7 +360,11 @@
       "email": "attachment@makueni.go.ke; info@makueni.go.ke",
       "phone": "",
       "contactNote": "County IVA portal lists attachment slots and applicant manuals. Departmental contacts are also published by the county.",
-      "source": "Makueni County IVA portal"
+      "source": "Makueni County IVA portal",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Ports Authority (KPA)",
@@ -301,7 +375,10 @@
       "email": "KPA_Training@kpa.co.ke",
       "phone": "",
       "contactNote": "Training contact previously published for attachment enquiries; verify current intake instructions on the KPA website.",
-      "source": "KPA official careers and training information"
+      "source": "KPA official careers and training information",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Power",
@@ -312,7 +389,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official careers page or regional office switchboard to ask for the current industrial attachment process. No direct attachment email is published here.",
-      "source": "Kenya Power official careers page"
+      "source": "Kenya Power official careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Revenue Authority (KRA)",
@@ -323,7 +403,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Monitor the official careers page for advertised internship/attachment intakes; do not assume walk-in applications are accepted.",
-      "source": "KRA official careers page"
+      "source": "KRA official careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Public Service Commission (PSC)",
@@ -334,7 +417,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Check official vacancy and internship notices. Ministry and department placements may use separate application routes.",
-      "source": "PSC recruitment portal"
+      "source": "PSC recruitment portal",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya National Highways Authority (KeNHA)",
@@ -345,7 +431,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use official careers/contact channels and ask whether the relevant directorate accepts students.",
-      "source": "KeNHA official website"
+      "source": "KeNHA official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Urban Roads Authority (KURA)",
@@ -356,7 +445,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Approach the official contact channel and request the HR/attachment office.",
-      "source": "KURA official website"
+      "source": "KURA official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya National Bureau of Statistics (KNBS)",
@@ -367,7 +459,8 @@
       "email": "",
       "phone": "",
       "contactNote": "Check official announcements and ask the switchboard for the current student attachment route.",
-      "source": "KNBS official website"
+      "source": "KNBS official website",
+      "sectors": []
     },
     {
       "name": "Kenya Civil Aviation Authority (KCAA)",
@@ -378,7 +471,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official contact channel to request the HR/attachment contact and current eligibility.",
-      "source": "KCAA official website"
+      "source": "KCAA official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Airports Authority (KAA)",
@@ -389,7 +485,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the official HR office about attachment placements at headquarters or a specific airport.",
-      "source": "KAA official website"
+      "source": "KAA official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya National Library Service (KNLS)",
@@ -400,7 +499,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Contact the headquarters or nearest branch and request the current attachment procedure.",
-      "source": "KNLS official website"
+      "source": "KNLS official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Institute of Curriculum Development (KICD)",
@@ -411,7 +513,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official contact page and ask for the relevant directorate's student placement procedure.",
-      "source": "KICD official website"
+      "source": "KICD official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya National Examinations Council (KNEC)",
@@ -422,7 +527,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask through official contact channels whether student attachment placements are offered.",
-      "source": "KNEC official website"
+      "source": "KNEC official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Medical Training College (KMTC)",
@@ -433,7 +541,10 @@
       "email": "",
       "phone": "",
       "contactNote": "For clinical placements, follow the student's training institution and facility placement requirements; KMTC is also a potential administrative/technical host subject to approval.",
-      "source": "KMTC official website"
+      "source": "KMTC official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenyatta National Hospital (KNH)",
@@ -444,7 +555,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official careers/contact page and confirm whether the hospital accepts your programme and the required insurance/clinical clearances.",
-      "source": "KNH official careers page"
+      "source": "KNH official careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenyatta University Teaching, Referral & Research Hospital (KUTRRH)",
@@ -455,7 +569,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Check official careers/contact notices and request the current attachment process.",
-      "source": "KUTRRH official careers page"
+      "source": "KUTRRH official careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Moi Teaching and Referral Hospital (MTRH)",
@@ -466,7 +583,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Contact the hospital through its official website and ask about student attachment placements.",
-      "source": "MTRH official website"
+      "source": "MTRH official website",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Aga Khan University Hospital",
@@ -477,7 +597,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use official careers/contact channels; clinical placements may require a formal institutional arrangement.",
-      "source": "Aga Khan University official careers page"
+      "source": "Aga Khan University official careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "University of Nairobi",
@@ -488,7 +611,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the relevant faculty, laboratory, library or administrative department whether it can host your course's attachment.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Jomo Kenyatta University of Agriculture and Technology (JKUAT)",
@@ -499,7 +626,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Approach the department or research centre related to your course; confirm whether external students are accepted.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Multimedia University of Kenya",
@@ -510,7 +641,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the relevant school, ICT directorate, media unit or administration about hosting external students. For MMU students, follow the university's own attachment office process.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Egerton University",
@@ -521,7 +655,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the relevant faculty, farm, laboratory or research unit whether it hosts external attachment students.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Maseno University",
@@ -532,7 +670,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Contact the faculty or relevant administrative unit to confirm placement availability.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Technical University of Kenya (TUK)",
@@ -543,7 +685,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Approach the relevant department, workshop or laboratory and confirm whether it accepts external attachment students.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Technical University of Mombasa (TUM)",
@@ -554,7 +699,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the relevant school or workshop about student placements.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenyatta University",
@@ -565,7 +713,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Contact the relevant department or directorate and confirm external placement arrangements.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Strathmore University",
@@ -576,7 +727,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the relevant school or administrative unit about external student attachment opportunities.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mount Kenya University",
@@ -587,7 +741,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Approach the campus or faculty relevant to your course.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "KCA University",
@@ -598,7 +755,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the school or ICT/business support departments about external attachment placements.",
-      "source": "CUE approved university list"
+      "source": "CUE approved university list",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Agricultural and Livestock Research Organization (KALRO)",
@@ -609,7 +769,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Approach the research centre nearest your county and request the HR/centre director's student attachment process.",
-      "source": "Official research organisation website"
+      "source": "Official research organisation website",
+      "sectors": [
+        "Agriculture & Agribusiness"
+      ]
     },
     {
       "name": "Kenya Plant Health Inspectorate Service (KEPHIS)",
@@ -620,7 +783,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the official contact office about placements at laboratories or regional stations.",
-      "source": "Official regulator website"
+      "source": "Official regulator website",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Seed Company",
@@ -631,7 +798,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Contact the company and ask whether the farm, seed processing, laboratory or commercial teams accept students.",
-      "source": "Official company website"
+      "source": "Official company website",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kakuzi PLC",
@@ -642,7 +813,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official careers page or contact office to ask about farm and technical attachment opportunities.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mona Flowers",
@@ -653,7 +828,11 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the farm's HR office about student placement availability and required PPE/insurance.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Devki Group",
@@ -664,7 +843,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the specific plant or HR office whether it can host your technical course's attachment.",
-      "source": "Official company employment page"
+      "source": "Official company employment page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Bamburi Cement",
@@ -675,7 +857,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official careers route and ask whether student attachments are accepted at the relevant plant.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Sarova Hotels",
@@ -686,7 +871,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Approach the HR manager of the specific hotel and ask about department placements.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Safaricom PLC",
@@ -697,7 +885,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Monitor official careers and student programme notices; do not assume a general customer-care email accepts attachment applications.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Airtel Kenya",
@@ -708,7 +899,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use the official careers page and ask about student placement routes.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Jubilee Insurance",
@@ -719,7 +913,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Check the official careers page and ask whether student attachment applications are accepted.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "KCB Group",
@@ -730,7 +927,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use official career notices and ask about current student placement programmes.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "NCBA Group",
@@ -741,7 +941,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Monitor the official careers page for student and graduate opportunities.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Equity Group",
@@ -752,7 +955,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Use official recruitment announcements and verify the application channel.",
-      "source": "Official company careers page"
+      "source": "Official company careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Musoni Microfinance",
@@ -763,7 +969,10 @@
       "email": "",
       "phone": "",
       "contactNote": "Ask the HR office whether student attachment placements are available in operations, credit, IT or finance.",
-      "source": "Official company opportunities page"
+      "source": "Official company opportunities page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mammaho Slaughter House",
@@ -773,7 +982,11 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "phone": "+254 722 819898",
       "contactNote": "Listed in the 2025 State Department for Industry Nairobi directory at Kiamaiko, Mathare. No email or website was listed. Call first to ask for the owner/manager and whether a supervised, safe placement is possible. This is not a confirmed attachment vacancy.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Sakuu Slaughter House",
@@ -782,7 +995,11 @@
       "type": "Small business / food processing",
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "contactNote": "Listed in the 2025 State Department for Industry directory at Kiamaiko, Mathare. No public telephone, email or website was supplied in the directory. Ask through the local business office/association; do not assume a placement is available.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Tawakal Slaughter House",
@@ -792,7 +1009,11 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "phone": "+254 723 123456",
       "contactNote": "Listed at Kiamako/Kiamaiko in the 2025 State Department for Industry directory. No email or website was listed. Verify the number and request the manager before visiting; placements must meet workplace safety and supervision requirements.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Shukuru A Slaughter House",
@@ -802,7 +1023,11 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "phone": "+254 721 345567",
       "contactNote": "Listed in Huruma, Mathare, in the 2025 State Department for Industry directory. No email or website was listed. Contact first to confirm current operations and whether supervised placements are accepted.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Burqa Slaughter House",
@@ -812,7 +1037,11 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "phone": "+254 722 702215",
       "contactNote": "Listed in Huruma, Mathare, in the 2025 State Department for Industry directory. No email or website was listed. Verify contact and safety arrangements before seeking placement.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Quality Meat Packers Limited",
@@ -823,7 +1052,11 @@
       "email": "info@qmpkenya.com",
       "phone": "+254 700 610044",
       "contactNote": "The State Department for Industry directory lists the business at Chokaa, Kangundo Road, Njiru. Contact the company and request HR or the production/quality manager; attachment is not confirmed.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Neema Livestock and Slaughteri",
@@ -833,7 +1066,11 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "phone": "+254 757 934548",
       "contactNote": "Listed in Lucky Summer, Kasarani, in the 2025 State Department for Industry directory. The source email/website text appears malformed; use the listed phone only after verifying it.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenchic Limited",
@@ -844,7 +1081,11 @@
       "email": "pcservice@kenchic.com",
       "phone": "+254 722 202165",
       "contactNote": "The 2025 Nairobi industry directory lists its Enterprise Road office and these contacts. Ask for HR/technical training; the contact email may not be the attachment desk.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Farmers Choice Limited",
@@ -855,7 +1096,11 @@
       "email": "sales@choicemeats.co.ke",
       "phone": "+254 20 2013008",
       "contactNote": "Listed in the 2025 Nairobi industry directory at Kahawa West/Kasarani. The email is a published sales contact, not confirmed as an HR application address. Request the HR or training office.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Global Tilapia Kenya Limited",
@@ -866,7 +1111,11 @@
       "email": "globaltiliakenya@gmail.com",
       "phone": "+254 768 552993",
       "contactNote": "Listed in Embakasi/Njiru in the 2025 Nairobi industry directory. Ask the company whether production, quality or administration teams can supervise a student.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "East African Sea Food Limited",
@@ -877,7 +1126,11 @@
       "email": "easf.nairobi@ke.alphafrica.com",
       "phone": "+254 736 560001",
       "contactNote": "Listed in the 2025 Nairobi industry directory. Confirm the current office contact and ask for HR or quality/operations placement procedures.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Ceer Processing Limited",
@@ -888,7 +1141,11 @@
       "email": "info@ceer.co.ke",
       "phone": "+254 704 499209",
       "contactNote": "Listed on Kiangombe Road, Lang'ata, in the 2025 Nairobi industry directory. Ask whether supervised industrial attachment is available.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Premier Food Industries Limited (Peptang)",
@@ -899,7 +1156,10 @@
       "email": "info@peptang.com",
       "phone": "+254 722 440461",
       "contactNote": "Listed in Baba Dogo, Kasarani, in the 2025 Nairobi industry directory. Confirm the current HR contact and any safety/PPE requirements.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kevian Kenya Limited",
@@ -910,7 +1170,10 @@
       "email": "info@keviankenya.com",
       "phone": "+254 722 398802",
       "contactNote": "Listed off Ngong Road, Dagoretti, in the 2025 Nairobi industry directory. Ask for HR or the quality/production manager; no open placement is implied.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Gitumba Stone Limited",
@@ -920,7 +1183,10 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "email": "dnabwora@gitumbastone.co.ke",
       "contactNote": "Listed at Mwiki, Kasarani. The directory's telephone entry appears incomplete/ambiguous, so no phone is shown. Contact by email and ask for the site manager; any site placement requires proper PPE and safety induction.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "R.H. Devani Mineral Company",
@@ -931,7 +1197,10 @@
       "email": "info@rhdevani.co.ke",
       "phone": "+254 20 2627447",
       "contactNote": "Listed at Mukuru Kwa Reuben, Embakasi, in the 2025 Nairobi industry directory. Verify the current contact and request a supervised department placement.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Moeller Controls",
@@ -942,7 +1211,10 @@
       "email": "moellercontrolsLimited@gmail.com",
       "phone": "+254 722 795837",
       "contactNote": "Listed in Baba Dogo, Kasarani, in the 2025 Nairobi industry directory. Website spelling in the source may contain an error; verify before relying on it. Ask for the technical manager.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Reliable Fabricators",
@@ -953,7 +1225,10 @@
       "email": "relfbLimited@gmail.com",
       "phone": "+254 112 842203",
       "contactNote": "Listed on Road C off Enterprise Road, Starehe, in the 2025 Nairobi industry directory. Ask the workshop manager about supervised placements and required PPE.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mutsimoto Motor Limited",
@@ -964,7 +1239,10 @@
       "email": "info@mutsimoto.com",
       "phone": "+254 733 534344",
       "contactNote": "Listed on Dar es Salaam Road off Enterprise Road, Starehe, in the 2025 Nairobi industry directory. Ask for the workshop/technical training or HR contact.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Megh Cushion Industries Limited",
@@ -975,7 +1253,10 @@
       "email": "info@mci.co.ke",
       "phone": "+254 722 511486",
       "contactNote": "Listed on Road B off Enterprise Road, Starehe, in the 2025 Nairobi industry directory. Ask the production manager about attachment opportunities.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mecol Limited",
@@ -986,7 +1267,10 @@
       "email": "sales@mecol.co.ke",
       "phone": "+254 20 6531371",
       "contactNote": "Listed on Commercial Street, Starehe, in the 2025 Nairobi industry directory. Contact sales and request routing to HR or the factory manager.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Ish Plast Limited",
@@ -996,7 +1280,10 @@
       "url": "https://industrialization.go.ke/sites/default/files/2026-08/New%20DIRECTORY%20OF%20INDUSTRIES%20NAIROBI%20COUNTY%202025%2013.04.2026%20%281%29.pdf",
       "phone": "+254 735 271333",
       "contactNote": "Listed on Runyenjes Road, Makadara. No email or website was supplied in the official directory. Call first and ask for the factory manager; verify current operation and placement conditions.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Woodvilla Interior Limited",
@@ -1007,7 +1294,10 @@
       "email": "woodvillainteriorlimited@gmail.com",
       "phone": "+254 735 288211",
       "contactNote": "Listed on Kitui Road, Starehe, in the 2025 Nairobi industry directory. No website was supplied. Ask for the workshop manager and confirm supervision and safety.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Canton Decorators and Suppliers Limited",
@@ -1018,7 +1308,10 @@
       "email": "cantondecorators@gmail.com",
       "phone": "+254 732 893062",
       "contactNote": "Listed at Factory Street, Industrial Area, in the 2025 Nairobi industry directory. No website was supplied. Ask for the office manager or project supervisor.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Rose Wood Furniture Manufacturer Limited",
@@ -1029,7 +1322,10 @@
       "email": "info@rosewood.co.ke",
       "phone": "+254 722 205134",
       "contactNote": "Listed in East Gate, Lang'ata, in the 2025 Nairobi industry directory. Contact the business and request the factory or HR manager.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "United Aryan (EPZ) Limited",
@@ -1040,7 +1336,10 @@
       "email": "admin@unitedaryan.net",
       "phone": "+254 734 666001",
       "contactNote": "Listed in Baba Ndogo, Kasarani, in the 2025 Nairobi industry directory. Ask for HR or production training contact.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Blackstar Tent Makers",
@@ -1051,7 +1350,10 @@
       "email": "blackstartentmakers@gmail.com",
       "phone": "+254 741 736571",
       "contactNote": "Listed in Makongeni, Makadara, in the 2025 Nairobi industry directory. Confirm current operations and ask for the workshop supervisor.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Chalange Industries Limited",
@@ -1062,7 +1364,10 @@
       "email": "chalange@bidii.com",
       "phone": "+254 721 609614",
       "contactNote": "Listed on Road C, Starehe, in the 2025 Nairobi industry directory. No reliable website URL was supplied. Ask for the production manager.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Buruk Generals Trading",
@@ -1073,7 +1378,10 @@
       "email": "buruknonwoven@gmail.com",
       "phone": "+254 700 483832",
       "contactNote": "Listed on ICD Road off Mombasa Road, Lang'ata, in the 2025 Nairobi industry directory. Contact the office and ask about a supervised factory placement.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Broshirts",
@@ -1084,7 +1392,10 @@
       "email": "info@broshirts.com",
       "phone": "+254 722 512412",
       "contactNote": "Listed in Industrial Area, Starehe, in the 2025 Nairobi industry directory. No website was listed. Ask for the factory manager or HR contact.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Monwalk Investment Limited",
@@ -1095,7 +1406,10 @@
       "email": "info@stm.co.ke",
       "phone": "+254 713 439373",
       "contactNote": "Listed at Likitaung Road, Starehe, in the 2025 Nairobi industry directory. Ask for the production supervisor.",
-      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025"
+      "source": "State Department for Industry, Directory of Industries (Nairobi City County), June 2025",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "M & L Leather Company Limited",
@@ -1105,7 +1419,10 @@
       "url": "https://www.kenyatradeportal.go.ke/counties/suppliers",
       "phone": "+254 724 099716",
       "contactNote": "Listed in the Kenya Trade Portal supplier database at Njiru, off Kangundo Road. No website or email was supplied in the listing. Ask the business for its current manager contact.",
-      "source": "Kenya Trade Portal supplier directory"
+      "source": "Kenya Trade Portal supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Pwani Oil Products",
@@ -1115,7 +1432,10 @@
       "url": "https://pwani.net/",
       "phone": "+254 722 811896",
       "contactNote": "Listed as a manufacturer on Wahunzi Street, Mombasa, in the Kenya Trade Portal. Published business contact; ask to be routed to HR or factory training. Attachment is not confirmed.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Siginon Group Limited",
@@ -1125,7 +1445,10 @@
       "url": "https://www.siginon.com/",
       "phone": "+254 722 205003",
       "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Published business contact; request HR/operations training contact and confirm whether the placement is at a Mombasa facility.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Oceanfreight East Africa Limited",
@@ -1135,7 +1458,10 @@
       "url": "https://www.msc.com/",
       "phone": "+254 709 064100",
       "contactNote": "Listed at Moi Avenue, MSC Plaza, Mombasa, in the Kenya Trade Portal. Confirm the local employer and current office contact before applying.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kuehne + Nagel Limited",
@@ -1145,7 +1471,10 @@
       "url": "https://home.kuehne-nagel.com/",
       "phone": "+254 41 2492834",
       "contactNote": "Listed in Mombasa in the Kenya Trade Portal. Ask the local branch to direct your request to HR or the relevant operations manager.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Global Tea & Commodities (K) Limited",
@@ -1155,7 +1484,10 @@
       "url": "https://www.globaltea.co.ke/",
       "phone": "+254 733 606144",
       "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Public supplier contact; ask for HR/operations and confirm the attachment process.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "United (EA) Warehouses Limited",
@@ -1165,7 +1497,10 @@
       "url": "https://www.unitedwarehouses.co.ke/",
       "phone": "+254 722 919912",
       "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Contact the business and request the warehouse operations manager or HR.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mitchell Cotts Freight Kenya Limited",
@@ -1175,7 +1510,10 @@
       "url": "https://www.mitchellcotts.co.ke/",
       "phone": "+254 722 831404",
       "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Published business contact; ask to be directed to the Mombasa HR or operations office.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Akaba Investments Limited",
@@ -1185,7 +1523,11 @@
       "url": "https://www.akaba.co.ke/",
       "phone": "+254 41 2227320",
       "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Contact the company and ask whether it has a suitable department and supervisor for your course.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Empire Kenya (EPZ) Limited",
@@ -1195,7 +1537,10 @@
       "url": "https://www.empirekenya.com/",
       "phone": "+254 725 947136",
       "contactNote": "Listed in Mombasa by the Kenya Trade Portal. Ask for HR or the production manager and confirm current operations and attachment availability.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Equator Flowers Kenya Limited (Sian Agriflora)",
@@ -1205,7 +1550,11 @@
       "url": "https://www.sianroses.co.ke/",
       "phone": "+254 722 202172",
       "contactNote": "Listed in Eldoret/Uasin Gishu by the Kenya Trade Portal. Ask for the farm HR or production manager and the nearest suitable site.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mzurrie Farm — Maji Mazuri Flowers",
@@ -1215,7 +1564,11 @@
       "url": "https://www.mzurrieflowers.co.ke/",
       "phone": "+254 20 203631",
       "contactNote": "Listed in Eldoret by the Kenya Trade Portal. Verify the current number and ask for farm management/HR; placement is not confirmed.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Peche Foods Limited",
@@ -1226,7 +1579,11 @@
       "email": "info@pechefoods.com",
       "phone": "+254 20 888999",
       "contactNote": "Listed at Airport Road, Kisumu, on the Kenya Trade Portal as a fish processor. The published telephone record contains malformed secondary entries; use the email first and verify the current contact.",
-      "source": "Kenya Trade Portal — county supplier directory"
+      "source": "Kenya Trade Portal — county supplier directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kapkoros Tea Factory",
@@ -1235,7 +1592,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a KTDA tea factory. No direct factory HR contact is published on the county page; ask the county trade office or KTDA to route an attachment request.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Tirgaga Tea Factory",
@@ -1244,7 +1605,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a KTDA tea factory. No direct HR contact is published on the county page; request the factory manager contact through KTDA or the county trade office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Motigo Tea Factory",
@@ -1253,7 +1618,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a KTDA tea factory. Direct attachment contact not published; approach through KTDA and confirm placement availability.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Mogogosiek Tea Factory",
@@ -1262,7 +1631,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a KTDA tea factory. Direct HR contact not published; ask the county trade office or KTDA for the correct route.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "GreenFields Tea Factory",
@@ -1271,7 +1644,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among private tea factories. No direct contact is supplied on the county page; ask the county trade office for the factory's current HR contact.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Chebango Tea Factory EPZ",
@@ -1280,7 +1657,11 @@
       "type": "Tea factory / export processing",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among private tea factories. Direct attachment contact not published; request a current HR/plant manager contact from the county trade office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Lelaitich Sweet Potato Processing Plant",
@@ -1289,7 +1670,11 @@
       "type": "Agro-processing / food manufacturing",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Bomet County Government identifies this as a sweet potato processing plant. No direct phone/email is published on the county page; ask the county trade/industry office to connect you to plant management.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Sot Dairy",
@@ -1298,7 +1683,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among dairy plants. No direct HR contact published; ask county trade office or cooperative development office for the current contact.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Longisa Dairy",
@@ -1307,7 +1696,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among dairy plants. Direct contact not published on the county page; request the cooperative/plant manager contact through county trade offices.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Ndaraweta Dairy",
@@ -1316,7 +1709,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among dairy plants. Direct HR contact not published; ask the county trade or cooperative development office for routing.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Sigor Dairy",
@@ -1325,7 +1722,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among dairy plants. No direct application contact published; request current details from the county trade office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kobel Tea Factory",
@@ -1334,7 +1735,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Rorok Tea Factory",
@@ -1343,7 +1748,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kapset Tea Factory",
@@ -1352,7 +1761,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Boito Tea Factory",
@@ -1361,7 +1774,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Ndarawetta Tea Factory",
@@ -1370,7 +1787,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kisyet Tea Factory",
@@ -1379,7 +1800,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "TeaRich Company Limited",
@@ -1388,7 +1813,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Siomo Tea Factory EPZ",
@@ -1397,7 +1826,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "TET Tea Factory",
@@ -1406,7 +1839,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Chemalal Tea Factory",
@@ -1415,7 +1852,11 @@
       "type": "Tea factory / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government as a tea factory in the county. The county page does not publish a direct phone/email or attachment contact. Ask the county trade office or the relevant tea factory/KTDA management for the current contact and placement process.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Chebunyo Dairy",
@@ -1424,7 +1865,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among the county's dairy plants. No direct HR contact is published on the county page; request the current plant or cooperative manager contact through the county trade/cooperative office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Bomet Central Dairy",
@@ -1433,7 +1878,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among the county's dairy plants. No direct HR contact is published on the county page; request the current plant or cooperative manager contact through the county trade/cooperative office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kapkwen Dairy",
@@ -1442,7 +1891,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among the county's dairy plants. No direct HR contact is published on the county page; request the current plant or cooperative manager contact through the county trade/cooperative office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kamungei Dairy",
@@ -1451,7 +1904,11 @@
       "type": "Dairy processing / agribusiness",
       "url": "https://bomet.go.ke/sector/manufacturing-value-addition",
       "contactNote": "Named by Bomet County Government among the county's dairy plants. No direct HR contact is published on the county page; request the current plant or cooperative manager contact through the county trade/cooperative office.",
-      "source": "Bomet County Government — Manufacturing & Value Addition sector directory"
+      "source": "Bomet County Government — Manufacturing & Value Addition sector directory",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Makueni County Government — Internship, Volunteerism & Attachment (IVA)",
@@ -1462,7 +1919,11 @@
       "portal": "https://ivas.makueni.go.ke/views/landing_attachment_open_slots",
       "email": "attachment@makueni.go.ke",
       "contactNote": "Official county IVA platform for student industrial attachment, graduate internships, volunteerism and mentorship. The live attachment open-slots page currently says there are no opportunities for the current intake period. Register and monitor the portal; do not treat this as an open vacancy.",
-      "source": "Makueni County Government IVA portal"
+      "source": "Makueni County Government IVA portal",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kirinyaga County Government — Student Attachment Programme",
@@ -1471,7 +1932,10 @@
       "type": "County government attachment portal",
       "url": "https://kirinyaga.go.ke/attachment-opportunities/",
       "contactNote": "Official county page confirms student attachment placements for university, college and technical-institution students, on a first-come basis. The page names the ICT department and describes technical skills exposure. Contact the county through its official website for current intake instructions.",
-      "source": "Kirinyaga County Government attachment opportunities page"
+      "source": "Kirinyaga County Government attachment opportunities page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Bomet County Government — Attachment & Internship Applications",
@@ -1481,7 +1945,11 @@
       "url": "https://bomet.go.ke/attachment-and-internship-application",
       "portal": "https://bomet.go.ke/e-service/attachment-internship",
       "contactNote": "Official county application form asks for programme type, student details, institution, course, department, dates, CV and cover letter. Confirm the form is accepting applications before submitting; the existence of the form is not proof of an open intake.",
-      "source": "Bomet County Government attachment and internship application page"
+      "source": "Bomet County Government attachment and internship application page",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Uasin Gishu County Government — Attachment Application Portal",
@@ -1493,7 +1961,10 @@
       "email": "info@uasingishu.go.ke",
       "phone": "+254 53 2016000",
       "contactNote": "Official county portal manages attachment applications, department selection, review and joining letters. The live page currently reports applications closed; check for the next quarter window before preparing an application.",
-      "source": "Uasin Gishu County Government attachment portal"
+      "source": "Uasin Gishu County Government attachment portal",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Pipeline Company PLC — January–April 2027 Industrial Attachment",
@@ -1503,7 +1974,10 @@
       "url": "https://attachment-kpc.azurewebsites.net/industrial-system/",
       "portal": "https://attachment-kpc.azurewebsites.net/industrial-system/",
       "contactNote": "The official portal currently displays one active January–April 2027 intake, with an application deadline of 30 April 2027. Published allocation matrix includes Eldoret, Kisumu, Mombasa, Nairobi and Nakuru. The portal asks for a school introduction letter, written cover letter and copy of National ID. Confirm course eligibility and available placement terminal directly on the live portal.",
-      "source": "Kenya Pipeline Company PLC attachment portal"
+      "source": "Kenya Pipeline Company PLC attachment portal",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "County Government of Nakuru — Industrial Attachment Programme",
@@ -1512,7 +1986,11 @@
       "type": "County government attachment policy / host lead",
       "url": "https://www.nakuru.go.ke/wp-content/uploads/2020/07/Attachment-policy.pdf",
       "contactNote": "Nakuru County's published attachment policy describes placements for continuing students, requires an institutional support letter and insurance, and sets a maximum attachment period of 12 weeks. The policy is dated and does not confirm current open slots; contact the county Public Service/HR office for current intake.",
-      "source": "County Government of Nakuru industrial attachment policy"
+      "source": "County Government of Nakuru industrial attachment policy",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "County Government of Mombasa — Industrial Attachment Programme",
@@ -1521,7 +1999,10 @@
       "type": "County government attachment policy / host lead",
       "url": "https://www.mombasa.go.ke/",
       "contactNote": "Mombasa County's 2024 Human Resource Policies and Procedures Manual describes support for tertiary and higher-education students undertaking industrial attachment, normally up to three months. This is a policy lead, not a live vacancy; ask the county HR office for current application procedure and department availability.",
-      "source": "County Government of Mombasa Human Resource Policies and Procedures Manual 2024"
+      "source": "County Government of Mombasa Human Resource Policies and Procedures Manual 2024",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "County Government of Nyandarua — Public Service Board internship advert",
@@ -1530,7 +2011,8 @@
       "type": "County government internship advert (not student attachment)",
       "url": "https://www.nyandarua.go.ke/wp-content/uploads/2026/12/Interns-Indent.pdf",
       "contactNote": "A December 2026 county internship advert gives an application deadline of 13 January 2027 at 5:00 p.m. This is a graduate internship advert, not a student industrial-attachment placement. Check the advert's positions, qualifications and submission instructions before applying.",
-      "source": "Nyandarua County Government Public Service Board internship advert"
+      "source": "Nyandarua County Government Public Service Board internship advert",
+      "sectors": []
     },
     {
       "name": "Kenya Medical Research Institute (KEMRI) — January–March 2027 attachment intake",
@@ -1540,7 +2022,10 @@
       "url": "https://attachments.kemri.go.ke/",
       "portal": "https://attachments.kemri.go.ke/",
       "contactNote": "KEMRI's official applicant manual lists a Q3 January 2027 intake as ACTIVE in the intake table dated 25 November 2026, with the period 1 January–31 March 2027. Apply only where the live portal still marks an intake ACTIVE; vacancies and closing dates may change. The portal manual says inactive intakes are reference-only.",
-      "source": "KEMRI Attachment Manager applicant manual and portal"
+      "source": "KEMRI Attachment Manager applicant manual and portal",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Revenue Authority (KRA) — January–March 2027 industrial attachment",
@@ -1549,7 +2034,10 @@
       "type": "Closed industrial attachment advert — reference only",
       "url": "https://www.kra.go.ke/careers",
       "contactNote": "KRA's official careers page lists the January–March 2027 industrial attachment advert (reference KRAATT 01-2027) with a closing date of 14 December 2026. That deadline has passed; this record is retained for future intake tracking and must not be presented as currently open.",
-      "source": "Kenya Revenue Authority official careers page"
+      "source": "Kenya Revenue Authority official careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Power (KPLC) — January–March 2027 industrial attachment",
@@ -1558,7 +2046,10 @@
       "type": "Closed industrial attachment advert — reference only",
       "url": "https://www.kplc.co.ke/careers/",
       "contactNote": "KPLC's official advert gives a deadline of 27 November 2026, which has passed. It explicitly says there were no ICT-related vacancies for this intake. Retained as a closed reference, not an open opportunity.",
-      "source": "Kenya Power official careers page and January–March 2027 advert"
+      "source": "Kenya Power official careers page and January–March 2027 advert",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Skills Hub — Find Industrial Attachments",
@@ -1567,7 +2058,10 @@
       "type": "National opportunity discovery directory",
       "url": "https://www.posttraining.go.ke/find-industrial-attachments",
       "contactNote": "Government-hosted discovery page lists organisations that offer attachment and links to their respective sites. It is a directory, not a live vacancy feed; check each employer's official portal for intake status.",
-      "source": "Kenya Skills Hub / Government of Kenya"
+      "source": "Kenya Skills Hub / Government of Kenya",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Broadcasting Corporation (KBC) — January–April 2027 attachment intake",
@@ -1577,7 +2071,10 @@
       "url": "https://www.kbc.co.ke/jobs/industrial-attachment-advertisement-2/",
       "portal": "https://forms.gle/neV8TsiJaCoqBMHm8",
       "contactNote": "KBC advertised a three-month intake from 6 January to 5 April 2027. Its application deadline was 25 November 2026 and has passed. Eligibility was limited to continuing students: 3rd/4th-year undergraduates and 2nd-year diploma students, with an institutional recommendation, ID/passport, attachment-unit registration evidence, transcript and student ID. Retained for future intake tracking only.",
-      "source": "Kenya Broadcasting Corporation official attachment advertisement"
+      "source": "Kenya Broadcasting Corporation official attachment advertisement",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "KenGen — Student Attachment Opportunities",
@@ -1586,7 +2083,10 @@
       "type": "Attachment portal — no active vacancies displayed",
       "url": "https://career.kengen.co.ke/jobs?type=Attachments",
       "contactNote": "Official KenGen attachment portal currently displays zero vacancies. Keep this as a monitoring link; do not treat it as an open placement. Government Skills Hub also lists KenGen as an attachment provider.",
-      "source": "KenGen careers portal; Kenya Skills Hub"
+      "source": "KenGen careers portal; Kenya Skills Hub",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Rural Electrification and Renewable Energy Corporation (REREC)",
@@ -1597,7 +2097,10 @@
       "email": "info@rerec.co.ke",
       "phone": "0709193000/3600",
       "contactNote": "REREC's official careers page currently reports zero active vacancies. Its official contact page publishes the phone and email above. Contact the corporation to ask whether it accepts industrial attachment requests; this is not a confirmed attachment opening.",
-      "source": "REREC official careers and contact pages"
+      "source": "REREC official careers and contact pages",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Ndanai Sub-County Hospital — Training Opportunities",
@@ -1608,7 +2111,10 @@
       "email": "ndanai.sch@bomet.go.ke",
       "phone": "0706116979",
       "contactNote": "The county hospital training page currently displays Internship, Clinical Rotation and Attachment as open. The page shows contact details. Confirm the relevant discipline, supervision, eligibility and actual available slot with the hospital before applying; the displayed status may change.",
-      "source": "Bomet County Government Ndanai Sub-County Hospital training page"
+      "source": "Bomet County Government Ndanai Sub-County Hospital training page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Communications Authority of Kenya (CA) — 2027 student attachment programme",
@@ -1620,7 +2126,10 @@
       "email": "info@ca.go.ke",
       "phone": "0703042000",
       "contactNote": "A 30 December 2026 report of the Authority's notice says it is inviting ongoing university students for three-month January–March and April–June 2027 cohorts across 17 functional areas, with a reported deadline of 15 January 2027 at 5:00 p.m. EAT. Required documents reported: one-page CV, National ID copy, cover letter naming the preferred department and institutional confirmation of current enrolment/support. The Authority's website has published previous attachment adverts and lists its official careers page and contacts; however, this newly reported 2027 notice was not independently located on the CA website during this update. Confirm the notice and form through CA's official careers page or info@ca.go.ke before submitting personal documents.",
-      "source": "30 December 2026 report of CA notice; CA official careers page and official contact details"
+      "source": "30 December 2026 report of CA notice; CA official careers page and official contact details",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Homa Bay Teaching and Referral Hospital — Internship & Student Attachment Expression of Interest",
@@ -1629,7 +2138,10 @@
       "type": "Hospital attachment expression of interest — not a confirmed vacancy",
       "url": "https://hbctrh.or.ke/internship.php",
       "contactNote": "The hospital's official page invites expressions of interest for supervised workplace learning. It explicitly states that placement depends on departmental capacity, institutional requirements and formally approved openings; submitting the form does not guarantee a placement. Follow the hospital's official notice and application instructions, and do not send confidential patient information.",
-      "source": "Homa Bay Teaching and Referral Hospital official internship and attachment page"
+      "source": "Homa Bay Teaching and Referral Hospital official internship and attachment page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Nazareth Hospital — Internships & Student Attachments",
@@ -1639,7 +2151,8 @@
       "url": "https://nazarethhospital.or.ke/careers.html",
       "email": "training@nazarethhospital.or.ke",
       "contactNote": "The hospital's official careers page explicitly states that it hosts medical officer interns, nurse interns, clinical officer interns, pharmacy, laboratory, imaging and administrative attachments in partnership with training institutions. It asks applicants to email documents to the Training Office. Confirm current capacity, course eligibility, dates, fees and supervision before applying.",
-      "source": "Nazareth Hospital official careers page"
+      "source": "Nazareth Hospital official careers page",
+      "sectors": []
     },
     {
       "name": "St. Paul's Mission Hospital — Clinical Attachment & Training",
@@ -1649,7 +2162,8 @@
       "url": "https://training-and-research.spmh.co.ke/",
       "email": "academics@spmh.co.ke",
       "contactNote": "The hospital's official training and research site describes structured student attachments, online applications, HR verification and preceptor matching. It states that clinical attachments vary by programme and duration; confirm current slots and institutional requirements. Medical officer internship accreditation is not yet fully established, so do not treat this as an accredited medical officer internship site.",
-      "source": "St. Paul's Mission Hospital official training and research portal"
+      "source": "St. Paul's Mission Hospital official training and research portal",
+      "sectors": []
     },
     {
       "name": "Government Chemist — Application for Attachment",
@@ -1660,7 +2174,11 @@
       "email": "gchemist@interior.go.ke",
       "phone": "+254 0111 585 154; +254 20 2725806/73/4; +254 20 2336300",
       "contactNote": "The Government Chemist eCitizen portal displays an Application for Attachment pathway. The institution conducts laboratory testing of environmental samples and supports national chemical safety functions. Contact the office to confirm current intake, course eligibility, documents, safety requirements and supervision before submitting.",
-      "source": "Government Chemist official eCitizen portal"
+      "source": "Government Chemist official eCitizen portal",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Centre for Training and Integrated Research in ASAL Development (CETRAD) — Industrial Attachment",
@@ -1670,7 +2188,11 @@
       "url": "https://online.cetrad.org/html/careers",
       "email": "Use the application form on CETRAD's official careers page",
       "contactNote": "CETRAD's official careers page explicitly says students may apply for industrial attachment at any time and that it replies within 3–5 working days. This is a standing application route, not a guarantee of a funded or available place. Apply through the official form and confirm duration, supervision, costs (if any), location and course fit before accepting.",
-      "source": "CETRAD official careers and opportunities page"
+      "source": "CETRAD official careers and opportunities page",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Eldoret Water and Sanitation Company (ELDOWAS) — January–March 2027 Student Attachment",
@@ -1680,7 +2202,11 @@
       "url": "https://jobs.eldowas.or.ke/industrial-attachment",
       "portal": "https://jobs.eldowas.or.ke/industrial-attachment",
       "contactNote": "Official company portal lists the January–March 2027 intake as open, with applications closing 31 December 2026 at 23:59. Applications are online only; institution recommendation letter is required. Eligible levels listed include craft, diploma, higher diploma, bachelor's and master's. Submit immediately if eligible and verify the portal before applying; do not submit a draft as an application.",
-      "source": "ELDOWAS official student attachment portal and advert"
+      "source": "ELDOWAS official student attachment portal and advert",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Institute of Primate Research (KIPRE) — Research Affiliation Training",
@@ -1690,7 +2216,11 @@
       "url": "https://kipre.go.ke/services/research-affiliation-training",
       "portal": "https://kipre.go.ke/services/research-affiliation-training",
       "contactNote": "KIPRE's official page says it hosts diploma, bachelor's, master's and PhD students for supervised laboratory, field and conservation placements. Applications and payments are processed through its eCitizen portal. Confirm the exact fee, available supervisor, dates, ethical approvals and course eligibility before paying or travelling.",
-      "source": "KIPRE official research affiliation and training page"
+      "source": "KIPRE official research affiliation and training page",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya National Library Service (KNLS) — Industrial Attachment",
@@ -1699,7 +2229,10 @@
       "type": "Published student industrial attachment programme — capacity/branch confirmation required",
       "url": "https://www.knls.ac.ke/careers/",
       "contactNote": "KNLS states it offers industrial attachment to students who have not completed coursework. Published requirements include being in session, an institutional letter, not having previously attached at KNLS and three-month duration; life insurance cover is required. Contact the relevant KNLS office/HR through the official careers page to confirm current capacity and branch.",
-      "source": "KNLS official careers and attachment requirements page"
+      "source": "KNLS official careers and attachment requirements page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Institute of Public Policy Research and Analysis (KIPPRA) — Student Attachment Programme",
@@ -1710,7 +2243,11 @@
       "portal": "https://recruitment.kippra.or.ke",
       "email": "hresources@kippra.or.ke",
       "contactNote": "KIPPRA states its student attachment programme runs for three months with quarterly intake and targets eight students per quarter. It lists technical and support departments including ICT, finance, HR, supply chain, records, communications and knowledge management. Requirements include ongoing student status, institutional letter, application letter, CV and medical cover. Check the recruitment portal for the current quarter's opening.",
-      "source": "KIPPRA official internships and student attachment page"
+      "source": "KIPPRA official internships and student attachment page",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya News Agency (KNA) — Student Industrial Attachment",
@@ -1719,7 +2256,10 @@
       "type": "Published individual or institutional application procedure — space dependent",
       "url": "https://www.kenyanews.go.ke/student-attachment/",
       "contactNote": "KNA says students may apply individually or through their institution by visiting Uchumi House, 5th Floor, Aga Khan Walk, Nairobi. Posting may be to any county station with space, not necessarily the student's preferred county. The published instructions require an institutional introduction letter showing insurance; additional ID and police-clearance documents are specified. Media Council of Kenya accreditation is required before reporting to a station. Confirm current procedure and document handling directly before travelling.",
-      "source": "Kenya News Agency official student attachment instructions"
+      "source": "Kenya News Agency official student attachment instructions",
+      "sectors": [
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Kenya Forestry Research Institute (KEFRI) — Student Attachment Programme",
@@ -1728,7 +2268,11 @@
       "type": "Policy-backed student attachment route — applications reviewed against vacancies and course relevance",
       "url": "https://www.kefri.org/assets/publications/staffdownloads/policy/InternshipandIndustrialAttachmentPolicy.pdf",
       "contactNote": "KEFRI's official attachment policy and HR procedure provide for continuing students to apply. Applications are assessed for course relevance, availability of vacancies and institutional requirements; regional centres may receive applications. Successful placements are three months, require NITA documentation and accident insurance, and are subject to formal acceptance. This is not a current vacancy notice; contact KEFRI HR or the relevant regional centre first.",
-      "source": "KEFRI official Internship and Industrial Attachment Policy and HR Standard Operating Procedure"
+      "source": "KEFRI official Internship and Industrial Attachment Policy and HR Standard Operating Procedure",
+      "sectors": [
+        "Agriculture & Agribusiness",
+        "Business & Commerce"
+      ]
     },
     {
       "name": "Council of Legal Education (CLE) — January–March 2027 Industrial Attachment",
@@ -1737,7 +2281,10 @@
       "type": "2027 attachment advert — six opportunities; rolling review, confirm whether still accepting",
       "url": "https://cle.or.ke/careers/",
       "contactNote": "The Council's official January–March 2027 attachment notice lists six opportunities: two in Information Science, two in Archives and Records Management, and two in Corporate Communications/Customer Care. Applicants must be continuing degree or diploma students in the listed fields, available full-time for three months, with an institutional introduction letter and personal accident insurance. The notice says applications are reviewed on a rolling basis and hard-copy applications are not accepted. Follow the application link on the official careers page and confirm the window remains open.",
-      "source": "Council of Legal Education official 2027 attachment notice and careers page"
+      "source": "Council of Legal Education official 2027 attachment notice and careers page",
+      "sectors": [
+        "Business & Commerce"
+      ]
     }
   ],
   "categories": [
@@ -1776,5 +2323,29 @@
     "Electrical Installation & Plumbing",
     "Carpentry & Welding",
     "Office Administration & Records"
-  ]
+  ],
+  "sectorDirectory": {
+    "agriculture": {
+      "name": "Agriculture & Agribusiness",
+      "description": "Farms, crop production, livestock, seed and agro-input companies, tea/coffee, dairy, fisheries, irrigation, food processing, agricultural finance, cooperatives, extension, research and agritech.",
+      "officialSources": [
+        "KeFAAS",
+        "Ministry of Agriculture",
+        "Egerton Agro-Science Park",
+        "PCPB",
+        "NACOSTI"
+      ]
+    },
+    "business": {
+      "name": "Business & Commerce",
+      "description": "Banks, microfinance, SACCOs, insurance, accounting, audit, procurement, logistics, wholesale, retail, trade, marketing, HR, administration, consulting, SMEs and entrepreneurship.",
+      "officialSources": [
+        "Central Bank of Kenya",
+        "Kenya Trade Portal",
+        "KNCCI",
+        "KAM",
+        "PPIP"
+      ]
+    }
+  }
 }
