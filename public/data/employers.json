@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29",
-  "notice": "Directory entries are employer and recruitment destinations, not confirmed vacancies. Official regulatory registers and sector directories are linked separately for broad, changing lists. Verify licences, employer identity, vacancy status, eligibility and deadlines on the source website. Never pay a recruiter to apply. Public recruiter contact details are included only where published by the organisation; contacts are for enquiries and do not imply an active vacancy. Confirm the advert and never pay to apply. Kenya employer coverage is being expanded from regulator registers and public company sources, including solar PV contractors, digital lenders, auctioneers, debt-recovery firms and employers that publish direct careers notices. Phone/email fields are shown only when publicly listed; contact details are not a promise of an active vacancy.",
+  "updatedAt": "2026-12-30",
+  "notice": "Directory entries are employer and recruitment destinations, not confirmed vacancies. Official regulatory registers and sector directories are linked separately for broad, changing lists. Verify licences, employer identity, vacancy status, eligibility and deadlines on the source website. Never pay a recruiter to apply. Public recruiter contact details are included only where published by the organisation; contacts are for enquiries and do not imply an active vacancy. Confirm the advert and never pay to apply. Kenya employer coverage is being expanded from regulator registers and public company sources, including solar PV contractors, digital lenders, auctioneers, debt-recovery firms and employers that publish direct careers notices. Phone/email fields are shown only when publicly listed; contact details are not a promise of an active vacancy. Employer directory expansion prioritises Kenya and includes public recruitment portals, hospitals, utilities, transport, agriculture, manufacturing, hotels and security services. Official employer pages may be vacancy boards or general employer information; verify the exact advert, deadline, eligibility and application route. Emails are included only where the organisation publicly publishes a candidate contact or speculative CV route.",
   "sectors": [
     [
       "agri",
@@ -5394,6 +5394,234 @@
       "sourceUrl": "https://www.ujimafoundation.org/careers",
       "lastVerifiedAt": "2026-12-29",
       "applicationNote": "Check the page for current openings and instructions; do not assume all listed opportunities remain open."
+    },
+    {
+      "id": "nps",
+      "name": "National Police Service",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "National police recruitment and civilian support opportunities; use official notices and the National Police Service Commission recruitment process.",
+      "careerUrl": "https://www.npsc.go.ke/vacancies/",
+      "sourceType": "Official government recruitment portal"
+    },
+    {
+      "id": "kdf",
+      "name": "Kenya Defence Forces",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Military, specialist professional, tradesperson and artisan recruitment when officially advertised. Eligibility and recruitment windows are defined by each official advert.",
+      "careerUrl": "https://recruit.mod.go.ke/",
+      "sourceType": "Official government recruitment portal"
+    },
+    {
+      "id": "dci",
+      "name": "Directorate of Criminal Investigations",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Investigative, forensic, ICT, administrative and support careers; recruitment notices are routed through official public service channels.",
+      "careerUrl": "https://www.dci.go.ke/careers",
+      "sourceType": "Official government careers page"
+    },
+    {
+      "id": "huduma",
+      "name": "Huduma Kenya",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Public service centre operations, customer experience, ICT, records, administration and service delivery roles. Check official government recruitment notices.",
+      "careerUrl": "https://www.hudumakenya.go.ke/",
+      "sourceType": "Official government employer website"
+    },
+    {
+      "id": "ntsa",
+      "name": "National Transport and Safety Authority",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Transport regulation, road safety, inspection, enforcement, licensing, data, ICT and customer service careers.",
+      "careerUrl": "https://www.ntsa.go.ke/",
+      "sourceType": "Official government employer website"
+    },
+    {
+      "id": "knh",
+      "name": "Kenyatta National Hospital",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Referral hospital careers across clinical care, nursing, pharmacy, laboratory, biomedical engineering, ICT, finance, records, cleaning, catering and administration.",
+      "careerUrl": "https://knh.or.ke/index.php/careers/",
+      "sourceType": "Official hospital careers page"
+    },
+    {
+      "id": "kutrrh",
+      "name": "Kenyatta University Teaching, Referral and Research Hospital",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Teaching and referral hospital roles across clinical services, research, nursing, allied health, ICT, supply chain and administration.",
+      "careerUrl": "https://www.kutrrh.go.ke/careers/",
+      "sourceType": "Official hospital careers page"
+    },
+    {
+      "id": "mtrh",
+      "name": "Moi Teaching and Referral Hospital",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Referral hospital recruitment and specialist, nursing, clinical, research, technical and support opportunities.",
+      "careerUrl": "https://www.mtrh.go.ke/?page_id=68",
+      "sourceType": "Official hospital careers page"
+    },
+    {
+      "id": "mp-shah",
+      "name": "M.P. Shah Hospital",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Clinical, nursing, allied health, diagnostics, health training and hospital support roles. The hospital publishes a speculative CV route for future opportunities; this is not an active vacancy.",
+      "careerUrl": "https://www.mpshahhospital.org/jobs/",
+      "sourceType": "Official hospital careers page",
+      "applicationEmail": "info@mpshahhospital.org"
+    },
+    {
+      "id": "nairobi-hospital",
+      "name": "The Nairobi Hospital",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Clinical, nursing, allied health, diagnostics, administration, finance, ICT and facilities careers. The hospital states candidates may send a CV for future consideration; check current instructions.",
+      "careerUrl": "https://www.thenairobihosp.org/en/news/careers",
+      "sourceType": "Official hospital careers page",
+      "applicationEmail": "recruitment@nbihosp.org"
+    },
+    {
+      "id": "kakuzi",
+      "name": "Kakuzi PLC",
+      "sector": "agri",
+      "scope": "Kenya",
+      "description": "Commercial farming and agribusiness across avocado, macadamia, blueberries, tea, livestock and forestry; opportunities may include farm operations, horticulture, engineering, logistics, finance and administration.",
+      "careerUrl": "https://www.kakuzi.co.ke/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "mona-flowers",
+      "name": "Mona Flowers Kenya",
+      "sector": "agri",
+      "scope": "Kenya",
+      "description": "Flower farming, greenhouse production, horticulture, quality, logistics, HR, finance and customer service roles; check current vacancies and internship notices.",
+      "careerUrl": "https://monaflowers.co.ke/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "eastern-produce",
+      "name": "Eastern Produce Kenya",
+      "sector": "agri",
+      "scope": "Kenya",
+      "description": "Tea estates and factories with agricultural trainee, farm operations, factory, engineering, logistics, quality and administration career paths.",
+      "careerUrl": "https://www.easternproduce-kenya.com/",
+      "sourceType": "Official employer website; check current job adverts"
+    },
+    {
+      "id": "devki",
+      "name": "Devki Group of Companies",
+      "sector": "manufacturing",
+      "scope": "Kenya",
+      "description": "Steel, cement, roofing and construction-material manufacturing; production, plant operations, mechanical/electrical maintenance, quality, logistics, finance, sales and administration roles.",
+      "careerUrl": "https://devkigroupke.com/employment/",
+      "sourceType": "Official employer employment page"
+    },
+    {
+      "id": "sarova",
+      "name": "Sarova Hotels & Resorts",
+      "sector": "hospitality",
+      "scope": "Kenya",
+      "description": "Hotel and tourism opportunities from entry-level to management, including food and beverage, kitchen, front office, housekeeping, engineering, finance, marketing, sales and HR.",
+      "careerUrl": "https://www.sarovahotels.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "kpa",
+      "name": "Kenya Ports Authority",
+      "sector": "logistics",
+      "scope": "Kenya",
+      "description": "Port operations, marine services, engineering, logistics, supply chain, clerical and administration careers. Attachment and job/internship enquiries have separate official instructions.",
+      "careerUrl": "https://www.kpa.co.ke/careers",
+      "sourceType": "Official employer careers page",
+      "applicationEmail": "KPA_Training@kpa.co.ke"
+    },
+    {
+      "id": "kra",
+      "name": "Kenya Revenue Authority",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Tax administration, customs, audit, accounting, data, ICT, legal, customer service, research, internship and industrial attachment opportunities. Apply through the official e-recruitment portal; no recruitment fees.",
+      "careerUrl": "https://www.kra.go.ke/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "nea",
+      "name": "National Employment Authority",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "National public employment service and NEAIMS route for local jobs, internships, registered employers and licensed recruitment agencies.",
+      "careerUrl": "https://recruitment.neaims.go.ke/",
+      "sourceType": "Official government employment portal"
+    },
+    {
+      "id": "tna",
+      "name": "Teachers Service Commission",
+      "sector": "education",
+      "scope": "Kenya",
+      "description": "Teacher recruitment, teacher intern programmes and education-sector professional roles; follow official TSC vacancy notices.",
+      "careerUrl": "https://www.tsc.go.ke/",
+      "sourceType": "Official government employer website"
+    },
+    {
+      "id": "ketraco",
+      "name": "Kenya Electricity Transmission Company",
+      "sector": "energy",
+      "scope": "Kenya",
+      "description": "Electricity transmission, power systems, engineering, project management, land, environment, procurement, ICT and corporate careers.",
+      "careerUrl": "https://www.ketraco.co.ke/",
+      "sourceType": "Official employer website"
+    },
+    {
+      "id": "kws",
+      "name": "Kenya Wildlife Service",
+      "sector": "environment",
+      "scope": "Kenya",
+      "description": "Wildlife conservation, veterinary, ranger, tourism, research, community engagement, security, engineering and administrative roles.",
+      "careerUrl": "https://www.kws.go.ke/",
+      "sourceType": "Official government employer website"
+    },
+    {
+      "id": "kalro",
+      "name": "Kenya Agricultural and Livestock Research Organization",
+      "sector": "agri",
+      "scope": "Kenya",
+      "description": "Agricultural and livestock research, laboratory work, field research, extension, data, agronomy, veterinary, ICT and administration careers.",
+      "careerUrl": "https://www.kalro.org/",
+      "sourceType": "Official research organisation website"
+    },
+    {
+      "id": "kenya-seed",
+      "name": "Kenya Seed Company",
+      "sector": "agri",
+      "scope": "Kenya",
+      "description": "Seed production, agronomy, field extension, research, quality assurance, processing, sales, logistics and agricultural administration roles.",
+      "careerUrl": "https://www.kenyaseed.com/",
+      "sourceType": "Official employer website"
+    },
+    {
+      "id": "devki-steel",
+      "name": "Devki Steel Mills",
+      "sector": "manufacturing",
+      "scope": "Kenya",
+      "description": "Steel manufacturing, factory operations, machine operators, welders, fitters, electricians, maintenance, quality, logistics and sales.",
+      "careerUrl": "https://www.devkisteelkenya.com/careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "nps-commission",
+      "name": "National Police Service Commission",
+      "sector": "public",
+      "scope": "Kenya",
+      "description": "Police recruitment notices, civilian staff vacancies, human resources, policy, oversight and administration roles.",
+      "careerUrl": "https://www.npsc.go.ke/vacancies/",
+      "sourceType": "Official government vacancies page"
     }
   ]
 }
