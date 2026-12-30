@@ -158,7 +158,7 @@ function normalise(feed,x) {
  const clean=stripHtml(description);
  return {id:makeId('employer-'+feed.provider+'-'+feed.board,x.id||url),employerId:feed.employerId,employer:feed.employer,title,
   location,department,employmentType,remote,posted,closingDate:extractDeadline(clean),summary:snippet(clean,360),url,
-  careerUrl:feed.careerUrl,feedBoard:feed.board,source:'Official '+feed.provider[0].toUpperCase()+feed.provider.slice(1)+' job board',feedType:feed.provider,verifiedAt:new Date().toISOString()};
+  careerUrl:feed.careerUrl,feedBoard:feed.board,feedScope:feed.scope,source:'Official '+feed.provider[0].toUpperCase()+feed.provider.slice(1)+' job board',feedType:feed.provider,verifiedAt:new Date().toISOString()};
 }
 export async function fetchRecruiteeBoard(feed) {
  const j=await getJson('https://'+encodeURIComponent(feed.board)+'.recruitee.com/api/offers/',{timeout:12000});
@@ -202,10 +202,24 @@ async function fetchFeed(feed) {
  }
  return raw.map(x=>normalise(feed,x)).filter(Boolean);
 }
+const KENYA_LOCATION_TERMS = /\\b(?:kenya|nairobi|mombasa|kisumu|nakuru|eldoret|thika|machakos|nyeri|meru|kakamega|kisii|garissa|kitale|malindi|naivasha|nanyuki|kericho|embu|bungoma|busia|kilifi|voi|lodwar|wajir|mandera|lamu|isiolo|migori|homabay|siaya|muranga|kiambu|kajiado|narok|laikipia|kwale|kirinyaga|nyandarua|bomet|transnzoia|uasin gishu|nandi|baringo|west pokot|samburu|marsabit|tharaka nithi|makueni|kitui|tana river|turkana)\\b/i;
+
+function feedMayServeCountry(feed, country) {
+ if (!country) return true;
+ if (country.toUpperCase() === 'KE') return /kenya|east africa|africa|global|remote|worldwide/i.test(feed.scope || '') || feed.employerId === 'one-acre';
+ return true;
+}
+
+function vacancyMatchesCountry(job, country) {
+ if (!country || country.toUpperCase() !== 'KE') return true;
+ if (KENYA_LOCATION_TERMS.test(job.location || '')) return true;
+ return Boolean(job.remote && /africa|global|remote|worldwide/i.test(job.feedScope || ''));
+}
+
 export async function listEmployerVacancies({employerId='',country=''}={}) {
- const feeds=[...FEEDS,...ORACLE_HCM_FEEDS].filter(f=>(!employerId||f.employerId===employerId)&&(!country||(country.toLowerCase()==='kenya'?/kenya/i.test(f.scope)||f.employerId==='one-acre':true)));
+ const feeds=[...FEEDS,...ORACLE_HCM_FEEDS].filter(f=>(!employerId||f.employerId===employerId)&&feedMayServeCountry(f,country));
  const results=await Promise.all(feeds.map(async f=>{try{return {feed:f,jobs:await cached('employer-feed:'+f.provider+':'+f.board,10*60e3,()=>fetchFeed(f)),ok:true};}catch(e){return {feed:f,jobs:[],ok:false,error:String(e.message||e).slice(0,100)};}}));
- const jobs=results.flatMap(x=>x.jobs).filter(j=>!j.closingDate||Date.parse(j.closingDate)>=Date.now());
+ const jobs=results.flatMap(x=>x.jobs).filter(j=>(!j.closingDate||Date.parse(j.closingDate)>=Date.now())&&vacancyMatchesCountry(j,country));
  const unique=[...new Map(jobs.map(j=>[j.id,j])).values()].sort((a,b)=>(Date.parse(b.posted)||0)-(Date.parse(a.posted)||0));
  return {jobs:unique,feeds:results.map(({feed,jobs,ok,error})=>({employer:feed.employer,provider:feed.provider,board:feed.board,count:jobs.length,ok,...(error?{error}:{})})),updatedAt:new Date().toISOString(),
   notice:'Openings come from the employers’ public ATS job boards. Deadlines are shown only when explicitly stated in the published job description. A connected feed with zero results does not mean the employer has no vacancies elsewhere.'};
