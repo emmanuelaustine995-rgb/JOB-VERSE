@@ -5475,7 +5475,8 @@
       "description": "Clinical, nursing, allied health, diagnostics, health training and hospital support roles. The hospital publishes a speculative CV route for future opportunities; this is not an active vacancy.",
       "careerUrl": "https://www.mpshahhospital.org/jobs/",
       "sourceType": "Official hospital careers page",
-      "applicationEmail": "info@mpshahhospital.org"
+      "applicationEmail": "info@mpshahhospital.org",
+      "applicationNote": "The hospital says speculative CVs and a short cover letter may be sent for future consideration. Its careers page currently shows whether vacancies are open; this email is not proof of a vacancy."
     },
     {
       "id": "nairobi-hospital",
@@ -5485,7 +5486,8 @@
       "description": "Clinical, nursing, allied health, diagnostics, administration, finance, ICT and facilities careers. The hospital states candidates may send a CV for future consideration; check current instructions.",
       "careerUrl": "https://www.thenairobihosp.org/en/news/careers",
       "sourceType": "Official hospital careers page",
-      "applicationEmail": "recruitment@nbihosp.org"
+      "applicationEmail": "recruitment@nbihosp.org",
+      "applicationNote": "The hospital publishes this address for candidates who want to be considered for future roles when no suitable advert is found. Follow the current careers page for active vacancy deadlines."
     },
     {
       "id": "kakuzi",
@@ -5540,7 +5542,8 @@
       "description": "Port operations, marine services, engineering, logistics, supply chain, clerical and administration careers. Attachment and job/internship enquiries have separate official instructions.",
       "careerUrl": "https://www.kpa.co.ke/careers",
       "sourceType": "Official employer careers page",
-      "applicationEmail": "KPA_Training@kpa.co.ke"
+      "applicationEmail": "KPA_Training@kpa.co.ke",
+      "applicationNote": "This published email is specifically for industrial attachment applications. Job and internship applications are handled through advertised vacancies and the official recruitment instructions."
     },
     {
       "id": "kra",
