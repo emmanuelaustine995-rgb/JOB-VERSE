@@ -1678,6 +1678,19 @@
       "description": "Regulator and sector information source for telecommunications, broadcasting, internet and digital communications operators. Use its licensee and sector information to identify regulated employers.",
       "phone": "+233 302 776621",
       "email": "info@nca.org.gh"
+    },
+    {
+      "id": "ke-kcm-members",
+      "country": "Kenya",
+      "sector": "mining",
+      "category": "Mining, minerals, gemstones and suppliers",
+      "name": "Kenya Chamber of Mines — Member Network",
+      "count": "Mining companies, exploration firms, mineral traders, suppliers and professionals",
+      "url": "https://kenyachamberofmines.com/members-hub/",
+      "authority": "Kenya Chamber of Mines",
+      "description": "Member network includes Karebe Gold Mining, Aqua Mines, Universal Mineral Explorers, gemstone and jewellery firms, electrical contractors, drilling suppliers and other mining services. Contact the Chamber for current member contacts and employer referrals.",
+      "phone": "+254 743 476 406",
+      "email": "members@kenyachamberofmines.com"
     }
   ]
 }
