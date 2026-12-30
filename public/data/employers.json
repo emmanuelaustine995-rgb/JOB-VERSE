@@ -5622,6 +5622,79 @@
       "description": "Police recruitment notices, civilian staff vacancies, human resources, policy, oversight and administration roles.",
       "careerUrl": "https://www.npsc.go.ke/vacancies/",
       "sourceType": "Official government vacancies page"
+    },
+    {
+      "id": "airtel-kenya",
+      "name": "Airtel Kenya",
+      "sector": "tech",
+      "scope": "Kenya",
+      "description": "Telecommunications careers across network engineering, ICT, customer experience, sales, marketing, finance, analytics and corporate functions.",
+      "careerUrl": "https://www.airtelkenya.com/ke/about/Careers",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "jamii-telecom",
+      "name": "Jamii Telecommunications (Faiba)",
+      "sector": "tech",
+      "scope": "Kenya",
+      "description": "Kenyan telecom and fibre broadband roles across network operations, fibre installation, field technicians, customer support, sales, ICT and engineering.",
+      "careerUrl": "https://careers.jtl.co.ke/about",
+      "sourceType": "Official employer careers portal"
+    },
+    {
+      "id": "mawingu",
+      "name": "Mawingu Networks",
+      "sector": "tech",
+      "scope": "Kenya",
+      "description": "Rural and peri-urban internet connectivity employer; potential roles across network deployment, field technicians, customer care, sales, operations and support.",
+      "careerUrl": "https://mawingu.co/careers/",
+      "sourceType": "Official employer careers page"
+    },
+    {
+      "id": "jkuat",
+      "name": "Jomo Kenyatta University of Agriculture and Technology",
+      "sector": "education",
+      "scope": "Kenya",
+      "description": "Academic, research, laboratory, technical, ICT, library, finance, administration and support vacancies at a public university.",
+      "careerUrl": "https://www.jkuat.ac.ke/vacancies/",
+      "sourceType": "Official university vacancies page"
+    },
+    {
+      "id": "tukenya",
+      "name": "Technical University of Kenya",
+      "sector": "education",
+      "scope": "Kenya",
+      "description": "Academic, technical, laboratory, ICT, administration and professional vacancies; its official careers portal describes advertised and blind applications.",
+      "careerUrl": "https://careers.tukenya.ac.ke/customer/account",
+      "sourceType": "Official university careers portal"
+    },
+    {
+      "id": "ku",
+      "name": "Kenyatta University",
+      "sector": "education",
+      "scope": "Kenya",
+      "description": "Academic, research, technical, administrative and professional careers, including lecturer, tutorial fellow, technician and project opportunities.",
+      "careerUrl": "https://www.ku.ac.ke/careers",
+      "sourceType": "Official university careers page"
+    },
+    {
+      "id": "craft-silicon",
+      "name": "Craft Silicon",
+      "sector": "tech",
+      "scope": "Kenya",
+      "description": "Kenyan fintech and software company; career paths may include software engineering, QA, data, product, implementation, support, finance and business operations. Verify any HR contact before sending documents.",
+      "careerUrl": "https://www.craftsilicon.com/",
+      "sourceType": "Official employer website"
+    },
+    {
+      "id": "mvh",
+      "name": "Aga Khan University Hospital — Mountain View Medical Center",
+      "sector": "health",
+      "scope": "Kenya",
+      "description": "Healthcare recruitment for clinical and support roles; a current recruitment page has published a candidate email for applications. Confirm the advert and role requirements before applying.",
+      "careerUrl": "https://mvhhealth.com/",
+      "sourceType": "Official employer recruitment page",
+      "applicationEmail": "careers@mvhhealth.com"
     }
   ]
 }
