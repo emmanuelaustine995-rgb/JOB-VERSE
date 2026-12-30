@@ -129,7 +129,7 @@ const COUNTRIES='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|
   render();
  }catch(e){$('#employerResultCount').textContent=t('platformDirectoryFailed');$('#employerResults').replaceChildren(h('div',{class:'empty'},h('p',{},t('platformDirectoryFailed'))));}
 })();
-['employerQuery','employerSector','employerIndustry','employerContactFilter','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;employerPage=1;render()}));
+['employerQuery','employerSector','employerIndustry','employerContactFilter','employerScope'].forEach(id=>$('#'+id).addEventListener(id==='employerQuery'?'input':'change',()=>{if(id==='employerSector')selectedSector=$('#employerSector').value;if(id==='employerIndustry'){selectedSector='';$('#employerSector').value='';}employerPage=1;render()}));
 $('#vacancyQuery').addEventListener('input',()=>{vacancyPage=1;renderVacancies()});$('#vacancyEmployerFilter').addEventListener('change',()=>{vacancyPage=1;renderVacancies()});
 const WATCH_KEY='nh-employer-watch';
 function showWatch(){try{const w=JSON.parse(localStorage.getItem(WATCH_KEY)||'null');if(w){$('#watchEmployer').value=w.id;$('#watchStatus').textContent=t('watchActive').replace('{name}',w.name)+' '+t('watchKeepOpen');}else $('#watchStatus').textContent=t('browserPermissionRequired');}catch{$('#watchStatus').textContent=t('browserPermissionRequired');}}
