@@ -1,6 +1,6 @@
 {
   "updatedAt": "30 December 2026",
-  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements.",
+  "guidance": "These are places to approach for an industrial attachment enquiry, not a promise of an open placement. Apply through the published route and confirm availability, eligibility, insurance, duration and supervision before travelling. Employer contacts from the Nairobi industrial directory are business contacts, not automatically HR/attachment contacts. Students must ask for HR, a department head or the owner/manager and obtain written acceptance before reporting. County business directories, supplier portals and health facility registers help identify potential host sites; a listing is not proof that the organisation currently accepts students. Always verify the site, manager, supervisor and safety conditions. Live county portal availability can change. Makueni and Uasin Gishu portals currently show no open attachment slots; Bomet publishes an application form; Kirinyaga describes first-come attachment opportunities. These are not interchangeable and must be checked individually. Health facility register entries are potential host leads only, not confirmed placements. A current KPC attachment intake is listed for January–April 2027 with a 30 April 2027 deadline; check the portal for discipline-specific eligibility and live slots. Nyandarua's December 2026 advert is a graduate internship, not industrial attachment, and is labelled separately to avoid confusing students. Nakuru and Mombasa entries are policy-based host leads, not confirmed current openings.",
   "officialRegisters": [
     {
       "name": "TVETA Register — 2,139 licensed TVET institutions",
@@ -92,6 +92,27 @@
       "type": "Attachment process and host categories",
       "url": "https://www.labourmarket.go.ke/attachment/",
       "note": "Confirms that national and county ministries, private organisations and companies can offer industrial attachment; directs students to NITA for the official procedure."
+    },
+    {
+      "name": "Kenya Pipeline Company — live Industrial Attachment Matrix",
+      "count": "January–April 2027 intake; multiple placement terminals",
+      "type": "Active industrial attachment intake",
+      "url": "https://attachment-kpc.azurewebsites.net/industrial-system/",
+      "note": "Official portal currently lists an active intake with a 30 April 2027 deadline and placement terminals including Eldoret, Kisumu, Mombasa, Nairobi and Nakuru. Check the matrix for current slots and course eligibility."
+    },
+    {
+      "name": "Nakuru County — Industrial Attachment Policy",
+      "count": "County-wide policy",
+      "type": "County government attachment policy",
+      "url": "https://www.nakuru.go.ke/wp-content/uploads/2020/07/Attachment-policy.pdf",
+      "note": "Published policy describes student eligibility, institutional support letter, insurance and a maximum 12-week placement. It is not a current vacancy list."
+    },
+    {
+      "name": "Mombasa County — Human Resource Policies and Procedures Manual 2024",
+      "count": "County-wide policy",
+      "type": "County government attachment policy",
+      "url": "https://www.mombasa.go.ke/",
+      "note": "The 2024 HR manual describes county support for student industrial attachment for up to three months. Ask HR for current intake instructions; policy does not confirm open slots."
     }
   ],
   "places": [
@@ -1431,6 +1452,43 @@
       "phone": "+254 53 2016000",
       "contactNote": "Official county portal manages attachment applications, department selection, review and joining letters. The live page currently reports applications closed; check for the next quarter window before preparing an application.",
       "source": "Uasin Gishu County Government attachment portal"
+    },
+    {
+      "name": "Kenya Pipeline Company PLC — January–April 2027 Industrial Attachment",
+      "county": "Nairobi; Nakuru; Kisumu; Mombasa; Uasin Gishu",
+      "field": "Business IT, ICT, engineering, procurement, supply chain, finance, human resources, safety, laboratory and operations-related courses (check the live placement matrix for eligible disciplines)",
+      "type": "Active industrial attachment intake",
+      "url": "https://attachment-kpc.azurewebsites.net/industrial-system/",
+      "portal": "https://attachment-kpc.azurewebsites.net/industrial-system/",
+      "contactNote": "The official portal currently displays one active January–April 2027 intake, with an application deadline of 30 April 2027. Published allocation matrix includes Eldoret, Kisumu, Mombasa, Nairobi and Nakuru. The portal asks for a school introduction letter, written cover letter and copy of National ID. Confirm course eligibility and available placement terminal directly on the live portal.",
+      "source": "Kenya Pipeline Company PLC attachment portal"
+    },
+    {
+      "name": "County Government of Nakuru — Industrial Attachment Programme",
+      "county": "Nakuru",
+      "field": "Courses relevant to county operations including Business IT, ICT, finance, procurement, agriculture, health, engineering, environment, planning and administration",
+      "type": "County government attachment policy / host lead",
+      "url": "https://www.nakuru.go.ke/wp-content/uploads/2020/07/Attachment-policy.pdf",
+      "contactNote": "Nakuru County's published attachment policy describes placements for continuing students, requires an institutional support letter and insurance, and sets a maximum attachment period of 12 weeks. The policy is dated and does not confirm current open slots; contact the county Public Service/HR office for current intake.",
+      "source": "County Government of Nakuru industrial attachment policy"
+    },
+    {
+      "name": "County Government of Mombasa — Industrial Attachment Programme",
+      "county": "Mombasa",
+      "field": "Business IT, ICT, finance, procurement, engineering, health, planning, environment, administration and other county service disciplines",
+      "type": "County government attachment policy / host lead",
+      "url": "https://www.mombasa.go.ke/",
+      "contactNote": "Mombasa County's 2024 Human Resource Policies and Procedures Manual describes support for tertiary and higher-education students undertaking industrial attachment, normally up to three months. This is a policy lead, not a live vacancy; ask the county HR office for current application procedure and department availability.",
+      "source": "County Government of Mombasa Human Resource Policies and Procedures Manual 2024"
+    },
+    {
+      "name": "County Government of Nyandarua — Public Service Board internship advert",
+      "county": "Nyandarua",
+      "field": "Advertised internship disciplines only; check the official advert and application form for the current positions",
+      "type": "County government internship advert (not student attachment)",
+      "url": "https://www.nyandarua.go.ke/wp-content/uploads/2026/12/Interns-Indent.pdf",
+      "contactNote": "A December 2026 county internship advert gives an application deadline of 13 January 2027 at 5:00 p.m. This is a graduate internship advert, not a student industrial-attachment placement. Check the advert's positions, qualifications and submission instructions before applying.",
+      "source": "Nyandarua County Government Public Service Board internship advert"
     }
   ],
   "categories": [
