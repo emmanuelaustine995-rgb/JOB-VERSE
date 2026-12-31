@@ -7843,7 +7843,7 @@ export function renderChrome(active) {
     footer.append(h('div', { class: 'wrap' },
       h('div', {},
         h('p', {}, h('strong', {}, 'NextHorizon'), ' ', h('span', {'data-nh-i18n':'footerSummary'}, t('footerSummary'))),
-        h('p', {'data-nh-i18n':'footerNote',style: 'margin-top:8px'}, t('footerNote'))),
+        h('p', {'data-nh-i18n':'footerNote',style: 'margin-top:8px'}, t('footerNote')),\n        h('p', { class: 'nh-serving-statement' }, '🌍 Serving 10 million+ people across the world')),
       h('ul', {},
         h('li', {}, h('a', { href: '/search.html','data-nh-i18n':'find' }, t('find'))),
         h('li', {}, h('a', { href: '/post.html','data-nh-i18n':'post' }, t('post'))),
