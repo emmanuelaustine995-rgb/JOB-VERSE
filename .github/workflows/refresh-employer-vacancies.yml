@@ -30,14 +30,19 @@ jobs:
       - name: Check refresh credentials
         id: credentials
         env:
-          DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
+          DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL || 'https://next-horizon-directory.emmanuelaustine.workers.dev' }}
           DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          if [ -z "$DIRECTORY_API_URL" ] || [ -z "$DIRECTORY_SERVICE_TOKEN" ]; then
-            echo "::error::Vacancy refresh cannot run. Configure DIRECTORY_API_URL (Actions variable) and DIRECTORY_SERVICE_TOKEN (Actions secret). This workflow must not report a successful refresh when it was skipped."
+          if [ -z "$DIRECTORY_SERVICE_TOKEN" ]; then
+            echo "::error::Missing required GitHub Actions secret DIRECTORY_SERVICE_TOKEN. Add the same service token configured on the NextHorizon Cloudflare Worker."
             exit 1
           fi
+          if [[ "$DIRECTORY_API_URL" != https://* ]]; then
+            echo "::error::DIRECTORY_API_URL must be a valid HTTPS Worker URL."
+            exit 1
+          fi
+          echo "Using configured NextHorizon Directory API endpoint."
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             echo "cloudflare_configured=true" >> "$GITHUB_OUTPUT"
           else
@@ -64,6 +69,6 @@ jobs:
 
       - name: Refresh public employer feeds and store the snapshot
         env:
-          DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL }}
+          DIRECTORY_API_URL: ${{ vars.DIRECTORY_API_URL || 'https://next-horizon-directory.emmanuelaustine.workers.dev' }}
           DIRECTORY_SERVICE_TOKEN: ${{ secrets.DIRECTORY_SERVICE_TOKEN }}
         run: npm run refresh:employer-vacancies
