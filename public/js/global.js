@@ -182,7 +182,7 @@ function showCountry(code){
  const discovery=[
  ['Private-sector & general jobs',google(words+' private sector '+country)],
  ['Casual, daily & seasonal labour',google((lang==='de'?'Minijob Saisonarbeit Erntehelfer Gastronomie':lang==='fr'?'emploi saisonnier agriculture hôtellerie':lang==='nl'?'seizoenswerk landbouw horeca': 'casual daily seasonal farm hospitality jobs')+' '+country)],
- ['Remote & international work',google('remote '+words+' international employers '+country)],
+ ['Online & remote jobs',google('online jobs work from home remote employment freelance '+words+' '+country)],
  ['Licensed overseas recruitment — verify carefully',google('government licensed overseas recruitment agencies '+country)],
  ['Official work permits & immigration',google('official government immigration work permit foreign workers '+country)],
  ['Scholarships and study funding',google('official scholarships grants universities '+country)],
