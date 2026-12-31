@@ -4,6 +4,12 @@ async function authorized(request,env){const token=(request.headers.get('authori
 async function bodyJson(request){try{return await request.json();}catch{return null;}}
 async function api(request,env){
  const url=new URL(request.url),parts=url.pathname.split('/').filter(Boolean);
+ if(url.pathname==='/visitors'){
+  if(request.method!=='GET')return new Response(null,{status:405,headers:{'Allow':'GET, OPTIONS','Access-Control-Allow-Origin':'*'}});
+  const result=await env.DB.prepare("UPDATE site_visitor_counter SET total=total+1,updated_at=? WHERE id='global' RETURNING total").bind(new Date().toISOString()).first();
+  if(!result)return json({error:'Visitor counter is not initialized.'},503);
+  return new Response(JSON.stringify({total:result.total}),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','access-control-allow-origin':'*'}});
+ }
  if(request.method==='GET'&&url.pathname==='/health')return json({ok:true,service:'next-horizon-directory-d1'});
  if(!await authorized(request,env))return json({error:'Unauthorized service request.'},401);
  if(parts[0]!=='v1'||!TABLES[parts[1]])return json({error:'Not found.'},404);
