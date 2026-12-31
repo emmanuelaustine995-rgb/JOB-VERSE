@@ -32,7 +32,8 @@ p{margin:0}
 .nav a.cta{background:var(--green);color:var(--green-ink)}
 .site-footer{border-top:2px solid var(--edge);margin-top:72px;padding:32px 0 48px;color:var(--mute);font-size:14.5px}
 .site-footer .wrap{display:grid;gap:14px;grid-template-columns:2fr 1fr}
-.site-footer strong{color:var(--ink)}\n.nh-serving-statement{margin-top:12px;font-weight:800;color:var(--green);font-size:1rem;letter-spacing:.01em}
+.site-footer strong{color:var(--ink)}
+.nh-serving-statement{margin-top:12px;font-weight:800;color:var(--green);font-size:1rem;letter-spacing:.01em}
 .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media(max-width:700px){.site-footer .wrap{grid-template-columns:1fr}}
 
